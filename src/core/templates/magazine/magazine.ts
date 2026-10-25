@@ -24,14 +24,14 @@ export const magazineTemplates: Template[] = [
       light: { label: '图上文字', default: '#FAF8F5', options: ['#FAF8F5', '#FFFFFF', '#FDE68A', '#FCA5A5'] }
     },
     fonts: {
-      heading: { label: '标题字体', default: 'Didot, Bodoni MT, Georgia, serif', options: ['Didot, Bodoni MT, Georgia, serif', 'Playfair Display, serif', 'Helvetica, Arial, sans-serif'] }
+      heading: { label: '标题字体', default: 'Didot, "Bodoni MT", Georgia, serif', options: ['Didot, "Bodoni MT", Georgia, serif', 'Playfair Display, serif', 'Helvetica, Arial, sans-serif'] }
     }
   },
   presets: [
-    { name: '暖象牙白', colors: { bg: '#FAF8F5', primary: '#111111', accent: '#EAE6DF' } },
-    { name: '冷灰石材', colors: { bg: '#F4F4F5', primary: '#1E293B', accent: '#D4D4D8' } },
-    { name: '酒红经典', colors: { bg: '#FAF8F5', primary: '#7F1D1D', accent: '#FCA5A5' } },
-    { name: '暮金雅致', colors: { bg: '#FDF9F0', primary: '#1C1917', accent: '#FDE68A' } }
+    { name: '暖象牙白', colors: { bg: '#FAF8F5', primary: '#111111', accent: '#EAE6DF', deep: '#1C1917', light: '#FAF8F5' } },
+    { name: '冷灰石材', colors: { bg: '#F4F4F5', primary: '#1E293B', accent: '#D4D4D8', deep: '#1C1917', light: '#FAF8F5' } },
+    { name: '酒红经典', colors: { bg: '#FAF8F5', primary: '#7F1D1D', accent: '#FCA5A5', deep: '#1C1917', light: '#FAF8F5' } },
+    { name: '暮金雅致', colors: { bg: '#FDF9F0', primary: '#1C1917', accent: '#FDE68A', deep: '#1C1917', light: '#FAF8F5' } }
   ],
   canvas: { virtualWidth: 1000, virtualHeight: 1000, defaultWidth: 1000, defaultHeight: 1000, backgroundColor: { $t: 'colors.bg' } },
   elements: [
@@ -84,7 +84,7 @@ export const magazineTemplates: Template[] = [
       soft: { label: '次级文字', default: '#FFE4E6', options: ['#FFE4E6', '#FECDD3', '#E7E5E4', '#BBF7D0', '#BFDBFE'] }
     },
     fonts: {
-      head: { label: '大标题字体', default: 'Impact, Helvetica, sans-serif', options: ['Impact, Helvetica, sans-serif', 'Arial Black, sans-serif', 'Georgia, serif'] }
+      heading: { label: '大标题字体', default: 'Impact, Helvetica, sans-serif', options: ['Impact, Helvetica, sans-serif', 'Arial Black, sans-serif', 'Didot, "Bodoni MT", Georgia, serif'] }
     }
   },
   presets: [
@@ -99,13 +99,13 @@ export const magazineTemplates: Template[] = [
     { id: 'paper-glow', type: 'overlay', x: 40, y: 40, width: 920, height: 920, background: 'radial-gradient(circle at 16% 10%, rgba(255,255,255,0.20), rgba(255,255,255,0) 58%)', zIndex: 1 },
     // —— 顶带：眉标 / 页码 / 通栏细线
     { id: 'rule-top', type: 'shape', shapeKind: 'rect', x: 48, y: 64, width: 904, height: 4, fill: { $t: 'colors.ink' }, opacity: 0.6, zIndex: 3 },
-    { id: 'kicker', type: 'text', content: 'TYPOGRAPHY 字型季刊 · VOL. 04', fontFamily: { $t: 'fonts.head' }, fontSize: 20, fontWeight: '700', color: { $t: 'colors.soft' }, letterSpacing: 5, x: 48, y: 78, width: 520, height: 30, zIndex: 4, animation: { name: 'slideInLeft', duration: 600 }, editable: { content: true } },
+    { id: 'kicker', type: 'text', content: 'TYPOGRAPHY 字型季刊 · VOL. 04', fontFamily: { $t: 'fonts.heading' }, fontSize: 20, fontWeight: '700', color: { $t: 'colors.soft' }, letterSpacing: 5, x: 48, y: 78, width: 520, height: 30, zIndex: 4, animation: { name: 'slideInLeft', duration: 600 }, editable: { content: true } },
     { id: 'page-num', type: 'text', content: 'P. 01 / 128', fontFamily: SANS, fontSize: 20, fontWeight: '700', color: { $t: 'colors.soft' }, letterSpacing: 3, textAlign: 'right', x: 700, y: 78, width: 252, height: 30, zIndex: 4, editable: { content: true } },
     // —— 超大首字：一个字当半张海报的图形
-    { id: 'huge-word', type: 'text', content: 'M', fontFamily: { $t: 'fonts.head' }, fontSize: 440, fontWeight: '900', color: { $t: 'colors.paper' }, lineHeight: 1.1, x: 16, y: 112, width: 600, height: 500, zIndex: 2, animation: { name: 'slideInLeft', duration: 700 }, editable: { content: true, fontSize: { type: 'range', min: 300, max: 470 }, position: true } },
+    { id: 'huge-word', type: 'text', content: 'M', fontFamily: { $t: 'fonts.heading' }, fontSize: 440, fontWeight: '900', color: { $t: 'colors.paper' }, lineHeight: 1.1, x: 16, y: 112, width: 600, height: 500, zIndex: 2, animation: { name: 'slideInLeft', duration: 700 }, editable: { content: true, fontSize: { type: 'range', min: 300, max: 470 }, position: true } },
     // —— 右栏标题组
-    { id: 'title-cn', type: 'text', content: '宣言', fontFamily: { $t: 'fonts.head' }, fontSize: 120, fontWeight: '900', color: { $t: 'colors.paper' }, letterSpacing: 8, lineHeight: 1.05, x: 676, y: 140, width: 276, height: 140, zIndex: 4, animation: { name: 'inkReveal', duration: 1000, delay: 200 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 128 }, position: true } },
-    { id: 'subtitle-text', type: 'text', content: 'MANIFESTO', fontFamily: { $t: 'fonts.head' }, fontSize: 38, fontWeight: '900', color: { $t: 'colors.ink' }, letterSpacing: 1, x: 676, y: 292, width: 276, height: 52, zIndex: 4, animation: { name: 'fadeInUp', duration: 700, delay: 320 }, editable: { content: true } },
+    { id: 'title-cn', type: 'text', content: '宣言', fontFamily: { $t: 'fonts.heading' }, fontSize: 120, fontWeight: '900', color: { $t: 'colors.paper' }, letterSpacing: 8, lineHeight: 1.05, x: 676, y: 140, width: 276, height: 140, zIndex: 4, animation: { name: 'inkReveal', duration: 1000, delay: 200 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 128 }, position: true } },
+    { id: 'subtitle-text', type: 'text', content: 'MANIFESTO', fontFamily: { $t: 'fonts.heading' }, fontSize: 38, fontWeight: '900', color: { $t: 'colors.ink' }, letterSpacing: 1, x: 676, y: 292, width: 276, height: 52, zIndex: 4, animation: { name: 'fadeInUp', duration: 700, delay: 320 }, editable: { content: true } },
     { id: 'subtitle-bar', type: 'shape', shapeKind: 'rect', x: 676, y: 356, width: 276, height: 6, fill: { $t: 'colors.ink' }, zIndex: 4 },
     { id: 'title-sub', type: 'text', content: 'CRITICAL ESSAYS ON\nCONTEMPORARY CULTURE', fontFamily: SANS, fontSize: 18, fontWeight: '700', color: { $t: 'colors.soft' }, letterSpacing: 1, lineHeight: 1.6, x: 676, y: 374, width: 276, height: 76, zIndex: 4, editable: { content: true } },
     { id: 'toc-head', type: 'text', content: '本期目录 / CONTENTS', fontFamily: SANS, fontSize: 20, fontWeight: '800', color: { $t: 'colors.paper' }, letterSpacing: 2, x: 676, y: 452, width: 276, height: 30, zIndex: 4, editable: { content: true } },

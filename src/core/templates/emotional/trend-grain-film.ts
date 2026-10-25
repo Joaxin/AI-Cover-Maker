@@ -16,7 +16,7 @@ export const trendGrainFilmTemplates: Template[] = [
         amber: { label: '暖光', default: '#E8B14C', options: ['#E8B14C', '#D97706', '#EF4444', '#7DD3FC'] },
         frame: { label: '齿孔', default: '#F5EFE6', options: ['#F5EFE6', '#A8A29E', '#57534E', '#FDE68A'] }
       },
-      fonts: { latin: { label: '片名字体', default: '"Copperplate", Georgia, serif', options: ['"Copperplate", Georgia, serif', SERIF, MONO] }, cjk: { label: '中文体', default: SONG, options: [SONG, HEI, MONO] } }
+      fonts: { latin: { label: '片名字体', default: '"Copperplate", Didot, "Bodoni MT", Georgia, serif', options: ['"Copperplate", Didot, "Bodoni MT", Georgia, serif', SERIF, MONO] }, cjk: { label: '中文体', default: SONG, options: [SONG, HEI, MONO] } }
     },
     presets: [
       { name: '钨丝灯', colors: { bg: '#171310', ink: '#F5EFE6', amber: '#E8B14C', frame: '#F5EFE6' } },

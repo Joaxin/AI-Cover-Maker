@@ -36,8 +36,8 @@ export const hy4StampReceiptTemplates: Template[] = [
       { id: 'hy4-rc-p7', group: 'hy4-rc-p', type: 'shape', shapeKind: 'circle', x: 570, y: 1336, width: 44, height: 44, fill: { $t: 'colors.faint' }, zIndex: 2 },
       { id: 'hy4-rc-p8', group: 'hy4-rc-p', type: 'shape', shapeKind: 'circle', x: 810, y: 1336, width: 44, height: 44, fill: { $t: 'colors.faint' }, zIndex: 2 },
       // 票头
-      { id: 'hy4-rc-head', type: 'text', content: 'HY4 SUPPLY CO.', fontFamily: { $t: 'fonts.note' }, fontSize: 40, fontWeight: '700', color: { $t: 'colors.ink' }, letterSpacing: 6, textAlign: 'center', x: 140, y: 180, width: 800, height: 52, zIndex: 6, animation: { name: 'fadeIn', duration: 700 } },
-      { id: 'hy4-rc-headsub', type: 'text', content: '收据 / RECEIPT', fontFamily: { $t: 'fonts.note' }, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.7, letterSpacing: 8, textAlign: 'center', x: 140, y: 244, width: 800, height: 36, zIndex: 6 },
+      { id: 'hy4-rc-head', type: 'text', content: 'HY4 杂货', fontFamily: { $t: 'fonts.note' }, fontSize: 40, fontWeight: '700', color: { $t: 'colors.ink' }, letterSpacing: 6, textAlign: 'center', x: 140, y: 180, width: 800, height: 52, zIndex: 6, animation: { name: 'fadeIn', duration: 700 } },
+      { id: 'hy4-rc-headsub', type: 'text', content: '单据 / NOTE', fontFamily: { $t: 'fonts.note' }, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.7, letterSpacing: 8, textAlign: 'center', x: 140, y: 244, width: 800, height: 36, zIndex: 6, editable: { content: true } },
       { id: 'hy4-rc-rule1', type: 'shape', shapeKind: 'rect', x: 140, y: 306, width: 800, height: 2, fill: { $t: 'colors.faint' }, zIndex: 5 },
       // 打字机明细行
       { id: 'hy4-rc-l1', type: 'text', content: 'ITEM　　DESIGN PAPER ×02', fontFamily: { $t: 'fonts.note' }, fontSize: 28, color: { $t: 'colors.ink' }, opacity: 0.86, letterSpacing: 2, x: 140, y: 340, width: 800, height: 40, zIndex: 6, animation: { name: 'fadeIn', duration: 600, delay: 200 }, editable: { content: true } },

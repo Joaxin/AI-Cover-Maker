@@ -54,7 +54,7 @@ const HEART = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" w
 const FLOWER = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><g fill="%23FDE68A"><ellipse cx="48" cy="18" rx="14" ry="18"/><ellipse cx="48" cy="78" rx="14" ry="18"/><ellipse cx="18" cy="48" rx="18" ry="14"/><ellipse cx="78" cy="48" rx="18" ry="14"/></g><g fill="%23FBCFE8"><ellipse cx="26" cy="26" rx="15" ry="12" transform="rotate(-45 26 26)"/><ellipse cx="70" cy="26" rx="15" ry="12" transform="rotate(45 70 26)"/><ellipse cx="26" cy="70" rx="15" ry="12" transform="rotate(45 26 70)"/><ellipse cx="70" cy="70" rx="15" ry="12" transform="rotate(-45 70 70)"/></g><circle cx="48" cy="48" r="15" fill="%23FB923C"/></svg>'
 
 const ROUNDED = 'Varela Round, Yuanti SC, "PingFang SC", "Microsoft YaHei", sans-serif'
-const KAITI = 'STKaiti, KaiTi, "PingFang SC", serif'
+const KAITI = 'STKaiti, KaiTi, "Kaiti SC", serif'
 const SANS = 'Helvetica, Arial, sans-serif'
 const MONO = 'Consolas, Menlo, "Courier New", monospace'
 

@@ -8,15 +8,15 @@ export const businessBanner16x9: Template = {
     colors: {
       scrim: { label: '遮罩', default: '#0F172A', options: ['#0F172A', '#111827', '#1E293B', '#0B1F1A', '#1A1204', '#1E1B4B'] },
       accent: { label: '强调', default: '#38BDF8', options: ['#38BDF8', '#22D3EE', '#818CF8', '#10B981', '#F59E0B'] },
-      text: { label: '文字', default: '#FFFFFF', options: ['#FFFFFF', '#F8FAFC'] }
+      ink: { label: '文字', default: '#FFFFFF', options: ['#FFFFFF', '#F8FAFC'] }
     },
     fonts: { heading: { label: '标题', default: 'Helvetica, Arial, sans-serif', options: ['Helvetica, Arial, sans-serif', 'Inter, sans-serif', 'system-ui, sans-serif'] } }
   },
   presets: [
-    { name: '深海科技蓝', colors: { scrim: '#0F172A', accent: '#38BDF8', text: '#FFFFFF' } },
-    { name: '午夜翡翠', colors: { scrim: '#0B1F1A', accent: '#10B981', text: '#FFFFFF' } },
-    { name: '曜石琥珀', colors: { scrim: '#1A1204', accent: '#F59E0B', text: '#FFFFFF' } },
-    { name: '绛紫商务', colors: { scrim: '#1E1B4B', accent: '#818CF8', text: '#F8FAFC' } }
+    { name: '深海科技蓝', colors: { scrim: '#0F172A', accent: '#38BDF8', ink: '#FFFFFF' } },
+    { name: '午夜翡翠', colors: { scrim: '#0B1F1A', accent: '#10B981', ink: '#FFFFFF' } },
+    { name: '曜石琥珀', colors: { scrim: '#1A1204', accent: '#F59E0B', ink: '#FFFFFF' } },
+    { name: '绛紫商务', colors: { scrim: '#1E1B4B', accent: '#818CF8', ink: '#F8FAFC' } }
   ],
   canvas: { virtualWidth: 1920, virtualHeight: 1080, defaultWidth: 1920, defaultHeight: 1080, backgroundColor: { $t: 'colors.scrim' } },
   elements: [
@@ -25,7 +25,7 @@ export const businessBanner16x9: Template = {
     { id: 'left-panel', type: 'shape', shapeKind: 'rect', x: 0, y: 0, width: 960, height: 1080, fill: { $t: 'colors.scrim' }, zIndex: 1 },
     { id: 'accent-bar', type: 'shape', shapeKind: 'rect', x: 120, y: 300, width: 10, height: 340, fill: { $t: 'colors.accent' }, borderRadius: 5, zIndex: 4, animation: { name: 'fadeInDown', duration: 700 } },
     { id: 'eyebrow', type: 'text', content: 'GLOBAL SUMMIT · 2026', fontFamily: { $t: 'fonts.heading' }, fontSize: 26, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 6, x: 160, y: 320, width: 700, height: 40, zIndex: 4, animation: { name: 'fadeIn', duration: 700 }, editable: { content: true } },
-    { id: 'title', type: 'text', content: '构建下一代\n增长引擎', fontFamily: { $t: 'fonts.heading' }, fontSize: 92, fontWeight: '900', color: { $t: 'colors.text' }, lineHeight: 1.2, x: 160, y: 390, width: 740, height: 260, zIndex: 4, animation: { name: 'slideInLeft', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 120 }, position: true } },
+    { id: 'title', type: 'text', content: '构建下一代\n增长引擎', fontFamily: { $t: 'fonts.heading' }, fontSize: 92, fontWeight: '900', color: { $t: 'colors.ink' }, lineHeight: 1.2, x: 160, y: 390, width: 740, height: 260, zIndex: 4, animation: { name: 'slideInLeft', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 120 }, position: true } },
     { id: 'desc', type: 'text', content: '连接产业与资本，共创可持续的商业未来。', fontFamily: { $t: 'fonts.heading' }, fontSize: 32, fontWeight: '400', color: 'rgba(248,250,252,0.8)', lineHeight: 1.5, x: 160, y: 690, width: 720, height: 70, zIndex: 4, animation: { name: 'fadeInUp', duration: 800, delay: 300 }, editable: { content: true } },
     { id: 'cta-pill', type: 'shape', shapeKind: 'rect', x: 160, y: 800, width: 320, height: 84, fill: { $t: 'colors.accent' }, borderRadius: 42, zIndex: 4, animation: { name: 'zoomIn', duration: 600, delay: 600 } },
     { id: 'cta-text', type: 'text', content: '立即报名 →', fontFamily: { $t: 'fonts.heading' }, fontSize: 32, fontWeight: '800', color: { $t: 'colors.scrim' }, textAlign: 'center', x: 160, y: 820, width: 320, height: 46, zIndex: 5, editable: { content: true } }

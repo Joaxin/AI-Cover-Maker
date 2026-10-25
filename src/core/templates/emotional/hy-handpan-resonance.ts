@@ -36,7 +36,7 @@ export const hyHandpanResonanceTemplates: Template[] = [
       },
       fonts: {
         title: { label: '中文标题', default: HEI, options: [HEI, SONG, SANS] },
-        latin: { label: '西文标题', default: SANS, options: [SANS, MONO, 'Didot, Georgia, serif'] },
+        latin: { label: '西文标题', default: SANS, options: [SANS, MONO, 'Didot, "Bodoni MT", Georgia, serif'] },
         mono: { label: '技术标记', default: MONO, options: [MONO, SANS] },
         meta: { label: '说明小字', default: HEI, options: [HEI, SANS, SONG] }
       }

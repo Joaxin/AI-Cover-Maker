@@ -30,16 +30,28 @@ export function serializeTemplateToTs(tpl: Template): string {
   return `${header}export const ${varName}: Template[] = [\n${emitTs(tpl, '  ')}\n]\n\nexport default ${varName}\n`
 }
 
-export function downloadTextFile(filename: string, content: string) {
+export function downloadTextFile(
+  filename: string,
+  content: string,
+  save?: (name: string, blob: Blob) => Promise<boolean>
+) {
   const blob = new Blob([content], { type: 'text/plain;charset=utf-8' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = filename
-  document.body.appendChild(a)
-  a.click()
-  document.body.removeChild(a)
-  URL.revokeObjectURL(url)
+  const fallback = () => {
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = filename
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+    URL.revokeObjectURL(url)
+  }
+  // 不传 save（或不支持 FS Access）直接走 <a download>；传了就先试 FS Access，失败再降级
+  if (!save) { fallback(); return }
+  ;(async () => {
+    try { if (await save(filename, blob)) return } catch { /* 降级为下载 */ }
+    fallback()
+  })()
 }
 
 const ELEMENT_TYPES = new Set(['text', 'image', 'shape', 'overlay'])

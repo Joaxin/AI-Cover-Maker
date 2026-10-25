@@ -1,6 +1,6 @@
 // src/core/templates/retro/st-03-letterpress.ts —— 凸版铅字 Letterpress（4:5 竖版）
 // 铅字凸版印刷：暖米白手工纸 + 深墨粗衬线大字（活字压印）+ 细密网点 + 油墨不均做旧色块 + 版口边线与页码。
-// ST 标记：id / 导出名 / tags 带 st，信息栏嵌入「ST PRESS · EST.1926」与「NO.ST-03」铅字小字。
+// ST 标记：id / 导出名 / tags 带 st，信息栏嵌入「ST 凸版印刷」与「NO.ST-03」铅字小字。
 import type { Template } from '@/types/types'
 import { SANS, HEI, SONG, MONO, SERIF, grainSoft, halftone } from '../_fx/trend'
 
@@ -48,7 +48,7 @@ export const st03LetterpressTemplates: Template[] = [
       { id: 'lp-reg-cross-h', type: 'shape', shapeKind: 'rect', x: 1010, y: 86, width: 28, height: 2, fill: { $t: 'colors.ink' }, opacity: 0.55, zIndex: 5 },
       { id: 'lp-reg-circle', type: 'shape', shapeKind: 'circle', x: 880, y: 800, width: 110, height: 110, fill: 'transparent', border: { width: 2, color: { $t: 'colors.ink' } }, opacity: 0.35, zIndex: 5 },
       // —— 眉头：kicker + 编号 + 细线 ——
-      { id: 'lp-kicker', type: 'text', content: 'LETTERPRESS STUDIO', fontFamily: { $t: 'fonts.latin' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.85, letterSpacing: 8, x: 88, y: 116, width: 560, height: 44, zIndex: 8, animation: { name: 'slideInLeft', duration: 700 } },
+      { id: 'lp-kicker', type: 'text', content: '凸版印刷 · LETTERPRESS', fontFamily: { $t: 'fonts.latin' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.85, letterSpacing: 8, x: 88, y: 116, width: 560, height: 44, zIndex: 8, animation: { name: 'slideInLeft', duration: 700 } },
       { id: 'lp-no-top', type: 'text', content: 'NO.03', fontFamily: { $t: 'fonts.latin' }, fontSize: 44, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.9, letterSpacing: 4, textAlign: 'right', x: 592, y: 100, width: 400, height: 56, zIndex: 8 },
       { id: 'lp-header-rule', type: 'shape', shapeKind: 'rect', x: 88, y: 172, width: 904, height: 2, fill: { $t: 'colors.ink' }, opacity: 0.85, zIndex: 5 },
       // —— 活字大标题（带一层套印重影） ——
@@ -61,7 +61,7 @@ export const st03LetterpressTemplates: Template[] = [
       // —— 活字存档小字栏 ——
       { id: 'lp-archive-label', type: 'text', content: '活字存档 / TYPE CASE', fontFamily: { $t: 'fonts.note' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.9, letterSpacing: 4, x: 88, y: 930, width: 560, height: 42, zIndex: 8 },
       { id: 'lp-info-rule', type: 'shape', shapeKind: 'rect', x: 88, y: 986, width: 904, height: 2, fill: { $t: 'colors.ink' }, opacity: 0.7, zIndex: 5 },
-      { id: 'lp-info-1', type: 'text', content: 'ST PRESS · EST.1926', fontFamily: { $t: 'fonts.note' }, fontSize: 22, fontWeight: '400', color: { $t: 'colors.ink' }, opacity: 0.9, letterSpacing: 6, x: 88, y: 1012, width: 520, height: 32, zIndex: 8, animation: { name: 'fadeIn', duration: 600, delay: 500 } },
+      { id: 'lp-info-1', type: 'text', content: 'ST 凸版印刷', fontFamily: { $t: 'fonts.note' }, fontSize: 22, fontWeight: '400', color: { $t: 'colors.ink' }, opacity: 0.9, letterSpacing: 6, x: 88, y: 1012, width: 520, height: 32, zIndex: 8, animation: { name: 'fadeIn', duration: 600, delay: 500 } },
       { id: 'lp-info-2', type: 'text', content: 'NO.ST-03 · 第 103 印', fontFamily: { $t: 'fonts.note' }, fontSize: 22, fontWeight: '400', color: { $t: 'colors.ink' }, opacity: 0.75, letterSpacing: 3, x: 88, y: 1054, width: 520, height: 32, zIndex: 8, animation: { name: 'fadeIn', duration: 600, delay: 580 } },
       { id: 'lp-info-3', type: 'text', content: '手工排版 · 慢速压印 · 纸纤维的方向', fontFamily: { $t: 'fonts.note' }, fontSize: 22, fontWeight: '400', color: { $t: 'colors.ink' }, opacity: 0.6, letterSpacing: 3, x: 88, y: 1096, width: 640, height: 32, zIndex: 8, animation: { name: 'fadeIn', duration: 600, delay: 660 } },
       // —— 铅字方块：一枚凸版活字 ——

@@ -7,9 +7,9 @@ const seeded = seeded01
 
 const svgUri = svgUriNoVb
 
-const KAITI = 'STKaiti, KaiTi, serif'
+const KAITI = 'STKaiti, KaiTi, "Kaiti SC", serif'
 const SONG = 'Songti SC, SimSun, serif'
-const SERIF = 'Georgia, "Times New Roman", serif'
+const SERIF = 'Didot, "Bodoni MT", Georgia, serif'
 const SANS = 'Helvetica, Arial, sans-serif'
 const MONO = 'Consolas, Menlo, "Courier New", monospace'
 
@@ -221,7 +221,7 @@ export const acgExtraTemplates: Template[] = [
       { id: 'kv-sub', type: 'text', content: 'You, Across the Star Sea', fontFamily: SERIF, fontStyle: 'italic', fontSize: 36, color: { $t: 'colors.primary' }, opacity: 0.8, letterSpacing: 3, textAlign: 'center', x: 140, y: 1586, width: 800, height: 50, zIndex: 4, animation: { name: 'fadeInUp', duration: 900, delay: 500 }, editable: { content: true, fontSize: { type: 'range', min: 26, max: 52 }, position: true } },
       { id: 'kv-badge', type: 'shape', shapeKind: 'rect', x: 340, y: 1690, width: 400, height: 60, fill: { $t: 'colors.accent' }, borderRadius: 30, zIndex: 4, animation: { name: 'pulse', duration: 2800, iterationCount: 'infinite' } },
       { id: 'kv-badge-t', type: 'text', content: 'ON AIR 2026.12.24', fontFamily: MONO, fontSize: 26, fontWeight: '700', color: { $t: 'colors.bg' }, textAlign: 'center', x: 340, y: 1704, width: 400, height: 34, zIndex: 5, editable: { content: true } },
-      { id: 'kv-foot', type: 'text', content: '© 星海制作委员会 · 冬番企划', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.35, textAlign: 'center', x: 140, y: 1816, width: 800, height: 28, zIndex: 4 }
+      { id: 'kv-foot', type: 'text', content: '星海制作委员会 · 冬番企划', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.35, textAlign: 'center', x: 140, y: 1816, width: 800, height: 28, zIndex: 4 }
     ]
   },
   // 5. 应援棒海（9:16）

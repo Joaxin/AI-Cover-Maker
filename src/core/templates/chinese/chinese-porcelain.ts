@@ -26,7 +26,7 @@ export const chinesePorcelainTemplate: Template = {
       primary: { label: '钴蓝', default: '#1E3A8A', options: ['#1E3A8A', '#1D4ED8', '#2563EB', '#0F4C81', '#2A4B7C'] },
       accent: { label: '淡青', default: '#60A5FA', options: ['#60A5FA', '#93C5FD', '#38BDF8', '#B08968', '#CBD5E1'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'STSong, Songti SC, SimSun, serif', options: ['STSong, Songti SC, SimSun, serif', 'STKaiti, KaiTi, serif', 'SimSun, Songti SC, serif'] } }
+    fonts: { heading: { label: '标题字体', default: 'STSong, Songti SC, SimSun, serif', options: ['STSong, Songti SC, SimSun, serif', 'STKaiti, KaiTi, "Kaiti SC", serif', 'SimSun, Songti SC, serif'] } }
   },
   presets: [
     { name: '经典钴蓝', colors: { bg: '#F5F7FA', primary: '#1E3A8A', accent: '#60A5FA' } },
@@ -74,6 +74,6 @@ export const chinesePorcelainTemplate: Template = {
     { id: 'seal-text', type: 'text', content: '珍', fontFamily: { $t: 'fonts.heading' }, fontSize: 26, fontWeight: '700', color: '#FFFFFF', textAlign: 'center', x: 812, y: 134, width: 44, height: 40, zIndex: 4, editable: { content: true } },
     { id: 'kiln-mark', type: 'text', content: '宣\n德\n年\n制', fontFamily: { $t: 'fonts.heading' }, fontSize: 22, fontWeight: '500', color: { $t: 'colors.primary' }, opacity: 0.55, lineHeight: 1.35, textAlign: 'center', x: 96, y: 600, width: 26, height: 120, zIndex: 3, animation: { name: 'inkReveal', duration: 1200, delay: 900 }, editable: { content: true } },
     { id: 'title-sub', type: 'text', content: '素胚勾勒 · 笔锋浓转淡', fontFamily: { $t: 'fonts.heading' }, fontSize: 26, fontWeight: '500', color: { $t: 'colors.accent' }, letterSpacing: 8, textAlign: 'center', x: 250, y: 760, width: 500, height: 40, zIndex: 2, animation: { name: 'fadeInUp', duration: 900, delay: 500 }, editable: { content: true } },
-    { id: 'title-en', type: 'text', content: 'BLUE AND WHITE PORCELAIN', fontFamily: 'Georgia, serif', fontSize: 16, fontWeight: '400', color: { $t: 'colors.primary' }, letterSpacing: 8, textAlign: 'center', x: 250, y: 820, width: 500, height: 30, zIndex: 2, opacity: 0.6, editable: { content: true } }
+    { id: 'title-en', type: 'text', content: 'BLUE AND WHITE PORCELAIN', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 16, fontWeight: '400', color: { $t: 'colors.primary' }, letterSpacing: 8, textAlign: 'center', x: 250, y: 820, width: 500, height: 30, zIndex: 2, opacity: 0.6, editable: { content: true } }
   ]
 }

@@ -8,10 +8,10 @@ const seeded = seededInt
 
 const SANS = 'Helvetica, Arial, sans-serif'
 const SONG = 'Songti SC, SimSun, serif'
-const SERIF = 'Didot, Bodoni MT, Georgia, serif'
-const KAI = 'STKaiti, KaiTi, serif'
+const SERIF = 'Didot, "Bodoni MT", Georgia, serif'
+const KAI = 'STKaiti, KaiTi, "Kaiti SC", serif'
 const MONO = 'Consolas, Menlo, "Courier New", monospace'
-const IMPACT = 'Impact, "Arial Black", sans-serif'
+const IMPACT = 'Impact, "Arial Black", Haettenschweiler, sans-serif'
 
 /** 木纹（横向纤维），低对比，用于托底而不与换色预设冲突 */
 function woodGrain(w: number, h: number, line = '%23000000', seed = 31) {

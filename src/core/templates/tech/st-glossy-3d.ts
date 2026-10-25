@@ -1,7 +1,7 @@
 // src/core/templates/tech/st-glossy-3d.ts
 // ST 系列 · 光泽立体渲染（4:5 竖版）｜ 对标 AI 生成图像里流行的 soft 3D product render 审美：
 // 大球体与胶囊体、明确高光点、柔和接触阴影、渐变的体积感；干净、柔软、有重量、高级灰粉彩。
-// 隐性 ST 标记：模板 id 用 st- 前缀、元素 id 用 st-g3- 前缀、tags 含 st、画面右下角嵌 ST RENDER LAB 小字。
+// 隐性 ST 标记：模板 id 用 st- 前缀、元素 id 用 st-g3- 前缀、tags 含 st、画面右下角嵌 ST 渲染 小字。
 import type { Template } from '@/types/types'
 import { SANS, HEI, MONO, grainSoft, aura } from '../_fx/trend'
 
@@ -73,7 +73,7 @@ export const stGlossy3dTemplates: Template[] = [
       { id: 'st-g3-title', type: 'text', content: 'SOFT RENDER', fontFamily: { $t: 'fonts.display' }, fontSize: 104, fontWeight: '800', color: { $t: 'colors.ink' }, lineHeight: 1.05, letterSpacing: -2, x: 84, y: 1084, width: 912, height: 112, zIndex: 11, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 84, max: 124 } } },
       { id: 'st-g3-sub', type: 'text', content: '柔软、有重量的光泽渲染', fontFamily: { $t: 'fonts.cjk' }, fontSize: 34, color: { $t: 'colors.ink' }, opacity: 0.85, x: 84, y: 1226, width: 560, height: 46, zIndex: 10, animation: { name: 'rise', duration: 900, delay: 180 }, editable: { content: true } },
       // —— 隐性 ST 标记：右下角小字，低透明度不显眼 ——
-      { id: 'st-g3-stmark', type: 'text', content: 'ST RENDER LAB', fontFamily: { $t: 'fonts.mono' }, fontSize: 16, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.5, letterSpacing: 4, textAlign: 'right', x: 640, y: 1244, width: 356, height: 26, zIndex: 10, animation: { name: 'fadeIn', duration: 800, delay: 400 }, editable: { content: true } },
+      { id: 'st-g3-stmark', type: 'text', content: 'ST 渲染', fontFamily: { $t: 'fonts.mono' }, fontSize: 16, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.5, letterSpacing: 4, textAlign: 'right', x: 640, y: 1244, width: 356, height: 26, zIndex: 10, animation: { name: 'fadeIn', duration: 800, delay: 400 }, editable: { content: true } },
       // —— 全画面极淡噪点 ——
       { id: 'st-g3-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1350, background: `url("${grainSoft(300, 11, 0.5)}")`, opacity: 0.04, mixBlendMode: 'multiply', zIndex: 12 }
     ]

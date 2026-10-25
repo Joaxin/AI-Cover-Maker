@@ -24,7 +24,7 @@ export const emotionalStory9x16: Template = {
       live: { label: '直播红', default: '#EF4444', options: ['#EF4444', '#F87171', '#DC2626', '#F472B6', '#FB923C'] }
     },
     fonts: {
-      heading: { label: '字体', default: 'Songti SC, SimSun, serif', options: ['Songti SC, SimSun, serif', 'STKaiti, KaiTi, serif', 'system-ui, sans-serif'] },
+      heading: { label: '字体', default: 'Songti SC, SimSun, serif', options: ['Songti SC, SimSun, serif', 'STKaiti, KaiTi, "Kaiti SC", serif', 'system-ui, sans-serif'] },
       meta: { label: '角标字体', default: SANS, options: [SANS, 'system-ui, sans-serif', 'Songti SC, SimSun, serif'] }
     }
   },

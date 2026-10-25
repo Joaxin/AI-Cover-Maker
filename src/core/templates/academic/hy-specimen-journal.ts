@@ -1,6 +1,6 @@
 // src/core/templates/academic/hy-specimen-journal.ts —— 植物图鉴标本 Specimen Journal（1:1）
 // 博物标本排版：米色纸底 + 细双线框 + 手绘植物线条（局部 plant() 生成茎叶描边）
-// + 拉丁学名斜体衬线 + 编号印章 + 分栏小注。HY 标记：id / 导出名 / tags 带 hy，脚注嵌入「HY HERBARIUM / NO.12」。
+// + 拉丁学名斜体衬线 + 编号印章 + 分栏小注。HY 标记：id / 导出名 / tags 带 hy，脚注嵌入「HY 标本图鉴 / NO.12」。
 import type { Template } from '@/types/types'
 import { HEI, MONO, SANS, SONG, SERIF, grain } from '../_fx/trend'
 import { svgUri } from '../_fx/common'
@@ -59,7 +59,7 @@ export const hySpecimenJournalTemplates: Template[] = [
       // —— 拉丁学名 + 分栏小注 ——
       { id: 'sp-latin', type: 'text', content: 'Botanica\nSilvestris', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, fontStyle: 'italic', color: { $t: 'colors.ink' }, opacity: 0.78, letterSpacing: 2, lineHeight: 1.3, x: 140, y: 720, width: 360, height: 90, zIndex: 8 },
       { id: 'sp-note', type: 'text', content: '采集 春 · 林缘\n标本室 / 第 III 区', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.62, letterSpacing: 3, lineHeight: 1.5, x: 140, y: 880, width: 360, height: 80, zIndex: 8 },
-      { id: 'sp-foot', type: 'text', content: 'HY HERBARIUM / NO.12', fontFamily: { $t: 'fonts.mono' }, fontSize: 21, color: { $t: 'colors.ink' }, opacity: 0.55, letterSpacing: 5, x: 140, y: 1000, width: 420, height: 30, zIndex: 8 },
+      { id: 'sp-foot', type: 'text', content: 'HY 标本图鉴 / NO.12', fontFamily: { $t: 'fonts.mono' }, fontSize: 21, color: { $t: 'colors.ink' }, opacity: 0.55, letterSpacing: 5, x: 140, y: 1000, width: 420, height: 30, zIndex: 8 },
       { id: 'sp-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1080, background: `url("${grain(300, 31, 0.55)}")`, opacity: 0.07, mixBlendMode: 'multiply', zIndex: 20 }
     ]
   }

@@ -20,7 +20,7 @@ export const chineseNianhuaTemplate: Template = {
       accent: { label: '翠绿', default: '#15803D', options: ['#15803D', '#16A34A', '#166534', '#DC2626', '#F97316'] },
       extra: { label: '靛青', default: '#1D4ED8', options: ['#1D4ED8', '#1E40AF', '#2563EB', '#0F766E', '#DC2626'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'SimHei, STHeiti, sans-serif', options: ['SimHei, STHeiti, sans-serif', 'STKaiti, KaiTi, serif', 'STSong, Songti SC, SimSun, serif'] } }
+    fonts: { heading: { label: '标题字体', default: 'SimHei, STHeiti, sans-serif', options: ['SimHei, STHeiti, sans-serif', 'STKaiti, KaiTi, "Kaiti SC", serif', 'STSong, Songti SC, SimSun, serif'] } }
   },
   presets: [
     { name: '年红藤黄', colors: { bg: '#B91C1C', primary: '#FACC15', accent: '#15803D', extra: '#1D4ED8' } },

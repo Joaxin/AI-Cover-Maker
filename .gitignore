@@ -6,6 +6,8 @@ dist/
 dist.bak-*/
 dist-ssr/
 *.tsbuildinfo
+# 线上部署用的预构建副本（本地 npm run build 后 cp -r dist prebuilt；沙箱排除 dist，故另存一份随源码上传）
+prebuilt/
 
 # ===== AI Agent 工作区（记忆 / 扫描报告 / 批处理工具，非项目资产）=====
 .workbuddy/

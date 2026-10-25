@@ -16,7 +16,7 @@ export const trendCollageTearTemplates: Template[] = [
         paperA: { label: '撕片 A', default: '#E11D48', options: ['#E11D48', '#F59E0B', '#0D9488', '#7C3AED'] },
         paperB: { label: '撕片 B', default: '#1D4ED8', options: ['#1D4ED8', '#155E75', '#B45309', '#BE185D'] }
       },
-      fonts: { latin: { label: '英文拼贴体', default: '"Times New Roman", Georgia, serif', options: ['"Times New Roman", Georgia, serif', IMPACT, MONO] }, cjk: { label: '中文体', default: SONG, options: [SONG, HEI, MONO] } }
+      fonts: { latin: { label: '英文拼贴体', default: '"Times New Roman", Didot, "Bodoni MT", Georgia, serif', options: ['"Times New Roman", Didot, "Bodoni MT", Georgia, serif', IMPACT, MONO] }, cjk: { label: '中文体', default: SONG, options: [SONG, HEI, MONO] } }
     },
     presets: [
       { name: '红蓝撞色', colors: { bg: '#EDE7DA', ink: '#141414', paperA: '#E11D48', paperB: '#1D4ED8' } },
@@ -42,7 +42,7 @@ export const trendCollageTearTemplates: Template[] = [
       { id: 'cc-strip-t', type: 'text', content: '撕纸 · 胶带 · 复印 · 扫描 · 再撕一次', fontFamily: { $t: 'fonts.cjk' }, fontSize: 30, color: { $t: 'colors.bg' }, letterSpacing: 3, textAlign: 'center', lineHeight: 2.8, x: 336, y: 1156, width: 660, height: 84, rotation: -1.2, zIndex: 9, editable: { content: true } },
       { id: 'cc-tab', type: 'shape', shapeKind: 'rect', x: 744, y: 1298, width: 240, height: 48, fill: { $t: 'colors.paperB' }, borderRadius: 24, zIndex: 8, rotation: -1.5 },
       { id: 'cc-tab-t', type: 'text', content: 'HAND-MADE', fontFamily: { $t: 'fonts.latin' }, fontSize: 22, fontWeight: '700', color: { $t: 'colors.bg' }, letterSpacing: 3, textAlign: 'center', lineHeight: 2.2, x: 744, y: 1298, width: 240, height: 48, rotation: -1.5, zIndex: 9 },
-      { id: 'cc-foot', type: 'text', content: 'COLLAGE STUDIO / 手工数字混合 · 2026', fontFamily: { $t: 'fonts.cjk' }, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.55, letterSpacing: 2, x: 96, y: 1310, width: 560, height: 30, zIndex: 8 },
+      { id: 'cc-foot', type: 'text', content: 'COLLAGE / 手工数字混合 · 2026', fontFamily: { $t: 'fonts.cjk' }, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.55, letterSpacing: 2, x: 96, y: 1310, width: 560, height: 30, zIndex: 8 },
       { id: 'cc-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1440, background: `url("${grainSoft(300, 21, 0.7)}")`, opacity: 0.1, mixBlendMode: 'multiply', zIndex: 10 }
     ]
   }

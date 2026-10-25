@@ -11,7 +11,7 @@ export const quotesTemplates: Template[] = [
       primary: { label: '主色', default: '#1C1917', options: ['#1C1917', '#292524', '#44403C', '#F8FAFC', '#1E293B'] },
       accent: { label: '引号色', default: '#D97706', options: ['#D97706', '#B45309', '#92400E', '#0D9488', '#3B82F6'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'Georgia, Didot, serif', options: ['Georgia, Didot, serif', 'Georgia, serif', 'Songti SC, SimSun, serif'] } }
+    fonts: { heading: { label: '标题字体', default: 'Didot, "Bodoni MT", Georgia, serif', options: ['Didot, "Bodoni MT", Georgia, serif', 'Didot, "Bodoni MT", Georgia, serif', 'Songti SC, SimSun, serif'] } }
   },
   presets: [
     { name: '米白墨字', colors: { bg: '#FDFCFA', primary: '#1C1917', accent: '#D97706' } },
@@ -37,7 +37,7 @@ export const quotesTemplates: Template[] = [
       primary: { label: '主色', default: '#FFFFFF', options: ['#FFFFFF', '#F8FAFC', '#E0E7FF', '#F0F9FF', '#FAF5FF'] },
       accent: { label: '辅色', default: '#DDD6FE', options: ['#DDD6FE', '#C4B5FD', '#A78BFA', '#7DD3FC', '#FBCFE8'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'Songti SC, SimSun, Georgia, serif', options: ['Songti SC, SimSun, Georgia, serif', 'STKaiti, KaiTi, serif', 'Georgia, serif'] } }
+    fonts: { heading: { label: '标题字体', default: 'Songti SC, SimSun, Didot, "Bodoni MT", Georgia, serif', options: ['Songti SC, SimSun, Didot, "Bodoni MT", Georgia, serif', 'STKaiti, KaiTi, "Kaiti SC", serif', 'Didot, "Bodoni MT", Georgia, serif'] } }
   },
   presets: [
     { name: '深邃靛蓝', colors: { bg: '#0F172A', primary: '#FFFFFF', accent: '#DDD6FE' } },

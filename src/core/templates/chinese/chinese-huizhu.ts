@@ -31,7 +31,7 @@ export const chineseHuizhuTemplate: Template = {
       primary: { label: '黛瓦', default: '#1C1917', options: ['#1C1917', '#292524', '#44403C', '#334155', '#1F3A2D'] },
       accent: { label: '苔青', default: '#4D7C6A', options: ['#4D7C6A', '#6B8F71', '#3F6254', '#94A3B8', '#8A6B3F'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'STSong, Songti SC, SimSun, serif', options: ['STSong, Songti SC, SimSun, serif', 'STKaiti, KaiTi, serif', 'SimHei, sans-serif'] } }
+    fonts: { heading: { label: '标题字体', default: 'STSong, Songti SC, SimSun, serif', options: ['STSong, Songti SC, SimSun, serif', 'STKaiti, KaiTi, "Kaiti SC", serif', 'SimHei, sans-serif'] } }
   },
   presets: [
     { name: '淡墨烟雨', colors: { bg: '#F5F5F4', primary: '#1C1917', accent: '#4D7C6A' } },

@@ -1,6 +1,6 @@
 // src/core/templates/film/hy-filmstrip-edit.ts —— 胶片编辑排版 Filmstrip Edit（4:5）
 // 电影感封面：上下黑边 letterbox + 两侧胶片齿孔 + 中央暗场 + 衬线大标题 + 演职员小字 + 偏色光漏 + 强颗粒。
-// HY 标记：id / 导出名 / tags 带 hy，底栏嵌入「HY FILMS / REEL 07」。
+// HY 标记：id / 导出名 / tags 带 hy，底栏嵌入「HY 影像 / REEL 07」。
 import type { Template } from '@/types/types'
 import { HEI, MONO, SANS, SONG, SERIF, grain, perforations } from '../_fx/trend'
 
@@ -38,11 +38,11 @@ export const hyFilmstripEditTemplates: Template[] = [
       // —— 偏色光漏 ——
       { id: 'fs-leak', type: 'overlay', x: 540, y: 110, width: 540, height: 1130, background: 'linear-gradient(200deg, rgba(255,107,74,0.0) 40%, rgba(255,107,74,0.28) 100%)', mixBlendMode: 'screen', zIndex: 5 },
       // —— 文字 ——
-      { id: 'fs-kicker', type: 'text', content: 'A FILM BY STUDIO H — 第三幕', fontFamily: { $t: 'fonts.mono' }, fontSize: 23, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.8, letterSpacing: 6, textAlign: 'center', x: 140, y: 320, width: 800, height: 34, zIndex: 8, animation: { name: 'fadeIn', duration: 800 } },
+      { id: 'fs-kicker', type: 'text', content: '出品方 · 篇章', fontFamily: { $t: 'fonts.mono' }, fontSize: 23, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.8, letterSpacing: 6, textAlign: 'center', x: 140, y: 320, width: 800, height: 34, zIndex: 8, animation: { name: 'fadeIn', duration: 800 } },
       { id: 'fs-title', type: 'text', content: '幕间\n之息', fontFamily: { $t: 'fonts.heading' }, fontSize: 120, fontWeight: '700', color: { $t: 'colors.ink' }, lineHeight: 1.08, letterSpacing: 4, textAlign: 'center', x: 140, y: 520, width: 800, height: 280, zIndex: 8, animation: { name: 'fadeInUp', duration: 900, delay: 160 }, editable: { content: true, fontSize: { type: 'range', min: 96, max: 136 } } },
       { id: 'fs-sub', type: 'text', content: '雨夜的长镜头，停在一盏未灭的灯上。', fontFamily: { $t: 'fonts.heading' }, fontSize: 32, color: { $t: 'colors.ink' }, opacity: 0.84, letterSpacing: 3, lineHeight: 1.4, textAlign: 'center', x: 160, y: 840, width: 760, height: 48, zIndex: 8, animation: { name: 'rise', duration: 800, delay: 360 }, editable: { content: true } },
-      { id: 'fs-cast', type: 'text', content: '导演 林屿  /  摄影 周野  /  剪辑 苏白', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.66, letterSpacing: 4, textAlign: 'center', x: 140, y: 940, width: 800, height: 32, zIndex: 8 },
-      { id: 'fs-foot', type: 'text', content: 'HY FILMS / REEL 07', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.6, letterSpacing: 6, textAlign: 'center', x: 140, y: 1300, width: 800, height: 30, zIndex: 8 },
+      { id: 'fs-cast', type: 'text', content: '导演 ＿＿  /  摄影 ＿＿  /  剪辑 ＿＿', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.66, letterSpacing: 4, textAlign: 'center', x: 140, y: 940, width: 800, height: 32, zIndex: 8 },
+      { id: 'fs-foot', type: 'text', content: 'HY 影像 / REEL 07', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.6, letterSpacing: 6, textAlign: 'center', x: 140, y: 1300, width: 800, height: 30, zIndex: 8 },
       { id: 'fs-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1350, background: `url("${grain(300, 23, 0.55)}")`, opacity: 0.08, mixBlendMode: 'multiply', zIndex: 20 }
     ]
   }

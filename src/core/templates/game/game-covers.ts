@@ -140,7 +140,7 @@ export const gameCoversTemplates: Template[] = [
 
   // 3. 游戏冲榜战报 —— 段位徽章 + 大字段位 + 分段进度条 + 横向结算数据行
   {
-    id: 'video-game-rank', name: '游戏冲榜战报封面', version: '1.0.0', category: 'game',
+    id: 'video-game-rank', name: '战绩展示封面', version: '1.0.0', category: 'game',
     tags: ['video', 'game', 'rank', 'scoreboard', '16:9'],
     thumbnail: svgUri('<rect width="160" height="90" fill="%230C1120"/><circle cx="34" cy="40" r="20" fill="none" stroke="%23E9B949" stroke-width="2"/><rect x="24" y="30" width="20" height="20" fill="none" stroke="%237C8CA8" stroke-width="1.2" transform="rotate(45 34 40)"/><rect x="62" y="24" width="54" height="12" rx="1" fill="%23F3F6FF"/><rect x="62" y="40" width="36" height="6" rx="1" fill="%23E9B949"/><rect x="12" y="58" width="136" height="6" rx="3" fill="rgba(255,255,255,0.14)"/><rect x="13" y="59" width="92" height="4" rx="2" fill="%23E9B949"/><g fill="%237C8CA8"><rect x="76" y="70" width="16" height="3" rx="1"/><rect x="112" y="70" width="16" height="3" rx="1"/></g><g fill="%23F3F6FF"><rect x="12" y="70" width="18" height="6" rx="1"/><rect x="46" y="70" width="14" height="6" rx="1"/><rect x="116" y="70" width="18" height="6" rx="1"/></g><rect x="124" y="12" width="24" height="9" rx="4.5" fill="none" stroke="%23E9B949"/><text x="146" y="10" font-family="Impact,sans-serif" font-size="8" fill="%23E9B949">71%</text>', 160, 90),
     tokens: {
@@ -162,29 +162,29 @@ export const gameCoversTemplates: Template[] = [
     elements: [
       { id: 'gr-dots', type: 'image', src: dotsBg(1920, 1080, 60, 'rgba(255,255,255,0.05)'), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1 },
       { id: 'gr-glow', type: 'overlay', background: 'radial-gradient(52% 44% at 22% 42%, rgba(233,185,73,0.20), transparent 70%)', x: 0, y: 0, width: 1920, height: 1080, zIndex: 2 },
-      { id: 'gr-kicker', type: 'text', content: 'S12 赛季结算 · 冲榜战报', fontFamily: MONO, fontSize: 28, fontWeight: 700, letterSpacing: 6, color: { $t: 'colors.gold' }, x: 120, y: 100, width: 900, height: 40, zIndex: 4, animation: { name: 'fadeIn', duration: 420 }, editable: { content: true } },
+      { id: 'gr-kicker', type: 'text', content: '段位结算 · 战绩', fontFamily: MONO, fontSize: 28, fontWeight: 700, letterSpacing: 6, color: { $t: 'colors.gold' }, x: 120, y: 100, width: 900, height: 40, zIndex: 4, animation: { name: 'fadeIn', duration: 420 }, editable: { content: true } },
       { id: 'gr-up', type: 'shape', shapeKind: 'rect', x: 1380, y: 88, width: 400, height: 72, borderRadius: 36, fill: 'rgba(255,255,255,0.06)', border: { width: 3, color: { $t: 'colors.gold' } }, zIndex: 4 },
-      { id: 'gr-up-t', type: 'text', content: '↑ 12 名 · 登上传奇', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.ink' }, textAlign: 'center', x: 1380, y: 106, width: 400, height: 40, zIndex: 5, animation: { name: 'fadeIn', duration: 420, delay: 260 }, editable: { content: true } },
+      { id: 'gr-up-t', type: 'text', content: '↑ 12 名 · 排名提升', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.ink' }, textAlign: 'center', x: 1380, y: 106, width: 400, height: 40, zIndex: 5, animation: { name: 'fadeIn', duration: 420, delay: 260 }, editable: { content: true } },
       // ── 段位徽章
       { id: 'gr-crest-glow', type: 'shape', shapeKind: 'circle', x: 180, y: 310, width: 300, height: 300, fill: { $t: 'colors.gold' }, opacity: 0.10, zIndex: 3, shadow: { offsetX: 0, offsetY: 0, blur: 60, color: { $t: 'colors.gold' } }, animation: { name: 'pulse', duration: 3200, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'gr-crest', type: 'shape', shapeKind: 'circle', x: 120, y: 250, width: 420, height: 420, border: { width: 6, color: { $t: 'colors.gold' } }, zIndex: 4 },
       { id: 'gr-crest-dia', type: 'shape', shapeKind: 'rect', x: 230, y: 360, width: 200, height: 200, border: { width: 3, color: { $t: 'colors.dim' } }, rotation: 45, zIndex: 4 },
       { id: 'gr-crest-t', type: 'text', content: '52 星', fontFamily: IMPACT, fontSize: 96, color: { $t: 'colors.gold' }, textAlign: 'center', x: 120, y: 396, width: 420, height: 116, zIndex: 5, editable: { content: true } },
       // ── 段位大字
-      { id: 'gr-rank-ghost', type: 'text', content: '最强王者', fontFamily: { $t: 'fonts.heading' }, fontSize: 190, fontWeight: 900, letterSpacing: 8, color: { $t: 'colors.gold' }, opacity: 0.28, x: 640, y: 268, width: 1000, height: 300, zIndex: 4 },
-      { id: 'gr-rank', type: 'text', content: '最强王者', fontFamily: { $t: 'fonts.heading' }, fontSize: 190, fontWeight: 900, letterSpacing: 8, color: { $t: 'colors.ink' }, x: 620, y: 250, width: 1000, height: 300, zIndex: 5, shadow: { offsetX: 0, offsetY: 0, blur: 56, color: { $t: 'colors.gold' } }, animation: { name: 'slideInLeft', duration: 520, delay: 130 }, editable: { content: true, fontSize: { type: 'range', min: 120, max: 240 } } },
-      { id: 'gr-sub', type: 'text', content: '全服第 38 名 · 本段位唯一 ID', fontFamily: HEI, fontSize: 44, fontWeight: 700, color: { $t: 'colors.gold' }, x: 620, y: 580, width: 1160, height: 62, zIndex: 5, animation: { name: 'fadeInUp', duration: 480, delay: 260 }, editable: { content: true } },
+      { id: 'gr-rank-ghost', type: 'text', content: '当前段位', fontFamily: { $t: 'fonts.heading' }, fontSize: 190, fontWeight: 900, letterSpacing: 8, color: { $t: 'colors.gold' }, opacity: 0.28, x: 640, y: 268, width: 1000, height: 300, zIndex: 4 },
+      { id: 'gr-rank', type: 'text', content: '当前段位', fontFamily: { $t: 'fonts.heading' }, fontSize: 190, fontWeight: 900, letterSpacing: 8, color: { $t: 'colors.ink' }, x: 620, y: 250, width: 1000, height: 300, zIndex: 5, shadow: { offsetX: 0, offsetY: 0, blur: 56, color: { $t: 'colors.gold' } }, animation: { name: 'slideInLeft', duration: 520, delay: 130 }, editable: { content: true, fontSize: { type: 'range', min: 120, max: 240 } } },
+      { id: 'gr-sub', type: 'text', content: '当前排名 · 第 38 名', fontFamily: HEI, fontSize: 44, fontWeight: 700, color: { $t: 'colors.gold' }, x: 620, y: 580, width: 1160, height: 62, zIndex: 5, animation: { name: 'fadeInUp', duration: 480, delay: 260 }, editable: { content: true } },
       // ── 分段进度条
-      { id: 'gr-pg-t', type: 'text', content: '距下一段位 · 还差 3 分', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 120, y: 690, width: 700, height: 40, zIndex: 4, editable: { content: true } },
+      { id: 'gr-pg-t', type: 'text', content: '距下一目标 · 还差 3 分', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 120, y: 690, width: 700, height: 40, zIndex: 4, editable: { content: true } },
       { id: 'gr-pg-pct', type: 'text', content: '71%', fontFamily: IMPACT, fontSize: 44, color: { $t: 'colors.ink' }, x: 1700, y: 660, width: 80, height: 52, zIndex: 4, editable: { content: true } },
       { id: 'gr-pg-track', type: 'shape', shapeKind: 'rect', x: 120, y: 744, width: 1660, height: 40, borderRadius: 20, fill: 'rgba(255,255,255,0.10)', zIndex: 4 },
       { id: 'gr-pg-fill', type: 'shape', shapeKind: 'rect', x: 130, y: 752, width: 1180, height: 24, borderRadius: 12, fill: { $t: 'colors.gold' }, zIndex: 5, animation: { name: 'shimmer', duration: 2600, iterationCount: 'infinite', easing: 'linear' } },
       { id: 'gr-pg-tk1', group: 'gr-pg-tk', type: 'shape', shapeKind: 'rect', x: 540, y: 744, width: 8, height: 40, fill: { $t: 'colors.bg' }, opacity: 0.9, zIndex: 6 },
       { id: 'gr-pg-tk2', group: 'gr-pg-tk', type: 'shape', shapeKind: 'rect', x: 960, y: 744, width: 8, height: 40, fill: { $t: 'colors.bg' }, opacity: 0.9, zIndex: 6 },
       { id: 'gr-pg-tk3', group: 'gr-pg-tk', type: 'shape', shapeKind: 'rect', x: 1380, y: 744, width: 8, height: 40, fill: { $t: 'colors.bg' }, opacity: 0.9, zIndex: 6 },
-      { id: 'gr-pg-m1', type: 'text', content: '传奇 30 星', fontFamily: HEI, fontSize: 22, color: { $t: 'colors.dim' }, x: 520, y: 800, width: 240, height: 34, zIndex: 5, editable: { content: true } },
-      { id: 'gr-pg-m2', type: 'text', content: '王者 10 星', fontFamily: HEI, fontSize: 22, color: { $t: 'colors.dim' }, x: 920, y: 800, width: 240, height: 34, zIndex: 5, editable: { content: true } },
-      { id: 'gr-pg-m3', type: 'text', content: '最强王者 25 星', fontFamily: HEI, fontSize: 22, color: { $t: 'colors.gold' }, x: 1320, y: 800, width: 300, height: 34, zIndex: 5, editable: { content: true } },
+      { id: 'gr-pg-m1', type: 'text', content: '阶段一 30', fontFamily: HEI, fontSize: 22, color: { $t: 'colors.dim' }, x: 520, y: 800, width: 240, height: 34, zIndex: 5, editable: { content: true } },
+      { id: 'gr-pg-m2', type: 'text', content: '阶段二 10', fontFamily: HEI, fontSize: 22, color: { $t: 'colors.dim' }, x: 920, y: 800, width: 240, height: 34, zIndex: 5, editable: { content: true } },
+      { id: 'gr-pg-m3', type: 'text', content: '阶段三 25', fontFamily: HEI, fontSize: 22, color: { $t: 'colors.gold' }, x: 1320, y: 800, width: 300, height: 34, zIndex: 5, editable: { content: true } },
       // ── 结算数据行（横向四列）
       { id: 'gr-div1', group: 'gr-div', type: 'shape', shapeKind: 'rect', x: 470, y: 880, width: 2, height: 120, fill: 'rgba(255,255,255,0.16)', zIndex: 4 },
       { id: 'gr-div2', group: 'gr-div', type: 'shape', shapeKind: 'rect', x: 870, y: 880, width: 2, height: 120, fill: 'rgba(255,255,255,0.16)', zIndex: 4 },
@@ -192,9 +192,9 @@ export const gameCoversTemplates: Template[] = [
       { id: 'gr-d1-v', type: 'text', content: '9.4', fontFamily: IMPACT, fontSize: 60, color: { $t: 'colors.ink' }, x: 120, y: 886, width: 280, height: 76, zIndex: 5, editable: { content: true } },
       { id: 'gr-d1-k', type: 'text', content: '赛后评分', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 120, y: 968, width: 280, height: 40, zIndex: 5, editable: { content: true } },
       { id: 'gr-d2-v', type: 'text', content: '68%', fontFamily: IMPACT, fontSize: 60, color: { $t: 'colors.ink' }, x: 520, y: 886, width: 280, height: 76, zIndex: 5, editable: { content: true } },
-      { id: 'gr-d2-k', type: 'text', content: '上段胜率', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 520, y: 968, width: 280, height: 40, zIndex: 5, editable: { content: true } },
+      { id: 'gr-d2-k', type: 'text', content: '上阶段胜率', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 520, y: 968, width: 280, height: 40, zIndex: 5, editable: { content: true } },
       { id: 'gr-d3-v', type: 'text', content: '42', fontFamily: IMPACT, fontSize: 60, color: { $t: 'colors.ink' }, x: 920, y: 886, width: 280, height: 76, zIndex: 5, editable: { content: true } },
-      { id: 'gr-d3-k', type: 'text', content: '冲场次数', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 920, y: 968, width: 280, height: 40, zIndex: 5, editable: { content: true } },
+      { id: 'gr-d3-k', type: 'text', content: '参与次数', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 920, y: 968, width: 280, height: 40, zIndex: 5, editable: { content: true } },
       { id: 'gr-d4-v', type: 'text', content: '41.2%', fontFamily: IMPACT, fontSize: 60, color: { $t: 'colors.gold' }, x: 1320, y: 886, width: 300, height: 76, zIndex: 5, editable: { content: true } },
       { id: 'gr-d4-k', type: 'text', content: '伤害占比', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 1320, y: 968, width: 280, height: 40, zIndex: 5, editable: { content: true } }
     ]

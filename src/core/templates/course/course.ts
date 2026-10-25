@@ -10,10 +10,10 @@ const seeded = seededInt
 const SANS = 'Helvetica, Arial, sans-serif'
 const HEI = '"PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif'
 const SONG = 'Songti SC, SimSun, serif'
-const KAI = 'STKaiti, KaiTi, serif'
-const SERIF = 'Didot, Bodoni MT, Georgia, serif'
+const KAI = 'STKaiti, KaiTi, "Kaiti SC", serif'
+const SERIF = 'Didot, "Bodoni MT", Georgia, serif'
 const MONO = 'Consolas, Menlo, "Courier New", monospace'
-const IMPACT = 'Impact, "Arial Black", sans-serif'
+const IMPACT = 'Impact, "Arial Black", Haettenschweiler, sans-serif'
 
 /** 点阵网格：作业本/坐标纸质感，颜色参数化 */
 function dotGrid(w: number, h: number, step: number, r: number, fill: string) {
@@ -147,7 +147,7 @@ export const courseTemplates: Template[] = [
       colors: {
         bg: { label: '浅底', default: '#EFF6FF', options: ['#EFF6FF', '#F8FAFC', '#ECFCCB', '#FEF3C7', '#F5F5F4'] },
         block: { label: '色块', default: '#1D4ED8', options: ['#1D4ED8', '#0F766E', '#B91C1C', '#7C3AED', '#0F172A'] },
-        text: { label: '主文字', default: '#0F172A', options: ['#0F172A', '#1C1917', '#134E4A', '#111827'] },
+        ink: { label: '主文字', default: '#0F172A', options: ['#0F172A', '#1C1917', '#134E4A', '#111827'] },
         accent: { label: '点缀', default: '#FBBF24', options: ['#FBBF24', '#38BDF8', '#34D399', '#F472B6', '#FB923C'] }
       },
       fonts: {
@@ -156,10 +156,10 @@ export const courseTemplates: Template[] = [
       }
     },
     presets: [
-      { name: '靛蓝课堂', colors: { bg: '#EFF6FF', block: '#1D4ED8', text: '#0F172A', accent: '#FBBF24' } },
-      { name: '松青学院', colors: { bg: '#F8FAFC', block: '#0F766E', text: '#134E4A', accent: '#38BDF8' } },
-      { name: '暖杏讲台', colors: { bg: '#FEF3C7', block: '#B91C1C', text: '#1C1917', accent: '#FB923C' } },
-      { name: '夜墨讲师', colors: { bg: '#F5F5F4', block: '#0F172A', text: '#111827', accent: '#34D399' } }
+      { name: '靛蓝课堂', colors: { bg: '#EFF6FF', block: '#1D4ED8', ink: '#0F172A', accent: '#FBBF24' } },
+      { name: '松青学院', colors: { bg: '#F8FAFC', block: '#0F766E', ink: '#134E4A', accent: '#38BDF8' } },
+      { name: '暖杏讲台', colors: { bg: '#FEF3C7', block: '#B91C1C', ink: '#1C1917', accent: '#FB923C' } },
+      { name: '夜墨讲师', colors: { bg: '#F5F5F4', block: '#0F172A', ink: '#111827', accent: '#34D399' } }
     ],
     canvas: { virtualWidth: 1800, virtualHeight: 766, defaultWidth: 1800, defaultHeight: 766, backgroundColor: { $t: 'colors.bg' } },
     elements: [
@@ -170,16 +170,16 @@ export const courseTemplates: Template[] = [
       { id: 'tc-badge', type: 'text', content: '主讲讲师', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, fontWeight: '700', color: { $t: 'colors.bg' }, letterSpacing: 6, textAlign: 'center', x: 180, y: 486, width: 200, height: 36, zIndex: 4 },
       { id: 'tc-badge-rule', type: 'shape', shapeKind: 'rect', x: 240, y: 540, width: 80, height: 3, fill: { $t: 'colors.accent' }, zIndex: 4 },
       { id: 'tc-course', type: 'text', content: '结构化表达 · 8 周训练营', fontFamily: { $t: 'fonts.sub' }, fontSize: 22, color: { $t: 'colors.bg' }, opacity: 0.85, letterSpacing: 2, textAlign: 'center', x: 96, y: 578, width: 368, height: 34, zIndex: 4, editable: { content: true } },
-      { id: 'tc-name', type: 'text', content: '陈 默', fontFamily: { $t: 'fonts.heading' }, fontSize: 104, fontWeight: '900', color: { $t: 'colors.text' }, letterSpacing: 6, x: 654, y: 132, width: 600, height: 128, zIndex: 4, animation: { name: 'slideInRight', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 72, max: 140 } } },
+      { id: 'tc-name', type: 'text', content: '陈 默', fontFamily: { $t: 'fonts.heading' }, fontSize: 104, fontWeight: '900', color: { $t: 'colors.ink' }, letterSpacing: 6, x: 654, y: 132, width: 600, height: 128, zIndex: 4, animation: { name: 'slideInRight', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 72, max: 140 } } },
       { id: 'tc-title', type: 'text', content: '前 4A 策略总监　/　12 年提案教练　/　3,000+ 学员', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, color: { $t: 'colors.block' }, letterSpacing: 1, x: 654, y: 286, width: 1000, height: 42, zIndex: 4, editable: { content: true } },
-      { id: 'tc-hair', type: 'shape', shapeKind: 'rect', x: 654, y: 356, width: 1000, height: 2, fill: { $t: 'colors.text' }, opacity: 0.18, zIndex: 4 },
-      { id: 'tc-bio', type: 'text', content: '把「说不清」变成「说得清」。\n12 年间做过 400 场提案，也旁听过 400 次「你到底想说什么」。\n这套方法只解决一件事：让结论在三句话内站住。', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, color: { $t: 'colors.text' }, opacity: 0.86, lineHeight: 1.78, x: 654, y: 392, width: 1010, height: 150, zIndex: 4, editable: { content: true } },
+      { id: 'tc-hair', type: 'shape', shapeKind: 'rect', x: 654, y: 356, width: 1000, height: 2, fill: { $t: 'colors.ink' }, opacity: 0.18, zIndex: 4 },
+      { id: 'tc-bio', type: 'text', content: '把「说不清」变成「说得清」。\n12 年间做过 400 场提案，也旁听过 400 次「你到底想说什么」。\n这套方法只解决一件事：让结论在三句话内站住。', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.86, lineHeight: 1.78, x: 654, y: 392, width: 1010, height: 150, zIndex: 4, editable: { content: true } },
       { id: 'tc-pen', type: 'image', src: PEN, x: 1420, y: 116, width: 300, height: 160, opacity: 0.95, zIndex: 4 },
       ...[['代表作', '《提案的骨架》· 累计印刷 9 次'], ['授课风格', '拆真实案例，不留作业等于白来'], ['适合谁来', '汇报总被打断的产品、市场与咨询同学']].map((r, i) => ([
         { id: `tc-f-${i}`, type: 'text' as const, content: r[0], fontFamily: { $t: 'fonts.sub' } as any, fontSize: 22, fontWeight: '700', color: { $t: 'colors.block' } as any, letterSpacing: 3, x: 654, y: 588 + i * 52, width: 140, height: 34, zIndex: 4 },
-        { id: `tc-fv-${i}`, type: 'text' as const, content: r[1] as string, fontFamily: { $t: 'fonts.sub' } as any, fontSize: 26, color: { $t: 'colors.text' } as any, opacity: 0.78, x: 812, y: 588 + i * 52, width: 880, height: 34, zIndex: 4, editable: { content: true } as any }
+        { id: `tc-fv-${i}`, type: 'text' as const, content: r[1] as string, fontFamily: { $t: 'fonts.sub' } as any, fontSize: 26, color: { $t: 'colors.ink' } as any, opacity: 0.78, x: 812, y: 588 + i * 52, width: 880, height: 34, zIndex: 4, editable: { content: true } as any }
       ])).flat(),
-      { id: 'tc-side', type: 'text', content: 'TEACHER PROFILE', fontFamily: { $t: 'fonts.sub' }, fontSize: 22, color: { $t: 'colors.text' }, opacity: 0.35, letterSpacing: 10, textAlign: 'right', x: 1360, y: 692, width: 380, height: 30, zIndex: 4 }
+      { id: 'tc-side', type: 'text', content: 'TEACHER PROFILE', fontFamily: { $t: 'fonts.sub' }, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.35, letterSpacing: 10, textAlign: 'right', x: 1360, y: 692, width: 380, height: 30, zIndex: 4 }
     ]
   },
 
@@ -276,7 +276,7 @@ export const courseTemplates: Template[] = [
       colors: {
         bg: { label: '纸白', default: '#F5F5F4', options: ['#F5F5F4', '#FBF6E7', '#FFFFFF', '#EFF6FF', '#ECFCCB'] },
         block: { label: '书脊色', default: '#134E4A', options: ['#134E4A', '#1E3A8A', '#7C2D12', '#1C1917', '#3F3F46'] },
-        text: { label: '标题墨', default: '#1C1917', options: ['#1C1917', '#0F172A', '#134E4A', '#292524'] },
+        ink: { label: '标题墨', default: '#1C1917', options: ['#1C1917', '#0F172A', '#134E4A', '#292524'] },
         accent: { label: '栏目色', default: '#B45309', options: ['#B45309', '#1D4ED8', '#15803D', '#BE123C', '#0891B2'] }
       },
       fonts: {
@@ -285,10 +285,10 @@ export const courseTemplates: Template[] = [
       }
     },
     presets: [
-      { name: '松墨纸白', colors: { bg: '#F5F5F4', block: '#134E4A', text: '#1C1917', accent: '#B45309' } },
-      { name: '藏青学院', colors: { bg: '#FBF6E7', block: '#1E3A8A', text: '#0F172A', accent: '#1D4ED8' } },
-      { name: '陶土暖白', colors: { bg: '#FFFFFF', block: '#7C2D12', text: '#292524', accent: '#15803D' } },
-      { name: '石墨青栏', colors: { bg: '#EFF6FF', block: '#1C1917', text: '#134E4A', accent: '#0891B2' } }
+      { name: '松墨纸白', colors: { bg: '#F5F5F4', block: '#134E4A', ink: '#1C1917', accent: '#B45309' } },
+      { name: '藏青学院', colors: { bg: '#FBF6E7', block: '#1E3A8A', ink: '#0F172A', accent: '#1D4ED8' } },
+      { name: '陶土暖白', colors: { bg: '#FFFFFF', block: '#7C2D12', ink: '#292524', accent: '#15803D' } },
+      { name: '石墨青栏', colors: { bg: '#EFF6FF', block: '#1C1917', ink: '#134E4A', accent: '#0891B2' } }
     ],
     canvas: { virtualWidth: 1920, virtualHeight: 1080, defaultWidth: 1920, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
@@ -299,16 +299,16 @@ export const courseTemplates: Template[] = [
       { id: 'co-no', type: 'text', content: 'VOL. 24　·　第 24 篇', fontFamily: { $t: 'fonts.sub' }, fontSize: 28, color: { $t: 'colors.bg' }, opacity: 0.85, letterSpacing: 1, x: 84, y: 470, width: 304, height: 38, zIndex: 3, editable: { content: true } },
       { id: 'co-badge', type: 'image', src: BADGE, x: 128, y: 620, width: 190, height: 222, zIndex: 3, animation: { name: 'swing', duration: 8000, iterationCount: 'infinite', easing: 'ease-in-out' }, editable: { position: true, size: { type: 'scale' } } },
       { id: 'co-kicker', type: 'text', content: '为什么你总是「懂了但用不出来」', fontFamily: { $t: 'fonts.sub' }, fontSize: 28, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 2, x: 520, y: 226, width: 1200, height: 40, zIndex: 3, editable: { content: true } },
-      { id: 'co-title', type: 'text', content: '知识的幻觉：\n从「看懂」到「会用」的 4 道关口', fontFamily: { $t: 'fonts.heading' }, fontSize: 76, fontWeight: '900', color: { $t: 'colors.text' }, lineHeight: 1.34, x: 520, y: 292, width: 1300, height: 240, zIndex: 3, animation: { name: 'inkReveal', duration: 1300 }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 96 }, position: true } },
+      { id: 'co-title', type: 'text', content: '知识的幻觉：\n从「看懂」到「会用」的 4 道关口', fontFamily: { $t: 'fonts.heading' }, fontSize: 76, fontWeight: '900', color: { $t: 'colors.ink' }, lineHeight: 1.34, x: 520, y: 292, width: 1300, height: 240, zIndex: 3, animation: { name: 'inkReveal', duration: 1300 }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 96 }, position: true } },
       { id: 'co-rule', type: 'shape', shapeKind: 'rect', x: 520, y: 578, width: 200, height: 4, fill: { $t: 'colors.accent' }, zIndex: 3 },
-      { id: 'co-desc', type: 'text', content: '我们习惯把「识别」当成「掌握」：读的时候顺畅，用的时候空白。\n这一篇拆四道关口——提取、迁移、组合、反馈，并给出每关一个可当天执行的练法。', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, color: { $t: 'colors.text' }, opacity: 0.78, lineHeight: 1.72, x: 520, y: 622, width: 1220, height: 120, zIndex: 3, animation: { name: 'fadeInUp', duration: 900, delay: 400 }, editable: { content: true } },
-      { id: 'co-meta-1', type: 'text', content: '阅读 18 分钟', fontFamily: { $t: 'fonts.sub' }, fontSize: 25, color: { $t: 'colors.text' }, opacity: 0.62, x: 520, y: 796, width: 220, height: 34, zIndex: 3, editable: { content: true } },
-      { id: 'co-meta-sep1', type: 'shape', shapeKind: 'rect', x: 756, y: 806, width: 2, height: 22, fill: { $t: 'colors.text' }, opacity: 0.35, zIndex: 3 },
-      { id: 'co-meta-2', type: 'text', content: '附练习模板 1 份', fontFamily: { $t: 'fonts.sub' }, fontSize: 25, color: { $t: 'colors.text' }, opacity: 0.62, x: 786, y: 796, width: 260, height: 34, zIndex: 3, editable: { content: true } },
-      { id: 'co-meta-sep2', type: 'shape', shapeKind: 'rect', x: 1062, y: 806, width: 2, height: 22, fill: { $t: 'colors.text' }, opacity: 0.35, zIndex: 3 },
-      { id: 'co-meta-3', type: 'text', content: '每周三更新', fontFamily: { $t: 'fonts.sub' }, fontSize: 25, color: { $t: 'colors.text' }, opacity: 0.62, x: 1092, y: 796, width: 220, height: 34, zIndex: 3 },
+      { id: 'co-desc', type: 'text', content: '我们习惯把「识别」当成「掌握」：读的时候顺畅，用的时候空白。\n这一篇拆四道关口——提取、迁移、组合、反馈，并给出每关一个可当天执行的练法。', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, color: { $t: 'colors.ink' }, opacity: 0.78, lineHeight: 1.72, x: 520, y: 622, width: 1220, height: 120, zIndex: 3, animation: { name: 'fadeInUp', duration: 900, delay: 400 }, editable: { content: true } },
+      { id: 'co-meta-1', type: 'text', content: '阅读 18 分钟', fontFamily: { $t: 'fonts.sub' }, fontSize: 25, color: { $t: 'colors.ink' }, opacity: 0.62, x: 520, y: 796, width: 220, height: 34, zIndex: 3, editable: { content: true } },
+      { id: 'co-meta-sep1', type: 'shape', shapeKind: 'rect', x: 756, y: 806, width: 2, height: 22, fill: { $t: 'colors.ink' }, opacity: 0.35, zIndex: 3 },
+      { id: 'co-meta-2', type: 'text', content: '附练习模板 1 份', fontFamily: { $t: 'fonts.sub' }, fontSize: 25, color: { $t: 'colors.ink' }, opacity: 0.62, x: 786, y: 796, width: 260, height: 34, zIndex: 3, editable: { content: true } },
+      { id: 'co-meta-sep2', type: 'shape', shapeKind: 'rect', x: 1062, y: 806, width: 2, height: 22, fill: { $t: 'colors.ink' }, opacity: 0.35, zIndex: 3 },
+      { id: 'co-meta-3', type: 'text', content: '每周三更新', fontFamily: { $t: 'fonts.sub' }, fontSize: 25, color: { $t: 'colors.ink' }, opacity: 0.62, x: 1092, y: 796, width: 220, height: 34, zIndex: 3 },
       { id: 'co-author', type: 'text', content: '文 / 陈默　·　2026.09.21', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, fontWeight: '700', color: { $t: 'colors.block' }, letterSpacing: 1, x: 520, y: 902, width: 700, height: 38, zIndex: 3, editable: { content: true } },
-      { id: 'co-foot', type: 'text', content: 'COGNITION TOOLKIT', fontFamily: { $t: 'fonts.sub' }, fontSize: 22, color: { $t: 'colors.text' }, opacity: 0.3, letterSpacing: 12, textAlign: 'right', x: 1280, y: 906, width: 460, height: 30, zIndex: 3 }
+      { id: 'co-foot', type: 'text', content: 'COGNITION TOOLKIT', fontFamily: { $t: 'fonts.sub' }, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.3, letterSpacing: 12, textAlign: 'right', x: 1280, y: 906, width: 460, height: 30, zIndex: 3 }
     ]
   },
 

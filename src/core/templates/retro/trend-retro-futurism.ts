@@ -16,7 +16,7 @@ export const trendRetroFuturismTemplates: Template[] = [
         ring: { label: '光环', default: '#22D3EE', options: ['#22D3EE', '#F472B6', '#FBBF24', '#F8FAFC'] },
         cream: { label: '米白字', default: '#F5F0E1', options: ['#F5F0E1', '#1B1464', '#FEF3C7', '#ECFEFF'] }
       },
-      fonts: { latin: { label: '复古标题', default: '"Copperplate", Georgia, serif', options: ['"Copperplate", Georgia, serif', IMPACT, MONO] }, cjk: { label: '中文体', default: SONG, options: [SONG, HEI, MONO] } }
+      fonts: { latin: { label: '复古标题', default: '"Copperplate", Didot, "Bodoni MT", Georgia, serif', options: ['"Copperplate", Didot, "Bodoni MT", Georgia, serif', IMPACT, MONO] }, cjk: { label: '中文体', default: SONG, options: [SONG, HEI, MONO] } }
     },
     presets: [
       { name: '靛紫落日', colors: { sky: '#1B1464', sun: '#F59E0B', ring: '#22D3EE', cream: '#F5F0E1' } },

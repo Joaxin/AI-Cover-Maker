@@ -23,7 +23,7 @@ export const chineseShanshuiTemplate: Template = {
       ink: { label: '题跋墨色', default: '#57534E', options: ['#57534E', '#5B4A63', '#4A6670', '#6B5B3E'] },
       seal: { label: '印泥朱', default: '#991B1B', options: ['#991B1B', '#7F1D1D', '#9F1239', '#B91C1C'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'STKaiti, KaiTi, serif', options: ['STKaiti, KaiTi, serif', 'STSong, Songti SC, SimSun, serif', 'SimSun, Songti SC, serif'] } }
+    fonts: { heading: { label: '标题字体', default: 'STKaiti, KaiTi, "Kaiti SC", serif', options: ['STKaiti, KaiTi, "Kaiti SC", serif', 'STSong, Songti SC, SimSun, serif', 'SimSun, Songti SC, serif'] } }
   },
   presets: [
     { name: '千里青绿', colors: { bg: '#F3EFE4', primary: '#0F766E', accent: '#B45309', ink: '#57534E', seal: '#991B1B' } },
@@ -47,7 +47,7 @@ export const chineseShanshuiTemplate: Template = {
     { id: 'title-main', type: 'text', content: '只此青绿', fontFamily: { $t: 'fonts.heading' }, fontSize: 100, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 20, textAlign: 'center', x: 180, y: 120, width: 480, height: 150, zIndex: 4, animation: { name: 'inkReveal', duration: 1600 }, editable: { content: true, fontSize: { type: 'range', min: 70, max: 130 }, position: true } },
     { id: 'title-sub', type: 'text', content: '山远天低 · 烟云苍翠', fontFamily: { $t: 'fonts.heading' }, fontSize: 26, fontWeight: '500', color: { $t: 'colors.ink' }, letterSpacing: 8, textAlign: 'center', x: 220, y: 300, width: 400, height: 40, zIndex: 4, animation: { name: 'fadeIn', duration: 1000, delay: 800 }, editable: { content: true } },
     { id: 'seal-small', type: 'shape', shapeKind: 'rect', x: 668, y: 302, width: 34, height: 34, fill: { $t: 'colors.seal' }, borderRadius: 4, zIndex: 4, animation: { name: 'fadeIn', duration: 800, delay: 1400 } },
-    { id: 'seal-char', type: 'text', content: '印', fontFamily: 'STKaiti, KaiTi, serif', fontSize: 22, fontWeight: '700', color: '#FFFFFF', textAlign: 'center', x: 668, y: 307, width: 34, height: 26, zIndex: 5, animation: { name: 'fadeIn', duration: 800, delay: 1600 }, editable: { content: true } },
+    { id: 'seal-char', type: 'text', content: '印', fontFamily: 'STKaiti, KaiTi, "Kaiti SC", serif', fontSize: 22, fontWeight: '700', color: '#FFFFFF', textAlign: 'center', x: 668, y: 307, width: 34, height: 26, zIndex: 5, animation: { name: 'fadeIn', duration: 800, delay: 1600 }, editable: { content: true } },
     { id: 'footer-poem', type: 'text', content: '江流天地外 山色有无中', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.primary' }, letterSpacing: 6, textAlign: 'center', x: 300, y: 880, width: 400, height: 50, zIndex: 3, animation: { name: 'fadeInUp', duration: 1200, delay: 1000 }, editable: { content: true } }
   ]
 }

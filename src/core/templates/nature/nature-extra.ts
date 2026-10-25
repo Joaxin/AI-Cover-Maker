@@ -30,7 +30,7 @@ export const natureExtraTemplates: Template[] = [
         primary: { label: '松绿', default: '#2F5D50', options: ['#2F5D50', '#14532D', '#166534', '#3F6212'] },
         accent: { label: '朝阳橙', default: '#F59E0B', options: ['#F59E0B', '#FB923C', '#EF4444', '#0EA5E9'] }
       },
-      fonts: { heading: { label: '标题', default: 'Songti SC, STSong, SimSun, serif', options: ['Songti SC, STSong, SimSun, serif', 'STKaiti, KaiTi, serif', 'Georgia, serif'] } }
+      fonts: { heading: { label: '标题', default: 'Songti SC, STSong, SimSun, serif', options: ['Songti SC, STSong, SimSun, serif', 'STKaiti, KaiTi, "Kaiti SC", serif', 'Didot, "Bodoni MT", Georgia, serif'] } }
     },
     presets: [
       { name: '晨雾松绿', colors: { bg: '#EEF7F2', primary: '#2F5D50', accent: '#F59E0B' } },
@@ -51,28 +51,28 @@ export const natureExtraTemplates: Template[] = [
       { id: 'mist-a', type: 'overlay', background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.85), transparent)', x: 24, y: 560, width: 640, height: 40, zIndex: 3, animation: { name: 'drift', duration: 11000, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'mist-b', type: 'overlay', background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent)', x: 340, y: 650, width: 620, height: 36, zIndex: 3, animation: { name: 'drift', duration: 14000, delay: 1200, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'mist-c', type: 'overlay', background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent)', x: 120, y: 742, width: 760, height: 28, zIndex: 3, animation: { name: 'drift', duration: 16500, delay: 2400, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'bird', type: 'text', content: '︿', fontFamily: 'Georgia, serif', fontSize: 26, color: { $t: 'colors.primary' }, opacity: 0.7, x: 150, y: 72, width: 40, height: 30, zIndex: 3, animation: { name: 'float', duration: 5000, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'bird-b', type: 'text', content: '︿', fontFamily: 'Georgia, serif', fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.55, x: 214, y: 92, width: 32, height: 24, zIndex: 3, animation: { name: 'float', duration: 5600, delay: 400, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'bird-c', type: 'text', content: '︿', fontFamily: 'Georgia, serif', fontSize: 16, color: { $t: 'colors.primary' }, opacity: 0.45, x: 276, y: 64, width: 26, height: 20, zIndex: 3, animation: { name: 'float', duration: 6200, delay: 900, iterationCount: 'infinite', easing: 'ease-in-out' } },
+      { id: 'bird', type: 'text', content: '︿', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 26, color: { $t: 'colors.primary' }, opacity: 0.7, x: 150, y: 72, width: 40, height: 30, zIndex: 3, animation: { name: 'float', duration: 5000, iterationCount: 'infinite', easing: 'ease-in-out' } },
+      { id: 'bird-b', type: 'text', content: '︿', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.55, x: 214, y: 92, width: 32, height: 24, zIndex: 3, animation: { name: 'float', duration: 5600, delay: 400, iterationCount: 'infinite', easing: 'ease-in-out' } },
+      { id: 'bird-c', type: 'text', content: '︿', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 16, color: { $t: 'colors.primary' }, opacity: 0.45, x: 276, y: 64, width: 26, height: 20, zIndex: 3, animation: { name: 'float', duration: 6200, delay: 900, iterationCount: 'infinite', easing: 'ease-in-out' } },
       ...Array.from({ length: 3 }, (_, i) => ({ id: `dapple-${i}`, type: 'shape' as const, shapeKind: 'circle' as const, x: [244, 470, 690][i], y: [386, 348, 402][i], width: [34, 22, 28][i], height: [34, 22, 28][i], fill: { $t: 'colors.accent' }, opacity: 0.3 - i * 0.05, group: 'dapple', zIndex: 2, animation: { name: 'twinkle' as const, duration: 4200 + i * 900, delay: i * 700, iterationCount: 'infinite' as const, easing: 'ease-in-out' } })),
       ...Array.from({ length: 4 }, (_, i) => ({ id: `reed-${i}`, type: 'shape' as const, shapeKind: 'rect' as const, x: 96 + i * 24, y: 828 - (i % 3) * 24, width: 5, height: 96 + (i % 3) * 22, fill: { $t: 'colors.primary' }, opacity: 0.55 - (i % 3) * 0.08, borderRadius: 3, rotation: -6 + i * 4, zIndex: 4 })),
       { id: 'title-cn', type: 'text', content: '山野有线，云海无边', fontFamily: { $t: 'fonts.heading' }, fontSize: 56, fontWeight: '700', color: { $t: 'colors.primary' }, letterSpacing: 10, x: 124, y: 150, width: 620, height: 150, lineHeight: 1.5, zIndex: 5, animation: { name: 'inkReveal', duration: 1500 }, editable: { content: true, fontSize: { type: 'range', min: 36, max: 72 }, position: true } },
       { id: 'alt-tag', type: 'text', content: 'ALT 2,184m · 日出 05:42 · 能见度 优', fontFamily: { $t: 'fonts.heading' }, fontSize: 18, color: { $t: 'colors.primary' }, opacity: 0.65, letterSpacing: 2, x: 124, y: 330, width: 480, height: 26, zIndex: 5, animation: { name: 'fadeIn', duration: 800, delay: 900 }, editable: { content: true } },
       { id: 'foot-rule', type: 'shape', shapeKind: 'rect', x: 124, y: 860, width: 340, height: 2, fill: { $t: 'colors.primary' }, opacity: 0.35, zIndex: 5 },
-      { id: 'foot-line', type: 'text', content: 'TRAIL DIARY / 第 12 座', fontFamily: 'Georgia, serif', fontSize: 18, color: { $t: 'colors.primary' }, opacity: 0.6, letterSpacing: 4, x: 124, y: 880, width: 400, height: 26, zIndex: 5, editable: { content: true } }
+      { id: 'foot-line', type: 'text', content: 'TRAIL DIARY / 第 12 座', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 18, color: { $t: 'colors.primary' }, opacity: 0.6, letterSpacing: 4, x: 124, y: 880, width: 400, height: 26, zIndex: 5, editable: { content: true } }
     ]
   },
   {
     id: 'nature-botanical-press', name: '植物标本页', version: '1.0.0', category: 'nature',
     tags: ['nature', 'herbarium', 'botanical', 'specimen', 'field-notes'],
-    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f4efe2"/><g fill="%233f6212" opacity="0.16"><circle cx="12" cy="12" r="0.8"/><circle cx="38" cy="12" r="0.8"/><circle cx="62" cy="12" r="0.8"/><circle cx="88" cy="12" r="0.8"/><circle cx="12" cy="44" r="0.8"/><circle cx="88" cy="44" r="0.8"/><circle cx="12" cy="88" r="0.8"/><circle cx="88" cy="88" r="0.8"/></g><rect x="32" y="14" width="40" height="47" fill="%23ffffff" opacity="0.6" stroke="%233f6212" stroke-width="0.6"/><path d="M50 20 Q 65 38 50 58 Q 35 38 50 20 Z" fill="%2365a30d" opacity="0.26" stroke="%233f6212" stroke-width="1.2"/><path d="M50 24 L50 56" stroke="%233f6212" stroke-width="0.9"/><g stroke="%237e22ce" stroke-width="0.9" opacity="0.75"><path d="M29 31 L36 31 M30 28 L30 34 M34 28 L34 34"/><path d="M64 36 L71 36 M65 33 L65 39 M69 33 L69 39"/></g><rect x="8" y="10" width="22" height="3" fill="%233f6212" opacity="0.4"/><rect x="8" y="15" width="15" height="2" fill="%237e22ce" opacity="0.5"/><text x="92" y="30" font-family="Georgia, serif" font-size="15" font-weight="700" fill="%233f6212" opacity="0.12" text-anchor="end">042</text><rect x="26" y="64" width="48" height="4" rx="1" fill="%233f6212"/><rect x="34" y="71" width="32" height="2.4" rx="1" fill="%237e22ce" opacity="0.6"/><rect x="58" y="78" width="34" height="17" fill="%23ffffff" stroke="%233f6212" stroke-width="0.6" opacity="0.95"/><g stroke="%233f6212" stroke-width="0.7" opacity="0.55"><path d="M61 82 L84 82 M61 86 L78 86 M61 90 L82 90"/></g><rect x="8" y="86" width="26" height="0.9" fill="%233f6212" opacity="0.35"/><rect x="8" y="89" width="20" height="2" rx="1" fill="%233f6212" opacity="0.5"/></svg>',
+    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f4efe2"/><g fill="%233f6212" opacity="0.16"><circle cx="12" cy="12" r="0.8"/><circle cx="38" cy="12" r="0.8"/><circle cx="62" cy="12" r="0.8"/><circle cx="88" cy="12" r="0.8"/><circle cx="12" cy="44" r="0.8"/><circle cx="88" cy="44" r="0.8"/><circle cx="12" cy="88" r="0.8"/><circle cx="88" cy="88" r="0.8"/></g><rect x="32" y="14" width="40" height="47" fill="%23ffffff" opacity="0.6" stroke="%233f6212" stroke-width="0.6"/><path d="M50 20 Q 65 38 50 58 Q 35 38 50 20 Z" fill="%2365a30d" opacity="0.26" stroke="%233f6212" stroke-width="1.2"/><path d="M50 24 L50 56" stroke="%233f6212" stroke-width="0.9"/><g stroke="%237e22ce" stroke-width="0.9" opacity="0.75"><path d="M29 31 L36 31 M30 28 L30 34 M34 28 L34 34"/><path d="M64 36 L71 36 M65 33 L65 39 M69 33 L69 39"/></g><rect x="8" y="10" width="22" height="3" fill="%233f6212" opacity="0.4"/><rect x="8" y="15" width="15" height="2" fill="%237e22ce" opacity="0.5"/><text x="92" y="30" font-family="Didot, "Bodoni MT", Georgia, serif" font-size="15" font-weight="700" fill="%233f6212" opacity="0.12" text-anchor="end">042</text><rect x="26" y="64" width="48" height="4" rx="1" fill="%233f6212"/><rect x="34" y="71" width="32" height="2.4" rx="1" fill="%237e22ce" opacity="0.6"/><rect x="58" y="78" width="34" height="17" fill="%23ffffff" stroke="%233f6212" stroke-width="0.6" opacity="0.95"/><g stroke="%233f6212" stroke-width="0.7" opacity="0.55"><path d="M61 82 L84 82 M61 86 L78 86 M61 90 L82 90"/></g><rect x="8" y="86" width="26" height="0.9" fill="%233f6212" opacity="0.35"/><rect x="8" y="89" width="20" height="2" rx="1" fill="%233f6212" opacity="0.5"/></svg>',
     tokens: {
       colors: {
         bg: { label: '标本纸', default: '#F4EFE2', options: ['#F4EFE2', '#F7F3E8', '#EFE9D8', '#FBF8EF'] },
         primary: { label: '叶绿素', default: '#3F6212', options: ['#3F6212', '#166534', '#4D7C0F', '#365314'] },
         accent: { label: '花青注记', default: '#7E22CE', options: ['#7E22CE', '#9D174D', '#B45309', '#0E7490'] }
       },
-      fonts: { heading: { label: '学名', default: 'Georgia, serif', options: ['Georgia, serif', 'Didot, Georgia, serif'] } }
+      fonts: { heading: { label: '学名', default: 'Didot, "Bodoni MT", Georgia, serif', options: ['Didot, "Bodoni MT", Georgia, serif', 'Didot, "Bodoni MT", Georgia, serif'] } }
     },
     presets: [
       { name: '古典绿注', colors: { bg: '#F4EFE2', primary: '#3F6212', accent: '#7E22CE' } },
@@ -97,12 +97,12 @@ export const natureExtraTemplates: Template[] = [
       { id: 'tag-chip', type: 'shape', shapeKind: 'rect', x: 84, y: 132, width: 150, height: 34, fill: { $t: 'colors.accent' }, opacity: 0.12, borderRadius: 4, zIndex: 2 },
       { id: 'tag-text', type: 'text', content: '压制 · 干燥', fontFamily: { $t: 'fonts.heading' }, fontSize: 17, color: { $t: 'colors.accent' }, textAlign: 'center', x: 84, y: 138, width: 150, height: 24, zIndex: 3, editable: { content: true } },
       { id: 'title-cn', type: 'text', content: '一叶知夏', fontFamily: { $t: 'fonts.heading' }, fontSize: 64, fontWeight: '700', color: { $t: 'colors.primary' }, letterSpacing: 14, x: 170, y: 610, width: 660, height: 90, textAlign: 'center', zIndex: 3, animation: { name: 'inkReveal', duration: 1300 }, editable: { content: true, fontSize: { type: 'range', min: 40, max: 84 }, position: true } },
-      { id: 'latin', type: 'text', content: 'Folium ·标本编号 NB-042', fontFamily: 'Georgia, serif', fontSize: 24, color: { $t: 'colors.accent' }, letterSpacing: 3, textAlign: 'center', x: 250, y: 716, width: 500, height: 34, zIndex: 3, animation: { name: 'fadeIn', duration: 700, delay: 700 }, editable: { content: true } },
+      { id: 'latin', type: 'text', content: 'Folium ·标本编号 NB-042', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 24, color: { $t: 'colors.accent' }, letterSpacing: 3, textAlign: 'center', x: 250, y: 716, width: 500, height: 34, zIndex: 3, animation: { name: 'fadeIn', duration: 700, delay: 700 }, editable: { content: true } },
       { id: 'label-card', type: 'shape', shapeKind: 'rect', x: 590, y: 760, width: 260, height: 130, fill: '#FFFFFF', opacity: 0.9, border: { color: { $t: 'colors.primary' }, width: 1, style: 'solid' }, zIndex: 3, rotation: 2, animation: { name: 'zoomIn', duration: 500, delay: 900 } },
-      { id: 'label-text', type: 'text', content: '采自：南山北坡林缘\n日期：仲夏 · 雨后\n备注：叶脉清晰，宜夹书', fontFamily: 'STKaiti, KaiTi, serif', fontSize: 17, color: { $t: 'colors.primary' }, lineHeight: 1.7, rotation: 2, x: 604, y: 776, width: 236, height: 100, zIndex: 4, editable: { content: true } },
-      { id: 'corner-stamp', type: 'text', content: 'HERBARIUM', fontFamily: 'Georgia, serif', fontSize: 15, color: { $t: 'colors.primary' }, opacity: 0.5, letterSpacing: 6, x: 84, y: 88, width: 220, height: 24, zIndex: 3, editable: { content: true } },
+      { id: 'label-text', type: 'text', content: '采自：南山北坡林缘\n日期：仲夏 · 雨后\n备注：叶脉清晰，宜夹书', fontFamily: 'STKaiti, KaiTi, "Kaiti SC", serif', fontSize: 17, color: { $t: 'colors.primary' }, lineHeight: 1.7, rotation: 2, x: 604, y: 776, width: 236, height: 100, zIndex: 4, editable: { content: true } },
+      { id: 'corner-stamp', type: 'text', content: 'HERBARIUM', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 15, color: { $t: 'colors.primary' }, opacity: 0.5, letterSpacing: 6, x: 84, y: 88, width: 220, height: 24, zIndex: 3, editable: { content: true } },
       { id: 'press-rule', type: 'shape', shapeKind: 'rect', x: 84, y: 862, width: 300, height: 2, fill: { $t: 'colors.primary' }, opacity: 0.3, zIndex: 3 },
-      { id: 'collector', type: 'text', content: '采集 / 林小满 · 雨后初晴', fontFamily: 'STKaiti, KaiTi, serif', fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.72, letterSpacing: 2, x: 84, y: 880, width: 340, height: 30, zIndex: 3, animation: { name: 'fadeIn', duration: 700, delay: 1100 }, editable: { content: true } }
+      { id: 'collector', type: 'text', content: '采集 / 林小满 · 雨后初晴', fontFamily: 'STKaiti, KaiTi, "Kaiti SC", serif', fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.72, letterSpacing: 2, x: 84, y: 880, width: 340, height: 30, zIndex: 3, animation: { name: 'fadeIn', duration: 700, delay: 1100 }, editable: { content: true } }
     ]
   },
   {
@@ -115,7 +115,7 @@ export const natureExtraTemplates: Template[] = [
         primary: { label: '晨光金', default: '#FEF9C3', options: ['#FEF9C3', '#FDE68A', '#FFFFFF', '#ECFCCB'] },
         accent: { label: '新芽绿', default: '#BEF264', options: ['#BEF264', '#4ADE80', '#A3E635', '#34D399'] }
       },
-      fonts: { heading: { label: '标题', default: 'Didot, Georgia, serif', options: ['Didot, Georgia, serif', 'Songti SC, SimSun, serif'] } }
+      fonts: { heading: { label: '标题', default: 'Didot, "Bodoni MT", Georgia, serif', options: ['Didot, "Bodoni MT", Georgia, serif', 'Songti SC, SimSun, serif'] } }
     },
     presets: [
       { name: '晨光林黛', colors: { bg: '#0D241A', primary: '#FEF9C3', accent: '#BEF264' } },
@@ -160,7 +160,7 @@ export const natureExtraTemplates: Template[] = [
         accent: { label: '浪沫', default: '#7DD3FC', options: ['#7DD3FC', '#38BDF8', '#5EEAD4', '#BAE6FD'] },
         sun: { label: '日头', default: '#FBBF24', options: ['#FBBF24', '#FB923C', '#F472B6', '#FDE68A'] }
       },
-      fonts: { heading: { label: '标题', default: 'Georgia, serif', options: ['Georgia, serif', 'Songti SC, SimSun, serif', 'Impact, sans-serif'] } }
+      fonts: { heading: { label: '标题', default: 'Didot, "Bodoni MT", Georgia, serif', options: ['Didot, "Bodoni MT", Georgia, serif', 'Songti SC, SimSun, serif', 'Impact, sans-serif'] } }
     },
     presets: [
       { name: '夏日海湾', colors: { bg: '#E6F6F7', primary: '#0E7490', accent: '#7DD3FC', sun: '#FBBF24' } },
@@ -172,9 +172,9 @@ export const natureExtraTemplates: Template[] = [
     elements: [
       { id: 'sun', type: 'shape', shapeKind: 'circle', x: 700, y: 110, width: 110, height: 110, fill: { $t: 'colors.sun' }, zIndex: 1, animation: { name: 'pulse', duration: 4600, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'sun-halo', type: 'shape', shapeKind: 'circle', x: 668, y: 78, width: 174, height: 174, border: { color: { $t: 'colors.sun' }, width: 2, style: 'solid' }, opacity: 0.34, zIndex: 1, animation: { name: 'ripple', duration: 7600, iterationCount: 'infinite', easing: 'ease-out' } },
-      { id: 'gull-a', type: 'text', content: '~', fontFamily: 'Georgia, serif', fontSize: 40, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.6, x: 200, y: 160, width: 44, height: 44, zIndex: 2, animation: { name: 'float', duration: 4400, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'gull-b', type: 'text', content: '~', fontFamily: 'Georgia, serif', fontSize: 28, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.45, x: 300, y: 210, width: 34, height: 34, zIndex: 2, animation: { name: 'float', duration: 5200, delay: 500, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'gull-c', type: 'text', content: '~', fontFamily: 'Georgia, serif', fontSize: 22, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.32, x: 402, y: 124, width: 28, height: 26, zIndex: 2, animation: { name: 'float', duration: 6000, delay: 1100, iterationCount: 'infinite', easing: 'ease-in-out' } },
+      { id: 'gull-a', type: 'text', content: '~', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 40, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.6, x: 200, y: 160, width: 44, height: 44, zIndex: 2, animation: { name: 'float', duration: 4400, iterationCount: 'infinite', easing: 'ease-in-out' } },
+      { id: 'gull-b', type: 'text', content: '~', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 28, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.45, x: 300, y: 210, width: 34, height: 34, zIndex: 2, animation: { name: 'float', duration: 5200, delay: 500, iterationCount: 'infinite', easing: 'ease-in-out' } },
+      { id: 'gull-c', type: 'text', content: '~', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 22, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.32, x: 402, y: 124, width: 28, height: 26, zIndex: 2, animation: { name: 'float', duration: 6000, delay: 1100, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'title-cn', type: 'text', content: '海，正在呼吸', fontFamily: { $t: 'fonts.heading' }, fontSize: 76, fontWeight: '700', color: { $t: 'colors.primary' }, letterSpacing: 12, textAlign: 'center', x: 180, y: 280, width: 640, height: 110, zIndex: 3, animation: { name: 'inkReveal', duration: 1400 }, editable: { content: true, fontSize: { type: 'range', min: 48, max: 96 }, position: true } },
       { id: 'title-en', type: 'text', content: 'OCEAN BREATH · TIDE TABLE 06:12 / 18:40', fontFamily: 'Courier New, monospace', fontSize: 17, color: { $t: 'colors.primary' }, opacity: 0.6, letterSpacing: 5, textAlign: 'center', x: 190, y: 400, width: 620, height: 26, zIndex: 3, animation: { name: 'fadeIn', duration: 700, delay: 700 }, editable: { content: true } },
       { id: 'tide-chip', type: 'shape', shapeKind: 'rect', x: 250, y: 442, width: 500, height: 40, fill: { $t: 'colors.accent' }, opacity: 0.16, borderRadius: 20, zIndex: 3 },
@@ -202,7 +202,7 @@ export const natureExtraTemplates: Template[] = [
         chipA: { label: '石片赤', default: '#C2410C', options: ['#C2410C', '#B91C1C', '#DB2777', '#0E7490'] },
         chipB: { label: '石片青', default: '#3F6212', options: ['#3F6212', '#166534', '#0F766E', '#4D7C0F'] }
       },
-      fonts: { heading: { label: '标题', default: 'Didot, Georgia, serif', options: ['Didot, Georgia, serif', 'Songti SC, SimSun, serif'] } }
+      fonts: { heading: { label: '标题', default: 'Didot, "Bodoni MT", Georgia, serif', options: ['Didot, "Bodoni MT", Georgia, serif', 'Songti SC, SimSun, serif'] } }
     },
     presets: [
       { name: '赤陶原色', colors: { bg: '#F3EEE4', primary: '#1C1917', chipA: '#C2410C', chipB: '#3F6212' } },

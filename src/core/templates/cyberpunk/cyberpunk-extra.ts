@@ -304,7 +304,7 @@ export const cyberpunkExtraTemplates: Template[] = [
         accent: { label: '霓虹青', default: '#00F0FF', options: ['#00F0FF', '#22D3EE', '#7DD3FC', '#BEF264'] },
         mist: { label: '雨雾', default: '#94A3B8', options: ['#94A3B8', '#64748B', '#A5B4FC', '#CBD5E1'] }
       },
-      fonts: { heading: { label: '标题', default: 'Songti SC, STSong, SimSun, serif', options: ['Songti SC, STSong, SimSun, serif', 'STKaiti, KaiTi, serif', 'Helvetica, Arial, sans-serif'] } }
+      fonts: { heading: { label: '标题', default: 'Songti SC, STSong, SimSun, serif', options: ['Songti SC, STSong, SimSun, serif', 'STKaiti, KaiTi, "Kaiti SC", serif', 'Helvetica, Arial, sans-serif'] } }
     },
     presets: [
       { name: '粉霓虹夜雨', colors: { bg: '#080B14', primary: '#FF2F87', accent: '#00F0FF', mist: '#94A3B8' } },

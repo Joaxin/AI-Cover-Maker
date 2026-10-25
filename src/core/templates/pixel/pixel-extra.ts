@@ -83,7 +83,7 @@ export const pixelExtraTemplates: Template[] = [
       { id: 'name-t', type: 'text', content: '村长 · ELDER', fontFamily: { $t: 'fonts.heading' }, fontSize: 34, fontWeight: '900', color: { $t: 'colors.bg' }, textAlign: 'center', x: 240, y: 488, width: 320, height: 44, zIndex: 5, editable: { content: true } },
       { id: 'dlg-text', type: 'text', content: '「北方雪山的信号……又出现了。\n带上这把剑，替我们去看一眼吧。」', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: '700', color: { $t: 'colors.primary' }, lineHeight: 1.8, x: 250, y: 590, width: 1420, height: 220, zIndex: 4, animation: { name: 'fadeIn' as const, duration: 1200 }, editable: { content: true, fontSize: { type: 'range', min: 32, max: 56 }, position: true } },
       { id: 'arrow', type: 'text', content: '▼', fontFamily: PX, fontSize: 40, fontWeight: '900', color: { $t: 'colors.accent' }, x: 1680, y: 880, width: 50, height: 48, zIndex: 5, animation: { name: 'blink' as const, duration: 900, iterationCount: 'infinite' } },
-      { id: 'footer', type: 'text', content: 'CARTRIDGE 256KB · SAVE: ON · © PIXEL SOFT', fontFamily: PX, fontSize: 22, color: { $t: 'colors.primary' }, opacity: 0.4, textAlign: 'center', x: 660, y: 1010, width: 600, height: 32, zIndex: 4 }
+      { id: 'footer', type: 'text', content: 'CARTRIDGE 256KB · SAVE: ON · PIXEL SOFT', fontFamily: PX, fontSize: 22, color: { $t: 'colors.primary' }, opacity: 0.4, textAlign: 'center', x: 660, y: 1010, width: 600, height: 32, zIndex: 4 }
     ]
   },
 

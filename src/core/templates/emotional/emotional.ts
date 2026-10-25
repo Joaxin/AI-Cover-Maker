@@ -17,7 +17,7 @@ export const emotionalTemplates: Template[] = [
       primary: { label: '文字', default: '#7C2D12', options: ['#7C2D12', '#9A3412', '#831843', '#0F172A', '#450A0A'] },
       accent: { label: '暖阳', default: '#FFF7ED', options: ['#FFF7ED', '#FFFFFF', '#FDE68A', '#FBCFE8', '#E2E8F0', '#FFF1F2'] }
     },
-    fonts: { heading: { label: '标题字体', default: "'PingFang SC', 'Microsoft YaHei', sans-serif", options: ["'PingFang SC', 'Microsoft YaHei', sans-serif", 'STKaiti, KaiTi, serif', 'Georgia, serif'] } }
+    fonts: { heading: { label: '标题字体', default: "'PingFang SC', 'Microsoft YaHei', sans-serif", options: ["'PingFang SC', 'Microsoft YaHei', sans-serif", 'STKaiti, KaiTi, "Kaiti SC", serif', 'Didot, "Bodoni MT", Georgia, serif'] } }
   },
   presets: [
     { name: '暖橘落日', colors: { bg: '#FBBF24', primary: '#7C2D12', accent: '#FFF7ED' } },
@@ -42,7 +42,7 @@ export const emotionalTemplates: Template[] = [
     { id: 'birds', type: 'image', src: BIRDS_SVG, x: 560, y: 360, width: 260, height: 65, objectFit: 'contain', zIndex: 2, animation: { name: 'slideInLeft', duration: 1600, delay: 700 }, editable: { position: true, size: { type: 'scale' } } },
     { id: 'title-main', type: 'text', content: '日落是礼物', fontFamily: { $t: 'fonts.heading' }, fontSize: 100, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 14, textAlign: 'center', x: 150, y: 150, width: 700, height: 150, zIndex: 4, animation: { name: 'inkReveal', duration: 1500 }, editable: { content: true, fontSize: { type: 'range', min: 64, max: 130 }, position: true } },
     { id: 'title-sub', type: 'text', content: '今天也辛苦了，晚风会替你卸下疲惫', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, fontWeight: '500', color: { $t: 'colors.primary' }, letterSpacing: 4, textAlign: 'center', x: 200, y: 330, width: 600, height: 50, zIndex: 4, animation: { name: 'fadeInUp', duration: 900, delay: 600 }, editable: { content: true } },
-    { id: 'footer-en', type: 'text', content: 'EVERY SUNSET IS A PROMISE OF TOMORROW.', fontFamily: 'Georgia, serif', fontSize: 17, fontWeight: '400', color: { $t: 'colors.accent' }, letterSpacing: 4, textAlign: 'center', x: 220, y: 900, width: 560, height: 30, zIndex: 4, opacity: 0.85, editable: { content: true } }
+    { id: 'footer-en', type: 'text', content: 'EVERY SUNSET IS A PROMISE OF TOMORROW.', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 17, fontWeight: '400', color: { $t: 'colors.accent' }, letterSpacing: 4, textAlign: 'center', x: 220, y: 900, width: 560, height: 30, zIndex: 4, opacity: 0.85, editable: { content: true } }
   ]
 }
 ]

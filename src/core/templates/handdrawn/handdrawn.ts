@@ -107,7 +107,7 @@ export const handdrawnTemplates: Template[] = [
         annotation: { label: '注释色', default: '#64748B', options: ['#64748B', '#94A3B8', '#78716C'] }
       },
       fonts: {
-        head: { label: '标题字体', default: 'Impact, sans-serif', options: ['Impact, sans-serif', 'Arial Black, sans-serif', 'Courier New, monospace'] }
+        heading: { label: '标题字体', default: 'Impact, sans-serif', options: ['Impact, sans-serif', 'Arial Black, sans-serif', 'Courier New, monospace'] }
       }
     },
     presets: [
@@ -120,12 +120,12 @@ export const handdrawnTemplates: Template[] = [
     elements: [
       // —— 纸面层：格纹底（canvas 图）+ 手写虚线框 + 一道涂满的草稿字 ——
       { id: 'ms-frame', type: 'shape', shapeKind: 'rect', x: 34, y: 34, width: 932, height: 932, border: { color: { $t: 'colors.ink' }, width: 4, style: 'dashed' }, borderRadius: 12, opacity: 0.34, rotation: -0.5, zIndex: 1 },
-      { id: 'ms-ghost-title', type: 'text', content: 'RAW & REAL', fontFamily: { $t: 'fonts.head' }, fontSize: 96, fontWeight: '900', color: { $t: 'colors.accent' }, opacity: 0.24, rotation: -1.8, x: 107, y: 198, width: 800, height: 120, zIndex: 1 },
+      { id: 'ms-ghost-title', type: 'text', content: 'RAW & REAL', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: '900', color: { $t: 'colors.accent' }, opacity: 0.24, rotation: -1.8, x: 107, y: 198, width: 800, height: 120, zIndex: 1 },
       { id: 'marker-highlight', type: 'shape', shapeKind: 'rect', x: 80, y: 330, width: 840, height: 96, fill: { $t: 'colors.highlight' }, opacity: 0.85, rotation: -1.5, borderRadius: 6, zIndex: 1, animation: { name: 'zoomIn', duration: 600 } },
       { id: 'ms-greek-1', type: 'shape', shapeKind: 'rect', x: 662, y: 748, width: 246, height: 7, fill: { $t: 'colors.ink' }, opacity: 0.14, rotation: -1.2, borderRadius: 4, zIndex: 1 },
       // —— 标题区 ——
-      { id: 'scribble-header', type: 'text', content: 'RAW & REAL', fontFamily: { $t: 'fonts.head' }, fontSize: 96, fontWeight: '900', color: { $t: 'colors.ink' }, x: 100, y: 190, width: 800, height: 120, zIndex: 2, animation: { name: 'slideInLeft', duration: 700 }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 130 }, position: true } },
-      { id: 'scribble-sub', type: 'text', content: 'NO FILTERS. JUST THOUGHTS.', fontFamily: { $t: 'fonts.head' }, fontSize: 48, fontWeight: '700', color: { $t: 'colors.accent' }, x: 100, y: 342, width: 800, height: 70, zIndex: 2, animation: { name: 'fadeIn', duration: 700, delay: 300 }, editable: { content: true, position: true } },
+      { id: 'scribble-header', type: 'text', content: 'RAW & REAL', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: '900', color: { $t: 'colors.ink' }, x: 100, y: 190, width: 800, height: 120, zIndex: 2, animation: { name: 'slideInLeft', duration: 700 }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 130 }, position: true } },
+      { id: 'scribble-sub', type: 'text', content: 'NO FILTERS. JUST THOUGHTS.', fontFamily: { $t: 'fonts.heading' }, fontSize: 48, fontWeight: '700', color: { $t: 'colors.accent' }, x: 100, y: 342, width: 800, height: 70, zIndex: 2, animation: { name: 'fadeIn', duration: 700, delay: 300 }, editable: { content: true, position: true } },
       { id: 'underline-red', type: 'image', src: SCRIBBLE_UNDERLINE_SVG, objectFit: 'contain', x: 100, y: 500, width: 420, height: 40, zIndex: 2, animation: { name: 'inkReveal', duration: 900, delay: 500 } },
       // 记号笔粗下划线：双层错位，模仿两遍笔触压不满的毛边
       { id: 'ms-stroke-1', type: 'shape', shapeKind: 'rect', x: 104, y: 546, width: 404, height: 15, fill: { $t: 'colors.accent' }, opacity: 0.9, rotation: -1.4, borderRadius: 8, zIndex: 2 },

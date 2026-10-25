@@ -180,5 +180,6 @@ export default defineConfig(({ command }) => ({
     tailwindcss(),
     ...(command === 'serve' ? [devAssets()] : []),
   ],
-  server: { port: 3000 },
+  server: { port: 3000, host: '0.0.0.0', allowedHosts: true },
+  preview: { host: '0.0.0.0', allowedHosts: true },
 }))

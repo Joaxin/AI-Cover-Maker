@@ -17,7 +17,7 @@ export const emotionalMidnightTemplate: Template = {
       primary: { label: '月白', default: '#E2E8F0', options: ['#E2E8F0', '#F8FAFC', '#CBD5E1', '#E9D5FF', '#A5F3FC'] },
       accent: { label: '幽蓝', default: '#64748B', options: ['#64748B', '#475569', '#94A3B8', '#A78BFA', '#22D3EE'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'STSong, Songti SC, SimSun, serif', options: ['STSong, Songti SC, SimSun, serif', "'PingFang SC', 'Microsoft YaHei', sans-serif", 'Georgia, serif'] } }
+    fonts: { heading: { label: '标题字体', default: 'STSong, Songti SC, SimSun, serif', options: ['STSong, Songti SC, SimSun, serif', "'PingFang SC', 'Microsoft YaHei', sans-serif", 'Didot, "Bodoni MT", Georgia, serif'] } }
   },
   presets: [
     { name: '夜蓝月白', colors: { bg: '#0F172A', primary: '#E2E8F0', accent: '#64748B' } },
@@ -44,6 +44,6 @@ export const emotionalMidnightTemplate: Template = {
     { id: 'title-main', type: 'text', content: '有些话\n只说给凌晨三点听', fontFamily: { $t: 'fonts.heading' }, fontSize: 62, fontWeight: '700', color: { $t: 'colors.primary' }, lineHeight: 1.6, x: 130, y: 340, width: 640, height: 320, zIndex: 3, animation: { name: 'inkReveal', duration: 1600 }, editable: { content: true, fontSize: { type: 'range', min: 44, max: 80 }, position: true } },
     { id: 'divider', type: 'shape', shapeKind: 'line', x: 130, y: 700, width: 260, height: 2, border: { color: { $t: 'colors.accent' }, width: 2 }, zIndex: 3, animation: { name: 'fadeIn', duration: 900, delay: 1000 } },
     { id: 'title-sub', type: 'text', content: '失眠的人，都替月亮值过班', fontFamily: { $t: 'fonts.heading' }, fontSize: 26, fontWeight: '400', color: { $t: 'colors.accent' }, letterSpacing: 5, x: 130, y: 730, width: 600, height: 45, zIndex: 3, animation: { name: 'fadeInUp', duration: 1100, delay: 1200 }, editable: { content: true } },
-    { id: 'footer-en', type: 'text', content: '3:00 AM · DEAR MIDNIGHT', fontFamily: 'Georgia, serif', fontSize: 15, fontWeight: '400', color: { $t: 'colors.accent' }, letterSpacing: 8, x: 130, y: 880, width: 400, height: 30, zIndex: 3, opacity: 0.75, animation: { name: 'fadeIn', duration: 1000, delay: 1800 }, editable: { content: true } }
+    { id: 'footer-en', type: 'text', content: '3:00 AM · DEAR MIDNIGHT', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 15, fontWeight: '400', color: { $t: 'colors.accent' }, letterSpacing: 8, x: 130, y: 880, width: 400, height: 30, zIndex: 3, opacity: 0.75, animation: { name: 'fadeIn', duration: 1000, delay: 1800 }, editable: { content: true } }
   ]
 }

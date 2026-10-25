@@ -64,7 +64,7 @@ export const hyKawaiiBlobTemplates: Template[] = [
       // 标题组
       { id: 'kb-title', type: 'text', content: 'Soft Buddy', fontFamily: { $t: 'fonts.display' }, fontSize: 104, fontWeight: '800', color: { $t: 'colors.ink' }, lineHeight: 1.1, letterSpacing: -1, textAlign: 'center', x: 140, y: 990, width: 800, height: 160, zIndex: 10, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 90, max: 132 } } },
       { id: 'kb-cjk', type: 'text', content: '今天也要软软的', fontFamily: { $t: 'fonts.cjk' }, fontSize: 38, fontWeight: '700', color: { $t: 'colors.ink' }, textAlign: 'center', letterSpacing: 4, x: 140, y: 1180, width: 800, height: 54, zIndex: 10, animation: { name: 'rise', duration: 900, delay: 180 }, editable: { content: true } },
-      { id: 'kb-note', type: 'text', content: 'HY SOFT STUDIO · 01', fontFamily: { $t: 'fonts.mono' }, fontSize: 20, color: { $t: 'colors.ink' }, opacity: 0.5, letterSpacing: 3, textAlign: 'center', x: 140, y: 1250, width: 800, height: 30, zIndex: 10 },
+      { id: 'kb-note', type: 'text', content: 'HY 软萌 · 01', fontFamily: { $t: 'fonts.mono' }, fontSize: 20, color: { $t: 'colors.ink' }, opacity: 0.5, letterSpacing: 3, textAlign: 'center', x: 140, y: 1250, width: 800, height: 30, zIndex: 10 },
       { id: 'kb-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1350, background: `url("${grainSoft(300, 27, 0.45)}")`, opacity: 0.035, mixBlendMode: 'multiply', zIndex: 12 }
     ]
   }

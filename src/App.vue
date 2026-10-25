@@ -1116,6 +1116,7 @@ import { useThumbnails } from './composables/useThumbnails'
 import { getCategories, loadTemplatesByCategory, CATEGORY_REGISTRY, getCategoryGroups } from './core'
 import { resolveTemplate } from './core/engine/resolver'
 import { exportCover } from './utils/exporter'
+import { isFsAccessSupported, pickSaveHandle, writeToHandle, pickDirectoryViaFsAccess, writeFileToDir } from './utils/fsAccess'
 import { makeThumb } from './utils/makeThumb'
 import { domToJpeg } from 'modern-screenshot'
 import { exportHtml } from './utils/htmlExporter'
@@ -3028,6 +3029,12 @@ async function runBatch(rows: string[][], scale: number) {
   const node = rendererRef.value?.canvasRootRef as HTMLElement | null
   const template = activeTemplate.value
   if (!node || !template || batchBusy.value) return
+  // FS Access：支持且为安全上下文时先让用户选一个目标文件夹，整批直接写进去；
+  // 用户取消或不支持（Firefox/Safari/file://）则降级为逐张 <a download>
+  let batchDir: any = null
+  if (isFsAccessSupported()) {
+    batchDir = await pickDirectoryViaFsAccess()
+  }
   const slots = copySlots.value.filter(r => !r.imageSlot)
   if (!slots.length) { toastMine('⚠️ 当前画面没有可填的文案槽'); return }
   batchBusy.value = true
@@ -3045,6 +3052,11 @@ async function runBatch(rows: string[][], scale: number) {
   // 坑位未换图与每行文案无关，循环前查一次即可
   const unreplaced = preexportScan().unreplaced
   const fname = String(template.name || template.id).replace(/[\\/:*?"<>|]/g, '_').trim() || 'cover'
+  // 批量落盘回调：有目录句柄就写进该目录；否则返回 false 让 exportCover 降级为 <a download>
+  const batchWrite = async (name: string, blob: Blob) => {
+    if (!batchDir) return false
+    try { await writeFileToDir(batchDir, name, blob); return true } catch { return false }
+  }
   try {
     for (let i = 0; i < rows.length; i++) {
       batchProgress.value = `第 ${i + 1} / ${rows.length} 张`
@@ -3066,7 +3078,7 @@ async function runBatch(rows: string[][], scale: number) {
           format: 'png', scale: es.scale, quality: 1,
           width: designSize.value.w, height: designSize.value.h,
           backgroundColor: displayTemplate.value?.canvas.backgroundColor || '#ffffff'
-        })
+        }, batchWrite)
         if (i === rows.length - 1) lastThumb = await makeThumb(dataUrl)
         done++
       } catch { failed.push(i + 1) }
@@ -3083,7 +3095,8 @@ async function runBatch(rows: string[][], scale: number) {
     if (failed.length) notes.push(`第 ${failed.join('、')} 行失败（可单独重跑那几行）`)
     if (overflowRows.length) notes.push(`第 ${overflowRows.join('、')} 行文字超出自己的盒子`)
     if (unreplaced) notes.push(`${unreplaced} 处图片坑位还是占位图`)
-    toastMine(`🧮 已导出 ${done}/${rows.length} 张${notes.length ? '，' + notes.join('；') : ''}`, lastThumb || undefined)
+    const loc = batchDir ? `，已存到「${batchDir.name}」` : ''
+    toastMine(`🧮 已导出 ${done}/${rows.length} 张${loc}${notes.length ? '，' + notes.join('；') : ''}`, lastThumb || undefined)
   }
 }
 
@@ -3122,14 +3135,38 @@ async function handleExport(options: { format: 'png' | 'jpeg' | 'html'; quality:
   const editedTop = copySlots.value.find(r => r.edited && !r.imageSlot)
   const titleTag = editedTop ? String(editedTop.content).replace(/\s+/g, ' ').slice(0, 10).replace(/[\\/:*?"<>|]/g, '_').trim() : ''
   const fname = titleTag || String(template.name || template.id).replace(/[\\/:*?"<>|]/g, '_').trim() || 'cover'
+  // FS Access：必须先在「用户手势」窗口内把保存框弹出来拿句柄，再去做耗时渲染（生成图片）。
+  // 否则渲染耗尽 transient activation，showSaveFilePicker 被浏览器静默拒绝 → 退化成普通下载（直接进默认目录）。
+  // 用户取消 → 中止导出；不支持 / 出错 → saveHandle 为 null，渲染后 singleWrite 降级为 <a download>。
+  let saveHandle: any = null
+  let savedName: string | null = null
+  if (isFsAccessSupported()) {
+    const ext = isHtml ? 'html' : (options.format === 'jpeg' ? 'jpg' : 'png')
+    try {
+      saveHandle = await pickSaveHandle(`${fname}.${ext}`)
+    } catch {
+      toastMine('已取消保存')
+      selectedIds.value = prevSel
+      animationsStopped.value = wasStopped
+      return
+    }
+  }
   exportBusy.value = true
   try {
+    // 句柄已在手势窗口内拿到；渲染完把图片写进去。无句柄（不支持 / 取消兜底）则 exportCover/exportHtml 内部降级下载。
+    // 仅写入成功才记 savedName，避免写失败回退下载时 toast 误报"已存到"。
+    const singleWrite = async (name: string, blob: Blob) => {
+      if (!saveHandle) return false
+      const ok = await writeToHandle(saveHandle, blob)
+      if (ok) savedName = String(saveHandle.name ?? name)
+      return ok
+    }
     if (isHtml) {
       const stats = await exportHtml(rendererRef.value.canvasRootRef, fname, {
         width: designSize.value.w,
         height: designSize.value.h,
         title: template.name
-      })
+      }, singleWrite)
       warnExportScan()
       if (stats && (stats.skippedStylesheets > 0 || stats.failedImages > 0)) {
         const bits = []
@@ -3137,7 +3174,7 @@ async function handleExport(options: { format: 'png' | 'jpeg' | 'html'; quality:
         if (stats.failedImages > 0) bits.push(`${stats.failedImages} 张本地图未能内联`)
         toastMine(`⚠️ HTML 已导出，但${bits.join('、')}，离线打开可能缺样式/缺图`)
       } else {
-        toastMine(`✅ 已导出 ${fname}.html`)
+        toastMine(`✅ 已导出 ${fname}.html${savedName ? `（已存到「${savedName}」·你选的位置）` : ''}`)
       }
     } else {
       // 导出缓冲 = 宽×高×scale²：大画布 ×3x 会超浏览器内存上限，越界不报错，压到安全倍率
@@ -3153,7 +3190,7 @@ async function handleExport(options: { format: 'png' | 'jpeg' | 'html'; quality:
       })
       warnExportScan()
       const ext = options.format === 'jpeg' ? 'jpg' : 'png'
-      toastMine(`✅ 已导出 ${fname}-${designSize.value.w * es.scale}×${designSize.value.h * es.scale}.${ext}`, (await makeThumb(dataUrl)) || undefined)
+      toastMine(`✅ 已导出 ${fname}-${designSize.value.w * es.scale}×${designSize.value.h * es.scale}.${ext}${savedName ? `（已存到「${savedName}」·你选的位置）` : ''}`, (await makeThumb(dataUrl)) || undefined)
     }
   } catch {
     toastMine('❌ 导出失败：可能浏览器拦截了下载或某张图取不到；再点一次「确认导出」试试')

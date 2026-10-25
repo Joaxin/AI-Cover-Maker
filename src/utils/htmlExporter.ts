@@ -117,20 +117,33 @@ export interface HtmlExportOptions {
   title?: string
 }
 
-export async function exportHtml(node: HTMLElement, filename: string, options: HtmlExportOptions): Promise<HtmlExportStats | null> {
+export async function exportHtml(
+  node: HTMLElement,
+  filename: string,
+  options: HtmlExportOptions,
+  download?: (finalName: string, blob: Blob) => Promise<boolean>
+): Promise<HtmlExportStats | null> {
   try {
     const clone = buildStageClone(node, options.width, options.height)
     const failedImages = await inlineLocalImages(clone)
     const { doc, stats } = buildHtmlDoc(clone, options.width, options.height, options.title || filename, failedImages)
     const blob = new Blob([doc], { type: 'text/html;charset=utf-8' })
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement('a')
-    link.download = filename.replace(/\.[^.]+$/, '') + `-${options.width}x${options.height}.html`
-    link.href = url
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-    setTimeout(() => URL.revokeObjectURL(url), 2000)
+    const finalName = filename.replace(/\.[^.]+$/, '') + `-${options.width}x${options.height}.html`
+    // 先尝试 File System Access（用户手选位置）；返回 false / 不支持则降级为 <a download>
+    let handled = false
+    if (download) {
+      try { handled = await download(finalName, blob) } catch { handled = false }
+    }
+    if (!handled) {
+      const url = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.download = finalName
+      link.href = url
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+      setTimeout(() => URL.revokeObjectURL(url), 2000)
+    }
     return stats
   } catch (err) {
     console.error('HTML 导出失败:', err)

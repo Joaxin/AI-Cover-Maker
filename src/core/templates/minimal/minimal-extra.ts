@@ -19,7 +19,7 @@ export const minimalExtraTemplates: Template[] = [
         accent: { label: '淡灰', default: '#9CA3AF', options: ['#9CA3AF', '#8A8378', '#6B7280', '#D4D4D4', '#A1A1AA'] }
       },
       fonts: {
-        heading: { label: '标题', default: 'Songti SC, STSong, SimSun, serif', options: ['Songti SC, STSong, SimSun, serif', 'Helvetica, Arial, sans-serif', 'Georgia, serif'] }
+        heading: { label: '标题', default: 'Songti SC, STSong, SimSun, serif', options: ['Songti SC, STSong, SimSun, serif', 'Helvetica, Arial, sans-serif', 'Didot, "Bodoni MT", Georgia, serif'] }
       }
     },
     presets: [
@@ -39,7 +39,7 @@ export const minimalExtraTemplates: Template[] = [
       { id: 'h-line', type: 'shape', shapeKind: 'line', x: 300, y: 660, width: 400, height: 2, fill: { $t: 'colors.ink' }, opacity: 0.7, zIndex: 2, animation: { name: 'fadeIn', duration: 800, delay: 600 } },
       { id: 'title-cn', type: 'text', content: '留 白', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: '700', color: { $t: 'colors.ink' }, letterSpacing: 28, textAlign: 'center', x: 150, y: 690, width: 700, height: 130, zIndex: 3, animation: { name: 'inkReveal', duration: 1400, delay: 300 }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 130 }, position: true } },
       { id: 'title-en', type: 'text', content: 'EMPTINESS IS FULLNESS', fontFamily: 'Helvetica, Arial, sans-serif', fontSize: 18, fontWeight: '500', color: { $t: 'colors.accent' }, letterSpacing: 10, textAlign: 'center', x: 250, y: 838, width: 500, height: 28, zIndex: 3, animation: { name: 'fadeInUp', duration: 900, delay: 900 }, editable: { content: true } },
-      { id: 'index-no', type: 'text', content: 'N° 01 / 静', fontFamily: 'Georgia, serif', fontSize: 20, color: { $t: 'colors.accent' }, x: 84, y: 84, width: 220, height: 30, zIndex: 3, editable: { content: true } }
+      { id: 'index-no', type: 'text', content: 'N° 01 / 静', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 20, color: { $t: 'colors.accent' }, x: 84, y: 84, width: 220, height: 30, zIndex: 3, editable: { content: true } }
     ]
   },
   {
@@ -68,7 +68,7 @@ export const minimalExtraTemplates: Template[] = [
       { id: 'title-cn', type: 'text', content: '破形', fontFamily: { $t: 'fonts.heading' }, fontSize: 128, fontWeight: '900', color: { $t: 'colors.ink' }, letterSpacing: 16, x: 96, y: 116, width: 640, height: 160, zIndex: 1, animation: { name: 'fadeInUp', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 70, max: 160 }, position: true } },
       { id: 'title-sub', type: 'text', content: '以一条斜线，撕开网格的秩序。', fontFamily: 'Songti SC, STSong, SimSun, serif', fontSize: 28, color: { $t: 'colors.ink' }, opacity: 0.85, x: 96, y: 286, width: 560, height: 44, zIndex: 1, animation: { name: 'rise', duration: 800, delay: 400 }, editable: { content: true } },
       { id: 'side-vertical', type: 'text', content: 'MINIMAL / EDIT.05', fontFamily: 'Helvetica, Arial, sans-serif', fontSize: 18, fontWeight: '500', color: { $t: 'colors.accent' }, letterSpacing: 6, rotation: 270, x: 828, y: 640, width: 320, height: 28, zIndex: 3, animation: { name: 'slideInRight', duration: 800, delay: 600 }, editable: { content: true } },
-      { id: 'foot-note', type: 'text', content: 'NO CURVES. NO MERCY. ONE ANGLE.', fontFamily: 'Georgia, serif', fontSize: 20, color: { $t: 'colors.accent' }, letterSpacing: 3, x: 96, y: 840, width: 640, height: 32, zIndex: 3, editable: { content: true } },
+      { id: 'foot-note', type: 'text', content: 'NO CURVES. NO MERCY. ONE ANGLE.', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 20, color: { $t: 'colors.accent' }, letterSpacing: 3, x: 96, y: 840, width: 640, height: 32, zIndex: 3, editable: { content: true } },
       { id: 'foot-rule', type: 'shape', shapeKind: 'line', x: 96, y: 820, width: 240, height: 2, fill: { $t: 'colors.ink' }, zIndex: 3, animation: { name: 'fadeIn', duration: 600, delay: 1000 } }
     ]
   },
@@ -103,7 +103,7 @@ export const minimalExtraTemplates: Template[] = [
       { id: 'cursor', type: 'shape', shapeKind: 'rect', x: 82, y: 748, width: 26, height: 26, fill: { $t: 'colors.ink' }, zIndex: 3, animation: { name: 'blink', duration: 1200, iterationCount: 'infinite' } },
       { id: 'corner-dots', type: 'shape', shapeKind: 'circle', x: 860, y: 820, width: 14, height: 14, fill: { $t: 'colors.accent' }, zIndex: 2, animation: { name: 'twinkle', duration: 2600, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'corner-dots-2', type: 'shape', shapeKind: 'circle', x: 820, y: 860, width: 9, height: 9, fill: { $t: 'colors.accent' }, zIndex: 2, animation: { name: 'twinkle', duration: 2600, delay: 700, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'foot-tag', type: 'text', content: 'DOT MATRIX OF PURE CONTRAST', fontFamily: 'Georgia, serif', fontSize: 16, color: { $t: 'colors.accent' }, letterSpacing: 6, x: 82, y: 888, width: 500, height: 26, zIndex: 3, editable: { content: true } }
+      { id: 'foot-tag', type: 'text', content: 'DOT MATRIX OF PURE CONTRAST', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 16, color: { $t: 'colors.accent' }, letterSpacing: 6, x: 82, y: 888, width: 500, height: 26, zIndex: 3, editable: { content: true } }
     ]
   },
   {
@@ -170,7 +170,7 @@ export const minimalExtraTemplates: Template[] = [
       { id: 'caret', type: 'shape', shapeKind: 'rect', x: 760, y: 640, width: 64, height: 96, fill: { $t: 'colors.ink' }, zIndex: 2, animation: { name: 'blink', duration: 1100, iterationCount: 'infinite' } },
       { id: 'rule-foot', type: 'shape', shapeKind: 'line', x: 96, y: 836, width: 808, height: 2, fill: { $t: 'colors.ink' }, zIndex: 3, animation: { name: 'fadeIn', duration: 600, delay: 1100 } },
       { id: 'foot-left', type: 'text', content: '瑞士排印 · 黑白三部曲', fontFamily: 'Songti SC, STSong, SimSun, serif', fontSize: 24, color: { $t: 'colors.ink' }, x: 88, y: 858, width: 420, height: 36, zIndex: 3, editable: { content: true } },
-      { id: 'foot-right', type: 'text', content: 'TYPE AS ARCHITECTURE', fontFamily: 'Georgia, serif', fontSize: 18, color: { $t: 'colors.accent' }, letterSpacing: 5, textAlign: 'right', x: 560, y: 864, width: 344, height: 28, zIndex: 3, editable: { content: true } }
+      { id: 'foot-right', type: 'text', content: 'TYPE AS ARCHITECTURE', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 18, color: { $t: 'colors.accent' }, letterSpacing: 5, textAlign: 'right', x: 560, y: 864, width: 344, height: 28, zIndex: 3, editable: { content: true } }
     ]
   }
 ]

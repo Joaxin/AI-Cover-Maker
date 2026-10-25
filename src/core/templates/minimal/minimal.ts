@@ -28,7 +28,7 @@ export const minimalTemplates: Template[] = [
     { id: 'grid-line-v', type: 'shape', shapeKind: 'rect', x: 600, y: 60, width: 2, height: 880, zIndex: 2, fill: { $t: 'colors.primary' }, opacity: 0.25 },
     { id: 'index-no', type: 'text', content: 'N° 01', fontFamily: { $t: 'fonts.heading' }, fontSize: 28, fontWeight: '700', color: { $t: 'colors.primary' }, x: 100, y: 100, width: 200, height: 40, zIndex: 3, editable: { content: true } },
     { id: 'main-title', type: 'text', content: 'LESS IS MORE.', fontFamily: { $t: 'fonts.heading' }, fontSize: 76, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: -2, x: 100, y: 220, width: 800, height: 180, zIndex: 4, animation: { name: 'fadeIn', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 40, max: 120 }, position: true } },
-    { id: 'sub-text', type: 'text', content: 'Simplicity is about subtracting the obvious and adding the meaningful.', fontFamily: 'Georgia, serif', fontSize: 24, fontWeight: '400', color: { $t: 'colors.accent' }, lineHeight: 1.6, x: 100, y: 640, width: 780, height: 120, zIndex: 5, editable: { content: true } }
+    { id: 'sub-text', type: 'text', content: 'Simplicity is about subtracting the obvious and adding the meaningful.', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 24, fontWeight: '400', color: { $t: 'colors.accent' }, lineHeight: 1.6, x: 100, y: 640, width: 780, height: 120, zIndex: 5, editable: { content: true } }
   ]
 },
 {

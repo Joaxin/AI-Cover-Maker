@@ -20,7 +20,7 @@ export const emotionalLetterTemplate: Template = {
       primary: { label: '钢笔蓝', default: '#1E3A5F', options: ['#1E3A5F', '#334155', '#3B5B8C', '#92400E', '#14532D'] },
       accent: { label: '火漆红', default: '#B91C1C', options: ['#B91C1C', '#991B1B', '#DC2626', '#BE123C', '#166534'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'STKaiti, KaiTi, serif', options: ['STKaiti, KaiTi, serif', 'STSong, Songti SC, SimSun, serif', 'Georgia, serif'] } }
+    fonts: { heading: { label: '标题字体', default: 'STKaiti, KaiTi, "Kaiti SC", serif', options: ['STKaiti, KaiTi, "Kaiti SC", serif', 'STSong, Songti SC, SimSun, serif', 'Didot, "Bodoni MT", Georgia, serif'] } }
   },
   presets: [
     { name: '钢笔蓝旧桌', colors: { bg: '#EAD9B8', paper: '#FFFBEF', primary: '#1E3A5F', accent: '#B91C1C' } },

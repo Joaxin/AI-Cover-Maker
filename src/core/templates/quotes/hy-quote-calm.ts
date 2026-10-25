@@ -45,7 +45,7 @@ export const hyQuoteCalmTemplates: Template[] = [
       // 分隔短线
       { id: 'qc-divider', type: 'shape', shapeKind: 'line', x: 500, y: 900, width: 80, height: 2, fill: { $t: 'colors.accent' }, zIndex: 5 },
       // 署名 / 出处
-      { id: 'qc-by', type: 'text', content: 'HY STUDIO', fontFamily: { $t: 'fonts.mono' }, fontSize: 24, fontWeight: '700', color: { $t: 'colors.ink' }, letterSpacing: 6, textAlign: 'center', x: 150, y: 950, width: 780, height: 38, zIndex: 5, animation: { name: 'fadeIn', duration: 900, delay: 400 }, editable: { content: true } },
+      { id: 'qc-by', type: 'text', content: 'HY', fontFamily: { $t: 'fonts.mono' }, fontSize: 24, fontWeight: '700', color: { $t: 'colors.ink' }, letterSpacing: 6, textAlign: 'center', x: 150, y: 950, width: 780, height: 38, zIndex: 5, animation: { name: 'fadeIn', duration: 900, delay: 400 }, editable: { content: true } },
       { id: 'qc-src', type: 'text', content: '— 摘自《慢下来的那一刻》', fontFamily: { $t: 'fonts.cjk' }, fontSize: 22, color: { $t: 'colors.muted' }, textAlign: 'center', x: 150, y: 1000, width: 780, height: 34, zIndex: 5, animation: { name: 'fadeIn', duration: 900, delay: 480 }, editable: { content: true } },
       // 底部细线与注脚
       { id: 'qc-rule-bottom', type: 'shape', shapeKind: 'line', x: 120, y: 1130, width: 840, height: 1, fill: { $t: 'colors.rule' }, zIndex: 2 },

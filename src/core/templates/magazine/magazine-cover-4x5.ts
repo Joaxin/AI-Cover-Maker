@@ -10,13 +10,13 @@ export const magazineCover4x5: Template = {
       accent: { label: '强调', default: '#F59E0B', options: ['#F59E0B', '#EF4444', '#10B981', '#FB7185', '#34D399', '#E11D48'] },
       ink: { label: '贴纸条墨色', default: '#111827', options: ['#111827', '#1C1917', '#0F172A', '#78350F'] }
     },
-    fonts: { heading: { label: '刊名', default: 'Didot, Georgia, serif', options: ['Didot, Georgia, serif', 'Songti SC, SimSun, serif', 'Playfair Display, serif'] } }
+    fonts: { heading: { label: '刊名', default: 'Didot, "Bodoni MT", Georgia, serif', options: ['Didot, "Bodoni MT", Georgia, serif', 'Songti SC, SimSun, serif', 'Playfair Display, serif'] } }
   },
   presets: [
-    { name: '琥珀旅人', colors: { masthead: '#FFFFFF', accent: '#F59E0B' } },
-    { name: '珊瑚海岸', colors: { masthead: '#FFFFFF', accent: '#FB7185' } },
-    { name: '松林墨绿', colors: { masthead: '#ECFCCB', accent: '#34D399' } },
-    { name: '奶油复古', colors: { masthead: '#FEF3C7', accent: '#E11D48' } }
+    { name: '琥珀旅人', colors: { masthead: '#FFFFFF', accent: '#F59E0B', ink: '#111827' } },
+    { name: '珊瑚海岸', colors: { masthead: '#FFFFFF', accent: '#FB7185', ink: '#111827' } },
+    { name: '松林墨绿', colors: { masthead: '#ECFCCB', accent: '#34D399', ink: '#111827' } },
+    { name: '奶油复古', colors: { masthead: '#FEF3C7', accent: '#E11D48', ink: '#111827' } }
   ],
   canvas: { virtualWidth: 1080, virtualHeight: 1350, defaultWidth: 1080, defaultHeight: 1350, backgroundColor: '#111827' },
   elements: [

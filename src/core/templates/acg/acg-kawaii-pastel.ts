@@ -11,7 +11,7 @@ export const acgKawaiiPastel: Template = {
       primary: { label: '主色', default: '#DB2777', options: ['#DB2777', '#2563EB', '#7C3AED', '#EA580C'] },
       accent: { label: '辅色', default: '#F9A8D4', options: ['#F9A8D4', '#93C5FD', '#FDE047', '#D8B4FE'] }
     },
-    fonts: { heading: { label: '标题', default: 'STKaiti, KaiTi, serif', options: ['STKaiti, KaiTi, serif', 'system-ui, sans-serif'] } }
+    fonts: { heading: { label: '标题', default: 'STKaiti, KaiTi, "Kaiti SC", serif', options: ['STKaiti, KaiTi, "Kaiti SC", serif', 'system-ui, sans-serif'] } }
   },
   presets: [
     { name: '草莓牛奶', colors: { bg: '#FCE7F3', primary: '#DB2777', accent: '#F9A8D4' } },
@@ -42,7 +42,7 @@ export const acgKawaiiPastel: Template = {
     { id: 'kp-divider', type: 'image', src: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="320" height="40" viewBox="0 0 320 40"><g fill="%23f9a8d4"><circle cx="18" cy="20" r="5"/><circle cx="302" cy="20" r="5"/><path d="M150 5 L156 17 L168 20 L156 23 L150 35 L144 23 L132 20 L144 17 Z"/></g><rect x="46" y="19" width="70" height="2" rx="1" fill="%23f9a8d4" opacity="0.65"/><rect x="204" y="19" width="70" height="2" rx="1" fill="%23f9a8d4" opacity="0.65"/></svg>', objectFit: 'contain', x: 380, y: 1244, width: 320, height: 40, zIndex: 4, animation: { name: 'twinkle', duration: 3600, iterationCount: 'infinite' } },
     { id: 'kp-badge', type: 'shape', shapeKind: 'rect', x: 340, y: 1628, width: 400, height: 68, fill: '#FFFFFF', opacity: 0.9, borderRadius: 34, border: { color: { $t: 'colors.accent' }, width: 3, style: 'solid' }, zIndex: 6 },
     { id: 'kp-badge-t', type: 'text', content: '今日份 · 甜甜', fontFamily: { $t: 'fonts.heading' }, fontSize: 36, fontWeight: '700', color: { $t: 'colors.primary' }, textAlign: 'center', lineHeight: 1.89, x: 340, y: 1628, width: 400, height: 68, zIndex: 7, editable: { content: true } },
-    { id: 'kp-vlabel', type: 'text', content: '元\n气\n满\n分', fontFamily: 'STKaiti, KaiTi, serif', fontSize: 28, color: { $t: 'colors.primary' }, opacity: 0.45, lineHeight: 1.8, x: 966, y: 780, width: 34, height: 210, zIndex: 6, editable: { content: true } as any },
+    { id: 'kp-vlabel', type: 'text', content: '元\n气\n满\n分', fontFamily: 'STKaiti, KaiTi, "Kaiti SC", serif', fontSize: 28, color: { $t: 'colors.primary' }, opacity: 0.45, lineHeight: 1.8, x: 966, y: 780, width: 34, height: 210, zIndex: 6, editable: { content: true } as any },
     ...([[880, 690, 56, 18], [140, 1250, 46, -22], [892, 1386, 42, 28]] as any[]).map(([px, py, ps, pr], i) => ({ id: `kp-petal-${i}`, type: 'image' as const, src: SAKURA_PETAL, objectFit: 'contain' as const, x: px, y: py, width: ps, height: ps, rotation: pr, opacity: 0.92 - i * 0.12, zIndex: 5, animation: { name: 'float', duration: 4200 + i * 700, delay: i * 320, iterationCount: 'infinite' } })) as any
   ]
 }

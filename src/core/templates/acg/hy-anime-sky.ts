@@ -55,7 +55,7 @@ export const hyAnimeSkyTemplates: Template[] = [
       { id: 'as-titlecjk', type: 'text', content: '那年夏天的光', fontFamily: { $t: 'fonts.cjk' }, fontSize: 44, fontWeight: '700', color: { $t: 'colors.ink' }, textAlign: 'center', letterSpacing: 8, x: 140, y: 530, width: 800, height: 62, zIndex: 10, animation: { name: 'rise', duration: 1000, delay: 200 }, editable: { content: true } },
       // 底部信息（剪影上，统一左对齐 x=90）
       { id: 'as-sub', type: 'text', content: '在被夕阳染透之前，我们一直在飞。', fontFamily: { $t: 'fonts.cjk' }, fontSize: 30, color: { $t: 'colors.ink' }, opacity: 0.88, x: 90, y: 1200, width: 700, height: 46, zIndex: 10, animation: { name: 'rise', duration: 900, delay: 320 }, editable: { content: true } },
-      { id: 'as-meta', type: 'text', content: 'EP.07  /  HY FILMS', fontFamily: { $t: 'fonts.mono' }, fontSize: 20, color: { $t: 'colors.ink' }, opacity: 0.55, letterSpacing: 3, x: 90, y: 1264, width: 700, height: 32, zIndex: 10 },
+      { id: 'as-meta', type: 'text', content: 'EP.07  /  HY 影像', fontFamily: { $t: 'fonts.mono' }, fontSize: 20, color: { $t: 'colors.ink' }, opacity: 0.55, letterSpacing: 3, x: 90, y: 1264, width: 700, height: 32, zIndex: 10 },
       { id: 'as-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1440, background: `url("${grainSoft(320, 17, 0.5)}")`, opacity: 0.05, mixBlendMode: 'overlay', zIndex: 12 }
     ]
   }

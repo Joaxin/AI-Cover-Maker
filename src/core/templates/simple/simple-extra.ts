@@ -31,7 +31,7 @@ function sparkline(w: number, h: number, stroke: string, seed = 42) {
 }
 
 const SANS = 'Helvetica, Arial, sans-serif'
-const SERIF = 'Georgia, "Times New Roman", serif'
+const SERIF = 'Didot, "Bodoni MT", Georgia, serif'
 const MONO = 'Consolas, Menlo, "Courier New", monospace'
 const SONG = 'Songti SC, SimSun, serif'
 

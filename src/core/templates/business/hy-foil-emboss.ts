@@ -1,6 +1,6 @@
 // src/core/templates/business/hy-foil-emboss.ts —— 烫金压凹 Foil Emboss（4:5）
 // 高级名片 / 请柬质感：深色纸底 + 烫金字（亮层+暗层叠出金属高光，id 含 ghost 豁免 CLASH）
-// + 双线凹凸细框 + 居中对称排版 + 大量留白。HY 标记：id / 导出名 / tags 带 hy，脚注嵌入「HY ATELIER」。
+// + 双线凹凸细框 + 居中对称排版 + 大量留白。HY 标记：id / 导出名 / tags 带 hy，脚注嵌入「HY 工坊」。
 import type { Template } from '@/types/types'
 import { HEI, MONO, SANS, SERIF, SONG, grain } from '../_fx/trend'
 
@@ -36,9 +36,9 @@ export const hyFoilEmbossTemplates: Template[] = [
       // —— 分隔细线 ——
       { id: 'fe-rule', type: 'shape', shapeKind: 'line', x: 440, y: 830, width: 200, height: 2, fill: { $t: 'colors.foil' }, opacity: 0.6, zIndex: 6 },
       // —— 文字 ——
-      { id: 'fe-kicker', type: 'text', content: 'INVITATION · 诚邀莅临', fontFamily: { $t: 'fonts.mono' }, fontSize: 24, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.8, letterSpacing: 10, textAlign: 'center', x: 96, y: 380, width: 888, height: 34, zIndex: 8, animation: { name: 'fadeIn', duration: 800 } },
+      { id: 'fe-kicker', type: 'text', content: '典雅呈现', fontFamily: { $t: 'fonts.mono' }, fontSize: 24, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.8, letterSpacing: 10, textAlign: 'center', x: 96, y: 380, width: 888, height: 34, zIndex: 8, animation: { name: 'fadeIn', duration: 800 } },
       { id: 'fe-sub', type: 'text', content: '把时间，压成一片可触摸的光泽。', fontFamily: { $t: 'fonts.heading' }, fontSize: 34, color: { $t: 'colors.ink' }, opacity: 0.86, letterSpacing: 3, lineHeight: 1.4, textAlign: 'center', x: 140, y: 880, width: 800, height: 50, zIndex: 8, animation: { name: 'rise', duration: 800, delay: 280 }, editable: { content: true } },
-      { id: 'fe-foot', type: 'text', content: 'HY ATELIER / 2026 春', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.55, letterSpacing: 6, textAlign: 'center', x: 96, y: 1180, width: 888, height: 32, zIndex: 8 },
+      { id: 'fe-foot', type: 'text', content: 'HY 工坊 / 2026 春', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.55, letterSpacing: 6, textAlign: 'center', x: 96, y: 1180, width: 888, height: 32, zIndex: 8 },
       { id: 'fe-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1350, background: `url("${grain(300, 19, 0.55)}")`, opacity: 0.06, mixBlendMode: 'overlay', zIndex: 20 }
     ]
   }

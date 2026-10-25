@@ -44,11 +44,11 @@ const CAP = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" wid
 const BADGE = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" fill="none" stroke="%23C9A227" stroke-width="4"/><circle cx="80" cy="80" r="58" fill="none" stroke="%23C9A227" stroke-width="1.6"/><path d="M50 96V60l30-14 30 14v36" fill="none" stroke="%23C9A227" stroke-width="5" stroke-linejoin="round"/><path d="M50 96h60" stroke="%23C9A227" stroke-width="5"/></svg>'
 const FLASK = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="160" viewBox="0 0 140 160"><path d="M56 14h28M62 14v34L28 128a12 12 0 0 0 11 17h62a12 12 0 0 0 11-17L78 48V14" fill="none" stroke="%23E8F0EA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 104h58l11 25a11 11 0 0 1-10 15H40a11 11 0 0 1-10-15z" fill="%23A7E0C2" opacity="0.75"/><circle cx="60" cy="118" r="5" fill="%23E8F0EA" opacity="0.8"/><circle cx="82" cy="126" r="4" fill="%23E8F0EA" opacity="0.8"/></svg>'
 
-const SERIF = 'Didot, Georgia, "Times New Roman", serif'
+const SERIF = 'Didot, "Bodoni MT", Georgia, serif'
 const SONG = 'Songti SC, SimSun, serif'
 const SANS = 'Helvetica, Arial, sans-serif'
 const MONO = 'Consolas, Menlo, "Courier New", monospace'
-const HAND = 'STKaiti, KaiTi, serif'
+const HAND = 'STKaiti, KaiTi, "Kaiti SC", serif'
 
 const ACADEM_COLORS = (labels: [string, string, string], defs: [string, string, string], opts: string[][]) => ({
   bg: { label: labels[0], default: defs[0], options: opts[0] },
@@ -88,7 +88,7 @@ export const academicTemplates: Template[] = [
       { id: 'pf-figbox', type: 'shape', shapeKind: 'rect', x: 565, y: 1094, width: 425, height: 130, fill: { $t: 'colors.accent' }, opacity: 0.1, border: { color: { $t: 'colors.accent' } as any, width: 2, style: 'dashed' as const }, zIndex: 1 },
       { id: 'pf-fig-cap', type: 'text', content: '图 1 · 架构示意（占位）', fontFamily: SANS, fontSize: 20, color: { $t: 'colors.accent' }, textAlign: 'center', x: 565, y: 1148, width: 425, height: 28, zIndex: 2, editable: { content: true } },
       { id: 'pf-page', type: 'text', content: 'p. 1 / 24', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.5, x: 880, y: 1268, width: 110, height: 26, zIndex: 2 },
-      { id: 'pf-footer', type: 'text', content: 'ACADEMIA PRESS · ISSN 2076-0000', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.5, letterSpacing: 2, x: 90, y: 1268, width: 500, height: 26, zIndex: 2, editable: { content: true } },
+      { id: 'pf-footer', type: 'text', content: 'ACADEMIA PRESS', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.5, letterSpacing: 2, x: 90, y: 1268, width: 500, height: 26, zIndex: 2, editable: { content: true } },
       { id: 'pf-rule-bot', type: 'shape', shapeKind: 'line', x: 90, y: 1256, width: 900, height: 2, fill: { $t: 'colors.accent' }, opacity: 0.8, zIndex: 2 }
     ]
   },
@@ -154,7 +154,7 @@ export const academicTemplates: Template[] = [
       { id: 'jc-toc-label', type: 'text', content: '要目 CONTENTS', fontFamily: SANS, fontSize: 20, fontWeight: '800', color: { $t: 'colors.accent' }, letterSpacing: 4, x: 70, y: 722, width: 300, height: 26, zIndex: 3 },
       { id: 'jc-toc', type: 'text', content: '04　论人文数据的公共性　·　林语生\n22　城市里的匿名空间　·　程一舟\n41　翻译中的不可译项　·　沈舟\n58　重读《规训与惩罚》　·　顾非', fontFamily: SONG, fontSize: 26, color: { $t: 'colors.primary' }, opacity: 0.85, lineHeight: 1.75, x: 70, y: 756, width: 780, height: 170, zIndex: 3, animation: { name: 'fadeIn', duration: 700, delay: 500 }, editable: { content: true, position: true } },
       { id: 'jc-code', type: 'image', src: barcode(220, 52, '%23111827', 12), x: 70, y: 972, width: 220, height: 52, zIndex: 3 },
-      { id: 'jc-issn', type: 'text', content: 'ISSN 2076-0000 · 双月刊', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.55, x: 70, y: 1026, width: 420, height: 26, zIndex: 3, editable: { content: true } },
+      { id: 'jc-issn', type: 'text', content: '双月刊', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.55, x: 70, y: 1026, width: 420, height: 26, zIndex: 3, editable: { content: true } },
       { id: 'jc-price-badge', type: 'shape', shapeKind: 'circle', x: 900, y: 890, width: 120, height: 120, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.accent' } as any, width: 3, style: 'solid' as const }, zIndex: 3 },
       { id: 'jc-price-txt', type: 'text', content: '新刊\n特惠', fontFamily: SONG, fontSize: 30, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', lineHeight: 1.3, x: 918, y: 916, width: 84, height: 76, zIndex: 3 }
     ]
@@ -170,7 +170,7 @@ export const academicTemplates: Template[] = [
           [['#1E3A34', '#17171A', '#16213A', '#2B211A'], ['#F1F5F2', '#FDF6E3', '#E8F0FF', '#F5F5F4'], ['#A7E0C2', '#FDE68A', '#F9A8D4', '#93C5FD']]),
         frame: { label: '木框', default: '#7C5B3A', options: ['#7C5B3A', '#57524B', '#3D4C6B', '#8A6440'] }
       },
-      fonts: { heading: { label: '板书字体', default: MONO, options: [MONO, 'Georgia, serif', SONG] } }
+      fonts: { heading: { label: '板书字体', default: MONO, options: [MONO, 'Didot, "Bodoni MT", Georgia, serif', SONG] } }
     },
     presets: [
       { name: '经典墨绿', colors: { bg: '#1E3A34', primary: '#F1F5F2', accent: '#A7E0C2', frame: '#7C5B3A' } },
@@ -251,7 +251,7 @@ export const academicTemplates: Template[] = [
     tokens: {
       colors: ACADEM_COLORS(['纸面', '墨色', '标记'], ['#FAF7F0', '#292524', '#B45309'],
         [['#FAF7F0', '#F5F2E8', '#F2F5F0', '#EEF2F7'], ['#292524', '#1F2937', '#14231B', '#1E3A5F', '#351C15'], ['#B45309', '#0F5132', '#7C2D12', '#1D4ED8']]),
-      fonts: { heading: { label: '标题字体', default: SONG, options: [SONG, SERIF, 'Georgia, serif'] } }
+      fonts: { heading: { label: '标题字体', default: SONG, options: [SONG, SERIF, 'Didot, "Bodoni MT", Georgia, serif'] } }
     },
     presets: [
       { name: '琥珀批注', colors: { bg: '#FAF7F0', primary: '#292524', accent: '#B45309' } },
@@ -341,7 +341,7 @@ export const academicTemplates: Template[] = [
     tokens: {
       colors: ACADEM_COLORS(['卡面', '主色', '绶金'], ['#FCF8EE', '#1E3A5F', '#B08D3E'],
         [['#FCF8EE', '#FDFCF8', '#F2F5F0', '#F8F2F2'], ['#1E3A5F', '#14231B', '#2A1215', '#111827'], ['#B08D3E', '#C9A227', '#0F5132', '#991B1B', '#57534E']]),
-      fonts: { heading: { label: '标题字体', default: SERIF, options: [SERIF, SONG, 'Georgia, serif'] } }
+      fonts: { heading: { label: '标题字体', default: SERIF, options: [SERIF, SONG, 'Didot, "Bodoni MT", Georgia, serif'] } }
     },
     presets: [
       { name: '藏蓝绶金', colors: { bg: '#FCF8EE', primary: '#1E3A5F', accent: '#B08D3E' } },

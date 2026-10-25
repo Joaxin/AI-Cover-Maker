@@ -20,7 +20,7 @@ export const hyCinematicWideTemplates: Template[] = [
       },
       fonts: {
         title: { label: '中文片名', default: HEI, options: [HEI, SANS, 'Songti SC, SimSun, serif'] },
-        latin: { label: '西文标题', default: SANS, options: [SANS, MONO, 'Didot, Georgia, serif'] },
+        latin: { label: '西文标题', default: SANS, options: [SANS, MONO, 'Didot, "Bodoni MT", Georgia, serif'] },
         mono: { label: '技术标记', default: MONO, options: [MONO, SANS] },
         meta: { label: '演职员小字', default: HEI, options: [HEI, SANS, 'Songti SC, SimSun, serif'] }
       }
@@ -60,7 +60,7 @@ export const hyCinematicWideTemplates: Template[] = [
       { id: 'hy-credits', type: 'text', content: 'DIRECTED BY 陈屿\nSTARRING 周砚 · 苏禾\n2026 · 中国 · 122 MIN', fontFamily: { $t: 'fonts.meta' }, fontSize: 22, fontWeight: '400', color: { $t: 'colors.muted' }, letterSpacing: 5, lineHeight: 1.9, textAlign: 'center', x: 560, y: 690, width: 800, height: 150, zIndex: 8, animation: { name: 'rise', duration: 820, delay: 760 }, editable: { content: true } },
       // ── 下黑条：制作信息 / 版权 ──────────────────────────────────
       { id: 'hy-bar-b-l', type: 'text', content: 'ORIGINAL SCORE 林岫 · EDITING 沈澈', fontFamily: { $t: 'fonts.meta' }, fontSize: 22, fontWeight: '400', color: { $t: 'colors.muted' }, letterSpacing: 5, lineHeight: 1.2, x: 168, y: 940, width: 900, height: 42, zIndex: 7, animation: { name: 'fadeIn', duration: 660, delay: 860 }, editable: { content: true } },
-      { id: 'hy-bar-b-r', type: 'text', content: '© 2026 屿山影业 · ALL RIGHTS RESERVED', fontFamily: { $t: 'fonts.meta' }, fontSize: 22, fontWeight: '400', color: { $t: 'colors.muted' }, letterSpacing: 4, lineHeight: 1.2, textAlign: 'right', x: 1100, y: 940, width: 680, height: 42, zIndex: 7, animation: { name: 'fadeIn', duration: 660, delay: 900 }, editable: { content: true } },
+      { id: 'hy-bar-b-r', type: 'text', content: '2026 屿山影业 · 出品', fontFamily: { $t: 'fonts.meta' }, fontSize: 22, fontWeight: '400', color: { $t: 'colors.muted' }, letterSpacing: 4, lineHeight: 1.2, textAlign: 'right', x: 1100, y: 940, width: 680, height: 42, zIndex: 7, animation: { name: 'fadeIn', duration: 660, delay: 900 }, editable: { content: true } },
       // ── 胶片颗粒 + 暗角 ─────────────────────────────────────────
       { id: 'hy-grain', type: 'overlay', x: 0, y: 0, width: 1920, height: 1080, background: `url("${grain(360, 19, 0.55)}")`, opacity: 0.07, mixBlendMode: 'overlay', zIndex: 20 },
       { id: 'hy-vignette', type: 'overlay', x: 0, y: 0, width: 1920, height: 1080, background: 'radial-gradient(126% 92% at 50% 44%, rgba(0,0,0,0) 46%, rgba(0,0,0,0.58) 100%)', opacity: 0.82, mixBlendMode: 'multiply', zIndex: 21 }

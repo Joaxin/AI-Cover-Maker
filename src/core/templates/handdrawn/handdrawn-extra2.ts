@@ -85,7 +85,7 @@ const WREATH = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" 
 const CN_HAND = 'STXingkai, Xingkai SC, 华文行楷, STKaiti, cursive'
 const EN_HAND = 'Segoe Print, Bradley Hand, "Comic Sans MS", cursive'
 const PENCIL = 'Courier New, monospace'
-const HAND_FONTS = { hand: { label: '手写字', default: CN_HAND, options: [CN_HAND, EN_HAND, 'STKaiti, KaiTi, serif'] } }
+const HAND_FONTS = { hand: { label: '手写字', default: CN_HAND, options: [CN_HAND, EN_HAND, 'STKaiti, KaiTi, "Kaiti SC", serif'] } }
 
 // —— 以下辅助仅服务 handdrawn-greeting-card / handdrawn-graffiti（前缀 gc / gf，避免与上方通用函数冲突）——
 // 丝带十字：半透明长条压过整张卡纸，颜色走 token 可换色
@@ -184,7 +184,7 @@ export const handdrawnExtra2Templates: Template[] = [
         primary: { label: '喷漆', default: '#FACC15', options: ['#FACC15', '#F472B6', '#22D3EE', '#4ADE80', '#FB923C', '#A78BFA'] },
         accent: { label: '辅助', default: '#F472B6', options: ['#F472B6', '#22D3EE', '#A78BFA', '#F87171', '#FDE047', '#4ADE80'] }
       },
-      fonts: { heading: { label: '大字', default: 'Impact, Haettenschweiler, sans-serif', options: ['Impact, Haettenschweiler, sans-serif', EN_HAND, 'Arial Black, sans-serif'] }, hand: { label: '手写字', default: CN_HAND, options: [CN_HAND, EN_HAND, 'STKaiti, KaiTi, serif'] } }
+      fonts: { heading: { label: '大字', default: 'Impact, Haettenschweiler, sans-serif', options: ['Impact, Haettenschweiler, sans-serif', EN_HAND, 'Arial Black, sans-serif'] }, hand: { label: '手写字', default: CN_HAND, options: [CN_HAND, EN_HAND, 'STKaiti, KaiTi, "Kaiti SC", serif'] } }
     },
     presets: [
       { name: '夜色金漆', colors: { bg: '#1C1917', primary: '#FACC15', accent: '#F472B6' } },
@@ -409,7 +409,7 @@ export const handdrawnExtra2Templates: Template[] = [
         ink: { label: '笔色', default: '#1C1917', options: ['#1C1917', '#292524', '#0F172A', '#44403C'] },
         accent: { label: '强调', default: '#EA580C', options: ['#EA580C', '#DC2626', '#059669', '#2563EB', '#7C3AED'] }
       },
-      fonts: { heading: { label: '大标题', default: 'Impact, Haettenschweiler, sans-serif', options: ['Impact, Haettenschweiler, sans-serif', 'Arial Black, sans-serif', EN_HAND] }, hand: { label: '手写字', default: CN_HAND, options: [CN_HAND, EN_HAND, 'STKaiti, KaiTi, serif'] } }
+      fonts: { heading: { label: '大标题', default: 'Impact, Haettenschweiler, sans-serif', options: ['Impact, Haettenschweiler, sans-serif', 'Arial Black, sans-serif', EN_HAND] }, hand: { label: '手写字', default: CN_HAND, options: [CN_HAND, EN_HAND, 'STKaiti, KaiTi, "Kaiti SC", serif'] } }
     },
     presets: [
       { name: '燃脂橙', colors: { bg: '#FAFAF9', ink: '#1C1917', accent: '#EA580C' } },
@@ -562,7 +562,7 @@ export const handdrawnExtra2Templates: Template[] = [
         ink: { label: '笔色', default: '#292524', options: ['#292524', '#1E293B', '#44403C', '#0F172A'] },
         accent: { label: '强调', default: '#CA8A04', options: ['#CA8A04', '#2563EB', '#DB2777', '#059669'] }
       },
-      fonts: { serif: { label: '单词体', default: 'Georgia, "Times New Roman", serif', options: ['Georgia, "Times New Roman", serif', 'Helvetica, Arial, sans-serif', EN_HAND] } }
+      fonts: { serif: { label: '单词体', default: 'Didot, "Bodoni MT", Georgia, serif', options: ['Didot, "Bodoni MT", Georgia, serif', 'Helvetica, Arial, sans-serif', EN_HAND] } }
     },
     presets: [
       { name: '荧光黄笔记', colors: { bg: '#FEFCE8', ink: '#292524', accent: '#CA8A04' } },
@@ -580,7 +580,7 @@ export const handdrawnExtra2Templates: Template[] = [
       { id: 'hl', type: 'shape', shapeKind: 'rect', x: 100, y: 448, width: 460, height: 62, fill: '#FDE047', opacity: 0.55, rotation: -1, borderRadius: 6, zIndex: 1 },
       { id: 'meaning', type: 'text', content: '意外发现珍宝的运气', fontFamily: { $t: 'fonts.serif' }, fontSize: 52, fontWeight: '700', color: { $t: 'colors.ink' }, rotation: -1, x: 106, y: 448, width: 620, height: 68, zIndex: 3, editable: { content: true } },
       { id: 'ex-h', type: 'text', content: '例句', fontFamily: CN_HAND, fontSize: 40, fontWeight: '700', color: { $t: 'colors.accent' }, x: 106, y: 560, width: 160, height: 52, zIndex: 3 },
-      { id: 'ex', type: 'text', content: 'Meeting her was pure serendipity —\nwe found each other in a bookstore\nthat was about to close.', fontFamily: 'Georgia, serif', fontSize: 34, fontWeight: '400', color: { $t: 'colors.ink' }, lineHeight: 1.6, x: 106, y: 624, width: 860, height: 160, zIndex: 3, editable: { content: true } },
+      { id: 'ex', type: 'text', content: 'Meeting her was pure serendipity —\nwe found each other in a bookstore\nthat was about to close.', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 34, fontWeight: '400', color: { $t: 'colors.ink' }, lineHeight: 1.6, x: 106, y: 624, width: 860, height: 160, zIndex: 3, editable: { content: true } },
       { id: 'memo-h', type: 'text', content: '记忆法', fontFamily: CN_HAND, fontSize: 40, fontWeight: '700', color: { $t: 'colors.accent' }, x: 106, y: 820, width: 160, height: 52, zIndex: 3 },
       { id: 'memo-box', type: 'shape', shapeKind: 'rect', x: 100, y: 886, width: 880, height: 150, fill: 'rgba(202,138,4,0.08)', border: { color: { $t: 'colors.accent' }, width: 2, style: 'dashed' }, borderRadius: 14, zIndex: 2 },
       { id: 'memo-text', type: 'text', content: '拆词：seren（黄昏的微光）+ dipity（小精灵）\n→ 黄昏时分不期而遇的小确幸', fontFamily: { $t: 'fonts.serif' }, fontSize: 32, color: { $t: 'colors.ink' }, lineHeight: 1.6, x: 130, y: 912, width: 820, height: 106, zIndex: 3, editable: { content: true } },

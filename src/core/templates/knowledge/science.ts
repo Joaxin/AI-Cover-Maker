@@ -6,7 +6,7 @@ import { gridBg, dotsBg, plusBg, hatchBg } from './_decor'
 const ARROW = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="40" viewBox="0 0 60 40"><path d="M4 20 H48 M34 6 L50 20 L34 34" fill="none" stroke="%23ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 const H = 'Helvetica, Arial, sans-serif'
-const MONO = 'SFMono-Regular, Consolas, "Courier New", monospace'
+const MONO = 'Consolas, Menlo, "Courier New", monospace'
 const LIGHT = 'rgba(226,232,240,0.82)'
 const GLASS = 'rgba(255,255,255,0.06)'
 
@@ -181,7 +181,7 @@ export const knowledgeScienceTemplates: Template[] = [
         primary: { label: '主色', default: '#FFFFFF', options: ['#FFFFFF', '#FFF7ED', '#FEF3C7', '#FEF2F2', '#ECFDF5'] },
         accent: { label: '强调', default: '#FCD34D', options: ['#FCD34D', '#FBBF24', '#FDBA74', '#FDE68A', '#86EFAC'] }
       },
-      fonts: { heading: { label: '标题字体', default: H, options: [H, 'Inter, sans-serif', 'Georgia, serif'] } }
+      fonts: { heading: { label: '标题字体', default: H, options: [H, 'Inter, sans-serif', 'Didot, "Bodoni MT", Georgia, serif'] } }
     },
     presets: [
       { name: '焦糖琥珀', colors: { bg: '#7C2D12', primary: '#FFFFFF', accent: '#FCD34D' } },

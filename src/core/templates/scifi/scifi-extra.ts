@@ -170,7 +170,7 @@ export const scifiExtraTemplates: Template[] = [
       { id: 'wave-ring-1', type: 'shape', shapeKind: 'circle', x: 240, y: 240, width: 600, height: 600, border: { color: { $t: 'colors.accent' }, width: 2 }, opacity: 0.35, zIndex: 1, animation: { name: 'ripple', duration: 3600, iterationCount: 'infinite' } },
       { id: 'wave-ring-2', type: 'shape', shapeKind: 'circle', x: 140, y: 140, width: 800, height: 800, border: { color: { $t: 'colors.accent' }, width: 2, style: 'dashed' }, opacity: 0.25, zIndex: 1, animation: { name: 'spinSlow', duration: 30000, iterationCount: 'infinite', easing: 'linear' } },
       { id: 'kicker', type: 'text', content: 'FAST RADIO BURST · 编号 FRB 20260918A', fontFamily: { $t: 'fonts.mono' }, fontSize: 24, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 3, x: 120, y: 120, width: 700, height: 36, zIndex: 4, editable: { content: true } },
-      { id: 'title', type: 'text', content: '我们听到了', fontFamily: 'STKaiti, KaiTi, serif', fontSize: 110, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 10, x: 120, y: 170, width: 840, height: 150, zIndex: 4, animation: { name: 'inkReveal', duration: 1200 }, editable: { content: true, fontSize: { type: 'range', min: 70, max: 130 }, position: true } },
+      { id: 'title', type: 'text', content: '我们听到了', fontFamily: 'STKaiti, KaiTi, "Kaiti SC", serif', fontSize: 110, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 10, x: 120, y: 170, width: 840, height: 150, zIndex: 4, animation: { name: 'inkReveal', duration: 1200 }, editable: { content: true, fontSize: { type: 'range', min: 70, max: 130 }, position: true } },
       { id: 'b1', group: 'b', type: 'shape', shapeKind: 'rect', x: 120, y: 480, width: 22, height: 60, fill: { $t: 'colors.accent' }, borderRadius: 11, zIndex: 3, animation: { name: 'pulse', duration: 1400, iterationCount: 'infinite' } },
       { id: 'b2', group: 'b', type: 'shape', shapeKind: 'rect', x: 178, y: 430, width: 22, height: 160, fill: { $t: 'colors.accent' }, borderRadius: 11, zIndex: 3, animation: { name: 'pulse', duration: 1400, delay: 120, iterationCount: 'infinite' } },
       { id: 'b3', group: 'b', type: 'shape', shapeKind: 'rect', x: 236, y: 380, width: 22, height: 260, fill: { $t: 'colors.accent' }, borderRadius: 11, zIndex: 3, animation: { name: 'pulse', duration: 1400, delay: 240, iterationCount: 'infinite' } },
@@ -200,7 +200,7 @@ export const scifiExtraTemplates: Template[] = [
         primary: ['#F0ABFC', '#67E8F9', '#D8B4FE', '#FDBA74'],
         accent: ['#22D3EE', '#F0ABFC', '#A855F7', '#F97316']
       }),
-      fonts: { mono: { label: '等宽', default: MONO, options: [MONO, TECH] }, heading: { label: '标题', default: TECH, options: [TECH, MONO, 'STKaiti, KaiTi, serif'] } }
+      fonts: { mono: { label: '等宽', default: MONO, options: [MONO, TECH] }, heading: { label: '标题', default: TECH, options: [TECH, MONO, 'STKaiti, KaiTi, "Kaiti SC", serif'] } }
     },
     presets: [
       { name: '霓虹品红', colors: { bg: '#0B0614', primary: '#F0ABFC', accent: '#22D3EE' } },
@@ -277,7 +277,7 @@ export const scifiExtraTemplates: Template[] = [
         primary: ['#C4B5FD', '#93C5FD', '#99F6E4', '#FECACA'],
         accent: ['#818CF8', '#3B82F6', '#14B8A6', '#EF4444']
       }),
-      fonts: { mono: { label: '读数', default: MONO, options: [MONO, TECH] }, heading: { label: '标题', default: TECH, options: [TECH, 'STKaiti, KaiTi, serif'] } }
+      fonts: { mono: { label: '读数', default: MONO, options: [MONO, TECH] }, heading: { label: '标题', default: TECH, options: [TECH, 'STKaiti, KaiTi, "Kaiti SC", serif'] } }
     },
     presets: [
       { name: '紫涡', colors: { bg: '#020617', primary: '#C4B5FD', accent: '#818CF8' } },
@@ -319,7 +319,7 @@ export const scifiExtraTemplates: Template[] = [
         primary: ['#B91C1C', '#1F2937', '#C2410C', '#F59E0B'],
         accent: ['#1E3A8A', '#B91C1C', '#7C2D12', '#EF4444']
       }),
-      fonts: { mono: { label: '小字', default: 'Georgia, "Times New Roman", serif', options: ['Georgia, "Times New Roman", serif', MONO, TECH] }, heading: { label: '刊头', default: 'Impact, "Arial Black", sans-serif', options: ['Impact, "Arial Black", sans-serif', TECH, 'STKaiti, KaiTi, serif'] } }
+      fonts: { mono: { label: '小字', default: 'Didot, "Bodoni MT", Georgia, serif', options: ['Didot, "Bodoni MT", Georgia, serif', MONO, TECH] }, heading: { label: '刊头', default: 'Impact, "Arial Black", Haettenschweiler, sans-serif', options: ['Impact, "Arial Black", Haettenschweiler, sans-serif', TECH, 'STKaiti, KaiTi, "Kaiti SC", serif'] } }
     },
     presets: [
       { name: '黄金时代', colors: { bg: '#F3E3C0', primary: '#B91C1C', accent: '#1E3A8A' } },

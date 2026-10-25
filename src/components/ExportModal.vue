@@ -48,6 +48,10 @@
             <p>💡 预估文件大小：<span class="text-white font-bold">{{ estimatedSize }}</span></p>
           </div>
   
+          <p class="text-xs text-gray-500 leading-relaxed">
+            💾 保存位置：<span class="text-gray-300">{{ canPickLocation ? '当前浏览器支持「选位置」，导出时直接存到你指定的文件夹' : '当前浏览器不支持选位置，将下载到默认文件夹（用 Chrome / Edge 可用此功能）' }}</span>
+          </p>
+  
           <button @click="startExport" :disabled="exporting"
             class="w-full bg-green-600 hover:bg-green-500 disabled:opacity-60 disabled:cursor-wait text-white py-3 rounded-lg font-bold shadow-lg transition">
             {{ exporting ? '⏳ 导出中…' : '🚀 确认导出' }}
@@ -60,6 +64,7 @@
   <script setup lang="ts">
   import { ref, computed, watch } from 'vue'
   import { loadPrefs, savePrefs, type ExportScale } from '../utils/prefs'
+  import { isFsAccessSupported } from '../utils/fsAccess'
   
   const props = defineProps<{
     show: boolean
@@ -81,6 +86,7 @@
   const quality = ref(stored.exportQuality)
   const scale = ref<ExportScale>(stored.exportScale)
   const exporting = ref(false)
+  const canPickLocation = isFsAccessSupported()
   watch([format, quality, scale], ([f, q, s]) => savePrefs({ exportFormat: f, exportQuality: q, exportScale: s }))
 
   function startExport() {

@@ -110,7 +110,7 @@ export const handdrawnExtraTemplates: Template[] = [
         ink: { label: '笔色', default: '#57534E', options: ['#57534E', '#44403C', '#3F3F46', '#1E293B'] },
         accent: { label: '强调', default: '#E11D48', options: ['#E11D48', '#7C3AED', '#2563EB', '#059669', '#EA580C'] }
       },
-      fonts: { hand: { label: '手写字', default: CN_HAND, options: [CN_HAND, EN_HAND, 'STKaiti, KaiTi, serif'] } }
+      fonts: { hand: { label: '手写字', default: CN_HAND, options: [CN_HAND, EN_HAND, 'STKaiti, KaiTi, "Kaiti SC", serif'] } }
     },
     presets: [
       { name: '奶油手帐', colors: { bg: '#FFF8EC', ink: '#57534E', accent: '#E11D48' } },
@@ -202,7 +202,7 @@ export const handdrawnExtraTemplates: Template[] = [
         paper: { label: '信纸', default: '#FFF5E6', options: ['#FFF5E6', '#FFFBF2', '#FDF6EC', '#F5EBD9'] },
         ink: { label: '笔色', default: '#5B4632', options: ['#5B4632', '#44403C', '#6B4F32', '#4A3728', '#3F3428'] }
       },
-      fonts: { hand: { label: '手写字', default: CN_HAND, options: [CN_HAND, EN_HAND, 'STKaiti, KaiTi, serif'] } }
+      fonts: { hand: { label: '手写字', default: CN_HAND, options: [CN_HAND, EN_HAND, 'STKaiti, KaiTi, "Kaiti SC", serif'] } }
     },
     presets: [
       { name: '经典牛皮', colors: { bg: '#E0B98A', paper: '#FFF5E6', ink: '#5B4632' } },
@@ -249,7 +249,7 @@ export const handdrawnExtraTemplates: Template[] = [
         ink: { label: '线稿', default: '#1E3A8A', options: ['#1E3A8A', '#1E293B', '#0F172A', '#3730A3'] },
         accent: { label: '标注', default: '#DC2626', options: ['#DC2626', '#EA580C', '#0891B2', '#4F46E5', '#0284C7'] }
       },
-      fonts: { hand: { label: '标题', default: CN_HAND, options: [CN_HAND, 'STKaiti, KaiTi, serif', EN_HAND] } }
+      fonts: { hand: { label: '标题', default: CN_HAND, options: [CN_HAND, 'STKaiti, KaiTi, "Kaiti SC", serif', EN_HAND] } }
     },
     presets: [
       { name: '经典蓝图', colors: { bg: '#EFF4FF', ink: '#1E3A8A', accent: '#DC2626' } },
@@ -305,7 +305,7 @@ export const handdrawnExtraTemplates: Template[] = [
         ink: { label: '笔色', default: '#78350F', options: ['#78350F', '#57534E', '#44403C', '#3F4E3A', '#6B2D5B', '#5B4632'] },
         accent: { label: '强调', default: '#EA580C', options: ['#EA580C', '#C2410C', '#B91C1C', '#15803D'] }
       },
-      fonts: { hand: { label: '手写字', default: CN_HAND, options: [CN_HAND, EN_HAND, 'STKaiti, KaiTi, serif'] } }
+      fonts: { hand: { label: '手写字', default: CN_HAND, options: [CN_HAND, EN_HAND, 'STKaiti, KaiTi, "Kaiti SC", serif'] } }
     },
     presets: [
       { name: '番茄厨房', colors: { bg: '#F7F1E3', paper: '#FFFDF7', ink: '#78350F', accent: '#EA580C' } },
@@ -426,7 +426,7 @@ export const handdrawnExtraTemplates: Template[] = [
         ink: { label: '笔色', default: '#334155', options: ['#334155', '#1E293B', '#44403C', '#4B5563', '#1F2937'] },
         accent: { label: '强调', default: '#B45309', options: ['#B45309', '#DC2626', '#4F46E5', '#0891B2', '#15803D'] }
       },
-      fonts: { hand: { label: '手写字', default: EN_HAND, options: [EN_HAND, CN_HAND, 'STKaiti, KaiTi, serif'] } }
+      fonts: { hand: { label: '手写字', default: EN_HAND, options: [EN_HAND, CN_HAND, 'STKaiti, KaiTi, "Kaiti SC", serif'] } }
     },
     presets: [
       { name: '拿铁草稿', colors: { bg: '#F4F4F0', ink: '#334155', accent: '#B45309' } },
@@ -483,7 +483,7 @@ export const handdrawnExtraTemplates: Template[] = [
         ink: { label: '笔色', default: '#57534E', options: ['#57534E', '#44403C', '#334155', '#3F4E3A'] },
         accent: { label: '邮戳', default: '#B45309', options: ['#B45309', '#1D4ED8', '#BE123C', '#047857'] }
       },
-      fonts: { hand: { label: '手写字', default: EN_HAND, options: [EN_HAND, CN_HAND, 'STKaiti, KaiTi, serif'] } }
+      fonts: { hand: { label: '手写字', default: EN_HAND, options: [EN_HAND, CN_HAND, 'STKaiti, KaiTi, "Kaiti SC", serif'] } }
     },
     presets: [
       { name: '旧海报', colors: { bg: '#F3ECD9', paper: '#FFFDF6', ink: '#57534E', accent: '#B45309' } },
@@ -517,7 +517,7 @@ export const handdrawnExtraTemplates: Template[] = [
         ink: { label: '笔色', default: '#44403C', options: ['#44403C', '#57534E', '#3F4E3A'] },
         accent: { label: '植物', default: '#15803D', options: ['#15803D', '#0F766E', '#4D7C0F', '#B45309'] }
       },
-      fonts: { hand: { label: '手写体', default: EN_HAND, options: [EN_HAND, CN_HAND, 'Georgia, serif'] } }
+      fonts: { hand: { label: '手写体', default: EN_HAND, options: [EN_HAND, CN_HAND, 'Didot, "Bodoni MT", Georgia, serif'] } }
     },
     presets: [
       { name: '苔绿标本', colors: { bg: '#F2EDE0', ink: '#44403C', accent: '#15803D' } },
@@ -554,7 +554,7 @@ export const handdrawnExtraTemplates: Template[] = [
       { id: 'label-card', type: 'shape', shapeKind: 'rect', x: 150, y: 1155, width: 340, height: 165, fill: { $t: 'colors.bg' }, border: { color: { $t: 'colors.ink' }, width: 2, style: 'solid' }, opacity: 0.95, rotation: -1.5, zIndex: 3 },
       { id: 'label-no', type: 'text', content: 'NO.07', fontFamily: PENCIL, fontSize: 42, fontWeight: '700', color: { $t: 'colors.accent' }, x: 174, y: 1174, width: 290, height: 52, zIndex: 4 },
       { id: 'label-name', type: 'text', content: 'Asteraceae sp.\n压干 14 天 · 换纸 3 次', fontFamily: { $t: 'fonts.hand' }, fontSize: 26, fontWeight: '400', color: { $t: 'colors.ink' }, lineHeight: 1.5, x: 174, y: 1230, width: 300, height: 82, zIndex: 4, editable: { content: true } },
-      { id: 'latin', type: 'text', content: 'Coll. 2026.09.14 · 海拔 1200 m', fontFamily: 'Georgia, serif', fontSize: 26, fontWeight: '400', color: { $t: 'colors.ink' }, opacity: 0.6, textAlign: 'right', x: 540, y: 1170, width: 400, height: 50, zIndex: 3, editable: { content: true } },
+      { id: 'latin', type: 'text', content: 'Coll. 2026.09.14 · 海拔 1200 m', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 26, fontWeight: '400', color: { $t: 'colors.ink' }, opacity: 0.6, textAlign: 'right', x: 540, y: 1170, width: 400, height: 50, zIndex: 3, editable: { content: true } },
       { id: 'scale-text', type: 'text', content: '5 cm', fontFamily: PENCIL, fontSize: 20, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.55, x: 700, y: 1240, width: 140, height: 32, zIndex: 3 },
       keBar('scale-bar', 700, 1284, 140, 5, { $t: 'colors.ink' }, 0.5, 3),
       // 掉在台纸上的墨点
@@ -570,7 +570,7 @@ export const handdrawnExtraTemplates: Template[] = [
         ink: { label: '笔色', default: '#57534E', options: ['#57534E', '#44403C', '#1E293B', '#334155', '#3F4E3A'] },
         accent: { label: '强调', default: '#EA580C', options: ['#EA580C', '#DB2777', '#4F46E5', '#059669', '#DC2626'] }
       },
-      fonts: { hand: { label: '手写字', default: CN_HAND, options: [CN_HAND, EN_HAND, 'STKaiti, KaiTi, serif'] } }
+      fonts: { hand: { label: '手写字', default: CN_HAND, options: [CN_HAND, EN_HAND, 'STKaiti, KaiTi, "Kaiti SC", serif'] } }
     },
     presets: [
       { name: '活力橙', colors: { bg: '#FFFBEB', ink: '#57534E', accent: '#EA580C' } },
@@ -607,7 +607,7 @@ export const handdrawnExtraTemplates: Template[] = [
         ink: { label: '正文', default: '#1E293B', options: ['#1E293B', '#0F172A', '#334155'] },
         accent: { label: '图线', default: '#1D4ED8', options: ['#1D4ED8', '#0891B2', '#7C3AED', '#DB2777'] }
       },
-      fonts: { hand: { label: '手写体', default: CN_HAND, options: [CN_HAND, EN_HAND, 'STKaiti, KaiTi, serif'] } }
+      fonts: { hand: { label: '手写体', default: CN_HAND, options: [CN_HAND, EN_HAND, 'STKaiti, KaiTi, "Kaiti SC", serif'] } }
     },
     presets: [
       { name: '坐标蓝', colors: { bg: '#F5F8FF', ink: '#1E293B', accent: '#1D4ED8' } },
@@ -657,7 +657,7 @@ export const handdrawnExtraTemplates: Template[] = [
         ink: { label: '笔色', default: '#57534E', options: ['#57534E', '#44403C', '#334155', '#1E293B'] },
         accent: { label: '落款', default: '#7C2D12', options: ['#7C2D12', '#B91C1C', '#1E3A8A', '#155E75'] }
       },
-      fonts: { hand: { label: '手写体', default: CN_HAND, options: [CN_HAND, EN_HAND, 'STKaiti, KaiTi, serif'] } }
+      fonts: { hand: { label: '手写体', default: CN_HAND, options: [CN_HAND, EN_HAND, 'STKaiti, KaiTi, "Kaiti SC", serif'] } }
     },
     presets: [
       { name: '宣黄诗笺', colors: { bg: '#FFFDF5', ink: '#57534E', accent: '#7C2D12' } },

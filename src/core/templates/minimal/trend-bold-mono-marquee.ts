@@ -16,7 +16,7 @@ export const trendBoldMonoMarqueeTemplates: Template[] = [
         strip: { label: '走带', default: '#F7F5F2', options: ['#F7F5F2', '#FFD400', '#FF4D2E', '#0E0E0E'] },
         stripInk: { label: '走带字色', default: '#0E0E0E', options: ['#0E0E0E', '#F7F5F2', '#7C2D12', '#111827', '#170F0B'] }
       },
-      fonts: { latin: { label: '大字', default: IMPACT, options: [IMPACT, SANS, 'Didot, Georgia, serif'] }, cjk: { label: '中文', default: HEI, options: [HEI, SONG, MONO] } }
+      fonts: { latin: { label: '大字', default: IMPACT, options: [IMPACT, SANS, 'Didot, "Bodoni MT", Georgia, serif'] }, cjk: { label: '中文', default: HEI, options: [HEI, SONG, MONO] } }
     },
     presets: [
       { name: '黑白硬照', colors: { bg: '#0E0E0E', fg: '#F7F5F2', strip: '#F7F5F2', stripInk: '#0E0E0E' } },

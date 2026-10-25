@@ -45,10 +45,10 @@ function lineChart(w: number, h: number, stroke: string, seed = 99) {
 const GUITARIST = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="220" height="300" viewBox="0 0 220 300"><circle cx="96" cy="48" r="26" fill="%23f8fafc"/><path d="M72 74 Q96 60 122 76 L134 156 Q100 170 64 156 Z" fill="%23f8fafc"/><path d="M126 92 L188 148" stroke="%23f8fafc" stroke-width="11" stroke-linecap="round"/><ellipse cx="148" cy="216" rx="52" ry="46" fill="%23fbbf24"/><ellipse cx="148" cy="216" rx="13" ry="12" fill="%231f2937"/><line x1="176" y1="188" x2="214" y2="120" stroke="%23f8fafc" stroke-width="8" stroke-linecap="round"/><path d="M74 160 L52 292 M116 162 L136 292" stroke="%23f8fafc" stroke-width="14" stroke-linecap="round"/></svg>'
 
 // ---------- 可复用字体 / tokens ----------
-const SERIF = 'Didot, Georgia, "Times New Roman", serif'
+const SERIF = 'Didot, "Bodoni MT", Georgia, serif'
 const SONG = 'Songti SC, SimSun, serif'
 const SANS = 'Helvetica, Arial, sans-serif'
-const IMPACT = 'Impact, "Arial Black", sans-serif'
+const IMPACT = 'Impact, "Arial Black", Haettenschweiler, sans-serif'
 const MAG_COLORS = (labels: [string, string, string], def: { bg: string; primary: string; accent: string }, opts: { bg: string[]; primary: string[]; accent: string[] }) => ({
   bg: { label: labels[0], default: def.bg, options: opts.bg },
   primary: { label: labels[1], default: def.primary, options: opts.primary },

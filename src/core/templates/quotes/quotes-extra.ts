@@ -45,10 +45,10 @@ const LEAF = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" wi
 const MIC = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="330" viewBox="0 0 120 330"><rect x="52" y="60" width="16" height="220" rx="8" fill="%23292524"/><ellipse cx="60" cy="300" rx="44" ry="12" fill="%23292524"/><circle cx="60" cy="42" r="30" fill="%2344403c"/><circle cx="60" cy="42" r="30" fill="none" stroke="%23fbbf24" stroke-width="3" opacity="0.55"/></svg>'
 
 // ---------- 可复用字体 / tokens ----------
-const SERIF = 'Georgia, Didot, serif'
+const SERIF = 'Didot, "Bodoni MT", Georgia, serif'
 const SONG = 'Songti SC, SimSun, serif'
 const SANS = 'Helvetica, Arial, sans-serif'
-const HAND = 'STKaiti, KaiTi, serif'
+const HAND = 'STKaiti, KaiTi, "Kaiti SC", serif'
 const MONO = 'Consolas, Menlo, "Courier New", monospace'
 const QUOTE_COLORS = (labels: [string, string, string], def: { bg: string; primary: string; accent: string }, opts: { bg: string[]; primary: string[]; accent: string[] }) => ({
   bg: { label: labels[0], default: def.bg, options: opts.bg },

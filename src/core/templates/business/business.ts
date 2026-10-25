@@ -28,7 +28,7 @@ export const businessTemplates: Template[] = [
       up: { label: '涨角标', default: '#34D399', options: ['#34D399', '#6EE7B7', '#22D3EE', '#A78BFA'] },
       down: { label: '跌角标', default: '#F87171', options: ['#F87171', '#FB7185', '#FBBF24', '#F0ABFC'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'Helvetica, Arial, sans-serif', options: ['Helvetica, Arial, sans-serif', 'Inter, sans-serif', 'Georgia, serif'] } }
+    fonts: { heading: { label: '标题字体', default: 'Helvetica, Arial, sans-serif', options: ['Helvetica, Arial, sans-serif', 'Inter, sans-serif', 'Didot, "Bodoni MT", Georgia, serif'] } }
   },
   presets: [
     { name: '午夜金蓝', colors: { bg: '#0B132B', primary: '#D4AF37', accent: '#38BDF8', card: '#1C2541', edge: '#3A506B', muted: '#94A3B8', up: '#34D399', down: '#F87171' } },
@@ -134,7 +134,7 @@ export const businessTemplates: Template[] = [
         card: { label: '徽章卡面', default: '#0B1220', options: ['#0B1220', '#111827', '#0F172A', '#12332B', '#1B1408'] },
         line: { label: '细线', default: '#334155', options: ['#334155', '#475569', '#1F5C4A', '#4C4494', '#57534E'] }
       },
-      fonts: { heading: { label: '标题字体', default: 'Helvetica, Arial, sans-serif', options: ['Helvetica, Arial, sans-serif', 'Georgia, serif', 'Impact, sans-serif'] } }
+      fonts: { heading: { label: '标题字体', default: 'Helvetica, Arial, sans-serif', options: ['Helvetica, Arial, sans-serif', 'Didot, "Bodoni MT", Georgia, serif', 'Impact, sans-serif'] } }
     },
     presets: [
       { name: '琥珀流光', colors: { accent: '#F59E0B', ink: '#FFFFFF', muted: '#D6C7A1', scrim: '#1A1204', card: '#221806', line: '#5B4A22' } },
@@ -196,7 +196,7 @@ export const businessTemplates: Template[] = [
         panel: { label: '头像底', default: '#243449', options: ['#243449', '#334155', '#1F5C4A', '#4C4494'] },
         line: { label: '细线', default: '#334155', options: ['#334155', '#475569', '#1F5C4A', '#4C4494'] }
       },
-      fonts: { heading: { label: '标题字体', default: 'Helvetica, Arial, sans-serif', options: ['Helvetica, Arial, sans-serif', 'Georgia, serif', 'system-ui'] } }
+      fonts: { heading: { label: '标题字体', default: 'Helvetica, Arial, sans-serif', options: ['Helvetica, Arial, sans-serif', 'Didot, "Bodoni MT", Georgia, serif', 'system-ui'] } }
     },
     presets: [
       { name: '晴空蓝', colors: { accent: '#38BDF8', ink: '#FFFFFF', muted: '#94A3B8', scrim: '#0F172A', card: '#1E293B', panel: '#243449', line: '#334155' } },

@@ -9,9 +9,9 @@ const seeded = seededInt
 const SANS = 'Helvetica, Arial, sans-serif'
 const SONG = 'Songti SC, SimSun, serif'
 const MONO = 'Consolas, Menlo, "Courier New", monospace'
-const IMPACT = 'Impact, "Arial Black", sans-serif'
+const IMPACT = 'Impact, "Arial Black", Haettenschweiler, sans-serif'
 const YAHEI = '"Microsoft YaHei", "PingFang SC", sans-serif'
-const SERIF = 'Didot, Bodoni MT, Georgia, serif'
+const SERIF = 'Didot, "Bodoni MT", Georgia, serif'
 
 /** 斜向条纹（动感背景），颜色与不透明度独立可控 */
 function stripes(w: number, h: number, band: number, fill: string) {
@@ -214,7 +214,7 @@ export const sportTemplates: Template[] = [
         sun: { label: '日出橙', default: '#F59E0B', options: ['#F59E0B', '#FB7185', '#86EFAC', '#93C5FD'] },
         mat: { label: '瑜伽垫', default: '#A3B18A', options: ['#A3B18A', '#D6A2AD', '#94A3B8', '#D9BFA0', '#7C9885'] }
       },
-      fonts: { heading: { label: '标题字体', default: SERIF, options: [SERIF, SONG, SANS, 'Georgia, serif'] } }
+      fonts: { heading: { label: '标题字体', default: SERIF, options: [SERIF, SONG, SANS, 'Didot, "Bodoni MT", Georgia, serif'] } }
     },
     presets: [
       { name: '晨光麦野', colors: { bg: '#FBF3E4', ink: '#2F3A22', sun: '#F59E0B', mat: '#A3B18A' } },

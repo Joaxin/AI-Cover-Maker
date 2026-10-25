@@ -35,7 +35,7 @@ export const acgAnimeTitleCard: Template = {
       primary: { label: '标题', default: '#FFFFFF', options: ['#FFFFFF', '#F8FAFC', '#FEF9C3', '#E0E7FF'] },
       accent: { label: '强调', default: '#F472B6', options: ['#F472B6', '#38BDF8', '#FDE047', '#A5B4FC'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'STKaiti, KaiTi, serif', options: ['STKaiti, KaiTi, serif', 'Songti SC, SimSun, serif', 'system-ui, sans-serif'] } }
+    fonts: { heading: { label: '标题字体', default: 'STKaiti, KaiTi, "Kaiti SC", serif', options: ['STKaiti, KaiTi, "Kaiti SC", serif', 'Songti SC, SimSun, serif', 'system-ui, sans-serif'] } }
   },
   presets: [
     { name: '暮色樱粉', colors: { primary: '#FFFFFF', accent: '#F472B6' } },
@@ -66,7 +66,7 @@ export const acgAnimeTitleCard: Template = {
     { id: 'ep-badge-text', type: 'text', content: '第 12 话', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 2, textAlign: 'center', rotation: -8, x: 1580, y: 168, width: 200, height: 56, zIndex: 7, editable: { content: true } },
     // —— 主标题 + 英文副标 ——
     { id: 'title-main', type: 'text', content: '夏日回响', fontFamily: { $t: 'fonts.heading' }, fontSize: 180, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 14, x: 200, y: 470, width: 1100, height: 240, zIndex: 5, shadow: { color: 'rgba(124,58,237,0.6)', blur: 30, offsetX: 0, offsetY: 8 }, animation: { name: 'rise', duration: 1100 }, editable: { content: true, fontSize: { type: 'range', min: 120, max: 220 }, position: true } },
-    { id: 'title-en', type: 'text', content: 'ECHOES OF SUMMER', fontFamily: 'Georgia, serif', fontSize: 44, fontWeight: '400', color: { $t: 'colors.primary' }, letterSpacing: 10, x: 206, y: 720, width: 1100, height: 60, zIndex: 5, animation: { name: 'fadeIn', duration: 900, delay: 800 }, editable: { content: true } },
+    { id: 'title-en', type: 'text', content: 'ECHOES OF SUMMER', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 44, fontWeight: '400', color: { $t: 'colors.primary' }, letterSpacing: 10, x: 206, y: 720, width: 1100, height: 60, zIndex: 5, animation: { name: 'fadeIn', duration: 900, delay: 800 }, editable: { content: true } },
     { id: 'title-rule', type: 'shape', shapeKind: 'rect', x: 208, y: 700, width: 260, height: 4, fill: { $t: 'colors.accent' }, opacity: 0.9, zIndex: 5 },
     { id: 'credit-line', type: 'text', content: '制作：海雾动画工作室 ／ 作画监督：三日月 凛 ／ 配給：夏の日劇場', fontFamily: 'Songti SC, SimSun, serif', fontSize: 24, color: { $t: 'colors.primary' }, opacity: 0.62, letterSpacing: 2, x: 202, y: 920, width: 1060, height: 40, zIndex: 6, editable: { content: true } },
     // —— 角色立绘位（右下）：虚线框 + 名牌 ——

@@ -4,6 +4,7 @@
 import { ref, type Ref } from 'vue'
 import type { Template } from '@/types/types'
 import { downloadTextFile, parseTemplateBatch } from '../utils/templateIO'
+import { isFsAccessSupported, saveFileViaFsAccess } from '../utils/fsAccess'
 import { saveUserTemplates, uniqueUserId, USER_TPL_LIMIT } from '../utils/userTemplates'
 
 export interface UserTplBackupApi {
@@ -22,14 +23,20 @@ export function useUserTplBackup(deps: {
   const importUserTplFileInput = ref<HTMLInputElement | null>(null)
   function tplFilename(t: Template) { return String(t.id || t.name).replace(/[\\/:*?"<>|]/g, '_').trim() || 'template' }
 
+  // FS Access：支持时让「我的模板」导出到你手选的文件；不支持（Firefox/Safari/file://）自动降级为下载
+  function makeFsSave() {
+    if (!isFsAccessSupported()) return undefined
+    return async (name: string, blob: Blob) => (await saveFileViaFsAccess(name, blob)) !== null
+  }
+
   function exportUserTemplateJson(t: Template) {
-    downloadTextFile(`${tplFilename(t)}.json`, JSON.stringify(t, null, 2))
+    downloadTextFile(`${tplFilename(t)}.json`, JSON.stringify(t, null, 2), makeFsSave())
     deps.notify('⬇ 已导出 JSON，收好这份文件就是备份')
   }
 
   function exportAllUserTemplates() {
     if (!deps.userTemplates.value.length) return
-    downloadTextFile(`我的模板-备份-${deps.userTemplates.value.length}个.json`, JSON.stringify(deps.userTemplates.value, null, 2))
+    downloadTextFile(`我的模板-备份-${deps.userTemplates.value.length}个.json`, JSON.stringify(deps.userTemplates.value, null, 2), makeFsSave())
     deps.notify(`⬇ 已导出全部 ${deps.userTemplates.value.length} 个模板的 JSON 备份`)
   }
 

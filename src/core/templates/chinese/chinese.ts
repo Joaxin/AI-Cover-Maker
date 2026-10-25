@@ -41,7 +41,7 @@ export const chineseTemplates: Template[] = [
       primary: { label: '墨色', default: '#1C1917', options: ['#1C1917', '#292524', '#44403C', '#1E3A8A', '#57534E'] },
       accent: { label: '朱砂', default: '#991B1B', options: ['#991B1B', '#B91C1C', '#DC2626', '#0E7490', '#B45309'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'STSong, Songti SC, SimSun, serif', options: ['STSong, Songti SC, SimSun, serif', 'STKaiti, KaiTi, serif', 'SimSun, Songti SC, serif'] } }
+    fonts: { heading: { label: '标题字体', default: 'STSong, Songti SC, SimSun, serif', options: ['STSong, Songti SC, SimSun, serif', 'STKaiti, KaiTi, "Kaiti SC", serif', 'SimSun, Songti SC, serif'] } }
   },
   presets: [
     { name: '宣纸墨韵', colors: { bg: '#F7F4ED', primary: '#1C1917', accent: '#991B1B' } },
@@ -73,7 +73,7 @@ export const chineseTemplates: Template[] = [
     { id: 'title-vertical-1', type: 'text', content: '万\n物\n生\n长', fontFamily: { $t: 'fonts.heading' }, fontSize: 64, fontWeight: '900', color: { $t: 'colors.primary' }, lineHeight: 1.4, x: 640, y: 140, width: 80, height: 450, zIndex: 5, animation: { name: 'fadeInDown', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 48, max: 80 }, position: true } },
     { id: 'title-vertical-2', type: 'text', content: '此\n心\n安\n处', fontFamily: { $t: 'fonts.heading' }, fontSize: 64, fontWeight: '400', color: { $t: 'colors.primary' }, opacity: 0.65, lineHeight: 1.4, x: 520, y: 260, width: 80, height: 450, zIndex: 5, animation: { name: 'fadeInDown', duration: 900, delay: 500 }, editable: { content: true } },
     { id: 'colophon-cn', type: 'text', content: '丙\n午\n夏\n月', fontFamily: { $t: 'fonts.heading' }, fontSize: 18, fontWeight: '500', color: { $t: 'colors.primary' }, opacity: 0.6, lineHeight: 1.4, x: 112, y: 470, width: 26, height: 150, zIndex: 5, animation: { name: 'inkReveal', duration: 1200, delay: 900 }, editable: { content: true } },
-    { id: 'poetry-en', type: 'text', content: 'A DROP OF INK BECOMES A MOUNTAIN.', fontFamily: 'Georgia, serif', fontSize: 16, fontWeight: '400', color: { $t: 'colors.primary' }, opacity: 0.5, letterSpacing: 3, x: 100, y: 840, width: 640, height: 30, zIndex: 2, animation: { name: 'fadeIn', duration: 1000, delay: 2000 }, editable: { content: true } }
+    { id: 'poetry-en', type: 'text', content: 'A DROP OF INK BECOMES A MOUNTAIN.', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 16, fontWeight: '400', color: { $t: 'colors.primary' }, opacity: 0.5, letterSpacing: 3, x: 100, y: 840, width: 640, height: 30, zIndex: 2, animation: { name: 'fadeIn', duration: 1000, delay: 2000 }, editable: { content: true } }
   ]
 },
 {
@@ -85,7 +85,7 @@ export const chineseTemplates: Template[] = [
       primary: { label: '宫墙', default: '#FFFFFF', options: ['#FFFFFF', '#FEF3C7', '#FDE68A', '#F5F3FF'] },
       accent: { label: '金箔', default: '#F59E0B', options: ['#F59E0B', '#FBBF24', '#FCD34D', '#EAB308', '#FDE047'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'Songti SC, SimSun, STSong, serif', options: ['Songti SC, SimSun, STSong, serif', 'STKaiti, KaiTi, serif', 'STSong, SimSun, serif'] } }
+    fonts: { heading: { label: '标题字体', default: 'Songti SC, SimSun, STSong, serif', options: ['Songti SC, SimSun, STSong, serif', 'STKaiti, KaiTi, "Kaiti SC", serif', 'STSong, SimSun, serif'] } }
   },
   presets: [
     { name: '朱红鎏金', colors: { bg: '#7F1D1D', primary: '#FFFFFF', accent: '#F59E0B' } },

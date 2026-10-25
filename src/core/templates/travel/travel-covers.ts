@@ -8,9 +8,9 @@ const seeded = seededInt
 
 const SANS = 'Helvetica, Arial, sans-serif'
 const SONG = 'Songti SC, SimSun, serif'
-const SERIF = 'Didot, Georgia, "Times New Roman", serif'
+const SERIF = 'Didot, "Bodoni MT", Georgia, serif'
 const MONO = 'Consolas, Menlo, "Courier New", monospace'
-const KAI = 'STKaiti, KaiTi, serif'
+const KAI = 'STKaiti, KaiTi, "Kaiti SC", serif'
 const YAHEI = '"Microsoft YaHei", "PingFang SC", sans-serif'
 
 /** 等高线（旅行地图底纹），颜色由调用方给 */

@@ -12,7 +12,7 @@ export const acgSakuraPoster: Template = {
       primary: { label: '主色', default: '#831843', options: ['#831843', '#9D174D', '#1E3A8A', '#7C2D12', '#F1F5F9'] },
       accent: { label: '强调', default: '#F472B6', options: ['#F472B6', '#FB7185', '#F9A8D4', '#F0ABFC'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'STKaiti, KaiTi, serif', options: ['STKaiti, KaiTi, serif', 'Songti SC, SimSun, serif', 'system-ui, sans-serif'] } }
+    fonts: { heading: { label: '标题字体', default: 'STKaiti, KaiTi, "Kaiti SC", serif', options: ['STKaiti, KaiTi, "Kaiti SC", serif', 'Songti SC, SimSun, serif', 'system-ui, sans-serif'] } }
   },
   presets: [
     { name: '春樱', colors: { sky1: '#BAE6FD', sky2: '#FBCFE8', primary: '#831843', accent: '#F472B6' } },
@@ -37,7 +37,7 @@ export const acgSakuraPoster: Template = {
     { id: 'season-badge', type: 'shape', shapeKind: 'rect', x: 140, y: 360, width: 250, height: 60, fill: 'rgba(244,114,182,0.9)', borderRadius: 30, zIndex: 4 },
     { id: 'season-text', type: 'text', content: 'SPRING 2026', fontFamily: 'Helvetica, Arial, sans-serif', fontSize: 26, fontWeight: '700', color: '#FFFFFF', letterSpacing: 4, textAlign: 'center', x: 140, y: 372, width: 250, height: 40, zIndex: 5, editable: { content: true } },
     { id: 'title-main', type: 'text', content: '秒速五厘米', fontFamily: { $t: 'fonts.heading' }, fontSize: 132, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 6, x: 120, y: 1180, width: 840, height: 300, zIndex: 6, shadow: { color: 'rgba(255,255,255,0.8)', blur: 18, offsetX: 0, offsetY: 4 }, animation: { name: 'rise', duration: 1000 }, editable: { content: true, fontSize: { type: 'range', min: 90, max: 160 }, position: true } },
-    { id: 'title-sub', type: 'text', content: '五センチ_per_second', fontFamily: 'Georgia, serif', fontSize: 34, fontWeight: '400', color: { $t: 'colors.accent' }, letterSpacing: 3, x: 124, y: 1500, width: 840, height: 50, zIndex: 6, animation: { name: 'fadeIn', duration: 900, delay: 700 }, editable: { content: true } },
+    { id: 'title-sub', type: 'text', content: '五センチ_per_second', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 34, fontWeight: '400', color: { $t: 'colors.accent' }, letterSpacing: 3, x: 124, y: 1500, width: 840, height: 50, zIndex: 6, animation: { name: 'fadeIn', duration: 900, delay: 700 }, editable: { content: true } },
     { id: 'tagline', type: 'text', content: '—— 樱花飘落的速度，是我思念你的速度 ——', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, fontWeight: '500', color: { $t: 'colors.primary' }, opacity: 0.85, textAlign: 'center', x: 120, y: 1620, width: 840, height: 50, zIndex: 6, animation: { name: 'fadeInUp', duration: 900, delay: 1000 }, editable: { content: true } }
   ]
 }

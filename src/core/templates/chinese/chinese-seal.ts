@@ -16,7 +16,7 @@ export const chineseSealTemplate: Template = {
       primary: { label: '印泥朱', default: '#991B1B', options: ['#991B1B', '#B91C1C', '#7F1D1D', '#1C1917', '#7C2D12'] },
       accent: { label: '墨', default: '#292524', options: ['#292524', '#1C1917', '#44403C', '#57534E'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'STSong, Songti SC, SimSun, serif', options: ['STSong, Songti SC, SimSun, serif', 'STKaiti, KaiTi, serif', 'SimSun, Songti SC, serif'] } }
+    fonts: { heading: { label: '标题字体', default: 'STSong, Songti SC, SimSun, serif', options: ['STSong, Songti SC, SimSun, serif', 'STKaiti, KaiTi, "Kaiti SC", serif', 'SimSun, Songti SC, serif'] } }
   },
   presets: [
     { name: '朱砂印泥', colors: { bg: '#F2EAD9', primary: '#991B1B', accent: '#292524' } },
@@ -41,7 +41,7 @@ export const chineseSealTemplate: Template = {
     { id: 'vine-l', type: 'image', src: VINE_SVG, x: 60, y: 585, width: 260, height: 35, objectFit: 'contain', zIndex: 2 },
     { id: 'vine-r', type: 'image', src: VINE_SVG, x: 680, y: 585, width: 260, height: 35, objectFit: 'contain', zIndex: 2 },
     { id: 'side-title', type: 'text', content: '方寸之间 · 金石千秋', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 10, textAlign: 'center', x: 200, y: 640, width: 600, height: 70, zIndex: 2, animation: { name: 'fadeInUp', duration: 900, delay: 600 }, editable: { content: true, fontSize: { type: 'range', min: 28, max: 56 }, position: true } },
-    { id: 'side-en', type: 'text', content: 'THE ART OF CHINESE SEAL CARVING', fontFamily: 'Georgia, serif', fontSize: 16, fontWeight: '400', color: { $t: 'colors.accent' }, opacity: 0.65, letterSpacing: 5, textAlign: 'center', x: 220, y: 740, width: 560, height: 30, zIndex: 2, editable: { content: true } },
+    { id: 'side-en', type: 'text', content: 'THE ART OF CHINESE SEAL CARVING', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 16, fontWeight: '400', color: { $t: 'colors.accent' }, opacity: 0.65, letterSpacing: 5, textAlign: 'center', x: 220, y: 740, width: 560, height: 30, zIndex: 2, editable: { content: true } },
     { id: 'mini-seal', type: 'shape', shapeKind: 'circle', x: 790, y: 790, width: 56, height: 56, fill: { $t: 'colors.primary' }, zIndex: 2, animation: { name: 'pulse', duration: 3200, iterationCount: 'infinite', easing: 'ease-in-out' } },
     { id: 'mini-seal-text', type: 'text', content: '印', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.bg' }, textAlign: 'center', x: 790, y: 800, width: 56, height: 40, zIndex: 3, editable: { content: true } }
   ]

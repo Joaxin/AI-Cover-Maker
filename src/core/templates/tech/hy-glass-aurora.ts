@@ -78,7 +78,7 @@ export const hyGlassAuroraTemplates: Template[] = [
 
       // ── 页脚区：左署名 / 右年份 ─────────────────────────────────
       { id: 'ga-foot-l', type: 'text', content: 'AI COVER MAKER · AURORA OS 2.5', fontFamily: { $t: 'fonts.latin' }, fontSize: 22, color: { $t: 'colors.muted' }, letterSpacing: 2, lineHeight: 1.2, x: 100, y: 1800, width: 560, height: 30, zIndex: 7, animation: { name: 'fadeIn', duration: 700, delay: 1340 }, editable: { content: true } },
-      { id: 'ga-foot-r', type: 'text', content: 'HY STUDIO · 2026', fontFamily: { $t: 'fonts.latin' }, fontSize: 22, fontWeight: '700', color: { $t: 'colors.muted' }, letterSpacing: 2, lineHeight: 1.2, textAlign: 'right', x: 620, y: 1800, width: 360, height: 30, zIndex: 7, animation: { name: 'fadeIn', duration: 700, delay: 1420 }, editable: { content: true } },
+      { id: 'ga-foot-r', type: 'text', content: 'HY · 2026', fontFamily: { $t: 'fonts.latin' }, fontSize: 22, fontWeight: '700', color: { $t: 'colors.muted' }, letterSpacing: 2, lineHeight: 1.2, textAlign: 'right', x: 620, y: 1800, width: 360, height: 30, zIndex: 7, animation: { name: 'fadeIn', duration: 700, delay: 1420 }, editable: { content: true } },
 
       // ── 极淡噪点颗粒 ────────────────────────────────────────────
       { id: 'ga-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1920, background: `url("${grain(300, 23, 0.55)}")`, opacity: 0.05, mixBlendMode: 'overlay', zIndex: 9 }

@@ -36,7 +36,7 @@ export const chineseDunhuangTemplate: Template = {
       accent: { label: '石绿', default: '#0D9488', options: ['#0D9488', '#14B8A6', '#065F46', '#A7F3D0', '#F59E0B'] },
       extra: { label: '朱砂', default: '#DC2626', options: ['#DC2626', '#B91C1C', '#EF4444', '#0D9488'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'STKaiti, KaiTi, serif', options: ['STKaiti, KaiTi, serif', 'STSong, Songti SC, SimSun, serif', 'SimSun, Songti SC, serif'] } }
+    fonts: { heading: { label: '标题字体', default: 'STKaiti, KaiTi, "Kaiti SC", serif', options: ['STKaiti, KaiTi, "Kaiti SC", serif', 'STSong, Songti SC, SimSun, serif', 'SimSun, Songti SC, serif'] } }
   },
   presets: [
     { name: '石壁流沙', colors: { bg: '#6B4423', primary: '#FDE68A', accent: '#0D9488', extra: '#DC2626' } },

@@ -41,8 +41,8 @@ export const hyEditorialSerifTemplates: Template[] = [
       { id: 'ed-lead-rule', type: 'shape', shapeKind: 'rect', x: 88, y: 944, width: 904, height: 2, fill: { $t: 'colors.rule' }, opacity: 0.55, zIndex: 4 },
       { id: 'ed-title-rule', type: 'shape', shapeKind: 'rect', x: 88, y: 724, width: 320, height: 3, fill: { $t: 'colors.accent' }, zIndex: 5 },
 
-      { id: 'ed-mast-zh', type: 'text', content: '留白', fontFamily: { $t: 'fonts.serif' }, fontSize: 60, fontWeight: '700', color: { $t: 'colors.ink' }, letterSpacing: 4, x: 88, y: 112, width: 300, height: 78, zIndex: 5, animation: { name: 'fadeIn', duration: 600 } },
-      { id: 'ed-mast-en', type: 'text', content: 'BLANK MAGAZINE', fontFamily: { $t: 'fonts.serif' }, fontSize: 24, fontWeight: '400', color: { $t: 'colors.ink' }, opacity: 0.85, letterSpacing: 8, x: 88, y: 190, width: 480, height: 34, zIndex: 5 },
+      { id: 'ed-mast-zh', type: 'text', content: '杂志名', fontFamily: { $t: 'fonts.serif' }, fontSize: 60, fontWeight: '700', color: { $t: 'colors.ink' }, letterSpacing: 4, x: 88, y: 112, width: 300, height: 78, zIndex: 5, editable: { content: true }, animation: { name: 'fadeIn', duration: 600 } },
+      { id: 'ed-mast-en', type: 'text', content: 'MAGAZINE', fontFamily: { $t: 'fonts.serif' }, fontSize: 24, fontWeight: '400', color: { $t: 'colors.ink' }, opacity: 0.85, letterSpacing: 8, x: 88, y: 190, width: 480, height: 34, zIndex: 5, editable: { content: true } },
       { id: 'ed-issue', type: 'text', content: '第 07 期 · ISSUE 07', fontFamily: { $t: 'fonts.cjk' }, fontSize: 24, fontWeight: '500', color: { $t: 'colors.accent' }, opacity: 0.9, letterSpacing: 4, textAlign: 'right', x: 88, y: 116, width: 904, height: 34, zIndex: 5 },
       { id: 'ed-kicker', type: 'text', content: '封面故事 · COVER STORY', fontFamily: { $t: 'fonts.cjk' }, fontSize: 24, fontWeight: '500', color: { $t: 'colors.accent' }, letterSpacing: 6, x: 88, y: 280, width: 904, height: 34, zIndex: 5, animation: { name: 'slideInLeft', duration: 700, delay: 200 } },
 
@@ -58,7 +58,7 @@ export const hyEditorialSerifTemplates: Template[] = [
       { id: 'ed-col3-h', type: 'text', content: '作者 / BYLINE', fontFamily: { $t: 'fonts.cjk' }, fontSize: 20, fontWeight: '500', color: { $t: 'colors.accent' }, opacity: 0.9, letterSpacing: 4, x: 690, y: 1110, width: 280, height: 30, zIndex: 5 },
       { id: 'ed-col3-v', type: 'text', content: '编辑部 出品', fontFamily: { $t: 'fonts.cjk' }, fontSize: 30, fontWeight: '600', color: { $t: 'colors.ink' }, letterSpacing: 1, x: 690, y: 1140, width: 280, height: 40, zIndex: 5 },
 
-      { id: 'ed-foot', type: 'text', content: '留白 BLANK · 月刊 · 2026 春季号', fontFamily: { $t: 'fonts.cjk' }, fontSize: 24, fontWeight: '400', color: { $t: 'colors.body' }, letterSpacing: 2, x: 88, y: 1224, width: 640, height: 34, zIndex: 5 },
+      { id: 'ed-foot', type: 'text', content: '月刊 · 2026 春季号', fontFamily: { $t: 'fonts.cjk' }, fontSize: 24, fontWeight: '400', color: { $t: 'colors.body' }, letterSpacing: 2, x: 88, y: 1224, width: 640, height: 34, zIndex: 5, editable: { content: true } },
       { id: 'ed-price', type: 'text', content: '¥ 28 · 全国零售', fontFamily: { $t: 'fonts.cjk' }, fontSize: 20, fontWeight: '500', color: { $t: 'colors.ink' }, letterSpacing: 2, x: 300, y: 1288, width: 300, height: 32, zIndex: 5 },
 
       { id: 'ed-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1350, background: `url("${grain(280, 6, 0.5)}")`, opacity: 0.035, mixBlendMode: 'overlay', zIndex: 9 }

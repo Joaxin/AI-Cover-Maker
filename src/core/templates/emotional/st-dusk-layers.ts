@@ -65,7 +65,7 @@ export const stDuskLayersTemplates: Template[] = [
       // 底部文字上方的细线
       { id: 'st-dk-rule', type: 'shape', shapeKind: 'line', x: 90, y: 1176, width: 300, height: 2, fill: { $t: 'colors.ink' }, opacity: 0.3, zIndex: 10 },
       // 顶部眉标
-      { id: 'st-dk-kicker', type: 'text', content: 'ST FILMS · 暮色系列', fontFamily: { $t: 'fonts.mono' }, fontSize: 24, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.72, letterSpacing: 5, x: 90, y: 112, width: 700, height: 36, zIndex: 11, animation: { name: 'fadeIn', duration: 700 } },
+      { id: 'st-dk-kicker', type: 'text', content: 'ST · 暮色系列', fontFamily: { $t: 'fonts.mono' }, fontSize: 24, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.72, letterSpacing: 5, x: 90, y: 112, width: 700, height: 36, zIndex: 11, animation: { name: 'fadeIn', duration: 700 } },
       // 主标题（中文，单行）
       { id: 'st-dk-title', type: 'text', content: '暮色苍茫', fontFamily: { $t: 'fonts.cjk' }, fontSize: 116, fontWeight: '700', color: { $t: 'colors.ink' }, letterSpacing: 16, lineHeight: 1.2, x: 90, y: 240, width: 900, height: 150, zIndex: 11, animation: { name: 'fadeInUp', duration: 1000, easing: 'ease-out' }, editable: { content: true, fontSize: { type: 'range', min: 92, max: 132 } } },
       // 英文副题
@@ -73,7 +73,7 @@ export const stDuskLayersTemplates: Template[] = [
       // 底部小注
       { id: 'st-dk-sub', type: 'text', content: '黄昏落进山谷的第十九次', fontFamily: { $t: 'fonts.cjk' }, fontSize: 30, color: { $t: 'colors.ink' }, opacity: 0.86, lineHeight: 1.3, x: 90, y: 1196, width: 700, height: 44, zIndex: 11, animation: { name: 'rise', duration: 900, delay: 320 }, editable: { content: true } },
       // 元数据
-      { id: 'st-dk-meta', type: 'text', content: 'SCENE 07  /  18:42  /  ST FILMS', fontFamily: { $t: 'fonts.mono' }, fontSize: 20, color: { $t: 'colors.ink' }, opacity: 0.55, letterSpacing: 3, lineHeight: 1.3, x: 90, y: 1252, width: 700, height: 30, zIndex: 11 },
+      { id: 'st-dk-meta', type: 'text', content: 'SCENE 07  /  18:42  /  ST', fontFamily: { $t: 'fonts.mono' }, fontSize: 20, color: { $t: 'colors.ink' }, opacity: 0.55, letterSpacing: 3, lineHeight: 1.3, x: 90, y: 1252, width: 700, height: 30, zIndex: 11 },
       // 颗粒
       { id: 'st-dk-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1350, background: `url("${grainSoft(320, 47, 0.5)}")`, opacity: 0.05, mixBlendMode: 'overlay', zIndex: 13 }
     ]
