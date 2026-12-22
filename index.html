@@ -5,14 +5,33 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cover Studio</title>
+    <title>封面工厂 · Cover Studio</title>
   </head>
   <body>
     <div id="app">
-      <!-- 首屏装载态：主包含 300+ 模板需要一两秒，纯黑屏容易被当成没打开再点一次；Vue 挂载后自动替换 -->
-      <div style="height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#111827;color:#9ca3af;font-family:system-ui,'Segoe UI',sans-serif">
-        <div style="font-size:34px">🎴</div>
-        <div style="font-size:14px;font-weight:600;color:#e5e7eb">Cover Studio 正在装载 300+ 张封面模板…</div>
+      <!-- 首屏装载态：主包含 400+ 模板需要一两秒，纯黑屏容易被当成没打开再点一次；Vue 挂载后自动替换 -->
+      <div style="height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#111827;color:#9ca3af;font-family:system-ui,'Segoe UI',sans-serif">
+        <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="boot-bg" x1="8" y1="0" x2="56" y2="64" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#2B3A52"/>
+              <stop offset="1" stop-color="#0E1626"/>
+            </linearGradient>
+            <linearGradient id="boot-cover" x1="30" y1="10" x2="56" y2="42" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FDE68A"/>
+              <stop offset="1" stop-color="#F59E0B"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="15" fill="url(#boot-bg)"/>
+          <rect x="0.5" y="0.5" width="63" height="63" rx="14.5" stroke="#FFFFFF" stroke-opacity="0.10"/>
+          <path d="M5 41L5 33L23 41L23 33L41 41L41 33L59 41L59 55L5 55Z" fill="#F8FAFC"/>
+          <rect x="8" y="21" width="8" height="22" rx="1.4" fill="#F8FAFC"/>
+          <rect x="30" y="10" width="26" height="32" rx="6.5" fill="url(#boot-cover)"/>
+          <rect x="35.5" y="17.5" width="15" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+          <rect x="35.5" y="25" width="10" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.58"/>
+          <rect x="35.5" y="32.5" width="8" height="5" rx="1.5" fill="#7C2D12" fill-opacity="0.22"/>
+        </svg>
+        <div style="font-size:14px;font-weight:600;color:#e5e7eb">封面工厂 正在装载全部封面模板…</div>
         <div style="font-size:12px">第一次显示稍慢，之后走浏览器缓存会快很多</div>
       </div>
     </div>

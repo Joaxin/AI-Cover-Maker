@@ -3,7 +3,10 @@
     <!-- 左侧：模板库 -->
     <aside ref="libraryRef" v-show="!focusMode" :class="sidebarClass" class="shrink-0 bg-gray-900 border-r border-gray-800 flex flex-col overflow-hidden">
       <div class="relative p-4 pb-2 flex items-center gap-2">
-        <h2 class="font-bold text-lg flex-1 min-w-0">📚 模板库</h2>
+        <h2 class="font-bold text-lg flex-1 min-w-0 flex items-center gap-2">
+          <BrandMark :size="28" class="shrink-0" />
+          <span class="truncate">封面工厂</span>
+        </h2>
         <button @click="showDisplayMenu = !showDisplayMenu"
                 class="shrink-0 w-7 h-7 grid place-items-center rounded border text-sm transition-colors"
                 :class="showDisplayMenu ? 'bg-gray-700 text-white border-gray-600' : 'bg-gray-800 text-gray-300 border-gray-700 hover:bg-gray-700'"
@@ -1104,6 +1107,7 @@
 
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted, nextTick, watch, onUnmounted } from 'vue'
+import BrandMark from './components/BrandMark.vue'
 import TemplateRenderer from './components/TemplateRenderer.vue'
 import FloatingToolbar from './components/FloatingToolbar.vue'
 import DeveloperModal from './components/DeveloperModal.vue'

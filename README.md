@@ -1,8 +1,10 @@
-# AI Cover Maker
+# 封面工厂 · AI Cover Maker
 
 > The design should be portable, inspectable, editable, and understandable by both humans and AI.
 
 一个跑在浏览器里的封面工具。零后端，不用注册，东西全在你自己机器上。
+
+> **执行者须知（产物 / 部署 / 提交）**：`prebuilt/`、`dist/` 是构建产物，**比 `src/` 旧是常态**——不是缺陷、不是待办。不要为了「产物比源码旧」去跑 `npm run build`（它带 `prebuild` 轮换 dist 备份、末尾还会跑一次 `体检闸门`），也不要把它写进体检报告或交接建议；要出发布物作者会直接说，部署同样归作者。不触构建的验证用 `npm run 体检模板`。是否 `git commit` 由作者决定，执行者不代提交。同口径见 `../web-quotation-tool/AGENTS.md` 的「`dist/` 不用管」条（2026-11-14 作者定）。
 
 ![预览 1](<imgs/img (1).jpg>)
 ![预览 2](<imgs/img (2).jpg>)
