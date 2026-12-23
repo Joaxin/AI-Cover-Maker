@@ -2,7 +2,8 @@
 // 暖白基底上散布同色系矿物碎屑（圆 / 圆角方 / 三角），配极简排版与图鉴细框，材料感优先、不喧宾夺主。
 // ST 标记：id / 导出名 / tags 带 st；底部左下嵌「NO.ST-06」小字（小字号、低透明度、不显眼处）。
 import type { Template } from '@/types/types'
-import { HEI, MONO, SANS, SERIF, SONG, triangle, grainSoft } from '../_fx/trend'
+import { HEI, MONO, SANS, SERIF, SONG, triangle, grainSoft, fontTok } from '../_fx/trend'
+import { terrazzoSwatchesArt } from '../_fx/artP4'
 
 export const stTerrazzoTemplates: Template[] = [
   {
@@ -18,11 +19,7 @@ export const stTerrazzoTemplates: Template[] = [
         chip3: { label: '碎屑·深', default: '#8A7B68', options: ['#8A7B68', '#77766E', '#A97B74', '#A89478'] },
         accent: { label: '陶土点缀', default: '#A85B3C', options: ['#A85B3C', '#6B7A72', '#8A4F48', '#C98A5B'] }
       },
-      fonts: {
-        display: { label: '英文标题', default: SANS, options: [SANS, SERIF, MONO] },
-        cjk: { label: '中文标题', default: HEI, options: [HEI, SANS, SONG] },
-        mono: { label: '等宽标注', default: MONO, options: [MONO, SANS, SERIF] }
-      }
+      fonts: { display: fontTok('英文标题', SANS, [SANS, SERIF, MONO]), cjk: fontTok('中文标题', HEI, [HEI, SANS, SONG]), mono: fontTok('等宽标注', MONO, [MONO, SANS, SERIF]) }
     },
     presets: [
       { name: '暖白陶土', colors: { bg: '#F5F1E8', ink: '#2B2823', chip1: '#D9CFC0', chip2: '#B9A98F', chip3: '#8A7B68', accent: '#A85B3C' } },
@@ -84,9 +81,11 @@ export const stTerrazzoTemplates: Template[] = [
 
       // —— 文字组（统一左对齐 x=90）——
       { id: 'st-tz-kicker', type: 'text', content: 'MATERIAL STUDIES', fontFamily: { $t: 'fonts.display' }, fontSize: 26, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.75, letterSpacing: 6, x: 90, y: 196, width: 900, height: 36, zIndex: 30, animation: { name: 'fadeIn', duration: 600 }, editable: { content: true } },
-      { id: 'st-tz-title', type: 'text', content: '水磨石笔记', fontFamily: { $t: 'fonts.cjk' }, fontSize: 116, fontWeight: '300', color: { $t: 'colors.ink' }, letterSpacing: 6, lineHeight: 1.12, x: 90, y: 264, width: 900, height: 180, zIndex: 30, animation: { name: 'fadeInUp', duration: 900, delay: 80 }, editable: { content: true, fontSize: { type: 'range', min: 92, max: 128 } } },
-      { id: 'st-tz-sub', type: 'text', content: 'TERRAZZO · SCATTERED MINERALS', fontFamily: { $t: 'fonts.display' }, fontSize: 30, fontWeight: '400', color: { $t: 'colors.ink' }, opacity: 0.8, letterSpacing: 4, x: 90, y: 424, width: 900, height: 48, zIndex: 30, animation: { name: 'rise', duration: 800, delay: 240 }, editable: { content: true } },
+      { id: 'st-tz-title', type: 'text', content: '水磨石笔记', fontFamily: { $t: 'fonts.cjk' }, fontSize: 116, fontWeight: '800', color: { $t: 'colors.ink' }, letterSpacing: 6, lineHeight: 1.12, x: 90, y: 264, width: 900, height: 180, zIndex: 30, animation: { name: 'fadeInUp', duration: 900, delay: 80 }, editable: { content: true, fontSize: { type: 'range', min: 92, max: 128 } } },
+      { id: 'st-tz-sub', type: 'text', content: '陶土 · 石灰 · 玄武，三种碎料', fontFamily: { $t: 'fonts.display' }, fontSize: 30, fontWeight: '400', color: { $t: 'colors.ink' }, opacity: 0.8, letterSpacing: 4, x: 90, y: 424, width: 900, height: 48, zIndex: 30, animation: { name: 'rise', duration: 800, delay: 240 }, editable: { content: true } },
       { id: 'st-tz-index', type: 'text', content: 'STONE INDEX', fontFamily: { $t: 'fonts.mono' }, fontSize: 18, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.55, letterSpacing: 4, textAlign: 'right', x: 560, y: 196, width: 430, height: 36, zIndex: 30, animation: { name: 'fadeIn', duration: 600, delay: 400 }, editable: { content: true } },
+      { id: 'st-tz-swatches-art', type: 'image', src: terrazzoSwatchesArt('#D9CFC0', '#B9A98F', '#8A7B68', '#A85B3C', '#2B2823'), x: 90, y: 700, width: 560, height: 300, objectFit: 'contain', zIndex: 12 },
+      { id: 'st-tz-swatch-labels', type: 'text', content: '01 陶土        02 石灰        03 玄武', fontFamily: HEI, fontSize: 24, fontWeight: 700, color: { $t: 'colors.ink' }, x: 104, y: 1014, width: 560, height: 34, zIndex: 30, editable: { content: true } },
 
       // —— 极淡颗粒感（材料质感收尾）——
       { id: 'st-tz-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1350, background: `url("${grainSoft(320, 5, 0.5)}")`, opacity: 0.05, mixBlendMode: 'multiply', zIndex: 40 }

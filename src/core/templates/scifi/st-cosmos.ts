@@ -2,7 +2,8 @@
 // ST 系列 · 星轨宇宙（4:5 竖版）｜ 深空底 + 带环行星 + 椭圆轨道弧 + 密集星点的天文图录秩序感
 // 隐性标记：id 前缀 st- / 导出名 stCosmosTemplates / tags 含 st / 画面藏 ST 短串（顶部小字、行星背后大字、底部暗标记）
 import type { Template } from '@/types/types'
-import { SANS, HEI, MONO, SERIF, SONG, IMPACT, starfield, star, grainSoft, aura } from '../_fx/trend'
+import { cosmosP3 } from '../_fx/artP3'
+import { SANS, HEI, MONO, SERIF, SONG, IMPACT, starfield, star, grainSoft, aura, fontTok } from '../_fx/trend'
 
 export const stCosmosTemplates: Template[] = [
   {
@@ -18,11 +19,7 @@ export const stCosmosTemplates: Template[] = [
         star: { label: '星点', default: '#FFFFFF', options: ['#FFFFFF', '#F4F7FF', '#EAF2FF', '#FFF4E0'] },
         accent: { label: '仪器点缀', default: '#86D9C8', options: ['#86D9C8', '#E3C88F', '#8FB8E8', '#D8A7C8'] }
       },
-      fonts: {
-        display: { label: '英文标题', default: SANS, options: [SANS, SERIF, IMPACT] },
-        mono: { label: '等宽数据', default: MONO, options: [MONO, SANS, HEI] },
-        cjk: { label: '中文', default: HEI, options: [HEI, SONG, SANS] }
-      }
+      fonts: { display: fontTok('英文标题', SANS, [SANS, SERIF, IMPACT]), mono: fontTok('等宽数据', MONO, [MONO, SANS, HEI]), cjk: fontTok('中文', HEI, [HEI, SONG, SANS]) }
     },
     presets: [
       { name: '靛夜观测', colors: { bg: '#05070F', ink: '#F4F7FF', planet: '#8892B8', orbit: '#4A5578', star: '#FFFFFF', accent: '#86D9C8' } },
@@ -34,9 +31,9 @@ export const stCosmosTemplates: Template[] = [
     elements: [
       // 深空底：星点场 + 行星大气晕
       { id: 'st-cs-starfield', type: 'overlay', x: 0, y: 0, width: 1080, height: 1350, background: `url("${starfield(1080, 1350, 140, '%23ffffff', 31)}")`, opacity: 0.45, zIndex: 1 },
-      ...aura('st-cs-glow', 700, 430, 300, 'colors.planet', 4),
+      ...aura('st-cs-glow', 700, 430, 300, 'colors.planet', 2),
       // 行星背后隐藏的 ST 签名（豁免 id，不参与字冲）
-      { id: 'st-cs-bigmark', type: 'text', content: 'ST', fontFamily: { $t: 'fonts.display' }, fontSize: 240, fontWeight: '800', color: { $t: 'colors.ink' }, opacity: 0.08, textAlign: 'center', lineHeight: 1.2, x: 490, y: 250, width: 420, height: 360, zIndex: 1 },
+      { id: 'st-cs-bigmark', type: 'text', content: 'ST', fontFamily: { $t: 'fonts.display' }, fontSize: 240, fontWeight: '800', color: { $t: 'colors.ink' }, opacity: 0.04, textAlign: 'center', lineHeight: 1.2, x: 490, y: 250, width: 420, height: 360, zIndex: 1 },
       // 观测十字线（穿过行星中心，中段被星体遮住）
       { id: 'st-cs-cross-h', type: 'shape', shapeKind: 'line', x: 400, y: 429, width: 600, height: 2, fill: { $t: 'colors.orbit' }, opacity: 0.3, zIndex: 1 },
       { id: 'st-cs-cross-v', type: 'shape', shapeKind: 'line', x: 699, y: 160, width: 2, height: 540, fill: { $t: 'colors.orbit' }, opacity: 0.3, zIndex: 1 },
@@ -52,6 +49,7 @@ export const stCosmosTemplates: Template[] = [
       { id: 'st-cs-planet-term', type: 'overlay', x: 510, y: 240, width: 380, height: 380, background: 'radial-gradient(100% 100% at 68% 76%, rgba(3,5,14,0.5) 0%, rgba(3,5,14,0) 58%)', zIndex: 4 },
       // 主环：压扁椭圆从行星前面穿过，极慢进动
       { id: 'st-cs-ring', type: 'shape', shapeKind: 'circle', x: 420, y: 335, width: 560, height: 190, fill: 'transparent', border: { width: 8, color: { $t: 'colors.star' } }, opacity: 0.6, rotation: -18, zIndex: 5, animation: { name: 'spinSlow', duration: 26000, iterationCount: 'infinite', easing: 'linear' } },
+      { id: 'p3-cosmos', type: 'image', src: cosmosP3(), objectFit: 'fill', x: 380, y: 110, width: 640, height: 640, zIndex: 5 },
       // 星芒点缀
       { id: 'st-cs-spark1', group: 'st-cs-spark', type: 'overlay', x: 852, y: 152, width: 64, height: 64, background: `url("${star(64, '%23ffffff')}")`, opacity: 0.9, zIndex: 5, animation: { name: 'twinkle', duration: 3000, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'st-cs-spark2', group: 'st-cs-spark', type: 'overlay', x: 150, y: 308, width: 44, height: 44, background: `url("${star(44, '%23ffffff')}")`, opacity: 0.75, zIndex: 5, animation: { name: 'twinkle', duration: 3600, delay: 400, iterationCount: 'infinite', easing: 'ease-in-out' } },
@@ -70,7 +68,7 @@ export const stCosmosTemplates: Template[] = [
       { id: 'st-cs-kicker', type: 'text', content: 'ST ORBIT / 68°N', fontFamily: { $t: 'fonts.mono' }, fontSize: 26, fontWeight: '600', color: { $t: 'colors.ink' }, opacity: 0.85, letterSpacing: 6, x: 96, y: 72, width: 700, height: 40, zIndex: 7, animation: { name: 'fadeIn', duration: 600 }, editable: { content: true } },
       { id: 'st-cs-tag', type: 'text', content: 'R-68B · RING SYSTEM', fontFamily: { $t: 'fonts.mono' }, fontSize: 20, fontWeight: '600', color: { $t: 'colors.accent' }, opacity: 0.75, letterSpacing: 2, x: 96, y: 132, width: 320, height: 28, zIndex: 7, animation: { name: 'fadeIn', duration: 600, delay: 60 }, editable: { content: true } },
       // 大标题 + 中文副题（单行，宽度留 15%+ 余量）
-      { id: 'st-cs-title', type: 'text', content: 'DEEP FIELD', fontFamily: { $t: 'fonts.display' }, fontSize: 124, fontWeight: '800', color: { $t: 'colors.ink' }, letterSpacing: 2, lineHeight: 1.05, x: 96, y: 940, width: 888, height: 124, zIndex: 7, shadow: { offsetX: 0, offsetY: 8, blur: 36, color: { $t: 'colors.bg' } }, animation: { name: 'fadeInUp', duration: 900, delay: 150 }, editable: { content: true, fontSize: { type: 'range', min: 100, max: 150 } } },
+      { id: 'st-cs-title', type: 'text', content: '深空长曝光', fontFamily: { $t: 'fonts.display' }, fontSize: 110, fontWeight: '800', color: { $t: 'colors.ink' }, letterSpacing: 2, lineHeight: 1.05, x: 96, y: 940, width: 888, height: 124, zIndex: 7, shadow: { offsetX: 0, offsetY: 8, blur: 36, color: { $t: 'colors.bg' } }, animation: { name: 'fadeInUp', duration: 900, delay: 150 }, editable: { content: true, fontSize: { type: 'range', min: 100, max: 150 } } },
       { id: 'st-cs-sub', type: 'text', content: '一次对准深空的长时间曝光。', fontFamily: { $t: 'fonts.cjk' }, fontSize: 34, fontWeight: '500', color: { $t: 'colors.ink' }, opacity: 0.85, letterSpacing: 4, x: 96, y: 1084, width: 888, height: 52, zIndex: 7, animation: { name: 'rise', duration: 900, delay: 300 }, editable: { content: true } },
       // 图录分隔线 + 观测元数据
       { id: 'st-cs-rule', type: 'shape', shapeKind: 'line', x: 96, y: 1172, width: 888, height: 1, fill: { $t: 'colors.orbit' }, opacity: 0.55, zIndex: 6, animation: { name: 'fadeIn', duration: 600, delay: 380 } },

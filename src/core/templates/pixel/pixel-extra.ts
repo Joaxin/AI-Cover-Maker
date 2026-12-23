@@ -1,9 +1,8 @@
 // src/core/templates/pixel/pixel-extra.ts
 // 像素风扩展模板：8-bit 精灵图 + 棋盘/扫描线底纹 + tokens/presets（可一键换配色）
+import { COURIER as PX } from '../_fx/common'
+import { pixelPillarsArt, pixelSunsetFxArt, pixelPlatformArt, pixelBossArt, pixelDeskArt } from '../_fx/artP4'
 import type { Template } from '@/types/types'
-import { seededInt } from '../_fx/common'
-
-const seeded = seededInt
 
 // ---------- 底纹生成（透明 SVG，叠在 backgroundColor token 上）----------
 
@@ -38,7 +37,6 @@ const BIRD = px(['.b.....b.', '.bb...bb.', '..bb.bb.'], { b: '%230f172a' }, 10)
 const HERO = px(['..rrrr..', '.rrrrrr.', '.ffssff.', '.ssssss.', '..bbbb..', '.ybbby..', '..bb.bb.', '.tt..tt.'], { r: '%23dc2626', f: '%231e293b', s: '%23fde68a', b: '%232563eb', y: '%23facc15', t: '%2378350f' }, 10)
 
 // ---------- 可复用 ----------
-const PX = 'Courier New, monospace'
 const PIXEL_COLORS = (labels: [string, string, string], def: { bg: string; primary: string; accent: string }, opts: { bg: string[]; primary: string[]; accent: string[] }) => ({
   bg: { label: labels[0], default: def.bg, options: opts.bg },
   primary: { label: labels[1], default: def.primary, options: opts.primary },
@@ -159,11 +157,12 @@ export const pixelExtraTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1920, defaultWidth: 1080, defaultHeight: 1920, backgroundColor: { $t: 'colors.bg' }, backgroundImage: scan(1080, 1920, 8) },
     elements: [
+      { id: 'pillars-art', type: 'image', src: pixelPillarsArt('#FFFFFF', '#EF4444'), x: 0, y: 0, width: 1080, height: 1920, objectFit: 'fill', zIndex: 1 },
       { id: 'title', type: 'text', content: '★ TOP SCORES ★', fontFamily: { $t: 'fonts.heading' }, fontSize: 68, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 8, textAlign: 'center', x: 90, y: 150, width: 900, height: 84, zIndex: 4, animation: { name: 'bounce' as const, duration: 2000, iterationCount: 'infinite' }, editable: { content: true, fontSize: { type: 'range', min: 48, max: 84 }, position: true } },
       { id: 'sub', type: 'text', content: '—— 全 服 排 行 榜 ——', fontFamily: PX, fontSize: 28, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 6, textAlign: 'center', x: 190, y: 252, width: 700, height: 40, zIndex: 4, editable: { content: true } },
       { id: 'th', type: 'text', content: 'RANK    SCORE    NAME', fontFamily: PX, fontSize: 28, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.5, letterSpacing: 2, textAlign: 'center', x: 140, y: 344, width: 800, height: 38, zIndex: 4 },
       { id: 'line-th', type: 'shape', shapeKind: 'line', x: 140, y: 396, width: 800, height: 3, fill: { $t: 'colors.primary' }, opacity: 0.35, zIndex: 3 },
-      { id: 'row-1', type: 'text', content: '01    999990    AAA', fontFamily: PX, fontSize: 32, fontWeight: '900', color: { $t: 'colors.accent' }, textAlign: 'center', x: 140, y: 428, width: 800, height: 44, zIndex: 4, animation: { name: 'blink' as const, duration: 1400, iterationCount: 'infinite' }, editable: { content: true } },
+      { id: 'row-1', type: 'text', content: '01    999990    AAA', fontFamily: PX, fontSize: 36, fontWeight: '900', color: { $t: 'colors.accent' }, textAlign: 'center', x: 140, y: 428, width: 800, height: 48, zIndex: 4, editable: { content: true } },
       { id: 'row-2', type: 'text', content: '02    820040    ZEL', fontFamily: PX, fontSize: 32, color: { $t: 'colors.primary' }, textAlign: 'center', x: 140, y: 496, width: 800, height: 44, zIndex: 4, editable: { content: true } },
       { id: 'row-3', type: 'text', content: '03    711020    MID', fontFamily: PX, fontSize: 32, color: { $t: 'colors.primary' }, textAlign: 'center', x: 140, y: 564, width: 800, height: 44, zIndex: 4, editable: { content: true } },
       { id: 'row-4', type: 'text', content: '04    654321    TOR', fontFamily: PX, fontSize: 32, color: { $t: 'colors.primary' }, opacity: 0.85, textAlign: 'center', x: 140, y: 632, width: 800, height: 44, zIndex: 4, editable: { content: true } },
@@ -176,7 +175,7 @@ export const pixelExtraTemplates: Template[] = [
       { id: 'ghost-a', type: 'image', src: GHOST, objectFit: 'contain', x: 250, y: 1330, width: 90, height: 90, zIndex: 4, animation: { name: 'drift' as const, duration: 7000, iterationCount: 'infinite' } },
       { id: 'ghost-b', type: 'image', src: GHOST, objectFit: 'contain', x: 510, y: 1360, width: 70, height: 70, zIndex: 4, animation: { name: 'drift' as const, duration: 8500, delay: 800, iterationCount: 'infinite' } },
       { id: 'ghost-c', type: 'image', src: GHOST, objectFit: 'contain', x: 760, y: 1320, width: 80, height: 80, zIndex: 4, animation: { name: 'drift' as const, duration: 7600, delay: 1500, iterationCount: 'infinite' } },
-      { id: 'insert', type: 'text', content: 'INSERT COIN', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: '900', color: { $t: 'colors.accent' }, letterSpacing: 10, textAlign: 'center', x: 190, y: 1540, width: 700, height: 52, zIndex: 4, animation: { name: 'blink' as const, duration: 1100, iterationCount: 'infinite' }, editable: { content: true } },
+      { id: 'insert', type: 'text', content: 'INSERT COIN', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: '900', color: { $t: 'colors.accent' }, letterSpacing: 10, textAlign: 'center', x: 190, y: 1540, width: 700, height: 56, zIndex: 4, editable: { content: true } },
       { id: 'coin-row', type: 'image', src: COIN, objectFit: 'contain', x: 492, y: 1640, width: 56, height: 56, zIndex: 4, animation: { name: 'sparkle' as const, duration: 2400, iterationCount: 'infinite' } },
       { id: 'footer', type: 'text', content: 'CREDIT 01 · 2P ARENA · 禁止拍打机台', fontFamily: PX, fontSize: 22, color: { $t: 'colors.primary' }, opacity: 0.4, textAlign: 'center', x: 190, y: 1780, width: 700, height: 32, zIndex: 4, editable: { content: true } }
     ]
@@ -226,9 +225,11 @@ export const pixelExtraTemplates: Template[] = [
       { id: 'tree', type: 'image', src: POTION, objectFit: 'contain', x: 810, y: 960, width: 100, height: 100, zIndex: 5, opacity: 0.9, editable: { position: true, size: { type: 'scale' } } },
       { id: 'water-line-1', type: 'shape', shapeKind: 'rect', x: 640, y: 1130, width: 180, height: 8, fill: { $t: 'colors.accent' }, opacity: 0.5, zIndex: 5 },
       { id: 'water-line-2', type: 'shape', shapeKind: 'rect', x: 700, y: 1160, width: 120, height: 8, fill: { $t: 'colors.accent' }, opacity: 0.35, zIndex: 5 },
+      { id: 'sunset-fx-art', type: 'image', src: pixelSunsetFxArt('#FDE047', '#FB7185'), x: 0, y: 0, width: 1080, height: 1350, objectFit: 'fill', zIndex: 3 },
+      { id: 'title-shadow', type: 'text', content: '落日收集记', fontFamily: { $t: 'fonts.heading' }, fontSize: 84, fontWeight: '900', color: '#150F35', letterSpacing: 14, textAlign: 'center', x: 148, y: 258, width: 800, height: 100, zIndex: 5 },
       { id: 'title', type: 'text', content: '落日收集记', fontFamily: { $t: 'fonts.heading' }, fontSize: 84, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 14, textAlign: 'center', x: 140, y: 250, width: 800, height: 100, zIndex: 6, animation: { name: 'fadeInDown' as const, duration: 1000 }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 110 }, position: true } },
       { id: 'sub', type: 'text', content: 'SUNSET COLLECTOR · 把每一天的高光存档', fontFamily: PX, fontSize: 26, color: '#FFFFFF', opacity: 0.65, letterSpacing: 3, textAlign: 'center', x: 140, y: 366, width: 800, height: 36, zIndex: 6, editable: { content: true } },
-      { id: 'footer', type: 'text', content: 'DAY 128 · 曝光 1/60 · 白平衡：怀旧', fontFamily: PX, fontSize: 22, color: '#FFFFFF', opacity: 0.4, letterSpacing: 2, textAlign: 'center', x: 190, y: 1260, width: 700, height: 32, zIndex: 6, editable: { content: true } }
+      { id: 'footer', type: 'text', content: 'DAY 128 · 曝光 1/60 · 白平衡：怀旧', fontFamily: PX, fontSize: 22, color: '#FFFFFF', opacity: 0.8, letterSpacing: 2, textAlign: 'center', x: 190, y: 1260, width: 700, height: 32, zIndex: 6, editable: { content: true } }
     ]
   },
 
@@ -257,6 +258,7 @@ export const pixelExtraTemplates: Template[] = [
       { id: 'screen', type: 'shape', shapeKind: 'rect', x: 320, y: 180, width: 440, height: 320, fill: { $t: 'colors.accent' }, zIndex: 3, animation: { name: 'fadeIn' as const, duration: 260, delay: 280 }},
       { id: 'scr-hill', type: 'shape', shapeKind: 'rect', x: 320, y: 420, width: 440, height: 80, fill: 'rgba(0,0,0,0.28)', zIndex: 4 },
       { id: 'scr-sun', type: 'shape', shapeKind: 'rect', x: 640, y: 220, width: 56, height: 56, fill: 'rgba(0,0,0,0.3)', zIndex: 4 },
+      { id: 'scr-platform-art', type: 'image', src: pixelPlatformArt(), x: 320, y: 180, width: 440, height: 320, objectFit: 'fill', zIndex: 4 },
       { id: 'scr-hero', type: 'image', src: HERO, objectFit: 'contain', x: 380, y: 350, width: 72, height: 72, zIndex: 5, animation: { name: 'bounce' as const, duration: 1800, delay: 200, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
       { id: 'scr-slime', type: 'image', src: SLIME, objectFit: 'contain', x: 600, y: 380, width: 60, height: 50, zIndex: 5, animation: { name: 'bounce' as const, duration: 2200, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
       { id: 'scr-text', type: 'text', content: 'WORLD 1-1 · GO!', fontFamily: PX, fontSize: 26, fontWeight: '900', color: 'rgba(0,0,0,0.6)', letterSpacing: 2, x: 350, y: 200, width: 300, height: 34, zIndex: 5, animation: { name: 'fadeIn' as const, duration: 220, delay: 500 }, editable: { content: true } },
@@ -268,8 +270,8 @@ export const pixelExtraTemplates: Template[] = [
       { id: 'dpad-c', type: 'shape', shapeKind: 'rect', x: 342, y: 734, width: 40, height: 40, fill: 'rgba(255,255,255,0.15)', zIndex: 5 },
       { id: 'btn-a', type: 'shape', shapeKind: 'rect', x: 730, y: 690, width: 78, height: 78, fill: { $t: 'colors.accent' }, border: { color: { $t: 'colors.primary' }, width: 6 }, zIndex: 4, rotation: -12 },
       { id: 'btn-b', type: 'shape', shapeKind: 'rect', x: 610, y: 740, width: 78, height: 78, fill: { $t: 'colors.accent' }, border: { color: { $t: 'colors.primary' }, width: 6 }, zIndex: 4, rotation: -12 },
-      { id: 'btn-a-lb', type: 'text', content: 'B', fontFamily: PX, fontSize: 26, fontWeight: '900', color: { $t: 'colors.primary' }, x: 742, y: 630, width: 30, height: 34, zIndex: 5 },
-      { id: 'btn-b-lb', type: 'text', content: 'A', fontFamily: PX, fontSize: 26, fontWeight: '900', color: { $t: 'colors.primary' }, x: 618, y: 682, width: 30, height: 34, zIndex: 5 },
+      { id: 'btn-a-lb', type: 'text', content: 'A', fontFamily: PX, fontSize: 26, fontWeight: '900', color: { $t: 'colors.primary' }, x: 742, y: 630, width: 30, height: 34, zIndex: 5 },
+      { id: 'btn-b-lb', type: 'text', content: 'B', fontFamily: PX, fontSize: 26, fontWeight: '900', color: { $t: 'colors.primary' }, x: 618, y: 682, width: 30, height: 34, zIndex: 5 },
       { id: 'select', type: 'shape', shapeKind: 'rect', x: 452, y: 900, width: 76, height: 26, fill: { $t: 'colors.primary' }, zIndex: 4, rotation: -22 },
       { id: 'start', type: 'shape', shapeKind: 'rect', x: 560, y: 900, width: 76, height: 26, fill: { $t: 'colors.primary' }, zIndex: 4, rotation: -22 },
       { id: 'sel-lb', type: 'text', content: 'SELECT · START', fontFamily: PX, fontSize: 18, color: { $t: 'colors.primary' }, opacity: 0.6, letterSpacing: 2, x: 440, y: 944, width: 220, height: 26, zIndex: 4 },
@@ -468,7 +470,7 @@ export const pixelExtraTemplates: Template[] = [
       { id: 'phase', type: 'text', content: 'PHASE Ⅱ · 狂暴倒计时 00:47', fontFamily: PX, fontSize: 28, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.65, letterSpacing: 2, x: 160, y: 420, width: 800, height: 38, zIndex: 4, editable: { content: true } },
       { id: 'enrage', type: 'text', content: '▲ ENRAGED ▲', fontFamily: { $t: 'fonts.heading' }, fontSize: 36, fontWeight: '900', color: { $t: 'colors.accent' }, letterSpacing: 10, textAlign: 'center', x: 1300, y: 416, width: 460, height: 46, zIndex: 4, animation: { name: 'wobble' as const, duration: 1400, iterationCount: 'infinite' }, editable: { content: true } },
       { id: 'stage', type: 'shape', shapeKind: 'rect', x: 0, y: 840, width: 1920, height: 10, fill: { $t: 'colors.primary' }, opacity: 0.25, zIndex: 3 },
-      { id: 'boss-sprite', type: 'image', src: GHOST, objectFit: 'contain', x: 1200, y: 520, width: 280, height: 280, zIndex: 3, animation: { name: 'float' as const, duration: 6000, iterationCount: 'infinite' } },
+      { id: 'boss-sprite', type: 'image', src: pixelBossArt('#EF4444', '#F5F5F4'), objectFit: 'contain', x: 1040, y: 452, width: 640, height: 430, zIndex: 3, animation: { name: 'float' as const, duration: 6000, iterationCount: 'infinite' } },
       { id: 'hero-sprite', type: 'image', src: HERO, objectFit: 'contain', x: 420, y: 660, width: 170, height: 170, zIndex: 4, animation: { name: 'bounce' as const, duration: 900, iterationCount: 'infinite' } },
       { id: 'dmg-1', type: 'text', content: '-9999', fontFamily: { $t: 'fonts.heading' }, fontSize: 56, fontWeight: '900', color: { $t: 'colors.accent' }, x: 1120, y: 470, width: 240, height: 66, zIndex: 5, animation: { name: 'rise' as const, duration: 1600, iterationCount: 'infinite' } },
       { id: 'dmg-2', type: 'text', content: '-412', fontFamily: PX, fontSize: 36, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.6, x: 620, y: 600, width: 160, height: 44, zIndex: 5, animation: { name: 'rise' as const, duration: 2000, delay: 600, iterationCount: 'infinite' } },
@@ -514,6 +516,7 @@ export const pixelExtraTemplates: Template[] = [
         animation: { name: 'zoomIn' as const, duration: 300, delay: 200 + i * 90 }
       })),
       { id: 'pct', type: 'text', content: '100%', fontFamily: PX, fontSize: 30, fontWeight: '900', color: { $t: 'colors.accent' }, textAlign: 'right', x: 900, y: 456, width: 120, height: 40, zIndex: 4, editable: { content: true } },
+      { id: 'desk-art', type: 'image', src: pixelDeskArt('#4ADE80', '#FDE047'), x: 130, y: 552, width: 820, height: 180, objectFit: 'contain', zIndex: 3 },
       { id: 'logo-star', type: 'image', src: STAR, objectFit: 'contain', x: 474, y: 600, width: 130, height: 117, zIndex: 4, animation: { name: 'twinkle' as const, duration: 3200, iterationCount: 'infinite' } },
       { id: 'logo', type: 'text', content: '星 光 冒 险 社', fontFamily: { $t: 'fonts.heading' }, fontSize: 76, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 12, textAlign: 'center', x: 140, y: 740, width: 800, height: 96, zIndex: 4, animation: { name: 'zoomIn' as const, duration: 800, delay: 1400 }, editable: { content: true, fontSize: { type: 'range', min: 52, max: 96 }, position: true } },
       { id: 'logo-en', type: 'text', content: 'STARLIGHT ADVENTURE CO.', fontFamily: PX, fontSize: 26, color: { $t: 'colors.primary' }, opacity: 0.55, letterSpacing: 10, textAlign: 'center', x: 190, y: 848, width: 700, height: 34, zIndex: 4, editable: { content: true } },

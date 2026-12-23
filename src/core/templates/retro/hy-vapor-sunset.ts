@@ -1,7 +1,8 @@
 // src/core/templates/retro/hy-vapor-sunset.ts
 // HY 系列 · 蒸汽波落日（4:5 竖版）｜ 对标 Synthwave / Vaporwave 落日网格审美
 import type { Template } from '@/types/types'
-import {SANS, HEI, SERIF, grainSoft} from '../_fx/trend'
+import { SANS, HEI, SERIF, grainSoft, fontTok } from '../_fx/trend'
+import { vaporPalmsArt } from '../_fx/artP4'
 
 export const hyVaporSunsetTemplates: Template[] = [
   {
@@ -16,10 +17,7 @@ export const hyVaporSunsetTemplates: Template[] = [
         glow: { label: '辉光', default: '#7c4dff', options: ['#7c4dff', '#ff6aa9', '#5b8def', '#f472b6'] },
         ink: { label: '文字', default: '#fdf4ff', options: ['#fdf4ff', '#ffffff', '#ffe8f5', '#e0f7ff'] }
       },
-      fonts: {
-        display: { label: '英文', default: SANS, options: [SANS, SERIF] },
-        cjk: { label: '中文', default: HEI, options: [HEI, SANS] }
-      }
+      fonts: { display: fontTok('英文', SANS, [SANS, SERIF]), cjk: fontTok('中文', HEI, [HEI, SANS]) }
     },
     presets: [
       { name: '莓紫电光', colors: { bg: '#1a1033', sun: '#ff6aa9', neon: '#00e5ff', glow: '#7c4dff', ink: '#fdf4ff' } },
@@ -60,10 +58,11 @@ export const hyVaporSunsetTemplates: Template[] = [
       { id: 'vs-hy', type: 'text', content: 'HY', fontFamily: { $t: 'fonts.display' }, fontSize: 22, fontWeight: '700', color: { $t: 'colors.neon' }, opacity: 0.38, letterSpacing: 3, x: 90, y: 92, width: 160, height: 32, zIndex: 6 },
       { id: 'vs-kicker', type: 'text', content: 'SUNSET RADIO', fontFamily: { $t: 'fonts.display' }, fontSize: 24, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.72, letterSpacing: 5, textAlign: 'right', x: 700, y: 92, width: 290, height: 32, zIndex: 6, animation: { name: 'fadeIn', duration: 600 } },
       // 主标题
-      { id: 'vs-title', type: 'text', content: 'RETRO', fontFamily: { $t: 'fonts.display' }, fontSize: 158, fontWeight: '800', color: { $t: 'colors.ink' }, textAlign: 'center', lineHeight: 1.06, letterSpacing: 2, x: 140, y: 152, width: 800, height: 180, zIndex: 6, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 120, max: 170 } } },
-      { id: 'vs-title2', type: 'text', content: 'WAVE', fontFamily: { $t: 'fonts.display' }, fontSize: 158, fontWeight: '800', color: { $t: 'colors.neon' }, textAlign: 'center', lineHeight: 1.06, letterSpacing: 2, x: 140, y: 320, width: 800, height: 180, zIndex: 6, animation: { name: 'fadeInUp', duration: 900, delay: 120 }, editable: { content: true, fontSize: { type: 'range', min: 120, max: 170 } } },
+      { id: 'vs-title', type: 'text', content: 'RETRO', fontFamily: { $t: 'fonts.display' }, fontSize: 126, fontWeight: '800', color: { $t: 'colors.ink' }, textAlign: 'center', lineHeight: 1.06, letterSpacing: 2, x: 140, y: 96, width: 800, height: 180, zIndex: 6, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 120, max: 170 } } },
+      { id: 'vs-title2', type: 'text', content: 'WAVE', fontFamily: { $t: 'fonts.display' }, fontSize: 126, fontWeight: '800', color: { $t: 'colors.neon' }, textAlign: 'center', lineHeight: 1.06, letterSpacing: 2, x: 140, y: 224, width: 800, height: 180, zIndex: 6, animation: { name: 'fadeInUp', duration: 900, delay: 120 }, editable: { content: true, fontSize: { type: 'range', min: 120, max: 170 } } },
       // 副标题组（统一左对齐 x=90）
-      { id: 'vs-sub', type: 'text', content: '霓虹坠入地平线的那一秒', fontFamily: { $t: 'fonts.cjk' }, fontSize: 36, color: { $t: 'colors.ink' }, opacity: 0.92, x: 90, y: 1040, width: 700, height: 52, zIndex: 6, animation: { name: 'rise', duration: 900, delay: 200 }, editable: { content: true } },
+      { id: 'vs-palms-art', type: 'image', src: vaporPalmsArt('#00e5ff', '#ff6aa9', '#fdf4ff'), x: 0, y: 0, width: 1080, height: 1350, objectFit: 'fill', zIndex: 5 },
+      { id: 'vs-sub', type: 'text', content: '开着小车，去追最后一班落日', fontFamily: { $t: 'fonts.cjk' }, fontSize: 36, color: { $t: 'colors.ink' }, opacity: 0.92, x: 90, y: 1040, width: 700, height: 52, zIndex: 6, animation: { name: 'rise', duration: 900, delay: 200 }, editable: { content: true } },
       { id: 'vs-meta', type: 'text', content: 'A-SIDE  /  1984  /  夜间播放', fontFamily: { $t: 'fonts.cjk' }, fontSize: 24, color: { $t: 'colors.ink' }, opacity: 0.6, x: 90, y: 1108, width: 700, height: 36, zIndex: 6, animation: { name: 'rise', duration: 900, delay: 300 } },
       { id: 'vs-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1350, background: `url("${grainSoft(320, 11, 0.5)}")`, opacity: 0.05, mixBlendMode: 'screen', zIndex: 9 }
     ]

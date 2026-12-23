@@ -1,4 +1,6 @@
 // src/core/templates/chinese/chinese-porcelain.ts —— 青花瓷
+import { STSONG, KAITI, fontTok, SERIF } from '../_fx/common'
+import { porcelainP3 } from '../_fx/artP3'
 import type { Template } from '@/types/types'
 
 // 宝相花纹团（青花瓣 + 联珠内圈），随 spinSlow 缓转
@@ -26,7 +28,7 @@ export const chinesePorcelainTemplate: Template = {
       primary: { label: '钴蓝', default: '#1E3A8A', options: ['#1E3A8A', '#1D4ED8', '#2563EB', '#0F4C81', '#2A4B7C'] },
       accent: { label: '淡青', default: '#60A5FA', options: ['#60A5FA', '#93C5FD', '#38BDF8', '#B08968', '#CBD5E1'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'STSong, Songti SC, SimSun, serif', options: ['STSong, Songti SC, SimSun, serif', 'STKaiti, KaiTi, "Kaiti SC", serif', 'SimSun, Songti SC, serif'] } }
+    fonts: { heading: fontTok('标题字体', STSONG, [STSONG, KAITI, 'SimSun, Songti SC, serif']) }
   },
   presets: [
     { name: '经典钴蓝', colors: { bg: '#F5F7FA', primary: '#1E3A8A', accent: '#60A5FA' } },
@@ -50,6 +52,7 @@ export const chinesePorcelainTemplate: Template = {
     { id: 'rim-scroll', type: 'image', src: PC_RIM_SVG, x: 290, y: 270, width: 420, height: 420, objectFit: 'contain', opacity: 0.95, zIndex: 1, animation: { name: 'spinSlow', duration: 88000, iterationCount: 'infinite', easing: 'linear' } },
     { id: 'cobalt-fleck', type: 'image', src: PC_FLECK_SVG, x: 295, y: 275, width: 410, height: 410, objectFit: 'contain', zIndex: 2 },
     { id: 'plate-motif', type: 'image', src: MOTIF_SVG, x: 360, y: 340, width: 280, height: 280, objectFit: 'contain', zIndex: 2, animation: { name: 'spinSlow', duration: 36000, iterationCount: 'infinite', easing: 'linear' }, editable: { position: true, size: { type: 'scale' } } },
+    { id: 'p3-porcelain-scene', type: 'image', src: porcelainP3(), objectFit: 'fill', x: 240, y: 220, width: 520, height: 520, zIndex: 3 },
     // 盘外六瓣青莲
     ...Array.from({ length: 6 }, (_, i) => {
       const a = ((30 + i * 60) * Math.PI) / 180
@@ -69,11 +72,11 @@ export const chinesePorcelainTemplate: Template = {
     { id: 'kai-sprig-r', type: 'image', src: PC_SPRIG_SVG, x: 790, y: 414, width: 108, height: 146, objectFit: 'contain', rotation: 5, opacity: 0.92, zIndex: 2, animation: { name: 'float', duration: 9400, delay: 600, iterationCount: 'infinite', easing: 'ease-in-out' } },
     { id: 'cloud-l', type: 'image', src: CLOUD_SVG, x: 90, y: 200, width: 170, height: 73, objectFit: 'contain', zIndex: 1, animation: { name: 'drift', duration: 9000, iterationCount: 'infinite', easing: 'ease-in-out' } },
     { id: 'cloud-r', type: 'image', src: CLOUD_SVG, x: 750, y: 640, width: 140, height: 60, objectFit: 'contain', opacity: 0.75, zIndex: 1, animation: { name: 'float', duration: 6500, iterationCount: 'infinite', delay: 800, easing: 'ease-in-out' } },
-    { id: 'title-main', type: 'text', content: '青花·千年窑火', fontFamily: { $t: 'fonts.heading' }, fontSize: 58, fontWeight: '700', color: { $t: 'colors.primary' }, letterSpacing: 12, textAlign: 'center', x: 150, y: 120, width: 700, height: 84, zIndex: 3, animation: { name: 'inkReveal', duration: 1400 }, editable: { content: true, fontSize: { type: 'range', min: 40, max: 76 }, position: true } },
+    { id: 'title-main', type: 'text', content: '青花·千年窑火', fontFamily: { $t: 'fonts.heading' }, fontSize: 82, fontWeight: '700', color: { $t: 'colors.primary' }, letterSpacing: 12, textAlign: 'center', x: 110, y: 96, width: 780, height: 110, zIndex: 3, animation: { name: 'inkReveal', duration: 1400 }, editable: { content: true, fontSize: { type: 'range', min: 40, max: 76 }, position: true } },
     { id: 'seal', type: 'shape', shapeKind: 'rect', x: 812, y: 128, width: 44, height: 44, fill: { $t: 'colors.primary' }, borderRadius: 6, zIndex: 3, animation: { name: 'zoomIn', duration: 500, delay: 1500 } },
     { id: 'seal-text', type: 'text', content: '珍', fontFamily: { $t: 'fonts.heading' }, fontSize: 26, fontWeight: '700', color: '#FFFFFF', textAlign: 'center', x: 812, y: 134, width: 44, height: 40, zIndex: 4, editable: { content: true } },
     { id: 'kiln-mark', type: 'text', content: '宣\n德\n年\n制', fontFamily: { $t: 'fonts.heading' }, fontSize: 22, fontWeight: '500', color: { $t: 'colors.primary' }, opacity: 0.55, lineHeight: 1.35, textAlign: 'center', x: 96, y: 600, width: 26, height: 120, zIndex: 3, animation: { name: 'inkReveal', duration: 1200, delay: 900 }, editable: { content: true } },
-    { id: 'title-sub', type: 'text', content: '素胚勾勒 · 笔锋浓转淡', fontFamily: { $t: 'fonts.heading' }, fontSize: 26, fontWeight: '500', color: { $t: 'colors.accent' }, letterSpacing: 8, textAlign: 'center', x: 250, y: 760, width: 500, height: 40, zIndex: 2, animation: { name: 'fadeInUp', duration: 900, delay: 500 }, editable: { content: true } },
-    { id: 'title-en', type: 'text', content: 'BLUE AND WHITE PORCELAIN', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 16, fontWeight: '400', color: { $t: 'colors.primary' }, letterSpacing: 8, textAlign: 'center', x: 250, y: 820, width: 500, height: 30, zIndex: 2, opacity: 0.6, editable: { content: true } }
+    { id: 'title-sub', type: 'text', content: '盘里有山，窑火未熄', fontFamily: { $t: 'fonts.heading' }, fontSize: 26, fontWeight: '500', color: { $t: 'colors.accent' }, letterSpacing: 8, textAlign: 'center', x: 250, y: 760, width: 500, height: 40, zIndex: 2, animation: { name: 'fadeInUp', duration: 900, delay: 500 }, editable: { content: true } },
+    { id: 'title-en', type: 'text', content: 'BLUE AND WHITE PORCELAIN', fontFamily: SERIF, fontSize: 16, fontWeight: '400', color: { $t: 'colors.primary' }, letterSpacing: 8, textAlign: 'center', x: 250, y: 820, width: 500, height: 30, zIndex: 2, opacity: 0.6, editable: { content: true } }
   ]
 }

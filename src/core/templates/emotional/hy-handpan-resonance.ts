@@ -3,7 +3,8 @@
 // 1080×1350（4:5 竖版）；主色全部走 tokens.colors；四套预设覆盖全部被引用色 token。
 import type { Template } from '@/types/types'
 import { HEI, SANS, MONO, SONG, grainSoft, aura } from '../_fx/trend'
-import { svgUri } from '../_fx/common'
+import { svgUri, SERIF, fontTok } from '../_fx/common'
+import { handpanDiscArt } from '../_fx/artP2'
 
 // 手碟俯视：外圈碟体 + 内圈 + 8 个环绕音区（绕 Ding 旋转分布）+ 中心 Ding。
 // 全部用半透明白描边，可随任何底色融入；金属光泽由下方 radial-gradient overlay 提供。
@@ -34,12 +35,7 @@ export const hyHandpanResonanceTemplates: Template[] = [
         muted: { label: '次要文字', default: '#8A93A8', options: ['#8A93A8', '#A8969F', '#86A09C', '#A89880'] },
         accent: { label: '铜金点缀', default: '#C9A96A', options: ['#C9A96A', '#E0B070', '#D4B06A', '#B8763E'] }
       },
-      fonts: {
-        title: { label: '中文标题', default: HEI, options: [HEI, SONG, SANS] },
-        latin: { label: '西文标题', default: SANS, options: [SANS, MONO, 'Didot, "Bodoni MT", Georgia, serif'] },
-        mono: { label: '技术标记', default: MONO, options: [MONO, SANS] },
-        meta: { label: '说明小字', default: HEI, options: [HEI, SANS, SONG] }
-      }
+      fonts: { title: fontTok('中文标题', HEI, [HEI, SONG, SANS]), latin: fontTok('西文标题', SANS, [SANS, MONO, SERIF]), mono: fontTok('技术标记', MONO, [MONO, SANS]), meta: fontTok('说明小字', HEI, [HEI, SANS, SONG]) }
     },
     presets: [
       { name: '夜蓝钢', colors: { bg: '#0B1020', metal: '#8FA6C4', glow: '#6E8FF2', ink: '#F2F5FA', muted: '#8A93A8', accent: '#C9A96A' } },
@@ -59,16 +55,16 @@ export const hyHandpanResonanceTemplates: Template[] = [
       { id: 'hy-ring-3', group: 'hy-ring-', type: 'shape', shapeKind: 'circle', x: 60, y: 40, width: 960, height: 960, fill: 'transparent', border: { width: 1.2, color: { $t: 'colors.glow' } }, opacity: 0.14, zIndex: 3, animation: { name: 'pulse', duration: 7600, delay: 800, iterationCount: 'infinite', easing: 'ease-in-out' } },
       // ── 手碟本体（金属光泽垫底 + 俯视结构线）─────────────────────
       { id: 'hy-disc-sheen', type: 'overlay', x: 220, y: 180, width: 640, height: 640, background: 'radial-gradient(52% 52% at 42% 34%, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.04) 46%, rgba(0,0,0,0.22) 100%)', mixBlendMode: 'screen', opacity: 0.75, zIndex: 4 },
-      { id: 'hy-disc', type: 'image', src: HANDPAN_URI, objectFit: 'fill', x: 220, y: 180, width: 640, height: 640, zIndex: 5, animation: { name: 'fadeInUp', duration: 1100, delay: 260 } },
+      { id: 'hy-disc', type: 'image', src: handpanDiscArt('#8FA6C4', '#6E8FF2', '#C9A96A'), objectFit: 'fill', x: 220, y: 180, width: 640, height: 640, zIndex: 5, animation: { name: 'fadeInUp', duration: 1100, delay: 260 } },
       // ── 顶部栏目标签 ────────────────────────────────────────────
-      { id: 'hy-kicker', type: 'text', content: 'SOUND BATH · 声音疗愈', fontFamily: { $t: 'fonts.latin' }, fontSize: 22, fontWeight: '500', color: { $t: 'colors.muted' }, letterSpacing: 6, lineHeight: 1.2, textAlign: 'center', x: 140, y: 96, width: 800, height: 40, zIndex: 8, animation: { name: 'fadeIn', duration: 640, delay: 120 }, editable: { content: true } },
+      { id: 'hy-kicker', type: 'text', content: 'SOUND BATH · 声音疗愈', fontFamily: { $t: 'fonts.latin' }, fontSize: 22, fontWeight: '500', color: { $t: 'colors.muted' }, letterSpacing: 6, lineHeight: 1.2, textAlign: 'left', x: 90, y: 96, width: 800, height: 40, zIndex: 8, animation: { name: 'fadeIn', duration: 640, delay: 120 }, editable: { content: true } },
       // ── 主标题 + 西文副题 ───────────────────────────────────────
-      { id: 'hy-title', type: 'text', content: '空灵共振', fontFamily: { $t: 'fonts.title' }, fontSize: 104, fontWeight: '800', color: { $t: 'colors.ink' }, letterSpacing: 8, lineHeight: 1.25, textAlign: 'center', x: 140, y: 920, width: 800, height: 140, shadow: { offsetX: 0, offsetY: 10, blur: 30, color: 'rgba(0,0,0,0.42)' }, zIndex: 8, animation: { name: 'inkReveal', duration: 1100, delay: 620 }, editable: { content: true, fontSize: { type: 'range', min: 76, max: 124 } } },
-      { id: 'hy-title-latin', type: 'text', content: 'HANDPAN RESONANCE', fontFamily: { $t: 'fonts.latin' }, fontSize: 30, fontWeight: '500', color: { $t: 'colors.ink' }, letterSpacing: 8, lineHeight: 1.2, textAlign: 'center', opacity: 0.84, x: 140, y: 1070, width: 800, height: 50, zIndex: 8, animation: { name: 'fadeIn', duration: 760, delay: 820 }, editable: { content: true } },
+      { id: 'hy-title', type: 'text', content: '拍一下，山谷回话', fontFamily: { $t: 'fonts.title' }, fontSize: 92, fontWeight: '800', color: { $t: 'colors.ink' }, letterSpacing: 4, lineHeight: 1.25, textAlign: 'left', x: 90, y: 920, width: 800, height: 140, shadow: { offsetX: 0, offsetY: 10, blur: 30, color: 'rgba(0,0,0,0.42)' }, zIndex: 8, animation: { name: 'inkReveal', duration: 1100, delay: 620 }, editable: { content: true, fontSize: { type: 'range', min: 76, max: 124 } } },
+      { id: 'hy-title-latin', type: 'text', content: 'HANDPAN RESONANCE', fontFamily: { $t: 'fonts.latin' }, fontSize: 30, fontWeight: '500', color: { $t: 'colors.ink' }, letterSpacing: 8, lineHeight: 1.2, textAlign: 'left', opacity: 0.84, x: 94, y: 1070, width: 800, height: 50, zIndex: 8, animation: { name: 'fadeIn', duration: 760, delay: 820 }, editable: { content: true } },
       // ── 调式 / 频率标注 ─────────────────────────────────────────
-      { id: 'hy-scale', type: 'text', content: 'D KURD 9 · 432 Hz', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, fontWeight: '500', color: { $t: 'colors.accent' }, letterSpacing: 5, lineHeight: 1.2, textAlign: 'center', x: 140, y: 1160, width: 800, height: 40, zIndex: 8, animation: { name: 'fadeIn', duration: 700, delay: 940 }, editable: { content: true } },
+      { id: 'hy-scale', type: 'text', content: 'D 小调 · 九个音 · 拍给自己听', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, fontWeight: '500', color: { $t: 'colors.accent' }, letterSpacing: 3, lineHeight: 1.2, textAlign: 'left', x: 94, y: 1160, width: 800, height: 40, zIndex: 8, animation: { name: 'fadeIn', duration: 700, delay: 940 }, editable: { content: true } },
       // ── 底部小字（含 HY 隐性署名）────────────────────────────────
-      { id: 'hy-foot', type: 'text', content: 'HY · SOUND LAB · 2026', fontFamily: { $t: 'fonts.meta' }, fontSize: 20, fontWeight: '400', color: { $t: 'colors.muted' }, letterSpacing: 4, lineHeight: 1.2, textAlign: 'center', x: 140, y: 1230, width: 800, height: 40, zIndex: 8, animation: { name: 'fadeIn', duration: 680, delay: 1020 }, editable: { content: true } },
+      { id: 'hy-foot', type: 'text', content: '录于清晨的山里 · 2026', fontFamily: { $t: 'fonts.meta' }, fontSize: 20, fontWeight: '400', color: { $t: 'colors.muted' }, letterSpacing: 3, lineHeight: 1.2, textAlign: 'left', x: 94, y: 1230, width: 800, height: 40, zIndex: 8, animation: { name: 'fadeIn', duration: 680, delay: 1020 }, editable: { content: true } },
       // ── 颗粒 + 暗角 ─────────────────────────────────────────────
       { id: 'hy-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1350, background: `url("${grainSoft(340, 23, 0.5)}")`, opacity: 0.07, mixBlendMode: 'overlay', zIndex: 30 },
       { id: 'hy-vignette', type: 'overlay', x: 0, y: 0, width: 1080, height: 1350, background: 'radial-gradient(128% 94% at 50% 40%, rgba(0,0,0,0) 46%, rgba(0,0,0,0.62) 100%)', opacity: 0.8, mixBlendMode: 'multiply', zIndex: 31 }

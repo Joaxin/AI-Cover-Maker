@@ -3,7 +3,8 @@
 // + 大号价格数字 + 圆形折扣徽章（细金环）。金色只出现在 3 处：金框 / 金箔横条 / 徽章金环，其余留深底。
 // 1080×1350（4:5）；全色走 tokens.colors，四套预设覆盖全部色 token。
 import type { Template } from '@/types/types'
-import {SANS, HEI, SONG, IMPACT, SERIF, grainSoft, grain} from '../_fx/trend'
+import { SANS, HEI, SONG, IMPACT, SERIF, grainSoft, grain, fontTok } from '../_fx/trend'
+import { perfumeArt } from '../_fx/artP7'
 
 /** 135° 多段金色：暗金 → 亮金 → 暗金，模拟箔面反光（rgba 金色调，不随预设换色，属质感层） */
 const FOIL = 'linear-gradient(135deg, rgba(198,164,90,0.10) 0%, rgba(232,203,130,0.95) 24%, rgba(255,243,208,1) 42%, rgba(204,167,84,0.85) 58%, rgba(255,248,226,1) 76%, rgba(198,164,90,0.15) 100%)'
@@ -21,13 +22,7 @@ export const hyLuxuryFoilTemplates: Template[] = [
         muted: { label: '次要字', default: '#9A968A', options: ['#9A968A', '#8E8A80', '#8D96A8', '#9C8A8C'] },
         gold: { label: '金箔', default: '#C9A227', options: ['#C9A227', '#BFA06A', '#C9A96A', '#CBA45C'] }
       },
-      fonts: {
-        heading: { label: '中文标题', default: SONG, options: [SONG, SERIF, HEI] },
-        latin: { label: '西文', default: SERIF, options: [SERIF, SANS] },
-        num: { label: '价格数字', default: IMPACT, options: [IMPACT, SANS] },
-        body: { label: '正文', default: HEI, options: [HEI, SONG, SANS] },
-        meta: { label: '标签', default: SANS, options: [SANS, HEI] }
-      }
+      fonts: { heading: fontTok('中文标题', SONG, [SONG, SERIF, HEI]), latin: fontTok('西文', SERIF, [SERIF, SANS]), num: fontTok('价格数字', IMPACT, [IMPACT, SANS]), body: fontTok('正文', HEI, [HEI, SONG, SANS]), meta: fontTok('标签', SANS, [SANS, HEI]) }
     },
     presets: [
       { name: '墨绿鎏金', colors: { bg: '#0E1512', panel: '#16211B', ink: '#F2EADB', muted: '#9A968A', gold: '#C9A227' } },
@@ -49,12 +44,13 @@ export const hyLuxuryFoilTemplates: Template[] = [
       // ── 场次标签 ────────────────────────────────────────────
       { id: 'eyebrow', type: 'text', content: '第七届 · 金桂会员周', fontFamily: { $t: 'fonts.body' }, fontSize: 28, color: { $t: 'colors.muted' }, letterSpacing: 6, lineHeight: 1.2, x: 160, y: 252, width: 760, height: 40, zIndex: 6, animation: { name: 'fadeIn', duration: 620, delay: 340 }, editable: { content: true } },
       // ── 衬线中文主标题 ──────────────────────────────────────
-      { id: 'title', type: 'text', content: '金桂会员周\n私享礼遇', fontFamily: { $t: 'fonts.heading' }, fontSize: 104, fontWeight: '500', color: { $t: 'colors.ink' }, letterSpacing: 4, lineHeight: 1.25, x: 160, y: 320, width: 780, height: 300, zIndex: 7, shadow: { offsetX: 0, offsetY: 10, blur: 30, color: 'rgba(0,0,0,0.4)' }, animation: { name: 'fadeInUp', duration: 900, delay: 420 }, editable: { content: true, fontSize: { type: 'range', min: 92, max: 116 } } },
+      { id: 'title', type: 'text', content: '金桂会员周\n秋冬新品到店', fontFamily: { $t: 'fonts.heading' }, fontSize: 104, fontWeight: '500', color: { $t: 'colors.ink' }, letterSpacing: 4, lineHeight: 1.25, x: 160, y: 320, width: 780, height: 300, zIndex: 7, shadow: { offsetX: 0, offsetY: 10, blur: 30, color: 'rgba(0,0,0,0.4)' }, animation: { name: 'fadeInUp', duration: 900, delay: 420 }, editable: { content: true, fontSize: { type: 'range', min: 92, max: 116 } } },
       // ── 权益说明两行 ────────────────────────────────────────
-      { id: 'lead', type: 'text', content: '秋冬新品全场参与，会员再享折上九折\n预约到店可领金桂香氛礼盒一份', fontFamily: { $t: 'fonts.body' }, fontSize: 28, color: { $t: 'colors.muted' }, letterSpacing: 1, lineHeight: 1.75, x: 160, y: 640, width: 760, height: 130, zIndex: 6, animation: { name: 'fadeIn', duration: 800, delay: 520 }, editable: { content: true } },
+      { id: 'lead', type: 'text', content: '会员价为原价七折，试穿再决定\n预约到店领金桂香氛小样一份', fontFamily: { $t: 'fonts.body' }, fontSize: 28, color: { $t: 'colors.muted' }, letterSpacing: 1, lineHeight: 1.75, x: 160, y: 640, width: 760, height: 130, zIndex: 6, animation: { name: 'fadeIn', duration: 800, delay: 520 }, editable: { content: true } },
+      { id: 'perfume-art', type: 'image', src: perfumeArt(), objectFit: 'contain', x: 656, y: 516, width: 304, height: 326, zIndex: 6 },
       // ── 价格区：小标签 + 大号到手价 + 原价 ────────────────────
       { id: 'price-label', type: 'text', content: '会员到手价', fontFamily: { $t: 'fonts.meta' }, fontSize: 28, color: { $t: 'colors.ink' }, letterSpacing: 4, lineHeight: 1.2, x: 160, y: 790, width: 520, height: 40, zIndex: 6, animation: { name: 'fadeIn', duration: 600, delay: 600 }, editable: { content: true } },
-      { id: 'price', type: 'text', content: '¥1,280', fontFamily: { $t: 'fonts.num' }, fontSize: 150, color: { $t: 'colors.ink' }, letterSpacing: 0, lineHeight: 1.1, x: 160, y: 830, width: 560, height: 190, zIndex: 7, shadow: { offsetX: 0, offsetY: 12, blur: 34, color: 'rgba(0,0,0,0.45)' }, animation: { name: 'zoomIn', duration: 900, delay: 680 }, editable: { content: true, fontSize: { type: 'range', min: 120, max: 168 } } },
+      { id: 'price', type: 'text', content: '¥1,176', fontFamily: { $t: 'fonts.num' }, fontSize: 150, color: { $t: 'colors.ink' }, letterSpacing: 0, lineHeight: 1.1, x: 160, y: 830, width: 560, height: 190, zIndex: 7, shadow: { offsetX: 0, offsetY: 12, blur: 34, color: 'rgba(0,0,0,0.45)' }, animation: { name: 'zoomIn', duration: 900, delay: 680 }, editable: { content: true, fontSize: { type: 'range', min: 120, max: 168 } } },
       { id: 'price-old', type: 'text', content: '原价 ¥1,680', fontFamily: { $t: 'fonts.body' }, fontSize: 44, color: { $t: 'colors.muted' }, letterSpacing: 2, lineHeight: 1.2, x: 470, y: 970, width: 300, height: 60, opacity: 0.75, zIndex: 6, animation: { name: 'fadeIn', duration: 700, delay: 780 }, editable: { content: true } },
       // ── 圆形折扣徽章：细金环 + 折数 ──────────────────────────
       { id: 'badge-disc', type: 'shape', shapeKind: 'circle', x: 750, y: 840, width: 190, height: 190, fill: { $t: 'colors.bg' }, opacity: 0.85, zIndex: 5, shadow: { offsetX: 0, offsetY: 14, blur: 30, color: 'rgba(0,0,0,0.35)' }, animation: { name: 'zoomIn', duration: 800, delay: 840 } },

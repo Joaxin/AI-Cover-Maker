@@ -1,9 +1,8 @@
 // src/core/templates/quotes/quotes-extra.ts
 // 金句语录扩展模板：排版海报/夜色窗边/手账纸页/剪报/竖排古诗/聚光演讲/俳句/霓虹/字幕卡/日签
 import type { Template } from '@/types/types'
-import { seededInt } from '../_fx/common'
-
-const seeded = seededInt
+import { seededInt as seeded, SERIF, SONG, SANS, KAITI as HAND, MONO, fontTok } from '../_fx/common'
+import { paperPlaneArt, starFieldArt, nightSillArt, calendarArt, doorLightArt, inkMountainsArt, stageAudienceArt, stageMicArt, pondArt, neonStreetArt, filmFiguresArt, breakfastArt } from '../_fx/artP4'
 
 // ---------- 纸纹 / 墙纹 / 星空（透明 SVG，叠在 backgroundColor token 上）----------
 
@@ -45,11 +44,6 @@ const LEAF = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" wi
 const MIC = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="330" viewBox="0 0 120 330"><rect x="52" y="60" width="16" height="220" rx="8" fill="%23292524"/><ellipse cx="60" cy="300" rx="44" ry="12" fill="%23292524"/><circle cx="60" cy="42" r="30" fill="%2344403c"/><circle cx="60" cy="42" r="30" fill="none" stroke="%23fbbf24" stroke-width="3" opacity="0.55"/></svg>'
 
 // ---------- 可复用字体 / tokens ----------
-const SERIF = 'Didot, "Bodoni MT", Georgia, serif'
-const SONG = 'Songti SC, SimSun, serif'
-const SANS = 'Helvetica, Arial, sans-serif'
-const HAND = 'STKaiti, KaiTi, "Kaiti SC", serif'
-const MONO = 'Consolas, Menlo, "Courier New", monospace'
 const QUOTE_COLORS = (labels: [string, string, string], def: { bg: string; primary: string; accent: string }, opts: { bg: string[]; primary: string[]; accent: string[] }) => ({
   bg: { label: labels[0], default: def.bg, options: opts.bg },
   primary: { label: labels[1], default: def.primary, options: opts.primary },
@@ -67,7 +61,7 @@ export const quotesExtraTemplates: Template[] = [
         primary: ['#141414', '#1C1917', '#292524', '#FAFAFA'],
         accent: ['#E11D48', '#0D9488', '#D97706', '#6366F1']
       }),
-      fonts: { heading: { label: '金句字体', default: SERIF, options: [SERIF, SONG, SANS] } }
+      fonts: { heading: fontTok('金句字体', SERIF, [SERIF, SONG, SANS]) }
     },
     presets: [
       { name: '米纸红字', colors: { bg: '#FAF7F0', primary: '#141414', accent: '#E11D48' } },
@@ -85,8 +79,9 @@ export const quotesExtraTemplates: Template[] = [
       { id: 'tp-l3', type: 'text', content: '但总会好于', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: '700', color: { $t: 'colors.primary' }, letterSpacing: 2, x: 108, y: 648, width: 860, height: 116, zIndex: 3, animation: { name: 'fadeInUp', duration: 750, delay: 500 }, editable: { content: true, fontSize: { type: 'range', min: 64, max: 116 }, position: true } },
       { id: 'tp-l4', type: 'text', content: '你的想象。', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 2, x: 108, y: 776, width: 860, height: 116, zIndex: 3, animation: { name: 'fadeInUp', duration: 750, delay: 700 }, editable: { content: true, fontSize: { type: 'range', min: 64, max: 116 }, position: true } },
       { id: 'tp-rule', type: 'shape', shapeKind: 'rect', x: 110, y: 1030, width: 130, height: 5, fill: { $t: 'colors.accent' }, zIndex: 4 },
-      { id: 'tp-attr', type: 'text', content: '—— 摘自《局外人》读书笔记', fontFamily: SANS, fontSize: 30, fontWeight: '500', color: { $t: 'colors.primary' }, opacity: 0.55, letterSpacing: 2, x: 108, y: 1062, width: 700, height: 42, zIndex: 4, editable: { content: true } },
-      { id: 'tp-corner', type: 'shape', shapeKind: 'rect', x: 946, y: 1196, width: 64, height: 64, border: { color: { $t: 'colors.accent' }, width: 4 }, zIndex: 4 }
+      { id: 'tp-attr', type: 'text', content: '—— 写给明天的自己', fontFamily: SANS, fontSize: 30, fontWeight: '500', color: { $t: 'colors.primary' }, opacity: 0.55, letterSpacing: 2, x: 108, y: 1062, width: 700, height: 42, zIndex: 4, editable: { content: true } },
+      { id: 'tp-corner', type: 'shape', shapeKind: 'rect', x: 946, y: 1196, width: 64, height: 64, border: { color: { $t: 'colors.accent' }, width: 4 }, zIndex: 4 },
+      { id: 'tp-plane-art', type: 'image', src: paperPlaneArt('#141414', '#E11D48'), x: 108, y: 1136, width: 860, height: 190, objectFit: 'fill', zIndex: 3 },
     ]
   },
   // 2. 深夜窗边语录（9:16）
@@ -99,7 +94,7 @@ export const quotesExtraTemplates: Template[] = [
         primary: ['#E8ECF8', '#F5F3FF', '#D9F99D', '#FFFFFF'],
         accent: ['#FDE68A', '#93C5FD', '#F9A8D4', '#6EE7B7']
       }),
-      fonts: { heading: { label: '金句字体', default: SONG, options: [SONG, SERIF, HAND] } }
+      fonts: { heading: fontTok('金句字体', SONG, [SONG, SERIF, HAND]) }
     },
     presets: [
       { name: '午夜蓝月', colors: { bg: '#0B1026', primary: '#E8ECF8', accent: '#FDE68A' } },
@@ -111,9 +106,7 @@ export const quotesExtraTemplates: Template[] = [
     elements: [
       { id: 'nw-kicker', type: 'text', content: '深夜书房 · Nº 21', fontFamily: MONO, fontSize: 26, fontWeight: '600', color: { $t: 'colors.primary' }, opacity: 0.5, letterSpacing: 4, x: 90, y: 110, width: 500, height: 34, zIndex: 4, editable: { content: true } },
       { id: 'nw-moon', type: 'image', src: MOON, x: 740, y: 150, width: 220, height: 220, zIndex: 3, animation: { name: 'float', duration: 5200, iterationCount: 'infinite' } },
-      { id: 'nw-star-1', type: 'text', content: '✦', fontFamily: SANS, fontSize: 34, color: { $t: 'colors.primary' }, opacity: 0.8, x: 620, y: 120, width: 44, height: 44, zIndex: 3, animation: { name: 'twinkle', duration: 2400, iterationCount: 'infinite' } },
-      { id: 'nw-star-2', type: 'text', content: '✦', fontFamily: SANS, fontSize: 26, color: { $t: 'colors.accent' }, x: 200, y: 300, width: 36, height: 36, zIndex: 3, animation: { name: 'twinkle', duration: 2900, delay: 700, iterationCount: 'infinite' } },
-      { id: 'nw-star-3', type: 'text', content: '✦', fontFamily: SANS, fontSize: 22, color: { $t: 'colors.primary' }, opacity: 0.7, x: 900, y: 470, width: 30, height: 30, zIndex: 3, animation: { name: 'twinkle', duration: 2100, delay: 400, iterationCount: 'infinite' } },
+      { id: 'nw-stars-art', type: 'image', src: starFieldArt('#E8ECF8', '#FDE68A'), x: 0, y: 0, width: 1080, height: 620, objectFit: 'fill', zIndex: 2 },
       { id: 'nw-frame', type: 'shape', shapeKind: 'rect', x: 110, y: 620, width: 860, height: 900, border: { color: 'rgba(232,236,248,0.3)', width: 10 }, zIndex: 4 },
       { id: 'nw-mullion-v', type: 'shape', shapeKind: 'rect', x: 535, y: 620, width: 10, height: 900, fill: 'rgba(232,236,248,0.3)', zIndex: 4 },
       { id: 'nw-mullion-h', type: 'shape', shapeKind: 'rect', x: 110, y: 1065, width: 860, height: 10, fill: 'rgba(232,236,248,0.3)', zIndex: 4 },
@@ -123,6 +116,7 @@ export const quotesExtraTemplates: Template[] = [
       { id: 'nw-q2', type: 'text', content: '我却用它寻找光明', fontFamily: { $t: 'fonts.heading' }, fontSize: 58, fontWeight: '900', color: { $t: 'colors.accent' }, textAlign: 'center', letterSpacing: 4, x: 150, y: 1140, width: 780, height: 84, zIndex: 6, animation: { name: 'fadeInUp', duration: 900, delay: 400 }, editable: { content: true, fontSize: { type: 'range', min: 40, max: 72 }, position: true } },
       { id: 'nw-attr', type: 'text', content: '—— 顾城《一代人》', fontFamily: SANS, fontSize: 28, fontWeight: '500', color: { $t: 'colors.primary' }, opacity: 0.6, textAlign: 'center', letterSpacing: 3, x: 150, y: 1260, width: 780, height: 40, zIndex: 6, editable: { content: true } },
       { id: 'nw-scrim', type: 'overlay', background: 'linear-gradient(to top, rgba(11,16,38,0.92) 0%, rgba(11,16,38,0) 34%)', x: 0, y: 0, width: 1080, height: 1920, zIndex: 7 },
+      { id: 'nw-sill-art', type: 'image', src: nightSillArt('#E8ECF8', '#FDE68A'), x: 110, y: 1330, width: 860, height: 380, objectFit: 'fill', zIndex: 5 },
       { id: 'nw-bottom', type: 'text', content: 'NIGHT READING · 凌晨两点十七分', fontFamily: SANS, fontSize: 22, fontWeight: '600', color: { $t: 'colors.primary' }, opacity: 0.4, textAlign: 'center', letterSpacing: 8, x: 140, y: 1720, width: 800, height: 30, zIndex: 8 }
     ]
   },
@@ -136,7 +130,7 @@ export const quotesExtraTemplates: Template[] = [
         primary: ['#1E293B', '#292524', '#1F3A5F', '#3F3F46'],
         accent: ['#DC2626', '#0D9488', '#7C3AED', '#D97706']
       }),
-      fonts: { hand: { label: '手写字体', default: HAND, options: [HAND, SONG, SERIF] } }
+      fonts: { hand: fontTok('手写字体', HAND, [HAND, SONG, SERIF]) }
     },
     presets: [
       { name: '蓝黑墨水', colors: { bg: '#FFFDF6', primary: '#1E293B', accent: '#DC2626' } },
@@ -158,7 +152,8 @@ export const quotesExtraTemplates: Template[] = [
       { id: 'nb-q2', type: 'text', content: '日历就成了庆典。', fontFamily: { $t: 'fonts.hand' }, fontSize: 58, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 2, x: 200, y: 458, width: 640, height: 78, zIndex: 4, animation: { name: 'inkReveal', duration: 1200, delay: 450 }, editable: { content: true, fontSize: { type: 'range', min: 40, max: 72 }, position: true } },
       { id: 'nb-underline', type: 'shape', shapeKind: 'rect', x: 204, y: 556, width: 430, height: 8, fill: { $t: 'colors.accent' }, opacity: 0.65, rotation: -1, zIndex: 4, animation: { name: 'slideInLeft', duration: 700, delay: 850 } },
       { id: 'nb-attr', type: 'text', content: '—— 佚名 · 手抄于 2026 的春天', fontFamily: { $t: 'fonts.hand' }, fontSize: 30, fontWeight: '500', color: { $t: 'colors.primary' }, opacity: 0.55, x: 430, y: 700, width: 560, height: 44, textAlign: 'right', zIndex: 4, editable: { content: true } },
-      { id: 'nb-page', type: 'text', content: 'P.23', fontFamily: MONO, fontSize: 24, fontWeight: '600', color: { $t: 'colors.primary' }, opacity: 0.4, x: 200, y: 900, width: 90, height: 30, zIndex: 4 }
+      { id: 'nb-page', type: 'text', content: 'P.23', fontFamily: MONO, fontSize: 24, fontWeight: '600', color: { $t: 'colors.primary' }, opacity: 0.4, x: 200, y: 900, width: 90, height: 30, zIndex: 4 },
+      { id: 'nb-calendar-art', type: 'image', src: calendarArt('#1E293B', '#DC2626'), x: 560, y: 762, width: 440, height: 280, objectFit: 'contain', zIndex: 4 },
     ]
   },
   // 4. 报纸剪报金句（4:5）
@@ -171,7 +166,7 @@ export const quotesExtraTemplates: Template[] = [
         primary: ['#26221C', '#1C1917', '#292524', '#3F3F46'],
         accent: ['#A83232', '#1D4ED8', '#047857', '#B45309']
       }),
-      fonts: { heading: { label: '金句字体', default: SONG, options: [SONG, SERIF, HAND] } }
+      fonts: { heading: fontTok('金句字体', SONG, [SONG, SERIF, HAND]) }
     },
     presets: [
       { name: '旧纸铅字', colors: { bg: '#F3EDE0', primary: '#26221C', accent: '#A83232' } },
@@ -185,8 +180,7 @@ export const quotesExtraTemplates: Template[] = [
       { id: 'nc-rule-1', type: 'shape', shapeKind: 'rect', x: 70, y: 128, width: 940, height: 4, fill: { $t: 'colors.primary' }, opacity: 0.8, zIndex: 3 },
       { id: 'nc-rule-2', type: 'shape', shapeKind: 'rect', x: 70, y: 140, width: 940, height: 1.5, fill: { $t: 'colors.primary' }, opacity: 0.8, zIndex: 3 },
       { id: 'nc-date', type: 'text', content: '2026 年 9 月 19 日 · 第 2,113 期 · 每逢周六出刊', fontFamily: MONO, fontSize: 20, fontWeight: '600', color: { $t: 'colors.primary' }, opacity: 0.45, textAlign: 'center', letterSpacing: 2, x: 70, y: 152, width: 940, height: 28, zIndex: 3, editable: { content: true } },
-      ...Array.from({ length: 5 }, (_, i) => ({ id: 'nc-tex-l' + i, type: 'shape' as const, shapeKind: 'rect' as const, x: 70, y: 214 + i * 30, width: [430, 405, 430, 380, 300][i], height: 9, fill: { $t: 'colors.primary' }, opacity: 0.14, group: 'tex-l', zIndex: 2 })),
-      ...Array.from({ length: 5 }, (_, i) => ({ id: 'nc-tex-r' + i, type: 'shape' as const, shapeKind: 'rect' as const, x: 590, y: 214 + i * 30, width: [420, 430, 390, 430, 260][i], height: 9, fill: { $t: 'colors.primary' }, opacity: 0.14, group: 'tex-r', zIndex: 2 })),
+      { id: 'nc-door-art', type: 'image', src: doorLightArt('#26221C', '#A83232'), x: 70, y: 204, width: 940, height: 200, objectFit: 'fill', zIndex: 2 },
       { id: 'nc-headline', type: 'text', content: '今天，想记住的一句话', fontFamily: { $t: 'fonts.heading' }, fontSize: 62, fontWeight: '900', color: { $t: 'colors.primary' }, x: 84, y: 420, width: 920, height: 84, zIndex: 3, animation: { name: 'rise', duration: 850, delay: 250 }, editable: { content: true, fontSize: { type: 'range', min: 44, max: 78 }, position: true } },
       { id: 'nc-card-shadow', type: 'shape', shapeKind: 'rect', x: 128, y: 588, width: 830, height: 400, fill: 'rgba(38,34,28,0.20)', rotation: -1.5, zIndex: 3 },
       { id: 'nc-card', type: 'shape', shapeKind: 'rect', x: 112, y: 568, width: 830, height: 400, fill: '#FBF7EC', border: { color: { $t: 'colors.primary' }, width: 2, style: 'dashed' }, rotation: -1.5, zIndex: 4 },
@@ -195,7 +189,7 @@ export const quotesExtraTemplates: Template[] = [
       { id: 'nc-clip-tag', type: 'text', content: 'CLIPPED · 已收藏', fontFamily: MONO, fontSize: 18, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 2, rotation: -1.5, x: 150, y: 600, width: 240, height: 26, zIndex: 5 },
       { id: 'nc-quote', type: 'text', content: '“记忆里最亮的那盏灯，\n其实是别人顺手为你开过门。”', fontFamily: { $t: 'fonts.heading' }, fontSize: 46, fontWeight: '700', color: { $t: 'colors.primary' }, textAlign: 'center', lineHeight: 1.6, rotation: -1.5, x: 170, y: 660, width: 720, height: 190, zIndex: 5, animation: { name: 'fadeInUp', duration: 800, delay: 450 }, editable: { content: true, fontSize: { type: 'range', min: 34, max: 58 }, position: true } },
       { id: 'nc-attr', type: 'text', content: '—— 三联书店留言墙', fontFamily: { $t: 'fonts.heading' }, fontSize: 28, fontWeight: '500', color: { $t: 'colors.primary' }, opacity: 0.6, textAlign: 'right', rotation: -1.5, x: 520, y: 886, width: 380, height: 40, zIndex: 5, editable: { content: true } },
-      ...Array.from({ length: 4 }, (_, i) => ({ id: 'nc-tex-b' + i, type: 'shape' as const, shapeKind: 'rect' as const, x: 70, y: 1034 + i * 30, width: [940, 910, 940, 620][i], height: 9, fill: { $t: 'colors.primary' }, opacity: 0.12, group: 'tex-b', zIndex: 2 })),
+      { id: 'nc-cut-note', type: 'text', content: '剪下这一句，贴在冰箱门上。', fontFamily: SONG, fontSize: 30, color: { $t: 'colors.accent' }, textAlign: 'center', x: 190, y: 1086, width: 700, height: 42, zIndex: 3, editable: { content: true } },
       { id: 'nc-footer', type: 'text', content: 'EDITED BY 晨读小组 · 副刊第 09 版', fontFamily: MONO, fontSize: 18, fontWeight: '600', color: { $t: 'colors.primary' }, opacity: 0.4, letterSpacing: 2, x: 70, y: 1252, width: 600, height: 24, zIndex: 3 }
     ]
   },
@@ -209,7 +203,7 @@ export const quotesExtraTemplates: Template[] = [
         primary: ['#2B2620', '#1C1917', '#334155', '#3F3F46'],
         accent: ['#B03A2E', '#1E40AF', '#065F46', '#9333EA']
       }),
-      fonts: { heading: { label: '诗句字体', default: SONG, options: [SONG, SERIF, HAND] } }
+      fonts: { heading: fontTok('诗句字体', SONG, [SONG, SERIF, HAND]) }
     },
     presets: [
       { name: '宣纸朱印', colors: { bg: '#F5F1E6', primary: '#2B2620', accent: '#B03A2E' } },
@@ -220,6 +214,7 @@ export const quotesExtraTemplates: Template[] = [
     canvas: { virtualWidth: 1080, virtualHeight: 1080, defaultWidth: 1080, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' }, backgroundImage: paperSpeck(1080, 1080, 40, 7, 'rgba(43,38,32,0.07)') },
     elements: [
       { id: 'pv-ghost', type: 'text', content: '詩', fontFamily: { $t: 'fonts.heading' }, fontSize: 560, fontWeight: '900', color: { $t: 'colors.primary' }, opacity: 0.05, textAlign: 'center', x: 260, y: 220, width: 560, height: 580, zIndex: 1 },
+      { id: 'pv-ink-art', type: 'image', src: inkMountainsArt('#2B2620', '#B03A2E'), x: 96, y: 300, width: 420, height: 680, objectFit: 'fill', zIndex: 1 },
       { id: 'pv-frame-out', type: 'shape', shapeKind: 'rect', x: 64, y: 64, width: 952, height: 952, border: { color: { $t: 'colors.primary' }, width: 3 }, opacity: 0.7, zIndex: 2 },
       { id: 'pv-frame-in', type: 'shape', shapeKind: 'rect', x: 88, y: 88, width: 904, height: 904, border: { color: { $t: 'colors.primary' }, width: 1.5 }, opacity: 0.35, zIndex: 2 },
       { id: 'pv-kicker', type: 'text', content: '古诗词 · 句签', fontFamily: { $t: 'fonts.heading' }, fontSize: 24, fontWeight: '600', color: { $t: 'colors.primary' }, opacity: 0.5, letterSpacing: 6, x: 130, y: 120, width: 300, height: 32, zIndex: 4 },
@@ -241,7 +236,7 @@ export const quotesExtraTemplates: Template[] = [
         primary: ['#FAFAFA', '#F5F5F4', '#E2E8F0', '#FEF9C3'],
         accent: ['#FBBF24', '#38BDF8', '#F472B6', '#4ADE80']
       }),
-      fonts: { heading: { label: '金句字体', default: SANS, options: [SANS, SERIF, SONG] } }
+      fonts: { heading: fontTok('金句字体', SANS, [SANS, SERIF, SONG]) }
     },
     presets: [
       { name: '鎏金舞台', colors: { bg: '#0C0A09', primary: '#FAFAFA', accent: '#FBBF24' } },
@@ -254,15 +249,14 @@ export const quotesExtraTemplates: Template[] = [
       { id: 'sl-cone', type: 'image', src: spotCone(1920, 1080), x: 0, y: 0, width: 1920, height: 1080, zIndex: 2, animation: { name: 'fadeIn', duration: 1200 } },
       { id: 'sl-floor', type: 'shape', shapeKind: 'rect', x: 0, y: 930, width: 1920, height: 150, fill: 'rgba(255,255,255,0.05)', zIndex: 2 },
       { id: 'sl-floor-line', type: 'shape', shapeKind: 'rect', x: 0, y: 928, width: 1920, height: 2, fill: 'rgba(255,255,255,0.14)', zIndex: 3 },
-      { id: 'sl-mic', type: 'image', src: MIC, x: 1620, y: 620, width: 110, height: 300, zIndex: 3 },
       { id: 'sl-arc-1', type: 'shape', shapeKind: 'circle', x: 1560, y: 560, width: 240, height: 240, border: { color: 'rgba(255,255,255,0.10)', width: 2 }, zIndex: 3 },
       { id: 'sl-arc-2', type: 'shape', shapeKind: 'circle', x: 1520, y: 520, width: 320, height: 320, border: { color: 'rgba(255,255,255,0.06)', width: 2 }, zIndex: 3 },
       { id: 'sl-kicker', type: 'text', content: '主题演讲 · KEYNOTE NOTES', fontFamily: MONO, fontSize: 26, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 6, x: 150, y: 130, width: 700, height: 36, zIndex: 4, editable: { content: true } },
-      { id: 'sl-dust-1', type: 'text', content: '✦', fontFamily: SANS, fontSize: 22, color: 'rgba(255,255,255,0.35)', x: 760, y: 260, width: 30, height: 30, zIndex: 4, animation: { name: 'twinkle', duration: 2600, iterationCount: 'infinite' } },
-      { id: 'sl-dust-2', type: 'text', content: '✦', fontFamily: SANS, fontSize: 16, color: 'rgba(255,255,255,0.3)', x: 1140, y: 360, width: 24, height: 24, zIndex: 4, animation: { name: 'twinkle', duration: 3100, delay: 800, iterationCount: 'infinite' } },
       { id: 'sl-q1', type: 'text', content: '掌声会停，', fontFamily: { $t: 'fonts.heading' }, fontSize: 92, fontWeight: '700', color: { $t: 'colors.primary' }, textAlign: 'center', letterSpacing: 6, x: 460, y: 400, width: 1000, height: 120, zIndex: 4, animation: { name: 'fadeIn', duration: 900, delay: 400 }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 120 }, position: true } },
       { id: 'sl-q2', type: 'text', content: '但问题不会。', fontFamily: { $t: 'fonts.heading' }, fontSize: 92, fontWeight: '900', color: { $t: 'colors.accent' }, textAlign: 'center', letterSpacing: 6, x: 460, y: 536, width: 1000, height: 120, zIndex: 4, animation: { name: 'glow', duration: 2600, delay: 900, iterationCount: 'infinite' }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 120 }, position: true } },
-      { id: 'sl-attr', type: 'text', content: '—— 一场内部分享会的开场白', fontFamily: SANS, fontSize: 28, fontWeight: '500', color: 'rgba(250,250,250,0.55)', textAlign: 'center', letterSpacing: 3, x: 460, y: 690, width: 1000, height: 40, zIndex: 4, editable: { content: true } }
+      { id: 'sl-attr', type: 'text', content: '—— 一场内部分享会的开场白', fontFamily: SANS, fontSize: 28, fontWeight: '500', color: 'rgba(250,250,250,0.55)', textAlign: 'center', letterSpacing: 3, x: 460, y: 690, width: 1000, height: 40, zIndex: 4, editable: { content: true } },
+      { id: 'sl-mic-art', type: 'image', src: stageMicArt('#FBBF24', '#FAFAFA'), x: 1540, y: 470, width: 320, height: 460, objectFit: 'contain', zIndex: 4 },
+      { id: 'sl-audience-art', type: 'image', src: stageAudienceArt('#FBBF24', '#FAFAFA'), x: 0, y: 760, width: 1920, height: 320, objectFit: 'fill', zIndex: 3 },
     ]
   },
   // 7. 俳句留白小卡（1:1）
@@ -275,7 +269,7 @@ export const quotesExtraTemplates: Template[] = [
         primary: ['#3F3F46', '#1C1917', '#334155', '#292524'],
         accent: ['#7FA37A', '#B45309', '#0E7490', '#9F1239']
       }),
-      fonts: { heading: { label: '俳句字体', default: SONG, options: [SONG, HAND, SERIF] } }
+      fonts: { heading: fontTok('俳句字体', SONG, [SONG, HAND, SERIF]) }
     },
     presets: [
       { name: '素纸苔绿', colors: { bg: '#FBFBF8', primary: '#3F3F46', accent: '#7FA37A' } },
@@ -288,10 +282,9 @@ export const quotesExtraTemplates: Template[] = [
       { id: 'hk-kicker', type: 'text', content: '俳句 · HAIKU', fontFamily: MONO, fontSize: 20, fontWeight: '600', color: { $t: 'colors.primary' }, opacity: 0.4, letterSpacing: 6, x: 88, y: 88, width: 300, height: 28, zIndex: 3, editable: { content: true } },
       { id: 'hk-rule-top', type: 'shape', shapeKind: 'rect', x: 480, y: 250, width: 120, height: 2, fill: { $t: 'colors.primary' }, opacity: 0.35, zIndex: 3 },
       { id: 'hk-quote', type: 'text', content: '古池塘\n青蛙跃入\n水之声', fontFamily: { $t: 'fonts.heading' }, fontSize: 46, fontWeight: '700', color: { $t: 'colors.primary' }, textAlign: 'center', lineHeight: 2.15, letterSpacing: 8, x: 240, y: 330, width: 600, height: 300, zIndex: 3, animation: { name: 'inkReveal', duration: 1400 }, editable: { content: true, fontSize: { type: 'range', min: 34, max: 60 }, position: true } },
-      { id: 'hk-dot', type: 'shape', shapeKind: 'circle', x: 533, y: 690, width: 14, height: 14, fill: { $t: 'colors.accent' }, zIndex: 3, animation: { name: 'pulse', duration: 3400, iterationCount: 'infinite' } },
-      { id: 'hk-leaf', type: 'image', src: LEAF, x: 800, y: 720, width: 104, height: 118, zIndex: 3, animation: { name: 'float', duration: 5600, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
-      { id: 'hk-attr', type: 'text', content: '松尾芭蕉 · 贞享二年春', fontFamily: SANS, fontSize: 22, fontWeight: '500', color: { $t: 'colors.primary' }, opacity: 0.45, textAlign: 'center', letterSpacing: 4, x: 340, y: 766, width: 400, height: 32, zIndex: 3, editable: { content: true, position: true } },
-      { id: 'hk-rule-bottom', type: 'shape', shapeKind: 'rect', x: 480, y: 900, width: 120, height: 2, fill: { $t: 'colors.primary' }, opacity: 0.35, zIndex: 3 }
+      { id: 'hk-pond-art', type: 'image', src: pondArt('#3F3F46', '#7FA37A'), x: 220, y: 596, width: 640, height: 360, objectFit: 'contain', zIndex: 3 },
+      { id: 'hk-attr', type: 'text', content: '松尾芭蕉 · 贞享二年春', fontFamily: SANS, fontSize: 22, fontWeight: '500', color: { $t: 'colors.primary' }, opacity: 0.45, textAlign: 'center', letterSpacing: 4, x: 340, y: 972, width: 400, height: 32, zIndex: 3, editable: { content: true, position: true } },
+      { id: 'hk-rule-bottom', type: 'shape', shapeKind: 'rect', x: 480, y: 1028, width: 120, height: 2, fill: { $t: 'colors.primary' }, opacity: 0.35, zIndex: 3 }
     ]
   },
   // 8. 霓虹灯语录（9:16）
@@ -304,7 +297,7 @@ export const quotesExtraTemplates: Template[] = [
         primary: ['#F1F0F5', '#FFFFFF', '#E0F2FE', '#FEF9C3'],
         accent: ['#FF5FA2', '#22D3EE', '#A3E635', '#FB7185']
       }),
-      fonts: { heading: { label: '金句字体', default: SANS, options: [SANS, SONG, SERIF] } }
+      fonts: { heading: fontTok('金句字体', SANS, [SANS, SONG, SERIF]) }
     },
     presets: [
       { name: '霓虹粉夜', colors: { bg: '#141018', primary: '#F1F0F5', accent: '#FF5FA2' } },
@@ -324,9 +317,7 @@ export const quotesExtraTemplates: Template[] = [
       { id: 'ne-q2', type: 'text', content: '到哪里都是在流浪', fontFamily: { $t: 'fonts.heading' }, fontSize: 68, fontWeight: '900', color: { $t: 'colors.accent' }, textAlign: 'center', letterSpacing: 6, x: 170, y: 660, width: 740, height: 90, zIndex: 5, shadow: { color: 'rgba(255,95,162,0.85)', blur: 26, offsetX: 0, offsetY: 0 }, animation: { name: 'fadeIn', duration: 900, delay: 400 }, editable: { content: true, fontSize: { type: 'range', min: 48, max: 84 }, position: true } },
       { id: 'ne-attr', type: 'text', content: '—— 三毛', fontFamily: SANS, fontSize: 30, fontWeight: '600', color: { $t: 'colors.primary' }, opacity: 0.85, textAlign: 'center', letterSpacing: 4, x: 170, y: 800, width: 740, height: 42, zIndex: 5, animation: { name: 'blink', duration: 3200, iterationCount: 'infinite' }, editable: { content: true } },
       { id: 'ne-en', type: 'text', content: 'HOME IS WHERE THE HEART IS', fontFamily: SANS, fontSize: 24, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.55, textAlign: 'center', letterSpacing: 8, x: 140, y: 1140, width: 800, height: 34, zIndex: 4, editable: { content: true } },
-      { id: 'ne-spark-1', type: 'text', content: '✦', fontFamily: SANS, fontSize: 26, color: { $t: 'colors.primary' }, opacity: 0.4, x: 130, y: 340, width: 34, height: 34, zIndex: 4, animation: { name: 'twinkle', duration: 2600, iterationCount: 'infinite' } },
-      { id: 'ne-cord', type: 'shape', shapeKind: 'rect', x: 536, y: 1040, width: 8, height: 620, fill: 'rgba(255,255,255,0.10)', zIndex: 2 },
-      { id: 'ne-socket', type: 'shape', shapeKind: 'rect', x: 500, y: 1660, width: 80, height: 54, borderRadius: 10, fill: 'rgba(255,255,255,0.10)', zIndex: 3 },
+      { id: 'ne-street-art', type: 'image', src: neonStreetArt('#FF5FA2', '#F1F0F5'), x: 110, y: 1196, width: 860, height: 560, objectFit: 'fill', zIndex: 3 },
       { id: 'ne-kicker', type: 'text', content: 'NEON QUOTE BAR · 深夜营业', fontFamily: MONO, fontSize: 22, fontWeight: '600', color: { $t: 'colors.primary' }, opacity: 0.35, letterSpacing: 5, x: 140, y: 1800, width: 800, height: 30, textAlign: 'center', zIndex: 4 }
     ]
   },
@@ -340,7 +331,7 @@ export const quotesExtraTemplates: Template[] = [
         primary: ['#FFFFFF', '#F5F5F4', '#E2E8F0', '#FEF9C3'],
         accent: ['#FFD43B', '#7DD3FC', '#86EFAC', '#F9A8D4']
       }),
-      fonts: { subtitle: { label: '字幕字体', default: SANS, options: [SANS, SONG, SERIF] } }
+      fonts: { subtitle: fontTok('字幕字体', SANS, [SANS, SONG, SERIF]) }
     },
     presets: [
       { name: '经典黄字幕', colors: { bg: '#000000', primary: '#FFFFFF', accent: '#FFD43B' } },
@@ -350,14 +341,16 @@ export const quotesExtraTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1920, virtualHeight: 1080, defaultWidth: 1920, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'fs-photo', type: 'image', src: '/images/photo/film-still-quiet-morning-1920x1080.jpg', objectFit: 'cover', x: 0, y: 0, width: 1920, height: 1080, zIndex: 1, editable: { src: { type: 'upload' }, position: true } },
+      { id: 'fs-photo', type: 'image', src: '/images/photo/film-still-quiet-morning-1920x1080.v2.webp', objectFit: 'cover', x: 0, y: 0, width: 1920, height: 1080, zIndex: 1, editable: { src: { type: 'upload' }, position: true } },
       { id: 'fs-scrim', type: 'overlay', background: 'linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.12) 42%, rgba(0,0,0,0) 60%)', x: 0, y: 0, width: 1920, height: 1080, zIndex: 2 },
+      { id: 'fs-figures-art', type: 'image', src: filmFiguresArt('#FFD43B'), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 2 },
       { id: 'fs-bar-top', type: 'shape', shapeKind: 'rect', x: 0, y: 0, width: 1920, height: 68, fill: 'rgba(0,0,0,0.9)', zIndex: 3 },
       { id: 'fs-bar-bottom', type: 'shape', shapeKind: 'rect', x: 0, y: 1012, width: 1920, height: 68, fill: 'rgba(0,0,0,0.9)', zIndex: 3 },
       { id: 'fs-title', type: 'text', content: '片名 ·《夏日细语》', fontFamily: { $t: 'fonts.subtitle' }, fontSize: 28, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.85, letterSpacing: 3, x: 110, y: 120, width: 500, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'fs-rec', type: 'text', content: '● REC', fontFamily: MONO, fontSize: 22, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 2, x: 1500, y: 126, width: 120, height: 30, zIndex: 4, animation: { name: 'blink', duration: 1800, iterationCount: 'infinite' } },
+      { id: 'fs-rec-dot', type: 'shape', shapeKind: 'circle', x: 1504, y: 134, width: 18, height: 18, fill: { $t: 'colors.accent' }, zIndex: 4 },
+      { id: 'fs-rec', type: 'text', content: 'REC', fontFamily: MONO, fontSize: 22, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 2, x: 1534, y: 126, width: 90, height: 30, zIndex: 4, animation: { name: 'blink', duration: 1800, iterationCount: 'infinite' } },
       { id: 'fs-timecode', type: 'text', content: '01:24:37', fontFamily: MONO, fontSize: 26, fontWeight: '600', color: { $t: 'colors.primary' }, opacity: 0.5, letterSpacing: 2, x: 1650, y: 124, width: 160, height: 34, textAlign: 'right', zIndex: 4 },
-      { id: 'fs-sub-zh', type: 'text', content: '猜来猜去，人生终究还是得自己做决定。', fontFamily: { $t: 'fonts.subtitle' }, fontSize: 48, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', letterSpacing: 2, x: 210, y: 812, width: 1500, height: 68, zIndex: 5, shadow: { color: 'rgba(0,0,0,0.9)', blur: 8, offsetX: 0, offsetY: 2 }, animation: { name: 'fadeInUp', duration: 800, delay: 400 }, editable: { content: true, fontSize: { type: 'range', min: 34, max: 62 }, position: true } },
+      { id: 'fs-sub-zh', type: 'text', content: '猜来猜去，人生终究还是得自己做决定。', fontFamily: { $t: 'fonts.subtitle' }, fontSize: 54, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', letterSpacing: 2, x: 210, y: 806, width: 1500, height: 68, zIndex: 5, shadow: { color: 'rgba(0,0,0,0.9)', blur: 8, offsetX: 0, offsetY: 2 }, animation: { name: 'fadeInUp', duration: 800, delay: 400 }, editable: { content: true, fontSize: { type: 'range', min: 34, max: 62 }, position: true } },
       { id: 'fs-sub-en', type: 'text', content: 'Guess as you may, you must decide your own life.', fontFamily: SANS, fontSize: 26, fontWeight: '500', color: 'rgba(255,255,255,0.72)', textAlign: 'center', x: 210, y: 894, width: 1500, height: 40, zIndex: 5, animation: { name: 'fadeInUp', duration: 800, delay: 650 }, editable: { content: true } },
       { id: 'fs-attr', type: 'text', content: '—— 台词手记 · Nº 064', fontFamily: MONO, fontSize: 20, fontWeight: '600', color: 'rgba(255,255,255,0.45)', letterSpacing: 2, x: 110, y: 952, width: 400, height: 28, zIndex: 5, editable: { content: true } }
     ]
@@ -372,7 +365,7 @@ export const quotesExtraTemplates: Template[] = [
         primary: ['#44403C', '#292524', '#1C1917', '#134E4A'],
         accent: ['#F97316', '#DC2626', '#0D9488', '#CA8A04']
       }),
-      fonts: { heading: { label: '金句字体', default: HAND, options: [HAND, SONG, SANS] } }
+      fonts: { heading: fontTok('金句字体', HAND, [HAND, SONG, SANS]) }
     },
     presets: [
       { name: '晨光暖橙', colors: { bg: '#FFF7ED', primary: '#44403C', accent: '#F97316' } },
@@ -389,11 +382,11 @@ export const quotesExtraTemplates: Template[] = [
       { id: 'mc-month', type: 'text', content: '九月 · 周六', fontFamily: { $t: 'fonts.heading' }, fontSize: 36, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.7, textAlign: 'center', letterSpacing: 6, x: 340, y: 428, width: 400, height: 48, zIndex: 4, editable: { content: true } },
       { id: 'mc-week', type: 'text', content: '日 一 二 三 四 五 六', fontFamily: MONO, fontSize: 26, fontWeight: '600', color: { $t: 'colors.primary' }, opacity: 0.4, textAlign: 'center', letterSpacing: 8, x: 300, y: 512, width: 480, height: 36, zIndex: 4 },
       { id: 'mc-week-hi', type: 'shape', shapeKind: 'circle', x: 712, y: 504, width: 52, height: 52, border: { color: { $t: 'colors.accent' }, width: 3 }, zIndex: 5 },
-      { id: 'mc-quote', type: 'text', content: '把日子过成习惯，\n把习惯过成运气。', fontFamily: { $t: 'fonts.heading' }, fontSize: 58, fontWeight: '700', color: { $t: 'colors.primary' }, textAlign: 'center', lineHeight: 1.75, letterSpacing: 4, x: 170, y: 640, width: 740, height: 220, zIndex: 4, animation: { name: 'inkReveal', duration: 1300, delay: 300 }, editable: { content: true, fontSize: { type: 'range', min: 42, max: 74 }, position: true } },
+      { id: 'mc-quote', type: 'text', content: '闹钟响第三遍，\n我决定放过昨天。', fontFamily: { $t: 'fonts.heading' }, fontSize: 58, fontWeight: '700', color: { $t: 'colors.primary' }, textAlign: 'center', lineHeight: 1.75, letterSpacing: 4, x: 170, y: 640, width: 740, height: 220, zIndex: 4, animation: { name: 'inkReveal', duration: 1300, delay: 300 }, editable: { content: true, fontSize: { type: 'range', min: 42, max: 74 }, position: true } },
       { id: 'mc-underline', type: 'shape', shapeKind: 'rect', x: 490, y: 892, width: 100, height: 6, fill: { $t: 'colors.accent' }, zIndex: 4, animation: { name: 'slideInLeft', duration: 700, delay: 800 } },
       { id: 'mc-attr', type: 'text', content: '—— 早安 · 连续记录第 262 天', fontFamily: SANS, fontSize: 26, fontWeight: '500', color: { $t: 'colors.primary' }, opacity: 0.5, textAlign: 'center', letterSpacing: 2, x: 290, y: 930, width: 500, height: 36, zIndex: 4, editable: { content: true } },
-      { id: 'mc-coffee', type: 'image', src: COFFEE, x: 130, y: 1080, width: 150, height: 142, zIndex: 3, animation: { name: 'float', duration: 5200, iterationCount: 'infinite' } },
-      { id: 'mc-gm', type: 'text', content: 'GOOD MORNING', fontFamily: MONO, fontSize: 18, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.35, letterSpacing: 6, x: 700, y: 1196, width: 280, height: 26, textAlign: 'right', zIndex: 4 }
+      { id: 'mc-breakfast-art', type: 'image', src: breakfastArt('#44403C', '#F97316'), x: 110, y: 1026, width: 860, height: 270, objectFit: 'contain', zIndex: 3 },
+      { id: 'mc-gm', type: 'text', content: 'GOOD MORNING', fontFamily: MONO, fontSize: 18, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.35, letterSpacing: 6, x: 700, y: 982, width: 280, height: 26, textAlign: 'right', zIndex: 4 }
     ]
   }
 ]

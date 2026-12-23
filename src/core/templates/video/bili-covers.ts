@@ -2,24 +2,20 @@
 // 口径：大字报贴纸风 / 测评对决 / 一图看懂 / 游戏高光 四个高频流派；颜色全走 token，预设可换色。
 import type { Template } from '@/types/types'
 import { HEI, IMPACT, MONO } from '../_fx/trend'
-import { hatchBg, dotsBg } from '../knowledge/_decor'
-import { svgUri } from '../_fx/common'
+import { svgUri, fontTok } from '../_fx/common'
+import { blastArt, reviewArt, explainedArt } from '../_fx/artI'
+import { gamingArenaArt } from '../_fx/artP4'
 
-// 爆炸贴纸（不规则 9 尖星）
-const BURST_URI = svgUri('<polygon points="340,-25 404,84 564,-7 499,168 677,201 517,291 631,428 454,395 453,570 340,433 229,564 231,390 66,418 176,289 34,206 199,178 145,27 285,110" fill="%23E63A2E"/>', 680, 540)
-// 手绘圈重点（开口椭圆线圈）
-const DOODLE_URI = svgUri('<path d="M690 140 C 640 40 200 -20 90 70 C -30 165 40 330 260 372 C 500 415 700 330 680 190" fill="none" stroke="%23FFFFFF" stroke-width="16" stroke-linecap="round"/>', 720, 420)
-// 手绘弯箭头
-const ARROW_URI = svgUri('<g fill="none" stroke="%23E63A2E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M340 30 C 200 60 90 160 60 300"/><path d="M18 240 L60 300 L118 262"/></g>', 360, 320)
 // 游戏扫描线：整幅 1920×1080，每 14px 一条细亮线，objectFit fill 不变形
 const SCAN_URI = svgUri(`<rect width="1920" height="1080" fill="transparent"/><path d="${Array.from({ length: 77 }, (_, i) => `M0 ${i * 14 + 8} H1920`).join(' ')}" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2"/>`, 1920, 1080)
 
 export const biliCoverTemplates: Template[] = [
   // 1. 爆炸大字整活封面 —— 黄底黑字红爆炸，B站首页最常见的"大字报贴纸"流
   {
-    id: 'video-bili-blast', name: '爆炸大字整活封面', version: '1.0.0', category: 'video',
+    // 红爆炸贴纸内惊讶脸肖像卡（坑位默认有画），左大字压黄底
+    id: 'video-bili-blast', name: '爆炸大字整活封面', version: '2.0.0', category: 'video',
     tags: ['video', 'bilibili', 'thumbnail', '16:9', '大字报'],
-    thumbnail: svgUri('<rect width="160" height="90" fill="%23FFD91C"/><g fill="%23000000" opacity="0.06"><rect x="0" y="10" width="160" height="1"/><rect x="0" y="30" width="160" height="1"/><rect x="0" y="50" width="160" height="1"/><rect x="0" y="70" width="160" height="1"/></g><polygon points="80,8 120,20 140,45 118,70 80,82 44,68 22,44 46,20" fill="%23E63A2E"/><rect x="28" y="36" width="108" height="12" rx="2" fill="%23FFFFFF" opacity="0.85"/><rect x="26" y="34" width="108" height="12" rx="2" fill="%23171512"/><rect x="40" y="54" width="86" height="12" rx="2" fill="%23FFFFFF" opacity="0.85"/><rect x="38" y="52" width="86" height="12" rx="2" fill="%23E63A2E"/><rect x="10" y="12" width="34" height="9" rx="4" fill="%23171512"/><g fill="%23171512" opacity="0.18"><rect x="52" y="13" width="26" height="5" rx="1"/><rect x="12" y="68" width="34" height="6" rx="1"/><rect x="22" y="78" width="30" height="5" rx="1"/></g><rect x="96" y="12" width="40" height="10" rx="5" fill="%23171512"/><circle cx="140" cy="20" r="10" fill="%23171512"/><rect x="112" y="60" width="42" height="26" rx="3" fill="none" stroke="%23171512" stroke-width="1.6" stroke-dasharray="4 3"/><rect x="12" y="82" width="26" height="7" rx="3.5" fill="%23E63A2E"/><polygon points="14,44 18,40 22,45 27,42 26,48 30,52 24,53 21,58 17,53 12,54 14,49 10,46" fill="%23E63A2E"/><text x="24" y="30" font-family="Impact,sans-serif" font-size="10" fill="%23171512">★</text>', 160, 90),
+    thumbnail: svgUri('<rect width="160" height="90" fill="%23FFD91C"/><polygon points="118,6 130,22 148,16 142,34 156,44 140,52 146,70 128,62 118,80 108,62 90,70 96,52 80,44 96,34 90,16 108,22" fill="%23E63A2E"/><rect x="104" y="24" width="30" height="40" rx="5" fill="%23FFF6E8"/><circle cx="119" cy="42" r="10" fill="%23FFD9B0"/><rect x="8" y="24" width="66" height="15" rx="2" fill="%23171512"/><rect x="8" y="46" width="80" height="15" rx="2" fill="%23E63A2E"/>', 160, 90),
     tokens: {
       colors: {
         bg: { label: '底色', default: '#FFD91C', options: ['#FFD91C', '#00E5D0', '#FF8FA3', '#F4E1C6'] },
@@ -27,7 +23,7 @@ export const biliCoverTemplates: Template[] = [
         accent: { label: '爆炸色', default: '#E63A2E', options: ['#E63A2E', '#FF4D2D', '#C2410C', '#171512'] },
         pop: { label: '贴纸白', default: '#FFFFFF', options: ['#FFFFFF', '#FFFDF8', '#FFF9DB'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, IMPACT] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, IMPACT]) }
     },
     presets: [
       { name: '香蕉黄', colors: { bg: '#FFD91C', ink: '#171512', accent: '#E63A2E', pop: '#FFFFFF' } },
@@ -37,39 +33,26 @@ export const biliCoverTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1920, virtualHeight: 1080, defaultWidth: 1920, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'bl-hatch', type: 'image', src: hatchBg(1920, 1080, 26, 'rgba(0,0,0,0.07)'), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1 },
-      { id: 'bl-burst', type: 'image', src: BURST_URI, x: 260, y: 120, width: 1360, height: 1080, objectFit: 'contain', zIndex: 2, animation: { name: 'zoomIn', duration: 520 } },
-      { id: 'bl-kicker', type: 'shape', shapeKind: 'rect', x: 120, y: 104, width: 320, height: 68, borderRadius: 999, fill: { $t: 'colors.ink' }, zIndex: 4 },
-      { id: 'bl-kicker-t', type: 'text', content: '全网更新中', fontFamily: HEI, fontSize: 32, fontWeight: 700, color: { $t: 'colors.pop' }, textAlign: 'center', x: 120, y: 118, width: 320, height: 44, zIndex: 5, editable: { content: true } },
-      { id: 'bl-t1', type: 'text', content: '99%的人', fontFamily: { $t: 'fonts.heading' }, fontSize: 168, fontWeight: 900, color: { $t: 'colors.ink' }, letterSpacing: 4, x: 250, y: 268, width: 1420, height: 190, zIndex: 6, animation: { name: 'slideInRight', duration: 480 }, editable: { content: true, fontSize: { type: 'range', min: 100, max: 220 } } },
-      { id: 'bl-t2', type: 'text', content: '都不知道！', fontFamily: { $t: 'fonts.heading' }, fontSize: 168, fontWeight: 900, color: { $t: 'colors.accent' }, letterSpacing: 4, x: 330, y: 470, width: 1420, height: 190, zIndex: 6, animation: { name: 'slideInRight', duration: 480, delay: 140 }, editable: { content: true, fontSize: { type: 'range', min: 100, max: 220 } } },
-      { id: 'bl-doodle', type: 'image', src: DOODLE_URI, x: 292, y: 442, width: 1210, height: 260, objectFit: 'contain', rotation: -2, zIndex: 7 },
-      { id: 'bl-arrow', type: 'image', src: ARROW_URI, x: 1140, y: 770, width: 260, height: 230, objectFit: 'contain', rotation: 14, zIndex: 7, animation: { name: 'wobble', duration: 1600 } },
-      { id: 'bl-sub', type: 'text', content: '冷知识系列 · EP.12 · 每周五晚八点', fontFamily: HEI, fontSize: 38, color: { $t: 'colors.ink' }, opacity: 0.85, x: 120, y: 920, width: 900, height: 50, zIndex: 6, editable: { content: true } },
-      { id: 'bl-badge', type: 'shape', shapeKind: 'circle', x: 1600, y: 116, width: 200, height: 200, fill: { $t: 'colors.ink' }, zIndex: 8 },
-      { id: 'bl-badge-t', type: 'text', content: '第\n12\n期', fontFamily: MONO, fontSize: 40, fontWeight: 700, color: { $t: 'colors.pop' }, textAlign: 'center', lineHeight: 0.98, x: 1600, y: 148, width: 200, height: 140, zIndex: 9, editable: { content: true } },
-      { id: 'bl-t1o', type: 'text', content: '99%的人', fontFamily: { $t: 'fonts.heading' }, fontSize: 168, fontWeight: 900, color: { $t: 'colors.accent' }, letterSpacing: 4, x: 264, y: 282, width: 1420, height: 190, zIndex: 5 },
-      { id: 'bl-t2o', type: 'text', content: '都不知道！', fontFamily: { $t: 'fonts.heading' }, fontSize: 168, fontWeight: 900, color: { $t: 'colors.pop' }, letterSpacing: 4, x: 344, y: 484, width: 1420, height: 190, zIndex: 5 },
-      { id: 'bl-burst-mini', type: 'image', src: BURST_URI, x: 40, y: 420, width: 220, height: 175, objectFit: 'contain', rotation: -12, zIndex: 6, animation: { name: 'zoomIn', duration: 460, delay: 260 } },
-      { id: 'bl-spark', type: 'text', content: '★', fontFamily: IMPACT, fontSize: 88, color: { $t: 'colors.ink' }, x: 120, y: 268, width: 100, height: 100, zIndex: 6, animation: { name: 'twinkle', duration: 2000 } },
-      { id: 'bl-ep', type: 'text', content: 'EP.12', fontFamily: IMPACT, fontSize: 64, color: { $t: 'colors.accent' }, x: 1440, y: 340, width: 300, height: 80, zIndex: 6, editable: { content: true } },
-      { id: 'bl-play', type: 'shape', shapeKind: 'rect', x: 1140, y: 120, width: 400, height: 76, borderRadius: 999, fill: { $t: 'colors.ink' }, zIndex: 8 },
-      { id: 'bl-play-t', type: 'text', content: '播放 328.6万', fontFamily: HEI, fontSize: 30, fontWeight: 700, color: { $t: 'colors.pop' }, textAlign: 'center', x: 1140, y: 138, width: 400, height: 40, zIndex: 9, editable: { content: true } },
-      { id: 'bl-dur', type: 'shape', shapeKind: 'rect', x: 120, y: 1000, width: 250, height: 64, borderRadius: 999, fill: { $t: 'colors.accent' }, zIndex: 8 },
-      { id: 'bl-dur-t', type: 'text', content: '08:41', fontFamily: MONO, fontSize: 32, fontWeight: 700, color: { $t: 'colors.pop' }, textAlign: 'center', x: 120, y: 1014, width: 250, height: 36, zIndex: 9, editable: { content: true } },
-      { id: 'bl-cut', type: 'shape', shapeKind: 'rect', x: 1420, y: 640, width: 440, height: 400, borderRadius: 28, border: { width: 8, style: 'dashed', color: { $t: 'colors.ink' } }, zIndex: 5 },
-      { id: 'bl-cut-t', type: 'text', content: '这里放你的惊讶表情', imageSlot: 'bl-cut', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.ink' }, opacity: 0.72, textAlign: 'center', x: 1420, y: 812, width: 440, height: 44, zIndex: 6, editable: { content: true } },
-      { id: 'bl-dm1', type: 'text', content: '哈哈哈哈哈', fontFamily: HEI, fontSize: 56, fontWeight: 700, color: { $t: 'colors.ink' }, opacity: 0.18, rotation: -3, x: 120, y: 716, width: 640, height: 70, zIndex: 5, editable: { content: true } },
-      { id: 'bl-dm2', type: 'text', content: '这段我看了三遍', fontFamily: HEI, fontSize: 50, fontWeight: 700, color: { $t: 'colors.ink' }, opacity: 0.16, rotation: 2, x: 240, y: 800, width: 660, height: 66, zIndex: 5, editable: { content: true } },
-      { id: 'bl-dm3', type: 'text', content: '冷知识又增加了', fontFamily: HEI, fontSize: 46, fontWeight: 700, color: { $t: 'colors.ink' }, opacity: 0.15, rotation: -2, x: 470, y: 176, width: 560, height: 58, zIndex: 5, editable: { content: true } }
+      { id: 'bl-art', type: 'image', src: blastArt(), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1, animation: { name: 'zoomIn', duration: 560 } },
+      { id: 'bl-kicker', type: 'shape', shapeKind: 'rect', x: 100, y: 96, width: 330, height: 68, borderRadius: 999, fill: { $t: 'colors.ink' }, zIndex: 4 },
+      { id: 'bl-kicker-t', type: 'text', content: '冷知识系列', fontFamily: HEI, fontSize: 33, fontWeight: 900, letterSpacing: 5, color: { $t: 'colors.pop' }, textAlign: 'center', x: 100, y: 111, width: 330, height: 44, zIndex: 5, editable: { content: true } },
+      { id: 'bl-t1', type: 'text', content: '我当场', fontFamily: { $t: 'fonts.heading' }, fontSize: 208, fontWeight: 900, letterSpacing: 2, color: { $t: 'colors.ink' }, x: 94, y: 244, width: 820, height: 238, zIndex: 6, animation: { name: 'slideInLeft', duration: 540 }, editable: { content: true, fontSize: { type: 'range', min: 150, max: 250 } } },
+      { id: 'bl-t2', type: 'text', content: '笑喷了！', fontFamily: { $t: 'fonts.heading' }, fontSize: 208, fontWeight: 900, letterSpacing: 2, color: { $t: 'colors.accent' }, x: 94, y: 500, width: 920, height: 238, zIndex: 6, animation: { name: 'slideInLeft', duration: 540, delay: 130 }, editable: { content: true, fontSize: { type: 'range', min: 150, max: 250 } } },
+      { id: 'bl-sub', type: 'text', content: '弹幕比正片还好看', fontFamily: HEI, fontSize: 48, fontWeight: 900, color: { $t: 'colors.ink' }, x: 100, y: 792, width: 760, height: 62, zIndex: 6, animation: { name: 'fadeInUp', duration: 560, delay: 260 }, editable: { content: true } },
+      { id: 'bl-dm1', type: 'text', content: '哈哈哈哈哈', fontFamily: HEI, fontSize: 52, fontWeight: 700, color: { $t: 'colors.ink' }, opacity: 0.2, rotation: -3, x: 110, y: 902, width: 560, height: 66, zIndex: 5, editable: { content: true } },
+      { id: 'bl-dm2', type: 'text', content: '这段我看了三遍', fontFamily: HEI, fontSize: 46, fontWeight: 700, color: { $t: 'colors.ink' }, opacity: 0.17, rotation: 2, x: 420, y: 972, width: 600, height: 60, zIndex: 5, editable: { content: true } },
+      { id: 'bl-cut', type: 'shape', shapeKind: 'rect', x: 1176, y: 252, width: 448, height: 576, borderRadius: 36, rotation: -4, border: { width: 6, style: 'dashed', color: { $t: 'colors.ink' } }, zIndex: 7 },
+      { id: 'bl-cut-pill', type: 'shape', shapeKind: 'rect', x: 1264, y: 776, width: 272, height: 56, borderRadius: 999, rotation: -4, fill: { $t: 'colors.ink' }, zIndex: 8 },
+      { id: 'bl-cut-t', type: 'text', content: '换成你的表情', imageSlot: 'bl-cut', fontFamily: HEI, fontSize: 29, fontWeight: 700, color: { $t: 'colors.pop' }, textAlign: 'center', rotation: -4, x: 1264, y: 788, width: 272, height: 40, zIndex: 9, editable: { content: true } }
     ]
   },
 
   // 2. 硬核测评对决封面 —— 左右分屏 VS，数码/测评区标配
   {
-    id: 'video-bili-review', name: '硬核测评对决封面', version: '1.0.0', category: 'video',
+    // 双手机实物隔闪电对决，VS 徽压中心
+    id: 'video-bili-review', name: '硬核测评对决封面', version: '2.0.0', category: 'video',
     tags: ['video', 'bilibili', 'review', 'versus', '16:9'],
-    thumbnail: svgUri('<rect width="160" height="90" fill="%2312141A"/><rect width="70" height="90" fill="%233B82F6" opacity="0.18"/><rect x="90" width="70" height="90" fill="%23F97316" opacity="0.18"/><circle cx="80" cy="42" r="18" fill="none" stroke="%23F5F7FA" stroke-width="2"/><text x="80" y="49" font-family="Impact,sans-serif" font-size="18" fill="%23F5F7FA" text-anchor="middle">VS</text><rect x="14" y="20" width="42" height="42" fill="none" stroke="%23F5F7FA" stroke-opacity="0.4" stroke-dasharray="4 3"/><rect x="104" y="20" width="42" height="42" fill="none" stroke="%23F5F7FA" stroke-opacity="0.4" stroke-dasharray="4 3"/><rect x="40" y="72" width="80" height="8" rx="2" fill="%23F5F7FA"/>', 160, 90),
+    thumbnail: svgUri('<rect width="160" height="90" fill="%2312141A"/><rect x="16" y="14" width="34" height="58" rx="7" fill="%231D4ED8" transform="rotate(-7 33 43)"/><rect x="110" y="14" width="34" height="58" rx="7" fill="%23C2410C" transform="rotate(7 127 43)"/><polygon points="84,12 72,44 80,44 70,74 92,40 83,40 90,12" fill="%23FDE047"/><rect x="40" y="78" width="80" height="7" rx="2" fill="%23F5F7FA"/>', 160, 90),
     tokens: {
       colors: {
         bg: { label: '底色', default: '#12141A', options: ['#12141A', '#1A1024', '#0B1D17', '#221313'] },
@@ -78,7 +61,7 @@ export const biliCoverTemplates: Template[] = [
         right: { label: '右队色', default: '#F97316', options: ['#F97316', '#EF4444', '#F59E0B', '#EC4899'] },
         dim: { label: '弱文字', default: '#8A93A3', options: ['#8A93A3', '#A78BC9', '#7FA98F', '#B08A8A'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, IMPACT] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, IMPACT]) }
     },
     presets: [
       { name: '蓝橙经典', colors: { bg: '#12141A', ink: '#F5F7FA', left: '#3B82F6', right: '#F97316', dim: '#8A93A3' } },
@@ -88,29 +71,24 @@ export const biliCoverTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1920, virtualHeight: 1080, defaultWidth: 1920, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'rv-panel-l', type: 'shape', shapeKind: 'rect', x: 0, y: 0, width: 840, height: 1080, fill: { $t: 'colors.left' }, opacity: 0.16, zIndex: 1 },
-      { id: 'rv-panel-r', type: 'shape', shapeKind: 'rect', x: 1080, y: 0, width: 840, height: 1080, fill: { $t: 'colors.right' }, opacity: 0.16, zIndex: 1 },
-      { id: 'rv-seam', type: 'shape', shapeKind: 'rect', x: 956, y: 100, width: 6, height: 880, fill: { $t: 'colors.ink' }, opacity: 0.28, zIndex: 2 },
-      { id: 'rv-slot-l', type: 'shape', shapeKind: 'rect', x: 150, y: 230, width: 560, height: 560, borderRadius: 24, border: { width: 4, style: 'dashed', color: { $t: 'colors.ink' } }, zIndex: 3 },
-      { id: 'rv-slot-l-t', type: 'text', content: '选手 A · 左图可换', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, textAlign: 'center', x: 150, y: 740, width: 560, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'rv-slot-r', type: 'shape', shapeKind: 'rect', x: 1210, y: 230, width: 560, height: 560, borderRadius: 24, border: { width: 4, style: 'dashed', color: { $t: 'colors.ink' } }, zIndex: 3 },
-      { id: 'rv-slot-r-t', type: 'text', content: '选手 B · 右图可换', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, textAlign: 'center', x: 1210, y: 740, width: 560, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'rv-ring', type: 'shape', shapeKind: 'circle', x: 780, y: 330, width: 360, height: 360, border: { width: 10, color: { $t: 'colors.ink' } }, zIndex: 5 },
-      { id: 'rv-vs', type: 'text', content: 'VS', fontFamily: IMPACT, fontSize: 240, color: { $t: 'colors.ink' }, textAlign: 'center', x: 780, y: 386, width: 360, height: 250, zIndex: 6, shadow: { offsetX: 0, offsetY: 0, blur: 46, color: { $t: 'colors.left' } }, animation: { name: 'zoomIn', duration: 520 }, editable: { content: true } },
-      { id: 'rv-chip-l', type: 'shape', shapeKind: 'rect', x: 150, y: 110, width: 300, height: 64, borderRadius: 999, fill: { $t: 'colors.left' }, zIndex: 6 },
-      { id: 'rv-chip-l-t', type: 'text', content: '硬核测评', fontFamily: HEI, fontSize: 30, fontWeight: 700, color: { $t: 'colors.ink' }, textAlign: 'center', x: 150, y: 124, width: 300, height: 38, zIndex: 7, editable: { content: true } },
-      { id: 'rv-chip-r', type: 'shape', shapeKind: 'rect', x: 1470, y: 110, width: 300, height: 64, borderRadius: 999, fill: { $t: 'colors.right' }, zIndex: 6 },
-      { id: 'rv-chip-r-t', type: 'text', content: '自费购买', fontFamily: HEI, fontSize: 30, fontWeight: 700, color: { $t: 'colors.ink' }, textAlign: 'center', x: 1470, y: 124, width: 300, height: 38, zIndex: 7, editable: { content: true } },
-      { id: 'rv-title', type: 'text', content: '谁才是真正的卷王？', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: 900, color: { $t: 'colors.ink' }, textAlign: 'center', letterSpacing: 4, x: 360, y: 880, width: 1200, height: 120, zIndex: 8, animation: { name: 'fadeInUp', duration: 520, delay: 120 }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 130 } } },
-      { id: 'rv-sub', type: 'text', content: 'Vol.07 · 两周实测 · 结论在片尾', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, textAlign: 'center', x: 660, y: 1006, width: 600, height: 40, zIndex: 8, editable: { content: true } }
+      { id: 'rv-art', type: 'image', src: reviewArt(), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1, animation: { name: 'fadeIn', duration: 650 } },
+      { id: 'rv-chip-l', type: 'shape', shapeKind: 'rect', x: 110, y: 84, width: 290, height: 64, borderRadius: 999, fill: { $t: 'colors.left' }, zIndex: 6 },
+      { id: 'rv-chip-l-t', type: 'text', content: '硬核测评', fontFamily: HEI, fontSize: 31, fontWeight: 900, letterSpacing: 4, color: { $t: 'colors.ink' }, textAlign: 'center', x: 110, y: 98, width: 290, height: 42, zIndex: 7, editable: { content: true } },
+      { id: 'rv-chip-r', type: 'shape', shapeKind: 'rect', x: 1520, y: 84, width: 290, height: 64, borderRadius: 999, fill: { $t: 'colors.right' }, zIndex: 6 },
+      { id: 'rv-chip-r-t', type: 'text', content: '自费购买', fontFamily: HEI, fontSize: 31, fontWeight: 900, letterSpacing: 4, color: { $t: 'colors.ink' }, textAlign: 'center', x: 1520, y: 98, width: 290, height: 42, zIndex: 7, editable: { content: true } },
+      { id: 'rv-vs-bg', type: 'shape', shapeKind: 'circle', x: 842, y: 352, width: 236, height: 236, fill: { $t: 'colors.bg' }, border: { width: 8, color: { $t: 'colors.ink' } }, zIndex: 6, animation: { name: 'zoomIn', duration: 520 } },
+      { id: 'rv-vs', type: 'text', content: 'VS', fontFamily: IMPACT, fontSize: 132, color: { $t: 'colors.ink' }, textAlign: 'center', x: 842, y: 398, width: 236, height: 150, zIndex: 7, editable: { content: true } },
+      { id: 'rv-title', type: 'text', content: '谁才是真正的卷王？', fontFamily: { $t: 'fonts.heading' }, fontSize: 108, fontWeight: 900, letterSpacing: 3, color: { $t: 'colors.ink' }, textAlign: 'center', x: 260, y: 884, width: 1400, height: 128, zIndex: 8, animation: { name: 'fadeInUp', duration: 580, delay: 160 }, editable: { content: true, fontSize: { type: 'range', min: 76, max: 140 } } },
+      { id: 'rv-sub', type: 'text', content: '两周实测 · 结论在片尾', fontFamily: HEI, fontSize: 33, color: { $t: 'colors.dim' }, textAlign: 'center', x: 660, y: 1024, width: 600, height: 42, zIndex: 8, editable: { content: true } }
     ]
   },
 
   // 3. 一图看懂科普封面 —— 深蓝底巨数发光，知识区/科普区首图流
   {
-    id: 'video-bili-explained', name: '一图看懂科普封面', version: '1.0.0', category: 'video',
+    // 夜窗弯月 + 床上睡影 + 脑电波，左大字提问
+    id: 'video-bili-explained', name: '一图看懂科普封面', version: '2.0.0', category: 'video',
     tags: ['video', 'bilibili', 'science', 'explainer', '16:9'],
-    thumbnail: svgUri('<rect width="160" height="90" fill="%230E1B2E"/><text x="14" y="58" font-family="Impact,sans-serif" font-size="38" fill="%234CC9F0">99%</text><rect x="92" y="22" width="56" height="7" rx="2" fill="%23F2F6FC"/><rect x="92" y="35" width="40" height="7" rx="2" fill="%23F2F6FC" opacity="0.55"/><rect x="92" y="52" width="20" height="10" rx="5" fill="%23FFB703"/><rect x="116" y="52" width="20" height="10" rx="5" fill="%234CC9F0"/><rect x="14" y="74" width="70" height="5" rx="2" fill="%237D93B0"/>', 160, 90),
+    thumbnail: svgUri('<rect width="160" height="90" fill="%230E1B2E"/><path d="M104 78V34a24 24 0 0 1 48 0v44Z" fill="%231B3A5F"/><path d="M140 26a13 13 0 1 0 7 22 10 10 0 1 1-7-22Z" fill="%23FFE9A8"/><rect x="10" y="22" width="72" height="14" rx="2" fill="%23F2F6FC"/><rect x="10" y="42" width="86" height="14" rx="2" fill="%234CC9F0"/><rect x="10" y="64" width="26" height="9" rx="4.5" fill="none" stroke="%23FFB703" stroke-width="2"/><rect x="42" y="64" width="26" height="9" rx="4.5" fill="none" stroke="%234CC9F0" stroke-width="2"/>', 160, 90),
     tokens: {
       colors: {
         bg: { label: '底色', default: '#0E1B2E', options: ['#0E1B2E', '#101820', '#1D1430', '#0B2224'] },
@@ -119,7 +97,7 @@ export const biliCoverTemplates: Template[] = [
         accent2: { label: '次强调', default: '#FFB703', options: ['#FFB703', '#FF6B6B', '#8AC926', '#4CC9F0'] },
         dim: { label: '弱文字', default: '#7D93B0', options: ['#7D93B0', '#6E7B8A', '#93840F', '#8A7DA8'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, IMPACT] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, IMPACT]) }
     },
     presets: [
       { name: '深夜青', colors: { bg: '#0E1B2E', ink: '#F2F6FC', accent: '#4CC9F0', accent2: '#FFB703', dim: '#7D93B0' } },
@@ -129,20 +107,17 @@ export const biliCoverTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1920, virtualHeight: 1080, defaultWidth: 1920, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'ex-dots', type: 'image', src: dotsBg(1920, 1080, 54, 'rgba(255,255,255,0.07)'), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1 },
-      { id: 'ex-num', type: 'text', content: '99%', fontFamily: IMPACT, fontSize: 400, color: { $t: 'colors.accent' }, x: 110, y: 210, width: 880, height: 430, zIndex: 3, shadow: { offsetX: 0, offsetY: 0, blur: 70, color: { $t: 'colors.accent' } }, animation: { name: 'fadeInUp', duration: 620 }, editable: { content: true, fontSize: { type: 'range', min: 240, max: 460 } } },
-      { id: 'ex-num-cap', type: 'text', content: '的人看完都惊了', fontFamily: HEI, fontSize: 46, color: { $t: 'colors.ink' }, x: 140, y: 680, width: 700, height: 60, zIndex: 3, editable: { content: true } },
-      { id: 'ex-kicker', type: 'text', content: 'ONE GRAPH · 5 分钟系列', fontFamily: MONO, fontSize: 30, letterSpacing: 8, color: { $t: 'colors.accent2' }, x: 1080, y: 216, width: 720, height: 40, zIndex: 3, editable: { content: true } },
-      { id: 'ex-title', type: 'text', content: '睡眠是怎么\n发生的', fontFamily: { $t: 'fonts.heading' }, fontSize: 92, fontWeight: 900, color: { $t: 'colors.ink' }, lineHeight: 1.16, x: 1080, y: 288, width: 740, height: 230, zIndex: 3, animation: { name: 'fadeInUp', duration: 620, delay: 140 }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 120 } } },
-      { id: 'ex-rule', type: 'shape', shapeKind: 'rect', x: 1080, y: 560, width: 140, height: 10, borderRadius: 999, fill: { $t: 'colors.accent2' }, zIndex: 3 },
-      { id: 'ex-chip1', group: 'ex-chip', type: 'shape', shapeKind: 'rect', x: 1080, y: 630, width: 210, height: 72, borderRadius: 999, border: { width: 3, color: { $t: 'colors.accent' } }, zIndex: 3 },
-      { id: 'ex-chip1-t', type: 'text', content: '褪黑素', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.accent' }, textAlign: 'center', x: 1080, y: 646, width: 210, height: 42, zIndex: 4, editable: { content: true } },
-      { id: 'ex-chip2', group: 'ex-chip', type: 'shape', shapeKind: 'rect', x: 1320, y: 630, width: 210, height: 72, borderRadius: 999, border: { width: 3, color: { $t: 'colors.accent' } }, zIndex: 3 },
-      { id: 'ex-chip2-t', type: 'text', content: '核心体温', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.accent' }, textAlign: 'center', x: 1320, y: 646, width: 210, height: 42, zIndex: 4, editable: { content: true } },
-      { id: 'ex-chip3', group: 'ex-chip', type: 'shape', shapeKind: 'rect', x: 1560, y: 630, width: 210, height: 72, borderRadius: 999, border: { width: 3, color: { $t: 'colors.accent' } }, zIndex: 3 },
-      { id: 'ex-chip3-t', type: 'text', content: '腺苷', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.accent' }, textAlign: 'center', x: 1560, y: 646, width: 210, height: 42, zIndex: 4, editable: { content: true } },
-      { id: 'ex-arrow', type: 'image', src: svgUri('<g fill="none" stroke="%23FFB703" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M40 260 C 160 240 260 140 300 30"/><path d="M262 52 L300 30 L306 76"/></g>', 340, 300), x: 880, y: 560, width: 220, height: 195, objectFit: 'contain', rotation: -6, zIndex: 4 },
-      { id: 'ex-sub', type: 'text', content: 'S2 · EP08 · 附参考文献', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, x: 140, y: 960, width: 700, height: 40, zIndex: 3, editable: { content: true } }
+      { id: 'ex-art', type: 'image', src: explainedArt(), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1, animation: { name: 'fadeIn', duration: 700 } },
+      { id: 'ex-kicker', type: 'text', content: 'ONE GRAPH · 睡眠篇', fontFamily: MONO, fontSize: 31, letterSpacing: 7, color: { $t: 'colors.accent2' }, x: 112, y: 130, width: 760, height: 42, zIndex: 5, editable: { content: true } },
+      { id: 'ex-t1', type: 'text', content: '你睡着后', fontFamily: { $t: 'fonts.heading' }, fontSize: 184, fontWeight: 900, letterSpacing: 2, color: { $t: 'colors.ink' }, x: 104, y: 216, width: 860, height: 212, zIndex: 6, animation: { name: 'slideInLeft', duration: 620 }, editable: { content: true, fontSize: { type: 'range', min: 130, max: 220 } } },
+      { id: 'ex-t2', type: 'text', content: '大脑在干嘛', fontFamily: { $t: 'fonts.heading' }, fontSize: 184, fontWeight: 900, letterSpacing: 2, color: { $t: 'colors.accent' }, x: 104, y: 444, width: 1020, height: 212, zIndex: 6, animation: { name: 'slideInLeft', duration: 620, delay: 140 }, editable: { content: true, fontSize: { type: 'range', min: 130, max: 220 } } },
+      { id: 'ex-chip1', group: 'ex-chip', type: 'shape', shapeKind: 'rect', x: 112, y: 706, width: 216, height: 72, borderRadius: 999, border: { width: 3, color: { $t: 'colors.accent' } }, zIndex: 5 },
+      { id: 'ex-chip1-t', type: 'text', content: '褪黑素', fontFamily: HEI, fontSize: 34, fontWeight: 700, color: { $t: 'colors.accent' }, textAlign: 'center', x: 112, y: 722, width: 216, height: 44, zIndex: 6, editable: { content: true } },
+      { id: 'ex-chip2', group: 'ex-chip', type: 'shape', shapeKind: 'rect', x: 356, y: 706, width: 250, height: 72, borderRadius: 999, border: { width: 3, color: { $t: 'colors.accent' } }, zIndex: 5 },
+      { id: 'ex-chip2-t', type: 'text', content: '核心体温', fontFamily: HEI, fontSize: 34, fontWeight: 700, color: { $t: 'colors.accent' }, textAlign: 'center', x: 356, y: 722, width: 250, height: 44, zIndex: 6, editable: { content: true } },
+      { id: 'ex-chip3', group: 'ex-chip', type: 'shape', shapeKind: 'rect', x: 634, y: 706, width: 196, height: 72, borderRadius: 999, border: { width: 3, color: { $t: 'colors.accent2' } }, zIndex: 5 },
+      { id: 'ex-chip3-t', type: 'text', content: '腺苷', fontFamily: HEI, fontSize: 34, fontWeight: 700, color: { $t: 'colors.accent2' }, textAlign: 'center', x: 634, y: 722, width: 196, height: 44, zIndex: 6, editable: { content: true } },
+      { id: 'ex-sub', type: 'text', content: '附参考文献 · 结论在片尾', fontFamily: HEI, fontSize: 33, color: { $t: 'colors.dim' }, x: 112, y: 884, width: 700, height: 44, zIndex: 6, editable: { content: true } }
     ]
   },
 
@@ -159,7 +134,7 @@ export const biliCoverTemplates: Template[] = [
         neon2: { label: '次霓虹', default: '#3DF1DB', options: ['#3DF1DB', '#FACC15', '#4CC9F0', '#52E0A5'] },
         dim: { label: '弱文字', default: '#A78BC9', options: ['#A78BC9', '#8A93A3', '#C98BA7', '#8BC9A7'] }
       },
-      fonts: { heading: { label: '标题字体', default: IMPACT, options: [IMPACT, HEI] } }
+      fonts: { heading: fontTok('标题字体', IMPACT, [IMPACT, HEI]) }
     },
     presets: [
       { name: '粉紫电', colors: { bg: '#170B2E', ink: '#FFFFFF', neon: '#FF2E88', neon2: '#3DF1DB', dim: '#A78BC9' } },
@@ -169,8 +144,9 @@ export const biliCoverTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1920, virtualHeight: 1080, defaultWidth: 1920, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'gm-glow', type: 'overlay', background: 'linear-gradient(135deg, rgba(255,46,136,0.26), transparent 46%, rgba(61,241,219,0.20))', x: 0, y: 0, width: 1920, height: 1080, zIndex: 1 },
+      { id: 'gm-glow', type: 'overlay', background: 'linear-gradient(180deg, rgba(255,46,136,0.13), transparent 52%, rgba(61,241,219,0.10))', x: 0, y: 0, width: 1920, height: 1080, zIndex: 1 },
       { id: 'gm-scan', type: 'image', src: SCAN_URI, x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 2 },
+      { id: 'gm-arena-art', type: 'image', src: gamingArenaArt('#FF2E88', '#3DF1DB', '#FFFFFF'), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 2 },
       { id: 'gm-hp-label', type: 'text', content: 'BOSS 血量', fontFamily: MONO, fontSize: 28, letterSpacing: 4, color: { $t: 'colors.neon2' }, x: 140, y: 92, width: 400, height: 36, zIndex: 4, editable: { content: true } },
       { id: 'gm-hp-track', type: 'shape', shapeKind: 'rect', x: 140, y: 140, width: 880, height: 44, borderRadius: 999, fill: 'rgba(0,0,0,0.55)', zIndex: 4 },
       { id: 'gm-hp-fill', type: 'shape', shapeKind: 'rect', x: 148, y: 148, width: 240, height: 28, borderRadius: 999, fill: { $t: 'colors.neon' }, zIndex: 5, animation: { name: 'heartbeat', duration: 1400 } },

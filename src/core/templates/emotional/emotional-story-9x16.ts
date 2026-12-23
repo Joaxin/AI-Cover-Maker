@@ -1,9 +1,8 @@
+import { SANS, SONG, KAITI, SYSTEM_UI, fontTok } from '../_fx/common'
 import type { Template } from '@/types/types'
 
 // 9:16 手机竖版情感文案 Story（照片用 Lorem Picsum 稳定外链）
 // 无衬线角标体：文件里既有的字面量字体栈（kicker 就在用），这里收进 fonts.meta 让字体面板也能驱动
-const SANS = 'Helvetica, Arial, sans-serif'
-
 // 胶片颗粒：SVG pattern 自带平铺，做成 image 元素 1:1 覆盖整张图（不用 CSS url()，避开引号转义坑）
 const GRAIN_SVG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920"><defs><pattern id="grain" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="4" cy="7" r="1" fill="%23ffffff" opacity="0.55"/><circle cx="17" cy="3" r="0.8" fill="%23ffffff" opacity="0.4"/><circle cx="22" cy="20" r="0.9" fill="%23ffffff" opacity="0.35"/><circle cx="11" cy="15" r="1.1" fill="%23000000" opacity="0.5"/><circle cx="2" cy="23" r="0.8" fill="%23000000" opacity="0.45"/><circle cx="24" cy="11" r="0.7" fill="%23000000" opacity="0.4"/></pattern></defs><rect width="1080" height="1920" fill="url(%23grain)"/></svg>'
 
@@ -23,10 +22,7 @@ export const emotionalStory9x16: Template = {
       accent: { label: '强调', default: '#FBBF24', options: ['#FBBF24', '#F472B6', '#38BDF8', '#FDE68A'] },
       live: { label: '直播红', default: '#EF4444', options: ['#EF4444', '#F87171', '#DC2626', '#F472B6', '#FB923C'] }
     },
-    fonts: {
-      heading: { label: '字体', default: 'Songti SC, SimSun, serif', options: ['Songti SC, SimSun, serif', 'STKaiti, KaiTi, "Kaiti SC", serif', 'system-ui, sans-serif'] },
-      meta: { label: '角标字体', default: SANS, options: [SANS, 'system-ui, sans-serif', 'Songti SC, SimSun, serif'] }
-    }
+    fonts: { heading: fontTok('字体', SONG, [SONG, KAITI, SYSTEM_UI]), meta: fontTok('角标字体', SANS, [SANS, SYSTEM_UI, SONG]) }
   },
   presets: [
     { name: '暗夜琥珀', colors: { primary: '#FFFFFF', accent: '#FBBF24', live: '#EF4444' } },
@@ -36,7 +32,7 @@ export const emotionalStory9x16: Template = {
   ],
   canvas: { virtualWidth: 1080, virtualHeight: 1920, defaultWidth: 1080, defaultHeight: 1920, backgroundColor: '#0F172A' },
   elements: [
-    { id: 'photo', type: 'image', src: '/images/photo/night-alley-1080x1920.jpg', objectFit: 'cover', x: 0, y: 0, width: 1080, height: 1920, zIndex: 1, editable: { src: { type: 'upload' }, position: true } },
+    { id: 'photo', type: 'image', src: '/images/photo/night-alley-1080x1920.v2.webp', objectFit: 'cover', x: 0, y: 0, width: 1080, height: 1920, zIndex: 1, editable: { src: { type: 'upload' }, position: true } },
     { id: 'scrim-bottom', type: 'overlay', background: 'linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.35) 34%, rgba(0,0,0,0) 62%)', x: 0, y: 0, width: 1080, height: 1920, zIndex: 2 },
     { id: 'scrim-top', type: 'overlay', background: 'linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.36) 9%, rgba(0,0,0,0) 22%)', x: 0, y: 0, width: 1080, height: 520, zIndex: 2 },
     { id: 'grain', type: 'image', src: GRAIN_SVG, objectFit: 'fill', x: 0, y: 0, width: 1080, height: 1920, opacity: 0.35, zIndex: 3 },

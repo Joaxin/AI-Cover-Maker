@@ -2,7 +2,8 @@
 // ST 系列 · 灯会夜色（4:5）｜ 对标 AI 生成图像的放灯/灯节夜景审美：
 // 暖调深色夜空里，孔明灯由近及远向上飘升，配水面倒影与暖光弥散。温暖、祈愿感、光点错落不杂。
 import type { Template } from '@/types/types'
-import { SANS, HEI, SONG, SERIF, MONO, grainSoft } from '../_fx/trend'
+import { SANS, HEI, SONG, SERIF, MONO, grainSoft, fontTok } from '../_fx/trend'
+import { festLanternArt } from '../_fx/artP6'
 
 export const stLanternTemplates: Template[] = [
   {
@@ -18,11 +19,7 @@ export const stLanternTemplates: Template[] = [
         lamp3: { label: '灯色·远', default: '#FF9D6E', options: ['#FF9D6E', '#FF9256', '#FF8FA0', '#F2A66B'] },
         accent: { label: '点缀', default: '#FFE0B0', options: ['#FFE0B0', '#FFE9AE', '#FFCDB8', '#FFE3BC'] }
       },
-      fonts: {
-        display: { label: '英文', default: SERIF, options: [SERIF, SANS, SONG] },
-        cjk: { label: '中文', default: HEI, options: [HEI, SANS, SONG] },
-        mono: { label: '等宽', default: MONO, options: [MONO, SANS, HEI] }
-      }
+      fonts: { display: fontTok('英文', SERIF, [SERIF, SANS, SONG]), cjk: fontTok('中文', HEI, [HEI, SANS, SONG]), mono: fontTok('等宽', MONO, [MONO, SANS, HEI]) }
     },
     presets: [
       { name: '橘夜祈愿', colors: { bg: '#190D08', ink: '#FFE9D8', lamp1: '#FF7A3D', lamp2: '#FFC53D', lamp3: '#FF9D6E', accent: '#FFE0B0' } },
@@ -34,53 +31,23 @@ export const stLanternTemplates: Template[] = [
     elements: [
       // 氛围层：底部暖光弥散 + 文字区一侧弱暖霭 + 顶部压暗保对比
       { id: 'st-ln-atmos', type: 'overlay', x: 0, y: 0, width: 1080, height: 1350, background: 'radial-gradient(70% 40% at 50% 78%, rgba(255,180,90,0.30) 0%, rgba(255,180,90,0) 72%), radial-gradient(55% 30% at 24% 56%, rgba(255,150,80,0.10) 0%, rgba(255,150,80,0) 70%), linear-gradient(180deg, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0) 34%)', zIndex: 1 },
+      { id: 'st-ln-art', type: 'image', src: festLanternArt(), x: 0, y: 0, width: 1080, height: 1350, objectFit: 'fill', zIndex: 2 },
 
       // 水面倒影：5 条横向细线，长度与透明度参差
-      { id: 'st-ln-w1', group: 'st-ln-w', type: 'shape', shapeKind: 'line', x: 110, y: 1180, width: 300, height: 3, fill: { $t: 'colors.lamp1' }, opacity: 0.18, zIndex: 2 },
-      { id: 'st-ln-w2', group: 'st-ln-w', type: 'shape', shapeKind: 'line', x: 560, y: 1204, width: 380, height: 3, fill: { $t: 'colors.lamp2' }, opacity: 0.15, zIndex: 2, animation: { name: 'drift', duration: 9000, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'st-ln-w3', group: 'st-ln-w', type: 'shape', shapeKind: 'line', x: 70, y: 1236, width: 250, height: 2, fill: { $t: 'colors.lamp3' }, opacity: 0.12, zIndex: 2 },
-      { id: 'st-ln-w4', group: 'st-ln-w', type: 'shape', shapeKind: 'line', x: 420, y: 1262, width: 460, height: 3, fill: { $t: 'colors.lamp1' }, opacity: 0.1, zIndex: 2, animation: { name: 'drift', duration: 11000, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'st-ln-w5', group: 'st-ln-w', type: 'shape', shapeKind: 'line', x: 170, y: 1288, width: 330, height: 2, fill: { $t: 'colors.lamp2' }, opacity: 0.08, zIndex: 2 },
 
       // 远处灯串：极小暖光点，错落分布，配 twinkle
-      { id: 'st-ln-d1', group: 'st-ln-d', type: 'shape', shapeKind: 'circle', x: 880, y: 300, width: 12, height: 12, fill: { $t: 'colors.lamp2' }, opacity: 0.8, zIndex: 3, animation: { name: 'twinkle', duration: 2600, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'st-ln-d2', group: 'st-ln-d', type: 'shape', shapeKind: 'circle', x: 150, y: 250, width: 9, height: 9, fill: { $t: 'colors.lamp1' }, opacity: 0.7, zIndex: 3, animation: { name: 'twinkle', duration: 3200, delay: 400, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'st-ln-d3', group: 'st-ln-d', type: 'shape', shapeKind: 'circle', x: 960, y: 470, width: 8, height: 8, fill: { $t: 'colors.accent' }, opacity: 0.75, zIndex: 3, animation: { name: 'twinkle', duration: 2800, delay: 800, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'st-ln-d4', group: 'st-ln-d', type: 'shape', shapeKind: 'circle', x: 320, y: 180, width: 11, height: 11, fill: { $t: 'colors.lamp2' }, opacity: 0.65, zIndex: 3, animation: { name: 'twinkle', duration: 3600, delay: 200, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'st-ln-d5', group: 'st-ln-d', type: 'shape', shapeKind: 'circle', x: 1010, y: 380, width: 7, height: 7, fill: { $t: 'colors.lamp3' }, opacity: 0.7, zIndex: 3, animation: { name: 'twinkle', duration: 2400, delay: 600, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'st-ln-d6', group: 'st-ln-d', type: 'shape', shapeKind: 'circle', x: 60, y: 520, width: 10, height: 10, fill: { $t: 'colors.lamp1' }, opacity: 0.6, zIndex: 3, animation: { name: 'twinkle', duration: 3000, delay: 1000, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'st-ln-d7', group: 'st-ln-d', type: 'shape', shapeKind: 'circle', x: 760, y: 560, width: 13, height: 13, fill: { $t: 'colors.lamp2' }, opacity: 0.85, zIndex: 3, animation: { name: 'twinkle', duration: 2700, delay: 300, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'st-ln-d8', group: 'st-ln-d', type: 'shape', shapeKind: 'circle', x: 520, y: 270, width: 8, height: 8, fill: { $t: 'colors.accent' }, opacity: 0.7, zIndex: 3, animation: { name: 'twinkle', duration: 3300, delay: 900, iterationCount: 'infinite', easing: 'ease-in-out' } },
 
       // 灯笼 1（近·左下，最大最亮）：灯身 + 灯穗 + 火点，三件套同步 float
-      { id: 'st-ln-l1-body', type: 'shape', shapeKind: 'rect', x: 118, y: 826, width: 128, height: 162, borderRadius: 62, fill: { $t: 'colors.lamp1' }, opacity: 0.95, shadow: { offsetX: 0, offsetY: 0, blur: 78, color: { $t: 'colors.lamp1' } }, zIndex: 6, animation: { name: 'float', duration: 9200, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'st-ln-l1-tassel', type: 'shape', shapeKind: 'line', x: 181, y: 990, width: 2, height: 34, fill: { $t: 'colors.lamp2' }, opacity: 0.85, zIndex: 7, animation: { name: 'float', duration: 9200, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'st-ln-l1-fire', type: 'shape', shapeKind: 'circle', x: 176, y: 1026, width: 12, height: 12, fill: { $t: 'colors.lamp2' }, opacity: 0.95, zIndex: 8, animation: { name: 'float', duration: 9200, iterationCount: 'infinite', easing: 'ease-in-out' } },
 
       // 灯笼 2（近·右下）
-      { id: 'st-ln-l2-body', type: 'shape', shapeKind: 'rect', x: 698, y: 772, width: 110, height: 140, borderRadius: 54, fill: { $t: 'colors.lamp2' }, opacity: 0.92, shadow: { offsetX: 0, offsetY: 0, blur: 66, color: { $t: 'colors.lamp2' } }, zIndex: 6, animation: { name: 'float', duration: 10600, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'st-ln-l2-tassel', type: 'shape', shapeKind: 'line', x: 752, y: 914, width: 2, height: 30, fill: { $t: 'colors.lamp1' }, opacity: 0.8, zIndex: 7, animation: { name: 'float', duration: 10600, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'st-ln-l2-fire', type: 'shape', shapeKind: 'circle', x: 748, y: 946, width: 11, height: 11, fill: { $t: 'colors.lamp1' }, opacity: 0.9, zIndex: 8, animation: { name: 'float', duration: 10600, iterationCount: 'infinite', easing: 'ease-in-out' } },
 
       // 灯笼 3（中·右中）
-      { id: 'st-ln-l3-body', type: 'shape', shapeKind: 'rect', x: 846, y: 580, width: 86, height: 110, borderRadius: 42, fill: { $t: 'colors.lamp3' }, opacity: 0.74, shadow: { offsetX: 0, offsetY: 0, blur: 46, color: { $t: 'colors.lamp3' } }, zIndex: 5, animation: { name: 'float', duration: 8400, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'st-ln-l3-tassel', type: 'shape', shapeKind: 'line', x: 888, y: 692, width: 2, height: 26, fill: { $t: 'colors.lamp2' }, opacity: 0.7, zIndex: 6, animation: { name: 'float', duration: 8400, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'st-ln-l3-fire', type: 'shape', shapeKind: 'circle', x: 884, y: 720, width: 10, height: 10, fill: { $t: 'colors.lamp2' }, opacity: 0.85, zIndex: 7, animation: { name: 'float', duration: 8400, iterationCount: 'infinite', easing: 'ease-in-out' } },
 
       // 灯笼 4（中·左上）
-      { id: 'st-ln-l4-body', type: 'shape', shapeKind: 'rect', x: 246, y: 452, width: 82, height: 104, borderRadius: 40, fill: { $t: 'colors.lamp1' }, opacity: 0.7, shadow: { offsetX: 0, offsetY: 0, blur: 40, color: { $t: 'colors.lamp1' } }, zIndex: 5, animation: { name: 'float', duration: 7600, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'st-ln-l4-tassel', type: 'shape', shapeKind: 'line', x: 286, y: 558, width: 2, height: 24, fill: { $t: 'colors.lamp2' }, opacity: 0.65, zIndex: 6, animation: { name: 'float', duration: 7600, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'st-ln-l4-fire', type: 'shape', shapeKind: 'circle', x: 283, y: 584, width: 9, height: 9, fill: { $t: 'colors.lamp2' }, opacity: 0.8, zIndex: 7, animation: { name: 'float', duration: 7600, iterationCount: 'infinite', easing: 'ease-in-out' } },
 
       // 灯笼 5（远·中上）
-      { id: 'st-ln-l5-body', type: 'shape', shapeKind: 'rect', x: 560, y: 352, width: 66, height: 84, borderRadius: 32, fill: { $t: 'colors.lamp2' }, opacity: 0.55, shadow: { offsetX: 0, offsetY: 0, blur: 30, color: { $t: 'colors.lamp2' } }, zIndex: 4, animation: { name: 'float', duration: 9800, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'st-ln-l5-tassel', type: 'shape', shapeKind: 'line', x: 592, y: 438, width: 2, height: 20, fill: { $t: 'colors.lamp1' }, opacity: 0.55, zIndex: 5, animation: { name: 'float', duration: 9800, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'st-ln-l5-fire', type: 'shape', shapeKind: 'circle', x: 589, y: 460, width: 8, height: 8, fill: { $t: 'colors.lamp1' }, opacity: 0.7, zIndex: 6, animation: { name: 'float', duration: 9800, iterationCount: 'infinite', easing: 'ease-in-out' } },
 
       // 灯笼 6（远·右上，最小最淡）
-      { id: 'st-ln-l6-body', type: 'shape', shapeKind: 'rect', x: 906, y: 210, width: 56, height: 72, borderRadius: 28, fill: { $t: 'colors.lamp3' }, opacity: 0.45, shadow: { offsetX: 0, offsetY: 0, blur: 24, color: { $t: 'colors.lamp3' } }, zIndex: 4, animation: { name: 'float', duration: 11200, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'st-ln-l6-tassel', type: 'shape', shapeKind: 'line', x: 933, y: 284, width: 2, height: 18, fill: { $t: 'colors.lamp2' }, opacity: 0.5, zIndex: 5, animation: { name: 'float', duration: 11200, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'st-ln-l6-fire', type: 'shape', shapeKind: 'circle', x: 931, y: 304, width: 7, height: 7, fill: { $t: 'colors.lamp2' }, opacity: 0.65, zIndex: 6, animation: { name: 'float', duration: 11200, iterationCount: 'infinite', easing: 'ease-in-out' } },
 
       // 文字组：统一左对齐 x=90
       { id: 'st-ln-kicker', type: 'text', content: 'LANTERN NIGHT', fontFamily: { $t: 'fonts.display' }, fontSize: 28, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.85, letterSpacing: 10, x: 90, y: 190, width: 700, height: 42, zIndex: 12, animation: { name: 'fadeIn', duration: 600 }, editable: { content: true } },

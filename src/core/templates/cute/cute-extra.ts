@@ -1,9 +1,8 @@
 // src/core/templates/cute/cute-extra.ts
 // 可爱风 10 个模板：兔/蜜桃/猫咖/晚安猫/软糖熊/恐龙/彩虹/抹茶/北极熊/奶茶
 import type { Template } from '@/types/types'
-import { seededInt } from '../_fx/common'
-
-const seeded = seededInt
+import { bunnyP3, peachP3, catCafeP3, starryKittyP3, gummyBearP3, dinoP3, polarP3, glyphHeart } from '../_fx/artP3'
+import { seededInt as seeded, ROUNDED, KAITI, SANS, MONO, fontTok, COMIC, SERIF, SONG } from '../_fx/common'
 
 // 波点底纹
 function dotsField(w: number, h: number, gap = 92, r = 11, fill = 'rgba(255,183,197,0.45)') {
@@ -152,11 +151,6 @@ const EGG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" wid
 // 雪人（三段身子 + 胡萝卜鼻 + 树枝手）
 const SNOWMAN = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="150" height="210" viewBox="0 0 150 210"><g fill="%23FFFFFF" stroke="%23B9CFDD" stroke-width="5"><circle cx="75" cy="162" r="46"/><circle cx="75" cy="96" r="34"/><circle cx="75" cy="44" r="27"/></g><circle cx="65" cy="38" r="4.5" fill="%23334155"/><circle cx="86" cy="38" r="4.5" fill="%23334155"/><polygon points="75,44 96,52 75,56" fill="%23F97316"/><path d="M75 66c5 5 12 5 17 0" fill="none" stroke="%23334155" stroke-width="4" stroke-linecap="round"/><path d="M42 96 12 76M108 96 138 76" fill="none" stroke="%238B5E3C" stroke-width="6" stroke-linecap="round"/><circle cx="58" cy="52" r="7" fill="%23FFC9B0" opacity="0.85"/><circle cx="93" cy="52" r="7" fill="%23FFC9B0" opacity="0.85"/><g fill="%23334155"><circle cx="75" cy="88" r="4"/><circle cx="75" cy="106" r="4"/></g><g fill="%23334155"><circle cx="75" cy="150" r="4"/><circle cx="75" cy="170" r="4"/></g></svg>'
 
-const ROUNDED = 'Varela Round, Yuanti SC, "PingFang SC", "Microsoft YaHei", sans-serif'
-const KAITI = 'STKaiti, KaiTi, "Kaiti SC", serif'
-const SANS = 'Helvetica, Arial, sans-serif'
-const MONO = 'Consolas, Menlo, "Courier New", monospace'
-
 const CUTE_COLORS = (labels: [string, string, string], defs: [string, string, string], opts: string[][]) => ({
   bg: { label: labels[0], default: defs[0], options: opts[0] },
   primary: { label: labels[1], default: defs[1], options: opts[1] },
@@ -172,7 +166,7 @@ export const cuteExtraTemplates: Template[] = [
     tokens: {
       colors: CUTE_COLORS(['天空', '文字', '樱粉'], ['#EAF6FF', '#4A6FA5', '#FFB7C5'],
         [['#EAF6FF', '#FFF3EC', '#F3F7EC', '#2E2852'], ['#4A6FA5', '#9A3412', '#3F6212', '#F9F1FF'], ['#FFB7C5', '#FB7185', '#86EFAC', '#FCD34D']]),
-      fonts: { heading: { label: '标题字体', default: ROUNDED, options: [ROUNDED, KAITI, 'Comic Sans MS, cursive'] } }
+      fonts: { heading: fontTok('标题字体', ROUNDED, [ROUNDED, KAITI, COMIC]) }
     },
     presets: [
       { name: '晴空小兔', colors: { bg: '#EAF6FF', primary: '#4A6FA5', accent: '#FFB7C5' } },
@@ -186,12 +180,12 @@ export const cuteExtraTemplates: Template[] = [
       { id: 'cb-cloud1', group: 'cb-cloud', type: 'image', src: CLOUD, x: 70, y: 96, width: 260, height: 140, zIndex: 1, animation: { name: 'drift', duration: 6000, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
       { id: 'cb-cloud2', group: 'cb-cloud', type: 'image', src: CLOUD, x: 730, y: 190, width: 290, height: 156, zIndex: 1, animation: { name: 'float', duration: 4200, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
       { id: 'cb-cloud3', group: 'cb-cloud', type: 'image', src: CLOUD, x: 180, y: 780, width: 220, height: 118, zIndex: 1, opacity: 0.85, animation: { name: 'drift', duration: 7200, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
-      { id: 'cb-title', type: 'text', content: '今天也要\n元气满满', fontFamily: { $t: 'fonts.heading' }, fontSize: 92, fontWeight: '800', color: { $t: 'colors.primary' }, textAlign: 'center', lineHeight: 1.35, x: 120, y: 130, width: 840, height: 250, zIndex: 3, animation: { name: 'bounce', duration: 1400 }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 120 }, position: true } },
-      { id: 'cb-sub', type: 'text', content: '· KEEP SMILING · 摸摸头 ·', fontFamily: KAITI, fontSize: 32, color: { $t: 'colors.accent' }, textAlign: 'center', letterSpacing: 5, x: 240, y: 384, width: 600, height: 44, zIndex: 3, editable: { content: true } },
-      { id: 'cb-bunny', type: 'image', src: BUNNY, x: 390, y: 520, width: 300, height: 340, zIndex: 2, animation: { name: 'float', duration: 3600, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
+      { id: 'cb-title', type: 'text', content: '难过的话\n先抱一抱云朵', fontFamily: { $t: 'fonts.heading' }, fontSize: 92, fontWeight: '800', color: { $t: 'colors.primary' }, textAlign: 'center', lineHeight: 1.35, x: 120, y: 130, width: 840, height: 250, zIndex: 3, animation: { name: 'bounce', duration: 1400 }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 120 }, position: true } },
+      { id: 'cb-sub', type: 'text', content: '云朵小兔 · 今日值班', fontFamily: KAITI, fontSize: 32, color: { $t: 'colors.accent' }, textAlign: 'center', letterSpacing: 5, x: 240, y: 384, width: 600, height: 44, zIndex: 3, editable: { content: true } },
+      { id: 'cb-bunny', type: 'image', src: bunnyP3(), x: 360, y: 455, width: 360, height: 408, zIndex: 2, animation: { name: 'float', duration: 3600, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
       { id: 'cb-ring', type: 'shape', shapeKind: 'circle', x: 322, y: 470, width: 436, height: 436, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.accent' } as any, width: 5, style: 'dashed' as const }, opacity: 0.8, zIndex: 1 },
-      { id: 'cb-heart-l', type: 'text', content: '♡', fontFamily: SANS, fontSize: 56, color: { $t: 'colors.accent' }, x: 250, y: 560, width: 60, height: 60, zIndex: 3, animation: { name: 'heartbeat', duration: 2200, iterationCount: 'infinite' } },
-      { id: 'cb-heart-r', type: 'text', content: '♡', fontFamily: SANS, fontSize: 44, color: { $t: 'colors.accent' }, x: 780, y: 620, width: 50, height: 50, zIndex: 3, animation: { name: 'heartbeat', duration: 2600, delay: 500, iterationCount: 'infinite' } },
+      { id: 'cb-heart-l', type: 'image', src: glyphHeart('#FB7185'), objectFit: 'contain', x: 250, y: 560, width: 60, height: 60, zIndex: 3, animation: { name: 'heartbeat', duration: 2200, iterationCount: 'infinite' } },
+      { id: 'cb-heart-r', type: 'image', src: glyphHeart('#FB7185'), objectFit: 'contain', x: 780, y: 620, width: 50, height: 50, zIndex: 3, animation: { name: 'heartbeat', duration: 2600, delay: 500, iterationCount: 'infinite' } },
       { id: 'cb-sign', type: 'text', content: 'From. 你的小兔', fontFamily: KAITI, fontSize: 26, color: { $t: 'colors.primary' }, opacity: 0.6, textAlign: 'center', x: 380, y: 950, width: 320, height: 36, zIndex: 3, editable: { content: true } },
       // —— 加密度：虚线双框 / 脚下云影 / 星光三点 / 两朵小云 / 右侧竖排小字 / 打卡胶囊 / 页脚三点 ——
       { id: 'cb-frame', type: 'shape', shapeKind: 'rect', x: 36, y: 36, width: 1008, height: 1008, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.accent' } as any, width: 9, style: 'dashed' as const }, borderRadius: 58, opacity: 0.75, zIndex: 4 },
@@ -216,7 +210,7 @@ export const cuteExtraTemplates: Template[] = [
     tokens: {
       colors: CUTE_COLORS(['汽水底', '文字', '蜜桃'], ['#FFF3EC', '#9A3412', '#FB7185'],
         [['#FFF3EC', '#FFE9EF', '#FDF6EC', '#FFF8E1'], ['#9A3412', '#BE123C', '#78350F', '#15803D'], ['#FB7185', '#F97316', '#F472B6', '#34D399']]),
-      fonts: { heading: { label: '标题字体', default: ROUNDED, options: [ROUNDED, KAITI, SANS] } }
+      fonts: { heading: fontTok('标题字体', ROUNDED, [ROUNDED, KAITI, SANS]) }
     },
     presets: [
       { name: '蜜桃汽水', colors: { bg: '#FFF3EC', primary: '#9A3412', accent: '#FB7185' } },
@@ -229,15 +223,15 @@ export const cuteExtraTemplates: Template[] = [
       { id: 'pp-dots', type: 'image', src: dotsField(1080, 1350, 120, 14, 'rgba(255,173,143,0.35)'), x: 0, y: 0, width: 1080, height: 1350, zIndex: 0 },
       { id: 'pp-title', type: 'text', content: '蜜桃苏打', fontFamily: { $t: 'fonts.heading' }, fontSize: 138, fontWeight: '900', color: { $t: 'colors.primary' }, textAlign: 'center', letterSpacing: 8, x: 90, y: 100, width: 900, height: 170, zIndex: 3, animation: { name: 'zoomIn', duration: 700 }, editable: { content: true, fontSize: { type: 'range', min: 90, max: 170 }, position: true } },
       { id: 'pp-title-en', type: 'text', content: 'PEACH FIZZ · 夏日限定', fontFamily: SANS, fontSize: 28, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 8, textAlign: 'center', x: 240, y: 276, width: 600, height: 38, zIndex: 3, editable: { content: true } },
-      { id: 'pp-peach', type: 'image', src: PEACH, x: 360, y: 400, width: 360, height: 405, zIndex: 2, animation: { name: 'swing', duration: 3800, iterationCount: 'infinite' } },
+      { id: 'pp-peach', type: 'image', src: peachP3(), x: 320, y: 360, width: 440, height: 495, zIndex: 2, animation: { name: 'swing', duration: 3800, iterationCount: 'infinite' } },
       { id: 'pp-bubble1', group: 'pp-bubble', type: 'shape', shapeKind: 'circle', x: 200, y: 460, width: 90, height: 90, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.accent' } as any, width: 5, style: 'solid' as const }, opacity: 0.55, zIndex: 1, animation: { name: 'rise', duration: 4800, iterationCount: 'infinite' } },
       { id: 'pp-bubble2', group: 'pp-bubble', type: 'shape', shapeKind: 'circle', x: 810, y: 560, width: 58, height: 58, fill: { $t: 'colors.accent' }, opacity: 0.3, zIndex: 1, animation: { name: 'rise', duration: 3800, delay: 800, iterationCount: 'infinite' } },
       { id: 'pp-bubble3', group: 'pp-bubble', type: 'shape', shapeKind: 'circle', x: 296, y: 700, width: 40, height: 40, fill: { $t: 'colors.accent' }, opacity: 0.4, zIndex: 1, animation: { name: 'rise', duration: 5200, delay: 1500, iterationCount: 'infinite' } },
       { id: 'pp-bubble4', group: 'pp-bubble', type: 'shape', shapeKind: 'circle', x: 770, y: 400, width: 26, height: 26, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.primary' } as any, width: 4, style: 'solid' as const }, opacity: 0.35, zIndex: 1, animation: { name: 'rise', duration: 6000, delay: 500, iterationCount: 'infinite' } },
-      { id: 'pp-copy', type: 'text', content: '一口陷入软fuzzy的甜\n腮红是秋天偷偷亲的', fontFamily: KAITI, fontSize: 40, color: { $t: 'colors.primary' }, textAlign: 'center', lineHeight: 1.65, x: 140, y: 880, width: 800, height: 140, zIndex: 3, animation: { name: 'fadeInUp', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 28, max: 54 }, position: true } },
+      { id: 'pp-copy', type: 'text', content: '一口吃下去，\n桃汁先跑出来。', fontFamily: KAITI, fontSize: 40, color: { $t: 'colors.primary' }, textAlign: 'center', lineHeight: 1.65, x: 140, y: 880, width: 800, height: 140, zIndex: 3, animation: { name: 'fadeInUp', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 28, max: 54 }, position: true } },
       { id: 'pp-tag-bg', type: 'shape', shapeKind: 'rect', x: 340, y: 1084, width: 400, height: 76, fill: { $t: 'colors.primary' }, borderRadius: 38, zIndex: 2, rotation: -2 },
       { id: 'pp-tag', type: 'text', content: 'SINCE 2026 · 鲜果现打', fontFamily: ROUNDED, fontSize: 28, fontWeight: '700', color: { $t: 'colors.bg' }, textAlign: 'center', x: 340, y: 1102, width: 400, height: 40, zIndex: 3, rotation: -2, editable: { content: true } },
-      { id: 'pp-foot', type: 'text', content: '★ 冰镇后风味更佳 ★', fontFamily: KAITI, fontSize: 26, color: { $t: 'colors.accent' }, textAlign: 'center', letterSpacing: 4, x: 300, y: 1224, width: 480, height: 34, zIndex: 3, editable: { content: true } }
+      { id: 'pp-foot', type: 'text', content: '冰镇后风味更佳', fontFamily: KAITI, fontSize: 26, color: { $t: 'colors.accent' }, textAlign: 'center', letterSpacing: 4, x: 300, y: 1224, width: 480, height: 34, zIndex: 3, editable: { content: true } }
     ]
   },
   // 3. 猫咪咖啡馆（9:16）
@@ -248,7 +242,7 @@ export const cuteExtraTemplates: Template[] = [
     tokens: {
       colors: CUTE_COLORS(['奶咖底', '深焙', '琥珀'], ['#FDF6EC', '#78350F', '#F59E0B'],
         [['#FDF6EC', '#F6EFE6', '#FDF0F3', '#EFF3EC'], ['#78350F', '#44403C', '#7C2D12', '#3F4A3C'], ['#F59E0B', '#EC4899', '#10B981', '#6366F1', '#B45309']]),
-      fonts: { heading: { label: '标题字体', default: KAITI, options: [KAITI, ROUNDED, 'Songti SC, SimSun, serif'] } }
+      fonts: { heading: fontTok('标题字体', KAITI, [KAITI, ROUNDED, SONG]) }
     },
     presets: [
       { name: '深焙奶咖', colors: { bg: '#FDF6EC', primary: '#78350F', accent: '#F59E0B' } },
@@ -262,7 +256,7 @@ export const cuteExtraTemplates: Template[] = [
       { id: 'cc-arch-frame', type: 'shape', shapeKind: 'rect', x: 240, y: 90, width: 600, height: 560, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.primary' } as any, width: 8, style: 'solid' as const }, borderRadius: 300, zIndex: 3 },
       { id: 'cc-mullion-v', type: 'shape', shapeKind: 'rect', x: 534, y: 90, width: 12, height: 560, fill: { $t: 'colors.primary' }, opacity: 0.9, zIndex: 4 },
       { id: 'cc-mullion-h', type: 'shape', shapeKind: 'rect', x: 240, y: 366, width: 600, height: 12, fill: { $t: 'colors.primary' }, opacity: 0.9, zIndex: 4 },
-      { id: 'cc-cat', type: 'image', src: CATSIT, x: 410, y: 380, width: 260, height: 304, zIndex: 2, animation: { name: 'float', duration: 4200, iterationCount: 'infinite' } },
+      { id: 'cc-cat', type: 'image', src: catCafeP3(), x: 330, y: 198, width: 420, height: 440, zIndex: 2, animation: { name: 'float', duration: 4200, iterationCount: 'infinite' } },
       { id: 'cc-sun', type: 'shape', shapeKind: 'circle', x: 640, y: 150, width: 64, height: 64, fill: '#FDE68A', opacity: 0.9, zIndex: 2, animation: { name: 'twinkle', duration: 3200, iterationCount: 'infinite' } },
       { id: 'cc-title', type: 'text', content: '猫咪咖啡馆', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: '900', color: { $t: 'colors.primary' }, textAlign: 'center', letterSpacing: 6, x: 90, y: 720, width: 900, height: 130, zIndex: 3, animation: { name: 'bounce', duration: 1200 }, editable: { content: true, fontSize: { type: 'range', min: 64, max: 124 }, position: true } },
       { id: 'cc-title-en', type: 'text', content: 'CAT & COFFEE · OPEN 10:00 - 20:00', fontFamily: MONO, fontSize: 26, color: { $t: 'colors.accent' }, letterSpacing: 4, textAlign: 'center', x: 140, y: 856, width: 800, height: 34, zIndex: 3, editable: { content: true } },
@@ -274,7 +268,7 @@ export const cuteExtraTemplates: Template[] = [
       { id: 'cc-menu2', type: 'text', content: '呼噜可可 Purring Cocoa　　¥ 32', fontFamily: ROUNDED, fontSize: 33, color: { $t: 'colors.bg' }, x: 220, y: 1404, width: 660, height: 44, zIndex: 4, editable: { content: true } },
       { id: 'cc-menu3', type: 'text', content: '肉球抹茶 Ball Matcha　　¥ 30', fontFamily: ROUNDED, fontSize: 33, color: { $t: 'colors.bg' }, x: 220, y: 1486, width: 660, height: 44, zIndex: 4, editable: { content: true } },
       { id: 'cc-menu4', type: 'text', content: '晒肚皮美式 Belly-up Espresso　¥ 25', fontFamily: ROUNDED, fontSize: 33, color: { $t: 'colors.accent' }, x: 220, y: 1568, width: 700, height: 44, zIndex: 4, editable: { content: true } },
-      { id: 'cc-foot', type: 'text', content: '店内有 6 只常驻店员，撸猫请轻手轻脚 ♪', fontFamily: KAITI, fontSize: 30, color: { $t: 'colors.primary' }, opacity: 0.75, textAlign: 'center', x: 140, y: 1740, width: 800, height: 40, zIndex: 3, editable: { content: true } },
+      { id: 'cc-foot', type: 'text', content: '店内有 6 只常驻店员，轻手轻脚', fontFamily: KAITI, fontSize: 30, color: { $t: 'colors.primary' }, opacity: 0.75, textAlign: 'center', x: 140, y: 1740, width: 800, height: 40, zIndex: 3, editable: { content: true } },
       { id: 'cc-hearts', type: 'image', src: heartSprinkle(1080, 1920, 14, 88, 'rgba(245,158,11,0.35)'), x: 0, y: 0, width: 1080, height: 1920, zIndex: 0 }
     ]
   },
@@ -284,12 +278,12 @@ export const cuteExtraTemplates: Template[] = [
     tags: ['cute', 'night', 'cat', 'goodnight', '1:1'],
     thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%232e2852"/><path d="M72 18a16 16 0 1 0 8 26 13 13 0 0 1-8-26z" fill="%23fcd34d"/><ellipse cx="46" cy="72" rx="28" ry="13" fill="%238e7cc3"/><circle cx="28" cy="66" r="10" fill="%239d8bd1"/><rect x="12" y="30" width="3" height="3" fill="%23fcd34d"/><rect x="34" y="22" width="3" height="3" fill="%23fcd34d"/></svg>',
     tokens: {
-      colors: CUTE_COLORS(['夜幕', '月光', '星黄'], ['#2E2852', '#F9F1FF', '#FCD34D'],
-        [['#2E2852', '#1E1B4B', '#0F2233', '#3B2430'], ['#F9F1FF', '#EEF2FF', '#E0F2FE', '#FDF2F8'], ['#FCD34D', '#A78BFA', '#7DD3FC', '#F9A8D4']]),
-      fonts: { heading: { label: '标题字体', default: KAITI, options: [KAITI, ROUNDED, 'Didot, "Bodoni MT", Georgia, serif'] } }
+      colors: CUTE_COLORS(['夜幕', '月光', '星黄'], ['#10233B', '#EAF2FF', '#FCD34D'],
+        [['#10233B', '#1E1B4B', '#0F2233', '#3B2430'], ['#EAF2FF', '#EEF2FF', '#E0F2FE', '#FDF2F8'], ['#FCD34D', '#A78BFA', '#7DD3FC', '#F9A8D4']]),
+      fonts: { heading: fontTok('标题字体', KAITI, [KAITI, ROUNDED, SERIF]) }
     },
     presets: [
-      { name: '暮紫星野', colors: { bg: '#2E2852', primary: '#F9F1FF', accent: '#FCD34D' } },
+      { name: '深蓝星野', colors: { bg: '#10233B', primary: '#EAF2FF', accent: '#FCD34D' } },
       { name: '靛蓝夜读', colors: { bg: '#1E1B4B', primary: '#EEF2FF', accent: '#A78BFA' } },
       { name: '深海眠眠', colors: { bg: '#0F2233', primary: '#E0F2FE', accent: '#7DD3FC' } },
       { name: '梅子酒夜', colors: { bg: '#3B2430', primary: '#FDF2F8', accent: '#F9A8D4' } }
@@ -300,10 +294,10 @@ export const cuteExtraTemplates: Template[] = [
       { id: 'sk-moon', type: 'image', src: CRESCENT, x: 780, y: 90, width: 200, height: 200, zIndex: 2, animation: { name: 'float', duration: 5200, iterationCount: 'infinite' } },
       { id: 'sk-title', type: 'text', content: '晚安，好梦', fontFamily: { $t: 'fonts.heading' }, fontSize: 100, fontWeight: '900', color: { $t: 'colors.primary' }, textAlign: 'center', letterSpacing: 10, x: 120, y: 150, width: 840, height: 140, zIndex: 3, animation: { name: 'fadeIn', duration: 1000 }, editable: { content: true, fontSize: { type: 'range', min: 64, max: 130 }, position: true } },
       { id: 'sk-sub', type: 'text', content: 'GOOD NIGHT · 星星替我值夜班', fontFamily: KAITI, fontSize: 30, color: { $t: 'colors.accent' }, textAlign: 'center', letterSpacing: 5, x: 240, y: 300, width: 600, height: 40, zIndex: 3, animation: { name: 'fadeIn', duration: 900, delay: 350 }, editable: { content: true } },
-      { id: 'sk-z1', type: 'text', content: 'z', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 46, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.65, x: 620, y: 470, width: 60, height: 60, zIndex: 3, animation: { name: 'rise', duration: 3400, iterationCount: 'infinite' } },
-      { id: 'sk-z2', type: 'text', content: 'Z', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 62, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.5, x: 680, y: 420, width: 70, height: 80, zIndex: 3, animation: { name: 'rise', duration: 3400, delay: 700, iterationCount: 'infinite' } },
-      { id: 'sk-z3', type: 'text', content: 'z', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 36, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.75, x: 570, y: 520, width: 50, height: 50, zIndex: 3, animation: { name: 'rise', duration: 3400, delay: 1400, iterationCount: 'infinite' } },
-      { id: 'sk-cat', type: 'image', src: SLEEPYCAT, x: 200, y: 560, width: 480, height: 310, zIndex: 2, animation: { name: 'heartbeat', duration: 4600, iterationCount: 'infinite' } },
+      { id: 'sk-z1', type: 'text', content: 'z', fontFamily: SERIF, fontSize: 46, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.65, x: 620, y: 470, width: 60, height: 60, zIndex: 3, animation: { name: 'rise', duration: 3400, iterationCount: 'infinite' } },
+      { id: 'sk-z2', type: 'text', content: 'Z', fontFamily: SERIF, fontSize: 62, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.5, x: 680, y: 420, width: 70, height: 80, zIndex: 3, animation: { name: 'rise', duration: 3400, delay: 700, iterationCount: 'infinite' } },
+      { id: 'sk-z3', type: 'text', content: 'z', fontFamily: SERIF, fontSize: 36, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.75, x: 570, y: 520, width: 50, height: 50, zIndex: 3, animation: { name: 'rise', duration: 3400, delay: 1400, iterationCount: 'infinite' } },
+      { id: 'sk-cat', type: 'image', src: starryKittyP3(), x: 170, y: 520, width: 520, height: 338, zIndex: 2, animation: { name: 'heartbeat', duration: 4600, iterationCount: 'infinite' } },
       { id: 'sk-pillow', type: 'shape', shapeKind: 'rect', x: 150, y: 830, width: 580, height: 46, fill: { $t: 'colors.primary' }, opacity: 0.15, borderRadius: 23, zIndex: 1 },
       { id: 'sk-copy', type: 'text', content: '把今天的不开心折好，\n交给月亮保管一晚。', fontFamily: KAITI, fontSize: 30, color: { $t: 'colors.primary' }, opacity: 0.85, lineHeight: 1.7, x: 700, y: 640, width: 320, height: 110, zIndex: 3, editable: { content: true, fontSize: { type: 'range', min: 22, max: 30 }, position: true } },
       { id: 'sk-sign', type: 'text', content: '—— 猫与月亮事务所', fontFamily: KAITI, fontSize: 24, color: { $t: 'colors.accent' }, opacity: 0.8, x: 156, y: 960, width: 400, height: 34, zIndex: 3, editable: { content: true } }
@@ -317,7 +311,7 @@ export const cuteExtraTemplates: Template[] = [
     tokens: {
       colors: CUTE_COLORS(['糖纸', '文字', '果酱'], ['#FFF0F5', '#BE185D', '#7C3AED'],
         [['#FFF0F5', '#FEF9E7', '#F0F7FF', '#F1FBF4'], ['#BE185D', '#B45309', '#1D4ED8', '#15803D'], ['#7C3AED', '#EC4899', '#F59E0B', '#10B981']]),
-      fonts: { heading: { label: '标题字体', default: ROUNDED, options: [ROUNDED, KAITI, 'Comic Sans MS, cursive'] } }
+      fonts: { heading: fontTok('标题字体', ROUNDED, [ROUNDED, KAITI, COMIC]) }
     },
     presets: [
       { name: '莓果汽水', colors: { bg: '#FFF0F5', primary: '#BE185D', accent: '#7C3AED' } },
@@ -330,18 +324,18 @@ export const cuteExtraTemplates: Template[] = [
       { id: 'gb-hearts', type: 'image', src: heartSprinkle(1080, 1350, 18, 41, 'rgba(236,72,153,0.28)'), x: 0, y: 0, width: 1080, height: 1350, zIndex: 0 },
       { id: 'gb-card', type: 'shape', shapeKind: 'rect', x: 110, y: 130, width: 860, height: 640, fill: '#FFFFFF', border: { color: { $t: 'colors.accent' } as any, width: 8, style: 'dashed' as const }, borderRadius: 56, zIndex: 1, animation: { name: 'zoomIn', duration: 600 } },
       { id: 'gb-title', type: 'text', content: '软糖小熊商店', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: '900', color: { $t: 'colors.primary' }, textAlign: 'center', letterSpacing: 4, x: 160, y: 190, width: 760, height: 130, zIndex: 3, animation: { name: 'bounce', duration: 1200 }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 120 }, position: true } },
-      { id: 'gb-sub', type: 'text', content: 'GUMMY BEAR PANTRY · 每周一至周五 甜蜜营业', fontFamily: SANS, fontSize: 24, color: { $t: 'colors.accent' }, letterSpacing: 3, textAlign: 'center', x: 160, y: 326, width: 760, height: 34, zIndex: 3, editable: { content: true } },
-      { id: 'gb-bear-pink', type: 'image', src: gummyBear('%23FB7185'), x: 210, y: 396, width: 150, height: 160, zIndex: 4, animation: { name: 'wobble', duration: 2600, iterationCount: 'infinite' } },
-      { id: 'gb-bear-violet', type: 'image', src: gummyBear('%23A78BFA'), x: 400, y: 430, width: 170, height: 182, zIndex: 4, animation: { name: 'wobble', duration: 3000, delay: 300, iterationCount: 'infinite' } },
-      { id: 'gb-bear-mint', type: 'image', src: gummyBear('%2334D399'), x: 610, y: 402, width: 146, height: 156, zIndex: 4, animation: { name: 'wobble', duration: 2800, delay: 600, iterationCount: 'infinite' } },
-      { id: 'gb-bear-lemon', type: 'image', src: gummyBear('%23FDE047'), x: 790, y: 446, width: 130, height: 140, zIndex: 4, animation: { name: 'wobble', duration: 3200, delay: 900, iterationCount: 'infinite' } },
+      { id: 'gb-sub', type: 'text', content: 'GUMMY BEAR PANTRY · 周一至周五 甜蜜营业', fontFamily: SANS, fontSize: 24, color: { $t: 'colors.accent' }, letterSpacing: 3, textAlign: 'center', x: 160, y: 326, width: 760, height: 34, zIndex: 3, editable: { content: true } },
+      { id: 'gb-bear-pink', type: 'image', src: gummyBearP3('#FB7185', '#9F1239', 0), x: 196, y: 386, width: 170, height: 182, zIndex: 4, animation: { name: 'wobble', duration: 2600, iterationCount: 'infinite' } },
+      { id: 'gb-bear-violet', type: 'image', src: gummyBearP3('#A78BFA', '#5B21B6', 1), x: 386, y: 420, width: 170, height: 182, zIndex: 4, animation: { name: 'wobble', duration: 3000, delay: 300, iterationCount: 'infinite' } },
+      { id: 'gb-bear-mint', type: 'image', src: gummyBearP3('#34D399', '#065F46', 2), x: 576, y: 392, width: 170, height: 182, zIndex: 4, animation: { name: 'wobble', duration: 2800, delay: 600, iterationCount: 'infinite' } },
+      { id: 'gb-bear-lemon', type: 'image', src: gummyBearP3('#FBBF24', '#92400E', 3), x: 766, y: 436, width: 170, height: 182, zIndex: 4, animation: { name: 'wobble', duration: 3200, delay: 900, iterationCount: 'infinite' } },
       { id: 'gb-flavor', type: 'text', content: '今日口味：草莓 / 葡萄 / 青苹果 / 柠檬', fontFamily: KAITI, fontSize: 36, color: { $t: 'colors.primary' }, textAlign: 'center', x: 150, y: 640, width: 780, height: 50, zIndex: 4, animation: { name: 'fadeInUp', duration: 700, delay: 400 }, editable: { content: true, fontSize: { type: 'range', min: 26, max: 48 }, position: true } },
       { id: 'gb-price-ring', type: 'shape', shapeKind: 'circle', x: 444, y: 830, width: 192, height: 192, fill: { $t: 'colors.accent' }, zIndex: 2, animation: { name: 'pulse', duration: 2400, iterationCount: 'infinite' } },
       { id: 'gb-price', type: 'text', content: '¥ 9.9\n/ 袋', fontFamily: ROUNDED, fontSize: 46, fontWeight: '900', color: '#FFFFFF', textAlign: 'center', lineHeight: 1.25, x: 444, y: 862, width: 192, height: 120, zIndex: 3, editable: { content: true } },
       { id: 'gb-note-l', type: 'text', content: '零香精\n零色素', fontFamily: KAITI, fontSize: 30, color: { $t: 'colors.primary' }, opacity: 0.75, textAlign: 'center', lineHeight: 1.5, x: 170, y: 880, width: 180, height: 90, zIndex: 3, editable: { content: true } },
       { id: 'gb-note-r', type: 'text', content: '嚼起来\n像在笑', fontFamily: KAITI, fontSize: 30, color: { $t: 'colors.primary' }, opacity: 0.75, textAlign: 'center', lineHeight: 1.5, x: 730, y: 880, width: 180, height: 90, zIndex: 3, editable: { content: true } },
       { id: 'gb-strip', type: 'shape', shapeKind: 'rect', x: 14, y: 1116, width: 1052, height: 120, fill: { $t: 'colors.primary' }, opacity: 0.08, borderRadius: 60, zIndex: 1 },
-      { id: 'gb-strip-txt', type: 'text', content: '★ STRAWBERRY ★ GRAPE ★ APPLE ★ LEMON ★ MIX ★', fontFamily: ROUNDED, fontSize: 28, fontWeight: '700', color: { $t: 'colors.primary' }, textAlign: 'center', letterSpacing: 4, x: 60, y: 1152, width: 960, height: 40, zIndex: 3, animation: { name: 'gradientPan', duration: 4000, iterationCount: 'infinite' }, editable: { content: true } },
+      { id: 'gb-strip-txt', type: 'text', content: 'STRAWBERRY · GRAPE · APPLE · LEMON · MIX', fontFamily: ROUNDED, fontSize: 28, fontWeight: '700', color: { $t: 'colors.primary' }, textAlign: 'center', letterSpacing: 4, x: 60, y: 1152, width: 960, height: 40, zIndex: 3, animation: { name: 'gradientPan', duration: 4000, iterationCount: 'infinite' }, editable: { content: true } },
       { id: 'gb-foot', type: 'text', content: '买三袋送一只玻璃罐 · 冷藏更 Q', fontFamily: KAITI, fontSize: 27, color: { $t: 'colors.accent' }, textAlign: 'center', x: 260, y: 1262, width: 560, height: 36, zIndex: 3, editable: { content: true } }
     ]
   },
@@ -353,7 +347,7 @@ export const cuteExtraTemplates: Template[] = [
     tokens: {
       colors: CUTE_COLORS(['草地', '文字', '橘棘'], ['#EFFBEF', '#1F5B33', '#FB923C'],
         [['#EFFBEF', '#FFF6E9', '#EDF6FF', '#FFF0F5'], ['#1F5B33', '#7C4A03', '#1E4B7A', '#8A2B55'], ['#FB923C', '#F472B6', '#38BDF8', '#A3E635']]),
-      fonts: { heading: { label: '标题字体', default: ROUNDED, options: [ROUNDED, KAITI, 'Comic Sans MS, cursive'] } }
+      fonts: { heading: fontTok('标题字体', ROUNDED, [ROUNDED, KAITI, COMIC]) }
     },
     presets: [
       { name: '薄荷草原', colors: { bg: '#EFFBEF', primary: '#1F5B33', accent: '#FB923C' } },
@@ -371,20 +365,20 @@ export const cuteExtraTemplates: Template[] = [
       { id: 'dh-frame', type: 'shape', shapeKind: 'rect', x: 36, y: 36, width: 1008, height: 1008, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.accent' } as any, width: 10, style: 'dashed' as const }, borderRadius: 64, zIndex: 4 },
       { id: 'dh-title', type: 'text', content: '抱一抱，没关系', fontFamily: { $t: 'fonts.heading' }, fontSize: 88, fontWeight: '900', color: { $t: 'colors.primary' }, textAlign: 'center', letterSpacing: 4, x: 110, y: 110, width: 860, height: 120, zIndex: 3, animation: { name: 'fadeInDown', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 112 }, position: true } },
       { id: 'dh-sub', type: 'text', content: 'HUG DELIVERY · 今日额度已备好', fontFamily: SANS, fontSize: 25, color: { $t: 'colors.accent' }, letterSpacing: 4, textAlign: 'center', x: 240, y: 266, width: 600, height: 34, zIndex: 3, animation: { name: 'slideUpFade', duration: 700, delay: 360 }, editable: { content: true } },
-      { id: 'dh-dino', type: 'image', src: DINO, x: 300, y: 330, width: 480, height: 427, zIndex: 2, animation: { name: 'swing', duration: 4200, iterationCount: 'infinite' } },
+      { id: 'dh-dino', type: 'image', src: dinoP3(), x: 270, y: 306, width: 540, height: 480, zIndex: 2, animation: { name: 'swing', duration: 4200, iterationCount: 'infinite' } },
       { id: 'dh-shadow', type: 'shape', shapeKind: 'circle', x: 330, y: 700, width: 420, height: 90, fill: { $t: 'colors.primary' }, opacity: 0.1, zIndex: 1 },
-      { id: 'dh-arm-l', type: 'text', content: 'づ◕‿◕づ', fontFamily: SANS, fontSize: 40, color: { $t: 'colors.primary' }, opacity: 0.7, textAlign: 'center', x: 120, y: 520, width: 220, height: 50, zIndex: 3, animation: { name: 'pulse', duration: 2600, iterationCount: 'infinite' } },
+      { id: 'dh-arm-l', type: 'image', src: glyphHeart('#FB923C'), objectFit: 'contain', opacity: 0.7, x: 168, y: 520, width: 72, height: 72, zIndex: 3, animation: { name: 'pulse', duration: 2600, iterationCount: 'infinite' } },
       { id: 'dh-bubble', type: 'shape', shapeKind: 'rect', x: 712, y: 316, width: 228, height: 90, fill: 'rgba(255,255,255,0.95)', borderRadius: 45, border: { color: { $t: 'colors.primary' } as any, width: 4, style: 'solid' as const }, zIndex: 5, rotation: 5, animation: { name: 'swing', duration: 4600, iterationCount: 'infinite', easing: 'ease-in-out' }, editable: { position: true } },
       { id: 'dh-bubble-t', type: 'text', content: '抱一下！', fontFamily: KAITI, fontSize: 38, fontWeight: '700', color: { $t: 'colors.primary' }, textAlign: 'center', lineHeight: 2.3, x: 712, y: 316, width: 228, height: 90, rotation: 5, zIndex: 6, editable: { content: true } },
       { id: 'dh-bubble-tail', type: 'shape', shapeKind: 'circle', x: 686, y: 392, width: 28, height: 28, fill: 'rgba(255,255,255,0.95)', border: { color: { $t: 'colors.primary' } as any, width: 4, style: 'solid' as const }, zIndex: 5 },
       { id: 'dh-bubble-tail2', type: 'shape', shapeKind: 'circle', x: 664, y: 428, width: 15, height: 15, fill: 'rgba(255,255,255,0.95)', zIndex: 5 },
-      { id: 'dh-arm-r', type: 'text', content: '(⌒▽⌒)⊃♡', fontFamily: SANS, fontSize: 38, color: { $t: 'colors.primary' }, opacity: 0.65, textAlign: 'center', x: 806, y: 646, width: 200, height: 48, zIndex: 3, animation: { name: 'heartbeat', duration: 2600, delay: 400, iterationCount: 'infinite' } },
+      { id: 'dh-arm-r', type: 'image', src: glyphHeart('#FB923C'), objectFit: 'contain', opacity: 0.65, x: 846, y: 640, width: 64, height: 64, zIndex: 3, animation: { name: 'heartbeat', duration: 2600, delay: 400, iterationCount: 'infinite' } },
       { id: 'dh-egg', type: 'image', src: EGG, x: 84, y: 654, width: 116, height: 143, objectFit: 'contain', rotation: -8, zIndex: 4, animation: { name: 'float', duration: 4200, delay: 200, iterationCount: 'infinite', easing: 'ease-in-out' }, editable: { position: true, size: { type: 'scale' } } },
       { id: 'dh-egg2', type: 'image', src: EGG, x: 898, y: 780, width: 94, height: 116, objectFit: 'contain', rotation: 12, zIndex: 4, animation: { name: 'float', duration: 5000, delay: 900, iterationCount: 'infinite', easing: 'ease-in-out' }, editable: { position: true, size: { type: 'scale' } } },
       { id: 'dh-footprint1', group: 'dh-footprint', type: 'shape', shapeKind: 'circle', x: 962, y: 456, width: 26, height: 30, fill: { $t: 'colors.accent' }, opacity: 0.55, zIndex: 2, animation: { name: 'float', duration: 3200, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'dh-footprint2', group: 'dh-footprint', type: 'shape', shapeKind: 'circle', x: 986, y: 540, width: 22, height: 26, fill: { $t: 'colors.accent' }, opacity: 0.45, zIndex: 2, animation: { name: 'float', duration: 3200, delay: 420, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'dh-footprint3', group: 'dh-footprint', type: 'shape', shapeKind: 'circle', x: 958, y: 618, width: 18, height: 22, fill: { $t: 'colors.accent' }, opacity: 0.35, zIndex: 2, animation: { name: 'float', duration: 3200, delay: 840, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'dh-heart-b', type: 'text', content: '♡', fontFamily: SANS, fontSize: 54, color: { $t: 'colors.accent' }, x: 856, y: 200, width: 60, height: 58, zIndex: 3, animation: { name: 'rise', duration: 4200, iterationCount: 'infinite' } },
+      { id: 'dh-heart-b', type: 'image', src: glyphHeart('#FB923C'), objectFit: 'contain', x: 856, y: 200, width: 60, height: 58, zIndex: 3, animation: { name: 'rise', duration: 4200, iterationCount: 'infinite' } },
       { id: 'dh-sparkle-a', type: 'image', src: sparkle4(42, 'rgba(249,168,76,0.9)'), x: 148, y: 302, width: 42, height: 42, objectFit: 'contain', zIndex: 3, animation: { name: 'sparkle', duration: 2800, iterationCount: 'infinite' } },
       { id: 'dh-sparkle-b', type: 'image', src: sparkle4(30, 'rgba(249,168,76,0.8)'), x: 244, y: 452, width: 30, height: 30, objectFit: 'contain', zIndex: 3, animation: { name: 'sparkle', duration: 3400, delay: 800, iterationCount: 'infinite' } },
       { id: 'dh-sparkle-c', type: 'image', src: sparkle4(26, 'rgba(255,255,255,0.95)'), x: 322, y: 884, width: 26, height: 26, objectFit: 'contain', zIndex: 3, animation: { name: 'sparkle', duration: 3000, delay: 1500, iterationCount: 'infinite' } },
@@ -401,7 +395,7 @@ export const cuteExtraTemplates: Template[] = [
     tokens: {
       colors: CUTE_COLORS(['宣纸奶白', '暖棕墨', '粉黛'], ['#FFF8F0', '#B45309', '#F9A8D4'],
         [['#FFF8F0', '#F3F7EC', '#2E2852', '#EFF6FF'], ['#B45309', '#3F6212', '#F9F1FF', '#0C4A6E'], ['#F9A8D4', '#6EE7B7', '#FCD34D', '#38BDF8']]),
-      fonts: { heading: { label: '标题字体', default: ROUNDED, options: [ROUNDED, KAITI, 'Comic Sans MS, cursive'] } }
+      fonts: { heading: fontTok('标题字体', ROUNDED, [ROUNDED, KAITI, COMIC]) }
     },
     presets: [
       { name: '暖阳粉黛', colors: { bg: '#FFF8F0', primary: '#B45309', accent: '#F9A8D4' } },
@@ -417,7 +411,7 @@ export const cuteExtraTemplates: Template[] = [
       { id: 'rc-en', type: 'text', content: 'HAPPY 100 DAYS', fontFamily: SANS, fontSize: 30, color: { $t: 'colors.accent' }, textAlign: 'center', letterSpacing: 12, x: 240, y: 302, width: 600, height: 40, zIndex: 3, editable: { content: true } },
       { id: 'rc-sub', type: 'text', content: '谢谢你选中我们当爸妈', fontFamily: KAITI, fontSize: 34, color: { $t: 'colors.primary' }, opacity: 0.85, textAlign: 'center', letterSpacing: 4, x: 240, y: 356, width: 600, height: 44, zIndex: 3, animation: { name: 'fadeInUp', duration: 800, delay: 300 }, editable: { content: true } },
       { id: 'rc-frame', type: 'shape', shapeKind: 'rect', x: 196, y: 476, width: 688, height: 688, fill: 'transparent', border: { color: { $t: 'colors.accent' }, width: 4, style: 'dashed' }, borderRadius: 344, zIndex: 2 },
-      { id: 'rc-photo', type: 'image', src: '/images/photo/baby-100days-680x680.jpg', objectFit: 'cover', x: 220, y: 500, width: 640, height: 640, borderRadius: 320, zIndex: 3, editable: { src: { type: 'upload' }, position: true, size: { type: 'scale' } } },
+      { id: 'rc-photo', type: 'image', src: '/images/photo/baby-100days-680x680.v2.webp', objectFit: 'cover', x: 220, y: 500, width: 640, height: 640, borderRadius: 320, zIndex: 3, editable: { src: { type: 'upload' }, position: true, size: { type: 'scale' } } },
       { id: 'rc-row1', type: 'text', content: '出生 · 2026.06.11 · 3.42kg', fontFamily: KAITI, fontSize: 32, color: { $t: 'colors.primary' }, opacity: 0.85, textAlign: 'center', x: 190, y: 1246, width: 700, height: 42, zIndex: 3, editable: { content: true } },
       { id: 'rc-row2', type: 'text', content: '百日 · 2026.09.19 · 7.10kg', fontFamily: KAITI, fontSize: 32, color: { $t: 'colors.primary' }, opacity: 0.85, textAlign: 'center', x: 190, y: 1300, width: 700, height: 42, zIndex: 3, editable: { content: true } },
       { id: 'rc-rainbow', type: 'image', src: RAINBOW, x: 262, y: 1430, width: 556, height: 302, zIndex: 2, animation: { name: 'float', duration: 5600, iterationCount: 'infinite' } },
@@ -435,7 +429,7 @@ export const cuteExtraTemplates: Template[] = [
     tokens: {
       colors: CUTE_COLORS(['宣纸抹茶', '抹茶深', '焦糖'], ['#F3F7EC', '#3F6212', '#D97706'],
         [['#F3F7EC', '#FDF6EC', '#FFF3EC', '#EFF6FF'], ['#3F6212', '#78350F', '#9D174D', '#0C4A6E'], ['#D97706', '#F472B6', '#FB7185', '#38BDF8']]),
-      fonts: { heading: { label: '标题字体', default: ROUNDED, options: [ROUNDED, KAITI, SANS] } }
+      fonts: { heading: fontTok('标题字体', ROUNDED, [ROUNDED, KAITI, SANS]) }
     },
     presets: [
       { name: '抹茶牛乳', colors: { bg: '#F3F7EC', primary: '#3F6212', accent: '#D97706' } },
@@ -468,7 +462,7 @@ export const cuteExtraTemplates: Template[] = [
       { id: 'md-m3', type: 'text', content: '叁 · 焙茶焦糖布丁　¥ 26', fontFamily: KAITI, fontSize: 38, color: { $t: 'colors.primary' }, x: 164, y: 636, width: 620, height: 52, zIndex: 3, animation: { name: 'slideUpFade', duration: 620, delay: 840 }, editable: { content: true } },
       { id: 'md-note', type: 'text', content: '手作每日限量 · 售完即止 · 堂食加两元冰块', fontFamily: KAITI, fontSize: 26, color: { $t: 'colors.primary' }, opacity: 0.6, x: 164, y: 724, width: 620, height: 36, zIndex: 3, animation: { name: 'fadeIn', duration: 900, delay: 1000 }, editable: { content: true } },
       { id: 'md-photo-frame', type: 'shape', shapeKind: 'rect', x: 1136, y: 82, width: 648, height: 428, fill: 'transparent', borderRadius: 36, border: { color: { $t: 'colors.primary' }, width: 4, style: 'dashed' }, opacity: 0.5, zIndex: 2 },
-      { id: 'md-photo', type: 'image', src: '/images/photo/matcha-cake-620x400.jpg', objectFit: 'cover', x: 1150, y: 96, width: 620, height: 400, borderRadius: 28, zIndex: 2, animation: { name: 'zoomIn', duration: 700, delay: 220, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }, editable: { src: { type: 'upload' }, position: true, size: { type: 'scale' } } },
+      { id: 'md-photo', type: 'image', src: '/images/photo/matcha-cake-620x400.v2.webp', objectFit: 'cover', x: 1150, y: 96, width: 620, height: 400, borderRadius: 28, zIndex: 2, animation: { name: 'zoomIn', duration: 700, delay: 220, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }, editable: { src: { type: 'upload' }, position: true, size: { type: 'scale' } } },
       { id: 'md-photo-tape', type: 'shape', shapeKind: 'rect', x: 1118, y: 70, width: 196, height: 46, fill: { $t: 'colors.accent' }, opacity: 0.82, rotation: -8, zIndex: 4, animation: { name: 'swing', duration: 5600, iterationCount: 'infinite', easing: 'ease-in-out' }, editable: { position: true } },
       { id: 'md-photo-tape-tex', type: 'image', src: stripes(196, 46, 'rgba(255,255,255,0.5)'), x: 1118, y: 70, width: 196, height: 46, objectFit: 'fill', rotation: -8, zIndex: 5, animation: { name: 'swing', duration: 5600, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'md-photo-cap-bg', type: 'shape', shapeKind: 'rect', x: 1170, y: 434, width: 310, height: 50, fill: 'rgba(255,255,255,0.92)', borderRadius: 25, zIndex: 4 },
@@ -492,7 +486,7 @@ export const cuteExtraTemplates: Template[] = [
     tokens: {
       colors: CUTE_COLORS(['冰空', '墨蓝', '围巾橙'], ['#E8F4FA', '#1E4B63', '#F97316'],
         [['#E8F4FA', '#102A43', '#FCE7F3', '#ECFDF5'], ['#1E4B63', '#E6F7FF', '#831843', '#065F46'], ['#F97316', '#FDBA74', '#FB923C', '#F59E0B']]),
-      fonts: { heading: { label: '标题字体', default: ROUNDED, options: [ROUNDED, KAITI, 'Comic Sans MS, cursive'] } }
+      fonts: { heading: fontTok('标题字体', ROUNDED, [ROUNDED, KAITI, COMIC]) }
     },
     presets: [
       { name: '初雪清晨', colors: { bg: '#E8F4FA', primary: '#1E4B63', accent: '#F97316' } },
@@ -510,9 +504,9 @@ export const cuteExtraTemplates: Template[] = [
       { id: 'pp-title-sq', type: 'image', src: squiggle(460, 16, 'rgba(249,115,22,0.5)', 8), x: 310, y: 264, width: 460, height: 16, objectFit: 'fill', zIndex: 4, animation: { name: 'inkReveal', duration: 1100, delay: 620 } },
       { id: 'pp-title', type: 'text', content: '冬 日 抱 抱', fontFamily: { $t: 'fonts.heading' }, fontSize: 108, fontWeight: '900', color: { $t: 'colors.primary' }, textAlign: 'center', letterSpacing: 12, x: 120, y: 122, width: 840, height: 140, zIndex: 4, animation: { name: 'fadeInDown', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 64, max: 136 }, position: true } },
       { id: 'pp-sub', type: 'text', content: 'HUG SEASON · 围巾是新织的', fontFamily: KAITI, fontSize: 32, color: { $t: 'colors.accent' }, textAlign: 'center', letterSpacing: 4, x: 240, y: 296, width: 600, height: 42, zIndex: 4, animation: { name: 'slideUpFade', duration: 760, delay: 420 }, editable: { content: true } },
-      { id: 'pp-heart1', type: 'text', content: '♡', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 44, color: { $t: 'colors.accent' }, x: 872, y: 356, width: 56, height: 56, zIndex: 4, animation: { name: 'rise', duration: 3800, iterationCount: 'infinite' } },
-      { id: 'pp-heart2', type: 'text', content: '♡', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 32, color: { $t: 'colors.accent' }, opacity: 0.8, x: 152, y: 420, width: 44, height: 44, zIndex: 4, animation: { name: 'rise', duration: 3800, delay: 1300, iterationCount: 'infinite' } },
-      { id: 'pp-heart3', type: 'text', content: '♡', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 26, color: { $t: 'colors.accent' }, opacity: 0.65, x: 792, y: 250, width: 38, height: 38, zIndex: 4, animation: { name: 'rise', duration: 4400, delay: 2200, iterationCount: 'infinite' } },
+      { id: 'pp-heart1', type: 'image', src: glyphHeart('#F97316'), objectFit: 'contain', x: 872, y: 356, width: 56, height: 56, zIndex: 4, animation: { name: 'rise', duration: 3800, iterationCount: 'infinite' } },
+      { id: 'pp-heart2', type: 'image', src: glyphHeart('#F97316'), objectFit: 'contain', opacity: 0.8, x: 152, y: 420, width: 44, height: 44, zIndex: 4, animation: { name: 'rise', duration: 3800, delay: 1300, iterationCount: 'infinite' } },
+      { id: 'pp-heart3', type: 'image', src: glyphHeart('#F97316'), objectFit: 'contain', opacity: 0.65, x: 792, y: 250, width: 38, height: 38, zIndex: 4, animation: { name: 'rise', duration: 4400, delay: 2200, iterationCount: 'infinite' } },
       { id: 'pp-sparkle-a', type: 'image', src: sparkle4(46), x: 158, y: 232, width: 46, height: 46, objectFit: 'contain', zIndex: 4, animation: { name: 'sparkle', duration: 2800, iterationCount: 'infinite' } },
       { id: 'pp-sparkle-b', type: 'image', src: sparkle4(34, 'rgba(255,255,255,0.85)'), x: 938, y: 470, width: 34, height: 34, objectFit: 'contain', zIndex: 4, animation: { name: 'sparkle', duration: 3400, delay: 1100, iterationCount: 'infinite' } },
       { id: 'pp-sparkle-c', type: 'image', src: sparkle4(28, 'rgba(253,186,116,0.9)'), x: 246, y: 606, width: 28, height: 28, objectFit: 'contain', zIndex: 4, animation: { name: 'sparkle', duration: 3000, delay: 1900, iterationCount: 'infinite' } },
@@ -522,7 +516,7 @@ export const cuteExtraTemplates: Template[] = [
       { id: 'pp-shadow', type: 'shape', shapeKind: 'rect', x: 214, y: 846, width: 660, height: 56, fill: 'rgba(120,144,169,0.28)', borderRadius: 28, zIndex: 1 },
       { id: 'pp-tracks', type: 'image', src: footprints(210, 120, 4, 'rgba(120,144,169,0.32)'), x: 30, y: 848, width: 210, height: 120, objectFit: 'fill', zIndex: 2, opacity: 0.9 },
       { id: 'pp-snowman', type: 'image', src: SNOWMAN, x: 846, y: 646, width: 128, height: 180, objectFit: 'contain', zIndex: 2, animation: { name: 'float', duration: 5800, delay: 600, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'pp-bear', type: 'image', src: POLAR, x: 262, y: 428, width: 560, height: 436, zIndex: 2, animation: { name: 'float', duration: 5200, iterationCount: 'infinite' } },
+      { id: 'pp-bear', type: 'image', src: polarP3(), x: 220, y: 404, width: 640, height: 500, zIndex: 2, animation: { name: 'float', duration: 5200, iterationCount: 'infinite' } },
       { id: 'pp-snowflake-a', type: 'image', src: snowflake(94), x: 916, y: 322, width: 94, height: 94, objectFit: 'contain', opacity: 0.75, zIndex: 3, animation: { name: 'spinSlow', duration: 15000, iterationCount: 'infinite', easing: 'linear' } },
       { id: 'pp-snowflake-b', type: 'image', src: snowflake(64), x: 92, y: 318, width: 64, height: 64, objectFit: 'contain', opacity: 0.6, zIndex: 3, animation: { name: 'spinSlow', duration: 11000, delay: 900, iterationCount: 'infinite', easing: 'linear' } },
       { id: 'pp-snow', type: 'image', src: snowDrift(1080, 1080, 72, 99, 'rgba(255,255,255,0.9)'), x: 0, y: 0, width: 1080, height: 1080, objectFit: 'fill', zIndex: 5, animation: { name: 'drift', duration: 9000, iterationCount: 'infinite' } },
@@ -539,7 +533,7 @@ export const cuteExtraTemplates: Template[] = [
     tokens: {
       colors: CUTE_COLORS(['奶茶纸', '黑糖棕', '吸管粉'], ['#FDF0DC', '#6B3E26', '#F472B6'],
         [['#FDF0DC', '#F3F7EC', '#FFF3EC', '#F9FAFB'], ['#6B3E26', '#3F6212', '#9D174D', '#111827'], ['#F472B6', '#FB7185', '#C084FC', '#F9A8D4']]),
-      fonts: { heading: { label: '标题字体', default: ROUNDED, options: [ROUNDED, KAITI, MONO] } }
+      fonts: { heading: fontTok('标题字体', ROUNDED, [ROUNDED, KAITI, MONO]) }
     },
     presets: [
       { name: '黑糖奶茶', colors: { bg: '#FDF0DC', primary: '#6B3E26', accent: '#F472B6' } },
@@ -580,7 +574,7 @@ export const cuteExtraTemplates: Template[] = [
       { id: 'bl-total', type: 'text', content: '合计 TOTAL　　　　　　¥ 84', fontFamily: MONO, fontSize: 34, fontWeight: '700', color: { $t: 'colors.accent' }, x: 176, y: 660, width: 728, height: 48, zIndex: 3, animation: { name: 'fadeIn', duration: 700, delay: 1020 }, editable: { content: true } },
       { id: 'bl-d2', type: 'shape', shapeKind: 'rect', x: 150, y: 730, width: 780, height: 2, fill: 'transparent', border: { color: { $t: 'colors.primary' }, width: 2, style: 'dashed' }, zIndex: 3, opacity: 0.45 },
       { id: 'bl-photo-frame', type: 'shape', shapeKind: 'rect', x: 140, y: 766, width: 360, height: 360, fill: 'transparent', borderRadius: 28, border: { color: { $t: 'colors.accent' }, width: 3, style: 'dashed' }, opacity: 0.55, zIndex: 2 },
-      { id: 'bl-photo', type: 'image', src: '/images/photo/boba-cup-340x340.jpg', objectFit: 'cover', x: 150, y: 776, width: 340, height: 340, borderRadius: 24, zIndex: 3, animation: { name: 'zoomIn', duration: 760, delay: 300 }, editable: { src: { type: 'upload' }, position: true, size: { type: 'scale' } } },
+      { id: 'bl-photo', type: 'image', src: '/images/photo/boba-cup-340x340.v2.webp', objectFit: 'cover', x: 150, y: 776, width: 340, height: 340, borderRadius: 24, zIndex: 3, animation: { name: 'zoomIn', duration: 760, delay: 300 }, editable: { src: { type: 'upload' }, position: true, size: { type: 'scale' } } },
       { id: 'bl-photo-cap-bg', type: 'shape', shapeKind: 'rect', x: 150, y: 1056, width: 340, height: 60, fill: 'rgba(31,25,22,0.42)', borderRadius: 24, zIndex: 4 },
       { id: 'bl-photo-cap', type: 'text', content: '珍珠 · 现煮第 4 小时', fontFamily: MONO, fontSize: 24, color: '#FFFFFF', textAlign: 'center', letterSpacing: 2, x: 150, y: 1070, width: 340, height: 34, zIndex: 5, animation: { name: 'fadeIn', duration: 700, delay: 900 }, editable: { content: true } },
       { id: 'bl-photo-tape', type: 'shape', shapeKind: 'rect', x: 246, y: 752, width: 148, height: 44, fill: { $t: 'colors.accent' }, opacity: 0.45, borderRadius: 3, rotation: -5, zIndex: 4 },

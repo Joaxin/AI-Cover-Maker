@@ -2,7 +2,7 @@
 // 当红趋势批 → 归入「知识科普」（knowledge） ｜ 12. 几何构成（16:9）
 // 迁移自 src/core/templates/trend/：模板内容、素材函数与外观保持不变，只改分类归属。
 import type { Template } from '@/types/types'
-import { SANS, HEI, SONG, MONO, SERIF, arch, triangle } from '../_fx/trend'
+import { SANS, HEI, SONG, MONO, SERIF, arch, triangle, fontTok } from '../_fx/trend'
 
 export const trendGeometricBauhausTemplates: Template[] = [
   {
@@ -16,7 +16,7 @@ export const trendGeometricBauhausTemplates: Template[] = [
         shapeA: { label: '形体一', default: '#E11D48', options: ['#E11D48', '#2563EB', '#15803D', '#7C3AED'] },
         shapeB: { label: '形体二', default: '#F59E0B', options: ['#F59E0B', '#0EA5E9', '#DC2626', '#111111'] }
       },
-      fonts: { latin: { label: '几何标题', default: SANS, options: [SANS, MONO, SERIF] }, cjk: { label: '中文体', default: HEI, options: [HEI, SONG, MONO] } }
+      fonts: { latin: fontTok('几何标题', SANS, [SANS, MONO, SERIF]), cjk: fontTok('中文体', HEI, [HEI, SONG, MONO]) }
     },
     presets: [
       { name: '构成原色', colors: { bg: '#F4F1EA', ink: '#141414', shapeA: '#E11D48', shapeB: '#F59E0B' } },

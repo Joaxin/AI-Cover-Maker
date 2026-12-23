@@ -26,16 +26,21 @@
 // 缩略图与导出成品同源，从根上消除漂移。
 //
 // 性能/体验两条硬约束（都是实测踩过的坑）：
-// ① 渲染尺寸必须压到卡片够用就行（RENDER_MAX）。按模板原生尺寸（1800×1350 之类）渲染再缩，
-//    等于每次都要完整布局+绘制一张巨图，主线程被连续占住 → Windows 上表现为鼠标指针一直闪。
-// ② 截图上下文要复用。modern-screenshot 每次 domToWebp(node) 都会新建一个 iframe 承载克隆节点，
+// 1. 渲染尺寸必须压到卡片够用就行（RENDER_MAX）。按模板原生尺寸（1800×1350 之类）渲染再缩，
+//    等于每次都要完整布局+绘制一张巨图，主线程被连续占住，Windows 上表现为鼠标指针一直闪。
+// 2. 截图上下文要复用。modern-screenshot 每次 domToWebp(node) 都会新建一个 iframe 承载克隆节点，
 //    iframe 反复创建/销毁会抢一下窗口焦点，这就是"载入后光标一阵阵闪"的直接来源。
 //    createContext(..., { autoDestruct: false }) 建的上下文会在每次截图时重新克隆 context.node，
 //    所以按尺寸缓存后复用是安全的（见下方 sameAsPrev 兜底）。
 import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
-import { createContext, destroyContext, domToJpeg, domToWebp, type Context } from 'modern-screenshot'
+import type { Context } from 'modern-screenshot'
+import { collectUsedBundledFamilies } from '@/utils/exporter'
+import { getBundledFontEmbedCssText, selectBundledFontFaces } from '@/fonts/bundledFonts'
+// #13 动态 import：截图库不进首屏主包，首次截图时才下载
+const loadScreenshot = () => import('modern-screenshot')
 import TemplateRenderer from '@/components/TemplateRenderer.vue'
 import { resolveTemplate } from '@/core/engine/resolver'
+import { thumbCacheKey } from '@/utils/thumbCache'
 import type { ResolvedTemplate, Template } from '@/types/types'
 
 // 与 App.vue 的 DEFAULT_SEED 保持一致：缩略图展示的就是「未随机化」的默认那一版。
@@ -88,23 +93,37 @@ function waitImages(node: HTMLElement): Promise<void> {
   ).then(() => undefined)
 }
 
-// ===== 复用截图上下文 =====
-// 按「渲染尺寸」缓存：不同画幅（16:9 / 4:5 / 1:1...）各自一个上下文，全库也就十来个，
-// 相比 400 个模板各建一次 iframe，焦点抖动和样式拷贝开销都降到可忽略。
+// ===== 复用截图上下文（LRU 上限）=====
+// 按「渲染尺寸×背景色」缓存：原以为全库十来个组合，实测 424 模板有 389 种——
+// 每个 context 挂一个 sandbox iframe + 样式/图片缓存常驻，无上限即真泄漏。
+// 上限 8：同画幅同底色的连续截图仍命中复用，超出淘汰最久未用并 destroyContext。
+const MAX_CONTEXTS = 8
 const contexts = new Map<string, Context<HTMLElement>>()
 let lastUrl = ''
-let lastId = ''
+let lastKey = ''
 
-function ctxKey(w: number, h: number) { return `${w}x${h}` }
+// 上下文里固化了创建时的 config：背景色不同就不能共用，否则透明区会串上一张的底色
+function ctxKey(w: number, h: number, bg: string, fontSig = '') { return `${w}x${h}|${bg}|${fontSig}` }
 
-async function shoot(node: HTMLElement, config: Record<string, unknown>): Promise<string> {
-  const key = ctxKey(config.width as number, config.height as number)
+async function shoot(node: HTMLElement, config: Record<string, unknown>, fontSig = ''): Promise<string> {
+  const shot = await loadScreenshot()
+  const key = ctxKey(config.width as number, config.height as number, String(config.backgroundColor || ''), fontSig)
   let ctx = contexts.get(key)
-  if (!ctx) {
-    ctx = await createContext(node, { ...config, autoDestruct: false } as never)
+  if (ctx) {
+    // Map 插入序即 LRU 序：命中后挪到队尾（最近使用）
+    contexts.delete(key)
     contexts.set(key, ctx)
+  } else {
+    ctx = await shot.createContext(node, { ...config, autoDestruct: false } as never)
+    contexts.set(key, ctx)
+    while (contexts.size > MAX_CONTEXTS) {
+      const oldest = contexts.keys().next().value as string
+      const stale = contexts.get(oldest)
+      contexts.delete(oldest)
+      if (stale) { try { shot.destroyContext(stale) } catch { /* ignore */ } }
+    }
   }
-  return await domToWebp(ctx)
+  return await shot.domToWebp(ctx)
 }
 
 async function capture(tpl: Template): Promise<string> {
@@ -119,24 +138,32 @@ async function capture(tpl: Template): Promise<string> {
     await waitImages(node)
     const { w, h } = size.value
     const bg = (resolved.value?.canvas as any)?.backgroundColor || '#ffffff'
-    const config = { width: w, height: h, scale: 1, backgroundColor: bg, quality: 0.72, type: 'image/webp' }
+    // #11 字体选片：只内嵌文本命中的 core/rest 片，否则库按族名扫描会把分片全拉走抵消收益
+    const text = node.textContent || ''
+    const families = collectUsedBundledFamilies(node)
+    const fontSig = selectBundledFontFaces(families, text).map(f => f.file).join('|')
+    const fontCssText = families.length ? await getBundledFontEmbedCssText(families, text) : null
+    const config = { width: w, height: h, scale: 1, backgroundColor: bg, quality: 0.72, type: 'image/webp',
+      ...(fontCssText ? { font: { cssText: fontCssText } } : {}) }
     let url = ''
     try {
-      url = await shoot(node, config)
-      // 兜底：万一复用上下文拿到的还是上一张（说明它没重新克隆节点），销毁后重建再截一次
-      if (url && url === lastUrl && lastId && lastId !== tpl.id) {
-        const key = ctxKey(w, h)
+      url = await shoot(node, config, fontSig)
+      // 兜底：万一复用上下文拿到的还是上一张（说明它没重新克隆节点），销毁后重建再截一次。
+      // 按内容键比而不是 id：同 id 换了设计时，截到旧图同样要能察觉。
+      const tplKey = thumbCacheKey(tpl)
+      if (url && url === lastUrl && lastKey && lastKey !== tplKey) {
+        const key = ctxKey(w, h, bg, fontSig)
         const stale = contexts.get(key)
-        if (stale) { contexts.delete(key); destroyContext(stale) }
-        url = await shoot(node, config)
+        if (stale) { contexts.delete(key); const shot = await loadScreenshot(); shot.destroyContext(stale) }
+        url = await shoot(node, config, fontSig)
       }
       if (!url) throw new Error('empty')
     } catch {
       // 个别环境（旧 Chromium / 隐私模式）可能没有 WebP 编码器，退回 JPEG
-      url = await domToJpeg(node, { ...config, quality: 0.7 } as never)
+      url = await (await loadScreenshot()).domToJpeg(node, { ...config, quality: 0.7 } as never)
     }
     lastUrl = url || ''
-    lastId = tpl.id
+    lastKey = thumbCacheKey(tpl)
     return url || ''
   } catch {
     return ''
@@ -144,7 +171,7 @@ async function capture(tpl: Template): Promise<string> {
 }
 
 onBeforeUnmount(() => {
-  contexts.forEach((c) => { try { destroyContext(c) } catch { /* ignore */ } })
+  contexts.forEach((c) => { void loadScreenshot().then(m => { try { m.destroyContext(c) } catch { /* ignore */ } }) })
   contexts.clear()
 })
 

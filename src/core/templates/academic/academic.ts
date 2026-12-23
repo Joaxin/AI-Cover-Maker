@@ -1,9 +1,9 @@
 // src/core/templates/academic/academic.ts
 // 学术分类 10 个模板：论文/答辩/期刊/黑板/实验本/书单/会议/毕业/图表/引书
 import type { Template } from '@/types/types'
-import { seededInt } from '../_fx/common'
-
-const seeded = seededInt
+import { seededInt as seeded, SERIF, SONG, SANS, MONO, KAITI as HAND, fontTok } from '../_fx/common'
+import { transformerFigArt } from '../_fx/artD'
+import { thesisCrestArt, graduationCapArt, dataFigureArt, bookSpinesArt } from '../_fx/artP5'
 
 // 方格纸纹理
 function gridBg(w: number, h: number, gap = 45, stroke = 'rgba(29,78,216,0.11)') {
@@ -42,13 +42,6 @@ function dustDots(w: number, h: number, n = 46, seed = 66, fill = 'rgba(241,245,
 // 原创贴图：学位帽 / 徽章环 / 烧瓶
 const CAP = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="220" height="160" viewBox="0 0 220 160"><polygon points="110,14 208,52 110,90 12,52" fill="%231E3A5F"/><path d="M62 68v30c0 15 96 15 96 0V68" fill="%2316294A"/><rect x="104" y="46" width="12" height="10" fill="%23B08D3E"/><path d="M196 58v46" stroke="%23B08D3E" stroke-width="7"/><circle cx="196" cy="112" r="10" fill="%23B08D3E"/></svg>'
 const BADGE = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" fill="none" stroke="%23C9A227" stroke-width="4"/><circle cx="80" cy="80" r="58" fill="none" stroke="%23C9A227" stroke-width="1.6"/><path d="M50 96V60l30-14 30 14v36" fill="none" stroke="%23C9A227" stroke-width="5" stroke-linejoin="round"/><path d="M50 96h60" stroke="%23C9A227" stroke-width="5"/></svg>'
-const FLASK = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="160" viewBox="0 0 140 160"><path d="M56 14h28M62 14v34L28 128a12 12 0 0 0 11 17h62a12 12 0 0 0 11-17L78 48V14" fill="none" stroke="%23E8F0EA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 104h58l11 25a11 11 0 0 1-10 15H40a11 11 0 0 1-10-15z" fill="%23A7E0C2" opacity="0.75"/><circle cx="60" cy="118" r="5" fill="%23E8F0EA" opacity="0.8"/><circle cx="82" cy="126" r="4" fill="%23E8F0EA" opacity="0.8"/></svg>'
-
-const SERIF = 'Didot, "Bodoni MT", Georgia, serif'
-const SONG = 'Songti SC, SimSun, serif'
-const SANS = 'Helvetica, Arial, sans-serif'
-const MONO = 'Consolas, Menlo, "Courier New", monospace'
-const HAND = 'STKaiti, KaiTi, "Kaiti SC", serif'
 
 const ACADEM_COLORS = (labels: [string, string, string], defs: [string, string, string], opts: string[][]) => ({
   bg: { label: labels[0], default: defs[0], options: opts[0] },
@@ -59,34 +52,34 @@ const ACADEM_COLORS = (labels: [string, string, string], defs: [string, string, 
 export const academicTemplates: Template[] = [
   // 1. 论文首页卡（4:5）
   {
-    id: 'acad-paper-firstpage', name: '论文首页卡', version: '1.0.0', category: 'academic',
+    id: 'acad-paper-firstpage', name: '论文首页卡', version: '2.0.0', category: 'academic',
     tags: ['academic', 'paper', 'research', 'thesis', '4:5'],
     thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="125" viewBox="0 0 100 125"><rect width="100" height="125" fill="%23fbf9f2"/><rect x="15" y="18" width="70" height="7" fill="%231f2937"/><rect x="25" y="32" width="50" height="4" fill="%237c2d12"/><rect x="15" y="60" width="32" height="45" fill="%23d6d3d1"/><rect x="53" y="60" width="32" height="45" fill="%23d6d3d1"/></svg>',
     tokens: {
       colors: ACADEM_COLORS(['纸面', '墨色', '强调'], ['#FBF9F2', '#1F2937', '#7C2D12'],
         [['#FBF9F2', '#F5F2E8', '#F2F5F0', '#0F172A', '#F5F7FA'], ['#1F2937', '#111827', '#351C15', '#F8FAFC', '#14231B', '#1E3A5F'], ['#7C2D12', '#0F5132', '#1E3A5F', '#B45309', '#B08D3E', '#E7B10A']]),
-      fonts: { heading: { label: '标题字体', default: SONG, options: [SONG, SERIF, 'STZhongsong, SimSun, serif'] } }
+      fonts: { heading: fontTok('标题字体', SONG, [SONG, SERIF, 'STZhongsong, SimSun, serif']) }
     },
     presets: [
       { name: '砖红米白', colors: { bg: '#FBF9F2', primary: '#1F2937', accent: '#7C2D12' } },
       { name: '墨绿玄纸', colors: { bg: '#F2F5F0', primary: '#14231B', accent: '#0F5132' } },
       { name: '藏蓝学术', colors: { bg: '#F5F7FA', primary: '#1E3A5F', accent: '#B08D3E' } },
-      { name: '暗夜反白', colors: { bg: '#0F172A', primary: '#F8FAFC', accent: '#E7B10A' } }
+      { name: '暖纸砖红', colors: { bg: '#F5F2E8', primary: '#351C15', accent: '#7C2D12' } }
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1350, defaultWidth: 1080, defaultHeight: 1350, backgroundColor: { $t: 'colors.bg' } },
     elements: [
       { id: 'pf-kicker', type: 'text', content: 'VOL. 12 · NO. 04 · SPRING 2026', fontFamily: MONO, fontSize: 22, fontWeight: '600', color: { $t: 'colors.accent' }, letterSpacing: 4, textAlign: 'center', x: 90, y: 66, width: 900, height: 30, zIndex: 2 },
       { id: 'pf-rule-top', type: 'shape', shapeKind: 'line', x: 90, y: 116, width: 900, height: 3, fill: { $t: 'colors.primary' }, opacity: 0.85, zIndex: 2 },
       { id: 'pf-title', type: 'text', content: 'Attention Is All You Need\n再思考：Transformer\n的下一个十年', fontFamily: { $t: 'fonts.heading' }, fontSize: 46, fontWeight: '800', color: { $t: 'colors.primary' }, textAlign: 'center', lineHeight: 1.35, x: 100, y: 146, width: 880, height: 200, zIndex: 2, animation: { name: 'fadeInDown', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 36, max: 58 }, position: true } },
-      { id: 'pf-authors', type: 'text', content: '张三¹　李四²　王五¹', fontFamily: SONG, fontSize: 30, fontWeight: '600', color: { $t: 'colors.primary' }, textAlign: 'center', x: 140, y: 350, width: 800, height: 40, zIndex: 2, animation: { name: 'fadeIn', duration: 700, delay: 200 }, editable: { content: true } },
-      { id: 'pf-affil', type: 'text', content: '¹ 北京大学 计算机学院　　² 清华大学 交叉信息研究院', fontFamily: SANS, fontSize: 22, color: { $t: 'colors.primary' }, opacity: 0.62, textAlign: 'center', x: 110, y: 398, width: 860, height: 32, zIndex: 2, editable: { content: true } },
+      { id: 'pf-authors', type: 'text', content: '经典论文导读', fontFamily: SONG, fontSize: 30, fontWeight: '600', color: { $t: 'colors.primary' }, textAlign: 'center', x: 140, y: 350, width: 800, height: 40, zIndex: 2, animation: { name: 'fadeIn', duration: 700, delay: 200 }, editable: { content: true } },
+      { id: 'pf-affil', type: 'text', content: '注意力机制 · 架构重读', fontFamily: SANS, fontSize: 22, color: { $t: 'colors.primary' }, opacity: 0.62, textAlign: 'center', x: 110, y: 398, width: 860, height: 32, zIndex: 2, editable: { content: true } },
       { id: 'pf-abs-label', type: 'text', content: '摘要 / ABSTRACT', fontFamily: SANS, fontSize: 24, fontWeight: '800', color: { $t: 'colors.accent' }, letterSpacing: 3, x: 90, y: 466, width: 400, height: 32, zIndex: 2 },
-      { id: 'pf-abs-body', type: 'text', content: '我们提出一种全新的网络架构 Transformer，完全基于注意力机制，彻底摒弃了循环与卷积结构。本文通过对自注意力块的并行化与表示能力的提升，在机器翻译任务上以更少的训练时间获得了更优的结果。', fontFamily: SONG, fontSize: 26, color: { $t: 'colors.primary' }, opacity: 0.88, lineHeight: 1.75, x: 90, y: 506, width: 900, height: 160, zIndex: 2, editable: { content: true, fontSize: { type: 'range', min: 20, max: 34 }, position: true } },
+      { id: 'pf-abs-body', type: 'text', content: 'Transformer 完全基于注意力机制，摒弃了循环与卷积结构：每个位置都能直接关注序列中的其他位置，并行计算由此成为可能。下图拆开多头注意力的内部结构。', fontFamily: SONG, fontSize: 26, color: { $t: 'colors.primary' }, opacity: 0.88, lineHeight: 1.75, x: 90, y: 506, width: 900, height: 160, zIndex: 2, editable: { content: true, fontSize: { type: 'range', min: 20, max: 34 }, position: true } },
       { id: 'pf-rule-mid', type: 'shape', shapeKind: 'line', x: 90, y: 690, width: 900, height: 2, fill: { $t: 'colors.primary' }, opacity: 0.35, zIndex: 2 },
-      ...Array.from({ length: 11 }, (_, i) => ({ id: `pf-colL-${i}`, type: 'shape' as const, shapeKind: 'rect' as const, x: 90, y: 716 + i * 34, width: i % 4 === 3 ? 300 : 425, height: 10, fill: { $t: 'colors.primary' } as any, opacity: 0.14, group: 'skeleton', zIndex: 1 })),
-      ...Array.from({ length: 11 }, (_, i) => ({ id: `pf-colR-${i}`, type: 'shape' as const, shapeKind: 'rect' as const, x: 565, y: 716 + i * 34, width: i % 5 === 4 ? 260 : 425, height: 10, fill: { $t: 'colors.primary' } as any, opacity: 0.14, zIndex: 1 })),
-      { id: 'pf-figbox', type: 'shape', shapeKind: 'rect', x: 565, y: 1094, width: 425, height: 130, fill: { $t: 'colors.accent' }, opacity: 0.1, border: { color: { $t: 'colors.accent' } as any, width: 2, style: 'dashed' as const }, zIndex: 1 },
-      { id: 'pf-fig-cap', type: 'text', content: '图 1 · 架构示意（占位）', fontFamily: SANS, fontSize: 20, color: { $t: 'colors.accent' }, textAlign: 'center', x: 565, y: 1148, width: 425, height: 28, zIndex: 2, editable: { content: true } },
+      // 真实结构图：Q/K/V 投影、注意力权重热力矩阵与输出（SVG 手绘，见 _fx/artD）
+      { id: 'pf-fig', type: 'image', src: transformerFigArt(), objectFit: 'fill', x: 90, y: 716, width: 900, height: 460, zIndex: 1, animation: { name: 'fadeIn', duration: 1000, delay: 300 } },
+      { id: 'pf-fig-frame', type: 'shape', shapeKind: 'rect', x: 90, y: 716, width: 900, height: 460, border: { color: { $t: 'colors.primary' }, width: 2, style: 'solid' }, opacity: 0.55, zIndex: 2 },
+      { id: 'pf-fig-cap', type: 'text', content: '图 1 · 多头注意力：查询、键与值的加权汇合', fontFamily: SANS, fontSize: 22, color: { $t: 'colors.accent' }, textAlign: 'center', x: 90, y: 1190, width: 900, height: 32, zIndex: 2, editable: { content: true } },
       { id: 'pf-page', type: 'text', content: 'p. 1 / 24', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.5, x: 880, y: 1268, width: 110, height: 26, zIndex: 2 },
       { id: 'pf-footer', type: 'text', content: 'ACADEMIA PRESS', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.5, letterSpacing: 2, x: 90, y: 1268, width: 500, height: 26, zIndex: 2, editable: { content: true } },
       { id: 'pf-rule-bot', type: 'shape', shapeKind: 'line', x: 90, y: 1256, width: 900, height: 2, fill: { $t: 'colors.accent' }, opacity: 0.8, zIndex: 2 }
@@ -100,7 +93,7 @@ export const academicTemplates: Template[] = [
     tokens: {
       colors: ACADEM_COLORS(['底色', '主文字', '鎏金'], ['#10233F', '#F8FAFC', '#C9A227'],
         [['#10233F', '#14231B', '#2A1215', '#18181B'], ['#F8FAFC', '#FDF6E3', '#F1F5F9', '#FEF3C7'], ['#C9A227', '#E7B10A', '#B08D3E', '#94A3B8']]),
-      fonts: { heading: { label: '标题字体', default: SONG, options: [SONG, SERIF, 'STZhongsong, SimSun, serif'] } }
+      fonts: { heading: fontTok('标题字体', SONG, [SONG, SERIF, 'STZhongsong, SimSun, serif']) }
     },
     presets: [
       { name: '藏蓝鎏金', colors: { bg: '#10233F', primary: '#F8FAFC', accent: '#C9A227' } },
@@ -112,12 +105,12 @@ export const academicTemplates: Template[] = [
     elements: [
       { id: 'td-frame', type: 'shape', shapeKind: 'rect', x: 44, y: 44, width: 1832, height: 992, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.accent' } as any, width: 2, style: 'solid' as const }, opacity: 0.5, zIndex: 1 },
       { id: 'td-frame2', type: 'shape', shapeKind: 'rect', x: 58, y: 58, width: 1804, height: 964, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.accent' } as any, width: 1, style: 'solid' as const }, opacity: 0.28, zIndex: 1 },
-      { id: 'td-badge', type: 'image', src: BADGE, x: 860, y: 118, width: 200, height: 200, zIndex: 3, animation: { name: 'zoomIn', duration: 800 }, editable: { position: true, size: { type: 'scale' } } },
+      { id: 'td-badge', type: 'image', src: thesisCrestArt(), x: 830, y: 96, width: 260, height: 260, zIndex: 3, animation: { name: 'zoomIn', duration: 800 }, editable: { position: true, size: { type: 'scale' } } },
       { id: 'td-eyebrow', type: 'text', content: '硕士学位论文答辩 · MASTER\'S THESIS DEFENSE', fontFamily: SANS, fontSize: 26, fontWeight: '600', color: { $t: 'colors.accent' }, letterSpacing: 6, textAlign: 'center', x: 360, y: 350, width: 1200, height: 34, zIndex: 3, animation: { name: 'fadeIn', duration: 800, delay: 300 } },
       { id: 'td-title', type: 'text', content: '面向低资源语言的跨语言\n句义表示学习方法研究', fontFamily: { $t: 'fonts.heading' }, fontSize: 68, fontWeight: '800', color: { $t: 'colors.primary' }, textAlign: 'center', lineHeight: 1.42, x: 260, y: 414, width: 1400, height: 210, zIndex: 3, animation: { name: 'rise', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 48, max: 84 }, position: true } },
       { id: 'td-rule', type: 'shape', shapeKind: 'line', x: 810, y: 664, width: 300, height: 4, fill: { $t: 'colors.accent' }, zIndex: 3, animation: { name: 'slideInLeft', duration: 700, delay: 500 } },
       { id: 'td-meta', type: 'text', content: '答辩人：陈明　　指导教师：刘教授 / 研究员\n答辩委员会主席：王院士\n答辩日期：2026 年 6 月 14 日 · 逸夫学术厅 305', fontFamily: SONG, fontSize: 28, color: { $t: 'colors.primary' }, opacity: 0.82, textAlign: 'center', lineHeight: 1.8, x: 460, y: 706, width: 1000, height: 160, zIndex: 3, animation: { name: 'fadeInUp', duration: 800, delay: 450 }, editable: { content: true, position: true } },
-      { id: 'td-univ', type: 'text', content: 'XX 大学 · 计算机科学与技术学院', fontFamily: SANS, fontSize: 24, color: { $t: 'colors.accent' }, letterSpacing: 4, textAlign: 'center', x: 560, y: 930, width: 800, height: 30, zIndex: 3, editable: { content: true } },
+      { id: 'td-univ', type: 'text', content: '计算机科学与技术学院 · 答辩委员会', fontFamily: SANS, fontSize: 24, color: { $t: 'colors.accent' }, letterSpacing: 4, textAlign: 'center', x: 560, y: 930, width: 800, height: 30, zIndex: 3, editable: { content: true } },
       { id: 'td-corner1', group: 'td-corner', type: 'shape', shapeKind: 'rect', x: 44, y: 44, width: 64, height: 10, fill: { $t: 'colors.accent' }, zIndex: 2 },
       { id: 'td-corner2', group: 'td-corner', type: 'shape', shapeKind: 'rect', x: 44, y: 44, width: 10, height: 64, fill: { $t: 'colors.accent' }, zIndex: 2 },
       { id: 'td-corner3', group: 'td-corner', type: 'shape', shapeKind: 'rect', x: 1812, y: 1026, width: 64, height: 10, fill: { $t: 'colors.accent' }, zIndex: 2 },
@@ -132,7 +125,7 @@ export const academicTemplates: Template[] = [
     tokens: {
       colors: ACADEM_COLORS(['纸面', '主色', '刊色'], ['#FDFCF8', '#111827', '#0F5132'],
         [['#FDFCF8', '#F5F2E8', '#F2F5F0', '#EEF2F7', '#FAF3EC'], ['#111827', '#1F2937', '#14231B', '#1E3A5F', '#351C15'], ['#0F5132', '#B08D3E', '#7C2D12', '#1D4ED8']]),
-      fonts: { heading: { label: '刊名字体', default: SERIF, options: [SERIF, SONG, 'Playfair Display, serif'] } }
+      fonts: { heading: fontTok('刊名字体', SERIF, [SERIF, SONG, 'Playfair Display, serif']) }
     },
     presets: [
       { name: '常春藤绿', colors: { bg: '#FDFCF8', primary: '#111827', accent: '#0F5132' } },
@@ -151,12 +144,12 @@ export const academicTemplates: Template[] = [
       { id: 'jc-feat-quote', type: 'text', content: '\u201c', fontFamily: SERIF, fontSize: 150, fontWeight: '900', color: { $t: 'colors.accent' }, opacity: 0.3, x: 70, y: 366, width: 100, height: 140, zIndex: 2 },
       { id: 'jc-feat', type: 'text', content: '知识的边界\n与学术的自由', fontFamily: { $t: 'fonts.heading' }, fontSize: 74, fontWeight: '800', color: { $t: 'colors.primary' }, lineHeight: 1.3, x: 150, y: 400, width: 780, height: 230, zIndex: 3, animation: { name: 'fadeInUp', duration: 800, delay: 250 }, editable: { content: true, fontSize: { type: 'range', min: 52, max: 92 }, position: true } },
       { id: 'jc-feat-en', type: 'text', content: 'ON THE BOUNDARIES OF KNOWLEDGE', fontFamily: SANS, fontSize: 22, color: { $t: 'colors.accent' }, letterSpacing: 5, x: 154, y: 640, width: 700, height: 28, zIndex: 3, editable: { content: true } },
-      { id: 'jc-toc-label', type: 'text', content: '要目 CONTENTS', fontFamily: SANS, fontSize: 20, fontWeight: '800', color: { $t: 'colors.accent' }, letterSpacing: 4, x: 70, y: 722, width: 300, height: 26, zIndex: 3 },
+      { id: 'jc-toc-label', type: 'text', content: '要目 CONTENTS', fontFamily: SANS, fontSize: 22, fontWeight: '800', color: { $t: 'colors.accent' }, letterSpacing: 4, x: 70, y: 722, width: 300, height: 26, zIndex: 3 },
       { id: 'jc-toc', type: 'text', content: '04　论人文数据的公共性　·　林语生\n22　城市里的匿名空间　·　程一舟\n41　翻译中的不可译项　·　沈舟\n58　重读《规训与惩罚》　·　顾非', fontFamily: SONG, fontSize: 26, color: { $t: 'colors.primary' }, opacity: 0.85, lineHeight: 1.75, x: 70, y: 756, width: 780, height: 170, zIndex: 3, animation: { name: 'fadeIn', duration: 700, delay: 500 }, editable: { content: true, position: true } },
       { id: 'jc-code', type: 'image', src: barcode(220, 52, '%23111827', 12), x: 70, y: 972, width: 220, height: 52, zIndex: 3 },
-      { id: 'jc-issn', type: 'text', content: '双月刊', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.55, x: 70, y: 1026, width: 420, height: 26, zIndex: 3, editable: { content: true } },
+      { id: 'jc-issn', type: 'text', content: '双月刊', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.primary' }, opacity: 0.78, x: 70, y: 1026, width: 420, height: 26, zIndex: 3, editable: { content: true } },
       { id: 'jc-price-badge', type: 'shape', shapeKind: 'circle', x: 900, y: 890, width: 120, height: 120, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.accent' } as any, width: 3, style: 'solid' as const }, zIndex: 3 },
-      { id: 'jc-price-txt', type: 'text', content: '新刊\n特惠', fontFamily: SONG, fontSize: 30, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', lineHeight: 1.3, x: 918, y: 916, width: 84, height: 76, zIndex: 3 }
+      { id: 'jc-price-txt', type: 'text', content: '本期\n要目', fontFamily: SONG, fontSize: 30, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', lineHeight: 1.3, x: 918, y: 916, width: 84, height: 76, zIndex: 3 }
     ]
   },
   // 4. 公式黑板（16:9）
@@ -170,7 +163,7 @@ export const academicTemplates: Template[] = [
           [['#1E3A34', '#17171A', '#16213A', '#2B211A'], ['#F1F5F2', '#FDF6E3', '#E8F0FF', '#F5F5F4'], ['#A7E0C2', '#FDE68A', '#F9A8D4', '#93C5FD']]),
         frame: { label: '木框', default: '#7C5B3A', options: ['#7C5B3A', '#57524B', '#3D4C6B', '#8A6440'] }
       },
-      fonts: { heading: { label: '板书字体', default: MONO, options: [MONO, 'Didot, "Bodoni MT", Georgia, serif', SONG] } }
+      fonts: { heading: fontTok('板书字体', MONO, [MONO, SERIF, SONG]) }
     },
     presets: [
       { name: '经典墨绿', colors: { bg: '#1E3A34', primary: '#F1F5F2', accent: '#A7E0C2', frame: '#7C5B3A' } },
@@ -189,9 +182,9 @@ export const academicTemplates: Template[] = [
       { id: 'fb-underline', type: 'shape', shapeKind: 'line', x: 130, y: 152, width: 430, height: 4, fill: { $t: 'colors.accent' }, opacity: 0.75, rotation: -0.6, zIndex: 3 },
       { id: 'fb-f1', type: 'text', content: '∇·E = ρ / ε₀        ∇×B = μ₀J + μ₀ε₀ ∂E/∂t', fontFamily: { $t: 'fonts.heading' }, fontSize: 56, fontWeight: '700', color: { $t: 'colors.primary' }, x: 150, y: 240, width: 1620, height: 80, zIndex: 3, rotation: -0.4, opacity: 0.95, animation: { name: 'slideInLeft', duration: 900, delay: 200 }, editable: { content: true, fontSize: { type: 'range', min: 36, max: 72 }, position: true } },
       { id: 'fb-f2', type: 'text', content: '∫₀^∞ e^(−x²) dx = √π / 2', fontFamily: { $t: 'fonts.heading' }, fontSize: 62, fontWeight: '700', color: { $t: 'colors.primary' }, x: 150, y: 386, width: 1000, height: 90, zIndex: 3, rotation: 0.5, opacity: 0.92, animation: { name: 'inkReveal', duration: 1000, delay: 400 }, editable: { content: true, fontSize: { type: 'range', min: 40, max: 80 }, position: true } },
-      { id: 'fb-f3', type: 'text', content: 'e^{iπ} + 1 = 0', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: '800', color: { $t: 'colors.accent' }, x: 1180, y: 372, width: 700, height: 140, zIndex: 3, rotation: -1.2, animation: { name: 'shimmer', duration: 2600, iterationCount: 'infinite' }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 112 }, position: true } },
+      { id: 'fb-f3', type: 'text', content: 'e^(iπ) + 1 = 0', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: '800', color: { $t: 'colors.accent' }, x: 1180, y: 372, width: 700, height: 140, zIndex: 3, rotation: -1.2, animation: { name: 'shimmer', duration: 2600, iterationCount: 'infinite' }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 112 }, position: true } },
       { id: 'fb-f4', type: 'text', content: 'iħ ∂ψ/∂t = Ĥψ', fontFamily: { $t: 'fonts.heading' }, fontSize: 54, fontWeight: '700', color: { $t: 'colors.primary' }, x: 150, y: 540, width: 900, height: 80, zIndex: 3, rotation: -0.6, opacity: 0.88, animation: { name: 'inkReveal', duration: 1000, delay: 650 }, editable: { content: true, fontSize: { type: 'range', min: 36, max: 70 }, position: true } },
-      { id: 'fb-note', type: 'text', content: '※ 重点：此式将于期中考查', fontFamily: HAND, fontSize: 34, color: { $t: 'colors.accent' }, opacity: 0.85, x: 1120, y: 560, width: 640, height: 48, zIndex: 3, rotation: 1.2, editable: { content: true } },
+      { id: 'fb-note', type: 'text', content: '注：重点，此式将于期中考查', fontFamily: HAND, fontSize: 34, color: { $t: 'colors.accent' }, opacity: 0.85, x: 1120, y: 560, width: 640, height: 48, zIndex: 3, rotation: 1.2, editable: { content: true } },
       { id: 'fb-circle', type: 'shape', shapeKind: 'circle', x: 1090, y: 340, width: 780, height: 210, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.accent' } as any, width: 5, style: 'solid' as const }, opacity: 0.7, rotation: -1, zIndex: 3 },
       { id: 'fb-tray', type: 'shape', shapeKind: 'rect', x: 34, y: 1000, width: 1852, height: 18, fill: { $t: 'colors.frame' }, zIndex: 5 },
       { id: 'fb-chalk1', type: 'shape', shapeKind: 'rect', x: 120, y: 986, width: 74, height: 16, fill: { $t: 'colors.primary' }, borderRadius: 6, zIndex: 6 },
@@ -208,7 +201,7 @@ export const academicTemplates: Template[] = [
     tokens: {
       colors: ACADEM_COLORS(['纸色', '墨迹', '笔色'], ['#F7F5EE', '#1F2937', '#1D4ED8'],
         [['#F7F5EE', '#FCFBEF', '#F4F6FA', '#FBF3EA'], ['#1F2937', '#111827', '#1E293B', '#292524'], ['#1D4ED8', '#DC2626', '#0F5132', '#111111']]),
-      fonts: { heading: { label: '手写字体', default: HAND, options: [HAND, SONG, 'STFangsong, SimSun, serif'] } }
+      fonts: { heading: fontTok('手写字体', HAND, [HAND, SONG, 'STFangsong, SimSun, serif']) }
     },
     presets: [
       { name: '蓝钢笔', colors: { bg: '#F7F5EE', primary: '#1F2937', accent: '#1D4ED8' } },
@@ -231,13 +224,13 @@ export const academicTemplates: Template[] = [
       { id: 'ln-table-v2', type: 'shape', shapeKind: 'rect', x: 678, y: 218, width: 2, height: 282, fill: { $t: 'colors.primary' }, opacity: 0.7, zIndex: 2 },
       ...Array.from({ length: 4 }, (_, i) => ({ id: `ln-table-h${i}`, type: 'shape' as const, shapeKind: 'rect' as const, x: 132, y: 274 + i * 56 + 0.5, width: 820, height: 2, fill: { $t: 'colors.primary' } as any, opacity: 0.7, group: 'table-rules', zIndex: 2 })),
       { id: 'ln-th', type: 'text', content: '次数 t/s　　电动势 E/mV　　电流 I/mA', fontFamily: SONG, fontSize: 26, fontWeight: '700', color: { $t: 'colors.primary' }, x: 152, y: 232, width: 790, height: 32, zIndex: 3, editable: { content: true } },
-      { id: 'ln-row1', type: 'text', content: '①　12.4　　41.8', fontFamily: MONO, fontSize: 26, color: { $t: 'colors.primary' }, x: 152, y: 290, width: 790, height: 34, zIndex: 3, editable: { content: true } },
-      { id: 'ln-row2', type: 'text', content: '②　24.8　　83.1', fontFamily: MONO, fontSize: 26, color: { $t: 'colors.primary' }, x: 152, y: 346, width: 790, height: 34, zIndex: 3, editable: { content: true } },
-      { id: 'ln-row3', type: 'text', content: '③　42.0　　139.6　← 峰值', fontFamily: MONO, fontSize: 26, fontWeight: '700', color: { $t: 'colors.accent' }, x: 152, y: 402, width: 790, height: 34, zIndex: 3, editable: { content: true } },
-      { id: 'ln-row4', type: 'text', content: '④　61.5　　128.2', fontFamily: MONO, fontSize: 26, color: { $t: 'colors.primary' }, x: 152, y: 458, width: 790, height: 34, zIndex: 3, editable: { content: true } },
-      { id: 'ln-concl', type: 'text', content: '结论草案：响应峰值出现在 42s 附近，\n与理论预期偏差 < 3%。明日复测③。', fontFamily: { $t: 'fonts.heading' }, fontSize: 32, color: { $t: 'colors.primary' }, lineHeight: 1.7, x: 132, y: 574, width: 830, height: 120, zIndex: 2, rotation: -0.8, animation: { name: 'fadeInUp', duration: 800, delay: 350 }, editable: { content: true, fontSize: { type: 'range', min: 24, max: 44 }, position: true } },
+      { id: 'ln-row1', type: 'text', content: '1.　12.4　　41.8', fontFamily: MONO, fontSize: 26, color: { $t: 'colors.primary' }, x: 152, y: 290, width: 790, height: 34, zIndex: 3, editable: { content: true } },
+      { id: 'ln-row2', type: 'text', content: '2.　24.8　　83.1', fontFamily: MONO, fontSize: 26, color: { $t: 'colors.primary' }, x: 152, y: 346, width: 790, height: 34, zIndex: 3, editable: { content: true } },
+      { id: 'ln-row3', type: 'text', content: '3.　42.0　　139.6　（峰值）', fontFamily: MONO, fontSize: 26, fontWeight: '700', color: { $t: 'colors.accent' }, x: 152, y: 402, width: 790, height: 34, zIndex: 3, editable: { content: true } },
+      { id: 'ln-row4', type: 'text', content: '4.　61.5　　128.2', fontFamily: MONO, fontSize: 26, color: { $t: 'colors.primary' }, x: 152, y: 458, width: 790, height: 34, zIndex: 3, editable: { content: true } },
+      { id: 'ln-concl', type: 'text', content: '结论草案：响应峰值出现在 42s 附近，\n与理论预期偏差 < 3%。明日复测第 3 组。', fontFamily: { $t: 'fonts.heading' }, fontSize: 32, color: { $t: 'colors.primary' }, lineHeight: 1.7, x: 132, y: 574, width: 830, height: 120, zIndex: 2, rotation: -0.8, animation: { name: 'fadeInUp', duration: 800, delay: 350 }, editable: { content: true, fontSize: { type: 'range', min: 24, max: 44 }, position: true } },
       { id: 'ln-check-ring', type: 'shape', shapeKind: 'circle', x: 872, y: 556, width: 108, height: 108, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.accent' } as any, width: 6, style: 'solid' as const }, rotation: -8, opacity: 0.9, zIndex: 2, animation: { name: 'zoomIn', duration: 500, delay: 600 } },
-      { id: 'ln-check', type: 'text', content: '✓', fontFamily: SANS, fontSize: 64, fontWeight: '900', color: { $t: 'colors.accent' }, textAlign: 'center', x: 872, y: 570, width: 108, height: 84, zIndex: 3, rotation: -8 },
+      { id: 'ln-check', type: 'text', content: '核', fontFamily: SANS, fontSize: 56, fontWeight: '900', color: { $t: 'colors.accent' }, textAlign: 'center', x: 872, y: 570, width: 108, height: 84, zIndex: 3, rotation: -8 },
       { id: 'ln-stamp-box', type: 'shape', shapeKind: 'rect', x: 760, y: 872, width: 252, height: 74, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.accent' } as any, width: 3, style: 'solid' as const }, borderRadius: 10, rotation: -4, opacity: 0.8, zIndex: 2 },
       { id: 'ln-stamp', type: 'text', content: '导师已核阅', fontFamily: SONG, fontSize: 34, fontWeight: '800', color: { $t: 'colors.accent' }, textAlign: 'center', letterSpacing: 4, x: 760, y: 888, width: 252, height: 44, zIndex: 3, rotation: -4, editable: { content: true } },
       { id: 'ln-page', type: 'text', content: 'Page 23', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.primary' }, opacity: 0.45, x: 132, y: 986, width: 160, height: 28, zIndex: 2 }
@@ -251,7 +244,7 @@ export const academicTemplates: Template[] = [
     tokens: {
       colors: ACADEM_COLORS(['纸面', '墨色', '标记'], ['#FAF7F0', '#292524', '#B45309'],
         [['#FAF7F0', '#F5F2E8', '#F2F5F0', '#EEF2F7'], ['#292524', '#1F2937', '#14231B', '#1E3A5F', '#351C15'], ['#B45309', '#0F5132', '#7C2D12', '#1D4ED8']]),
-      fonts: { heading: { label: '标题字体', default: SONG, options: [SONG, SERIF, 'Didot, "Bodoni MT", Georgia, serif'] } }
+      fonts: { heading: fontTok('标题字体', SONG, [SONG, SERIF, SERIF]) }
     },
     presets: [
       { name: '琥珀批注', colors: { bg: '#FAF7F0', primary: '#292524', accent: '#B45309' } },
@@ -268,19 +261,19 @@ export const academicTemplates: Template[] = [
       ...Array.from({ length: 5 }, (_, i) => ({ id: `rl-bar-${i}`, type: 'shape' as const, shapeKind: 'rect' as const, x: 84, y: 260 + i * 178, width: 6, height: 128, fill: { $t: 'colors.accent' } as any, opacity: 0.75, group: 'ruler', zIndex: 2 })),
       { id: 'rl-n1', type: 'text', content: '01', fontFamily: SERIF, fontSize: 34, fontWeight: '700', color: { $t: 'colors.accent' }, x: 110, y: 258, width: 70, height: 42, zIndex: 3 },
       { id: 'rl-t1', type: 'text', content: '认知负荷理论在多媒体学习中的应用', fontFamily: { $t: 'fonts.heading' }, fontSize: 36, fontWeight: '700', color: { $t: 'colors.primary' }, x: 182, y: 260, width: 810, height: 50, zIndex: 3, animation: { name: 'slideInLeft', duration: 600 }, editable: { content: true, fontSize: { type: 'range', min: 26, max: 44 }, position: true } },
-      { id: 'rl-m1', type: 'text', content: 'Sweller, J. · 1988 · 《Learning and Instruction》 · 被引 8,412 · ★★★★★', fontFamily: SANS, fontSize: 23, color: { $t: 'colors.primary' }, opacity: 0.6, x: 184, y: 316, width: 810, height: 30, zIndex: 3, editable: { content: true } },
+      { id: 'rl-m1', type: 'text', content: 'Sweller, J. · 1988 · 《Cognitive Science》 · 精读', fontFamily: SANS, fontSize: 23, color: { $t: 'colors.primary' }, opacity: 0.6, x: 184, y: 316, width: 810, height: 30, zIndex: 3, editable: { content: true } },
       { id: 'rl-n2', type: 'text', content: '02', fontFamily: SERIF, fontSize: 34, fontWeight: '700', color: { $t: 'colors.accent' }, x: 110, y: 436, width: 70, height: 42, zIndex: 3 },
       { id: 'rl-t2', type: 'text', content: '系统 1 与系统 2：双过程理论综述', fontFamily: { $t: 'fonts.heading' }, fontSize: 36, fontWeight: '700', color: { $t: 'colors.primary' }, x: 182, y: 438, width: 810, height: 50, zIndex: 3, animation: { name: 'slideInLeft', duration: 600, delay: 150 }, editable: { content: true, fontSize: { type: 'range', min: 26, max: 44 }, position: true } },
-      { id: 'rl-m2', type: 'text', content: 'Kahneman, D. · 2011 · 《Thinking, Fast and Slow》 · 精读 ✔', fontFamily: SANS, fontSize: 23, color: { $t: 'colors.primary' }, opacity: 0.6, x: 184, y: 494, width: 810, height: 30, zIndex: 3, editable: { content: true } },
+      { id: 'rl-m2', type: 'text', content: 'Kahneman, D. · 2011 · 《Thinking, Fast and Slow》 · 精读', fontFamily: SANS, fontSize: 23, color: { $t: 'colors.primary' }, opacity: 0.6, x: 184, y: 494, width: 810, height: 30, zIndex: 3, editable: { content: true } },
       { id: 'rl-n3', type: 'text', content: '03', fontFamily: SERIF, fontSize: 34, fontWeight: '700', color: { $t: 'colors.accent' }, x: 110, y: 614, width: 70, height: 42, zIndex: 3 },
       { id: 'rl-t3', type: 'text', content: '工作记忆容量限制与注意控制', fontFamily: { $t: 'fonts.heading' }, fontSize: 36, fontWeight: '700', color: { $t: 'colors.primary' }, x: 182, y: 616, width: 810, height: 50, zIndex: 3, animation: { name: 'slideInLeft', duration: 600, delay: 300 }, editable: { content: true, fontSize: { type: 'range', min: 26, max: 44 }, position: true } },
-      { id: 'rl-m3', type: 'text', content: 'Cowan, N. · 2001 · 《Behavioral and Brain Sciences》 · 待读 ○', fontFamily: SANS, fontSize: 23, color: { $t: 'colors.primary' }, opacity: 0.6, x: 184, y: 672, width: 810, height: 30, zIndex: 3, editable: { content: true } },
+      { id: 'rl-m3', type: 'text', content: 'Cowan, N. · 2001 · 《Behavioral and Brain Sciences》 · 待读', fontFamily: SANS, fontSize: 23, color: { $t: 'colors.primary' }, opacity: 0.6, x: 184, y: 672, width: 810, height: 30, zIndex: 3, editable: { content: true } },
       { id: 'rl-n4', type: 'text', content: '04', fontFamily: SERIF, fontSize: 34, fontWeight: '700', color: { $t: 'colors.accent' }, x: 110, y: 792, width: 70, height: 42, zIndex: 3 },
       { id: 'rl-t4', type: 'text', content: '生成效应对长期记忆保持的影响', fontFamily: { $t: 'fonts.heading' }, fontSize: 36, fontWeight: '700', color: { $t: 'colors.primary' }, x: 182, y: 794, width: 810, height: 50, zIndex: 3, animation: { name: 'slideInLeft', duration: 600, delay: 450 }, editable: { content: true, fontSize: { type: 'range', min: 26, max: 44 }, position: true } },
-      { id: 'rl-m4', type: 'text', content: 'Slamecka & McElree · 1983 · 《JEP: Human Learning》 · 已摘录 ✎', fontFamily: SANS, fontSize: 23, color: { $t: 'colors.primary' }, opacity: 0.6, x: 184, y: 850, width: 810, height: 30, zIndex: 3, editable: { content: true } },
+      { id: 'rl-m4', type: 'text', content: 'Slamecka & Graf · 1978 · 《JEP: Human Learning》 · 已摘录', fontFamily: SANS, fontSize: 23, color: { $t: 'colors.primary' }, opacity: 0.6, x: 184, y: 850, width: 810, height: 30, zIndex: 3, editable: { content: true } },
       { id: 'rl-n5', type: 'text', content: '05', fontFamily: SERIF, fontSize: 34, fontWeight: '700', color: { $t: 'colors.accent' }, x: 110, y: 970, width: 70, height: 42, zIndex: 3 },
-      { id: 'rl-t5', type: 'text', content: '间隔重复与记忆巩固的神经机制', fontFamily: { $t: 'fonts.heading' }, fontSize: 36, fontWeight: '700', color: { $t: 'colors.primary' }, x: 182, y: 972, width: 810, height: 50, zIndex: 3, animation: { name: 'slideInLeft', duration: 600, delay: 600 }, editable: { content: true, fontSize: { type: 'range', min: 26, max: 44 }, position: true } },
-      { id: 'rl-m5', type: 'text', content: 'Gontavies et al. · 2025 · 《Nature Neuroscience》 · 重点 ★★★', fontFamily: SANS, fontSize: 23, color: { $t: 'colors.primary' }, opacity: 0.6, x: 184, y: 1028, width: 810, height: 30, zIndex: 3, editable: { content: true } },
+      { id: 'rl-t5', type: 'text', content: '神奇的数字七：短时记忆的容量上限', fontFamily: { $t: 'fonts.heading' }, fontSize: 36, fontWeight: '700', color: { $t: 'colors.primary' }, x: 182, y: 972, width: 810, height: 50, zIndex: 3, animation: { name: 'slideInLeft', duration: 600, delay: 600 }, editable: { content: true, fontSize: { type: 'range', min: 26, max: 44 }, position: true } },
+      { id: 'rl-m5', type: 'text', content: 'Miller, G. A. · 1956 · 《Psychological Review》 · 重点', fontFamily: SANS, fontSize: 23, color: { $t: 'colors.primary' }, opacity: 0.6, x: 184, y: 1028, width: 810, height: 30, zIndex: 3, editable: { content: true } },
       { id: 'rl-foot-rule', type: 'shape', shapeKind: 'line', x: 84, y: 1176, width: 912, height: 2, fill: { $t: 'colors.primary' }, opacity: 0.35, zIndex: 2 },
       { id: 'rl-foot', type: 'text', content: '— 本单终 · 尚余 8 篇待归档 —', fontFamily: SONG, fontSize: 26, color: { $t: 'colors.accent' }, textAlign: 'center', letterSpacing: 3, x: 240, y: 1206, width: 600, height: 36, zIndex: 2, animation: { name: 'fadeIn', duration: 700, delay: 700 }, editable: { content: true } }
     ]
@@ -293,7 +286,7 @@ export const academicTemplates: Template[] = [
     tokens: {
       colors: ACADEM_COLORS(['底色', '主色', '强调'], ['#F4F6FA', '#0F172A', '#2563EB'],
         [['#F4F6FA', '#FDFCF8', '#F2F5F0', '#F5F0EA'], ['#0F172A', '#1E3A5F', '#14231B', '#292524'], ['#2563EB', '#0F5132', '#B08D3E', '#7C2D12']]),
-      fonts: { heading: { label: '标题字体', default: SONG, options: [SONG, SERIF, 'STZhongsong, SimSun, serif'] } }
+      fonts: { heading: fontTok('标题字体', SONG, [SONG, SERIF, 'STZhongsong, SimSun, serif']) }
     },
     presets: [
       { name: '学院藏蓝', colors: { bg: '#F4F6FA', primary: '#0F172A', accent: '#2563EB' } },
@@ -305,22 +298,22 @@ export const academicTemplates: Template[] = [
     elements: [
       { id: 'cf-band', type: 'shape', shapeKind: 'rect', x: 0, y: 0, width: 1080, height: 452, fill: { $t: 'colors.primary' }, zIndex: 1 },
       { id: 'cf-band-rule', type: 'shape', shapeKind: 'line', x: 0, y: 452, width: 1080, height: 8, fill: { $t: 'colors.accent' }, zIndex: 2 },
-      { id: 'cf-kicker', type: 'text', content: 'ICAI 2026 · THE 9th ANNUAL CONFERENCE', fontFamily: MONO, fontSize: 22, fontWeight: '600', color: { $t: 'colors.accent' }, letterSpacing: 5, textAlign: 'center', x: 90, y: 66, width: 900, height: 32, zIndex: 3, animation: { name: 'fadeIn', duration: 700 } },
+      { id: 'cf-kicker', type: 'text', content: 'ICAI 2026 · THE 9th ANNUAL CONFERENCE', fontFamily: MONO, fontSize: 24, fontWeight: '600', color: { $t: 'colors.accent' }, letterSpacing: 5, textAlign: 'center', x: 90, y: 66, width: 900, height: 32, zIndex: 3, animation: { name: 'fadeIn', duration: 700 } },
       { id: 'cf-title', type: 'text', content: '第九届人工智能前沿\n学术研讨会', fontFamily: { $t: 'fonts.heading' }, fontSize: 84, fontWeight: '900', color: { $t: 'colors.bg' }, textAlign: 'center', lineHeight: 1.36, x: 90, y: 118, width: 900, height: 240, zIndex: 3, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 104 }, position: true } },
       { id: 'cf-title-en', type: 'text', content: 'Frontiers in Artificial Intelligence Symposium', fontFamily: SERIF, fontSize: 30, color: { $t: 'colors.bg' }, opacity: 0.75, textAlign: 'center', letterSpacing: 2, x: 90, y: 372, width: 900, height: 36, zIndex: 3, editable: { content: true } },
       { id: 'cf-when', type: 'text', content: '2026 年 10 月 23—25 日　·　杭州 · 紫金港学术交流中心', fontFamily: SONG, fontSize: 36, fontWeight: '700', color: { $t: 'colors.primary' }, textAlign: 'center', x: 90, y: 496, width: 900, height: 44, zIndex: 3, animation: { name: 'fadeIn', duration: 700, delay: 300 }, editable: { content: true } },
       { id: 'cf-deadline', type: 'text', content: '摘要投稿截止：2026-08-31　｜　录用通知：2026-09-20', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.accent' }, textAlign: 'center', x: 90, y: 548, width: 900, height: 32, zIndex: 3, editable: { content: true } },
-      { id: 'cf-track-label', type: 'text', content: '分会场 TRACKS', fontFamily: SANS, fontSize: 22, fontWeight: '800', color: { $t: 'colors.primary' }, letterSpacing: 6, x: 84, y: 636, width: 400, height: 28, zIndex: 3 },
+      { id: 'cf-track-label', type: 'text', content: '分会场 TRACKS', fontFamily: SANS, fontSize: 24, fontWeight: '800', color: { $t: 'colors.primary' }, letterSpacing: 6, x: 84, y: 636, width: 400, height: 28, zIndex: 3 },
       { id: 'cf-tr1', group: 'cf-tr', type: 'shape', shapeKind: 'rect', x: 84, y: 678, width: 912, height: 92, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.accent' } as any, width: 2.5, style: 'solid' as const }, borderRadius: 14, zIndex: 2 },
       { id: 'cf-tr1-t', type: 'text', content: 'A　大模型对齐与安全 · 召集人 周衡', fontFamily: SONG, fontSize: 30, fontWeight: '700', color: { $t: 'colors.primary' }, x: 116, y: 706, width: 860, height: 40, zIndex: 3, animation: { name: 'slideInLeft', duration: 600 }, editable: { content: true } },
       { id: 'cf-tr2', group: 'cf-tr', type: 'shape', shapeKind: 'rect', x: 84, y: 790, width: 912, height: 92, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.primary' } as any, width: 1.5, style: 'solid' as const }, borderRadius: 14, opacity: 0.85, zIndex: 2 },
       { id: 'cf-tr2-t', type: 'text', content: 'B　具身智能与人机交互 · 召集人 吴岭', fontFamily: SONG, fontSize: 30, fontWeight: '700', color: { $t: 'colors.primary' }, x: 116, y: 818, width: 860, height: 40, zIndex: 3, animation: { name: 'slideInLeft', duration: 600, delay: 150 }, editable: { content: true } },
       { id: 'cf-tr3', group: 'cf-tr', type: 'shape', shapeKind: 'rect', x: 84, y: 902, width: 912, height: 92, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.primary' } as any, width: 1.5, style: 'solid' as const }, borderRadius: 14, opacity: 0.85, zIndex: 2 },
       { id: 'cf-tr3-t', type: 'text', content: 'C　AI for Science：方法与边界 · 召集人 郑棠', fontFamily: SONG, fontSize: 30, fontWeight: '700', color: { $t: 'colors.primary' }, x: 116, y: 930, width: 860, height: 40, zIndex: 3, animation: { name: 'slideInLeft', duration: 600, delay: 300 }, editable: { content: true } },
-      { id: 'cf-key-label', type: 'text', content: '特邀报告 KEYNOTE', fontFamily: SANS, fontSize: 22, fontWeight: '800', color: { $t: 'colors.primary' }, letterSpacing: 6, x: 84, y: 1058, width: 400, height: 28, zIndex: 3 },
-      { id: 'cf-av1', group: 'cf-av', type: 'image', src: '/images/photo/scholar-a-200x200.jpg', objectFit: 'cover', x: 84, y: 1102, width: 150, height: 150, zIndex: 3, editable: { src: { type: 'upload' }, position: true } },
-      { id: 'cf-av2', group: 'cf-av', type: 'image', src: '/images/photo/scholar-b-200x200.jpg', objectFit: 'cover', x: 258, y: 1102, width: 150, height: 150, zIndex: 3, editable: { src: { type: 'upload' }, position: true } },
-      { id: 'cf-av3', group: 'cf-av', type: 'image', src: '/images/photo/scholar-c-200x200.jpg', objectFit: 'cover', x: 432, y: 1102, width: 150, height: 150, zIndex: 3, editable: { src: { type: 'upload' }, position: true } },
+      { id: 'cf-key-label', type: 'text', content: '特邀报告 KEYNOTE', fontFamily: SANS, fontSize: 24, fontWeight: '800', color: { $t: 'colors.primary' }, letterSpacing: 6, x: 84, y: 1058, width: 400, height: 28, zIndex: 3 },
+      { id: 'cf-av1', group: 'cf-av', type: 'image', src: '/images/photo/scholar-a-200x200.v2.webp', objectFit: 'cover', x: 84, y: 1102, width: 150, height: 150, zIndex: 3, editable: { src: { type: 'upload' }, position: true } },
+      { id: 'cf-av2', group: 'cf-av', type: 'image', src: '/images/photo/scholar-b-200x200.v2.webp', objectFit: 'cover', x: 258, y: 1102, width: 150, height: 150, zIndex: 3, editable: { src: { type: 'upload' }, position: true } },
+      { id: 'cf-av3', group: 'cf-av', type: 'image', src: '/images/photo/scholar-c-200x200.v2.webp', objectFit: 'cover', x: 432, y: 1102, width: 150, height: 150, zIndex: 3, editable: { src: { type: 'upload' }, position: true } },
       { id: 'cf-kn-txt', type: 'text', content: '三位讲者围绕「可信推理」「世界模型」\n「科学发现的自动化」发表主题报告，\n会后设 30 分钟圆桌问答。', fontFamily: SONG, fontSize: 22, color: { $t: 'colors.primary' }, opacity: 0.75, lineHeight: 1.7, x: 620, y: 1108, width: 380, height: 220, zIndex: 3, editable: { content: true } },
       { id: 'cf-sch-line', type: 'shape', shapeKind: 'rect', x: 120, y: 1360, width: 3, height: 330, fill: { $t: 'colors.accent' }, opacity: 0.6, zIndex: 2 },
       { id: 'cf-dot1', group: 'cf-dot', type: 'shape', shapeKind: 'circle', x: 109, y: 1372, width: 25, height: 25, fill: { $t: 'colors.accent' }, zIndex: 3 },
@@ -330,7 +323,7 @@ export const academicTemplates: Template[] = [
       { id: 'cf-qr', type: 'image', src: qrBlock(170, 170, 10, '%230F172A', 21), x: 830, y: 1372, width: 170, height: 170, zIndex: 3 },
       { id: 'cf-qr-t', type: 'text', content: '扫码提交摘要', fontFamily: SANS, fontSize: 22, color: { $t: 'colors.primary' }, opacity: 0.7, textAlign: 'center', x: 810, y: 1552, width: 210, height: 28, zIndex: 3, editable: { content: true } },
       { id: 'cf-foot', type: 'shape', shapeKind: 'rect', x: 0, y: 1832, width: 1080, height: 88, fill: { $t: 'colors.primary' }, zIndex: 2 },
-      { id: 'cf-host', type: 'text', content: '主办单位：XX 大学计算机学院 · 协办：中国人工智能学会', fontFamily: SANS, fontSize: 22, color: { $t: 'colors.bg' }, opacity: 0.9, textAlign: 'center', letterSpacing: 2, x: 90, y: 1858, width: 900, height: 30, zIndex: 3, editable: { content: true } }
+      { id: 'cf-host', type: 'text', content: '主办单位：计算机学院 · 协办：中国人工智能学会', fontFamily: SANS, fontSize: 24, color: { $t: 'colors.bg' }, opacity: 0.9, textAlign: 'center', letterSpacing: 2, x: 90, y: 1858, width: 900, height: 30, zIndex: 3, editable: { content: true } }
     ]
   },
   // 8. 毕业纪念卡（1:1）
@@ -341,7 +334,7 @@ export const academicTemplates: Template[] = [
     tokens: {
       colors: ACADEM_COLORS(['卡面', '主色', '绶金'], ['#FCF8EE', '#1E3A5F', '#B08D3E'],
         [['#FCF8EE', '#FDFCF8', '#F2F5F0', '#F8F2F2'], ['#1E3A5F', '#14231B', '#2A1215', '#111827'], ['#B08D3E', '#C9A227', '#0F5132', '#991B1B', '#57534E']]),
-      fonts: { heading: { label: '标题字体', default: SERIF, options: [SERIF, SONG, 'Didot, "Bodoni MT", Georgia, serif'] } }
+      fonts: { heading: fontTok('标题字体', SERIF, [SERIF, SONG, SERIF]) }
     },
     presets: [
       { name: '藏蓝绶金', colors: { bg: '#FCF8EE', primary: '#1E3A5F', accent: '#B08D3E' } },
@@ -354,16 +347,16 @@ export const academicTemplates: Template[] = [
       { id: 'gr-frame', type: 'shape', shapeKind: 'rect', x: 40, y: 40, width: 1000, height: 1000, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.primary' } as any, width: 3, style: 'solid' as const }, opacity: 0.9, zIndex: 1 },
       { id: 'gr-frame2', type: 'shape', shapeKind: 'rect', x: 54, y: 54, width: 972, height: 972, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.accent' } as any, width: 1.5, style: 'solid' as const }, opacity: 0.6, zIndex: 1 },
       { id: 'gr-ring1', type: 'shape', shapeKind: 'circle', x: 370, y: 96, width: 340, height: 340, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.accent' } as any, width: 2, style: 'solid' as const }, opacity: 0.4, zIndex: 1 },
-      { id: 'gr-cap', type: 'image', src: CAP, x: 405, y: 128, width: 270, height: 196, zIndex: 3, animation: { name: 'float', duration: 3200, iterationCount: 'infinite' } },
+      { id: 'gr-cap', type: 'image', src: graduationCapArt(), x: 350, y: 96, width: 380, height: 276, zIndex: 3, animation: { name: 'float', duration: 3200, iterationCount: 'infinite' } },
       { id: 'gr-congr', type: 'text', content: 'CONGRATULATIONS', fontFamily: { $t: 'fonts.heading' }, fontSize: 34, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 14, textAlign: 'center', x: 190, y: 372, width: 700, height: 44, zIndex: 3, animation: { name: 'fadeIn', duration: 800, delay: 250 }, editable: { content: true } },
       { id: 'gr-class', type: 'text', content: '2026 届 · 毕业典礼纪念', fontFamily: SONG, fontSize: 30, color: { $t: 'colors.primary' }, opacity: 0.75, letterSpacing: 6, textAlign: 'center', x: 290, y: 428, width: 500, height: 40, zIndex: 3, editable: { content: true } },
       { id: 'gr-name', type: 'text', content: '林知远', fontFamily: SONG, fontSize: 110, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 16, textAlign: 'center', x: 190, y: 500, width: 700, height: 150, zIndex: 3, animation: { name: 'inkReveal', duration: 1200 }, editable: { content: true, fontSize: { type: 'range', min: 70, max: 140 }, position: true } },
       { id: 'gr-degree', type: 'text', content: '获授 工学博士 学位', fontFamily: SONG, fontSize: 34, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.85, textAlign: 'center', letterSpacing: 4, x: 290, y: 668, width: 500, height: 44, zIndex: 3, editable: { content: true } },
       { id: 'gr-ribbon', type: 'shape', shapeKind: 'rect', x: 210, y: 768, width: 660, height: 54, fill: { $t: 'colors.accent' }, zIndex: 2, animation: { name: 'zoomIn', duration: 600, delay: 500 } },
-      { id: 'gr-ribbon-l', type: 'text', content: 'PROFECTIO · 前程似锦 · PROFECTIO', fontFamily: SERIF, fontSize: 25, fontWeight: '700', color: { $t: 'colors.bg' }, letterSpacing: 5, textAlign: 'center', x: 210, y: 780, width: 660, height: 32, zIndex: 3, editable: { content: true } },
+      { id: 'gr-ribbon-l', type: 'text', content: '山高水长 · 前程似锦 · 山高水长', fontFamily: SERIF, fontSize: 25, fontWeight: '700', color: { $t: 'colors.bg' }, letterSpacing: 5, textAlign: 'center', x: 210, y: 780, width: 660, height: 32, zIndex: 3, editable: { content: true } },
       { id: 'gr-rib-l1', type: 'shape', shapeKind: 'rect', x: 156, y: 768, width: 54, height: 54, fill: { $t: 'colors.accent' }, rotation: 45, zIndex: 1 },
       { id: 'gr-rib-r1', type: 'shape', shapeKind: 'rect', x: 870, y: 768, width: 54, height: 54, fill: { $t: 'colors.accent' }, rotation: 45, zIndex: 1 },
-      { id: 'gr-motto', type: 'text', content: '「 求知若饥 · 虚心若愚 」', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, color: { $t: 'colors.primary' }, textAlign: 'center', letterSpacing: 4, x: 240, y: 872, width: 600, height: 56, zIndex: 3, animation: { name: 'fadeInUp', duration: 800, delay: 650 }, editable: { content: true, fontSize: { type: 'range', min: 28, max: 54 } } },
+      { id: 'gr-motto', type: 'text', content: '「 把书读薄，把路走宽 」', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, color: { $t: 'colors.primary' }, textAlign: 'center', letterSpacing: 4, x: 240, y: 872, width: 600, height: 56, zIndex: 3, animation: { name: 'fadeInUp', duration: 800, delay: 650 }, editable: { content: true, fontSize: { type: 'range', min: 28, max: 54 } } },
       { id: 'gr-date', type: 'text', content: '2026 年 6 月 28 日 · 大礼堂', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.accent' }, letterSpacing: 3, textAlign: 'center', x: 340, y: 948, width: 400, height: 32, zIndex: 3, editable: { content: true } },
       { id: 'gr-seal', type: 'shape', shapeKind: 'circle', x: 856, y: 896, width: 110, height: 110, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.primary' } as any, width: 3, style: 'solid' as const }, opacity: 0.65, zIndex: 2 },
       { id: 'gr-seal-t', type: 'text', content: '校\n长\n印', fontFamily: SONG, fontSize: 26, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.7, textAlign: 'center', lineHeight: 1.25, x: 886, y: 912, width: 52, height: 80, zIndex: 3 }
@@ -377,7 +370,7 @@ export const academicTemplates: Template[] = [
     tokens: {
       colors: ACADEM_COLORS(['纸白', '坐标墨', '数据色'], ['#FCFCFD', '#111827', '#DC2626'],
         [['#FCFCFD', '#F7F9FB', '#FBF9F2', '#F4F6FA'], ['#111827', '#1F2937', '#0F172A', '#292524', '#14231B'], ['#DC2626', '#1D4ED8', '#0F5132', '#B45309']]),
-      fonts: { heading: { label: '标题字体', default: SANS, options: [SANS, SERIF, SONG] } }
+      fonts: { heading: fontTok('标题字体', SANS, [SANS, SERIF, SONG]) }
     },
     presets: [
       { name: '顶刊红', colors: { bg: '#FCFCFD', primary: '#111827', accent: '#DC2626' } },
@@ -387,21 +380,21 @@ export const academicTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1920, virtualHeight: 1080, defaultWidth: 1920, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'df-title', type: 'text', content: '消融实验：各模块对下游任务准确率的贡献', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: '800', color: { $t: 'colors.primary' }, x: 120, y: 60, width: 1500, height: 60, zIndex: 3, animation: { name: 'fadeInDown', duration: 700 }, editable: { content: true, fontSize: { type: 'range', min: 30, max: 58 }, position: true } },
+      { id: 'df-title', type: 'text', content: '消融实验：各模块对下游任务准确率的贡献', fontFamily: { $t: 'fonts.heading' }, fontSize: 56, fontWeight: '800', color: { $t: 'colors.primary' }, x: 120, y: 60, width: 1500, height: 60, zIndex: 3, animation: { name: 'fadeInDown', duration: 700 }, editable: { content: true, fontSize: { type: 'range', min: 30, max: 58 }, position: true } },
       { id: 'df-sub', type: 'text', content: 'n = 5 seeds · error bars = ±1σ · higher is better', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.accent' }, letterSpacing: 2, x: 122, y: 124, width: 900, height: 28, zIndex: 3, editable: { content: true } },
       { id: 'df-axis-y', type: 'shape', shapeKind: 'rect', x: 198, y: 198, width: 3.5, height: 642, fill: { $t: 'colors.primary' }, zIndex: 2 },
       { id: 'df-axis-x', type: 'shape', shapeKind: 'rect', x: 198, y: 838, width: 1010, height: 3.5, fill: { $t: 'colors.primary' }, zIndex: 2 },
       ...Array.from({ length: 4 }, (_, i) => ({ id: `df-grid-${i}`, type: 'shape' as const, shapeKind: 'rect' as const, x: 202, y: 262 + i * 144, width: 1002, height: 1.5, fill: { $t: 'colors.primary' } as any, opacity: 0.1, group: 'grid', zIndex: 1 })),
       { id: 'df-ylabels', type: 'text', content: '90\n80\n70\n60\n50', fontFamily: MONO, fontSize: 21, color: { $t: 'colors.primary' }, opacity: 0.65, textAlign: 'right', lineHeight: 1.85, x: 96, y: 226, width: 84, height: 610, zIndex: 3 },
-      { id: 'df-line', type: 'image', src: lineChart(980, 560, '%23DC2626', 88), x: 214, y: 254, width: 980, height: 560, zIndex: 2, animation: { name: 'fadeIn', duration: 900, delay: 250 } },
+      { id: 'df-line', type: 'image', src: dataFigureArt(), x: 214, y: 226, width: 1420, height: 620, zIndex: 2, animation: { name: 'fadeIn', duration: 900, delay: 250 } },
       { id: 'df-leg1', type: 'shape', shapeKind: 'circle', x: 250, y: 236, width: 18, height: 18, fill: '#DC2626', zIndex: 3 },
       { id: 'df-leg1-t', type: 'text', content: '本方法 Ours', fontFamily: SANS, fontSize: 22, color: { $t: 'colors.primary' }, x: 278, y: 231, width: 220, height: 28, zIndex: 3, editable: { content: true } },
       { id: 'df-leg2', type: 'shape', shapeKind: 'circle', x: 500, y: 236, width: 18, height: 18, fill: { $t: 'colors.primary' }, opacity: 0.35, zIndex: 3 },
       { id: 'df-leg2-t', type: 'text', content: '基线 Baseline', fontFamily: SANS, fontSize: 22, color: { $t: 'colors.primary' }, opacity: 0.7, x: 528, y: 231, width: 220, height: 28, zIndex: 3, editable: { content: true } },
       ...['w/o 对齐', '+检索', '+CoT', '+集成', '完整体'].map((s, i) => ({ id: `df-xlab-${i}`, type: 'text' as const, content: s, fontFamily: SONG as any, fontSize: 22, color: { $t: 'colors.primary' } as any, opacity: 0.7, textAlign: 'center' as const, x: 240 + i * 195, y: 856, width: 160, height: 28, zIndex: 3 })),
-      { id: 'df-bars', type: 'image', src: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="380" height="620" viewBox="0 0 380 620"><rect x="18" y="300" width="52" height="320" fill="%23111827" opacity="0.25"/><rect x="92" y="240" width="52" height="380" fill="%23111827" opacity="0.38"/><rect x="166" y="170" width="52" height="450" fill="%23111827" opacity="0.5"/><rect x="240" y="110" width="52" height="510" fill="%23111827" opacity="0.65"/><rect x="314" y="52" width="52" height="568" fill="%23DC2626"/></svg>', x: 1350, y: 226, width: 400, height: 640, zIndex: 2, animation: { name: 'fadeInUp', duration: 800, delay: 400 } },
-      { id: 'df-bars-cap', type: 'text', content: '训练步数预算（×1e4）→', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.55, x: 1350, y: 880, width: 400, height: 26, zIndex: 3 },
-      { id: 'df-fig', type: 'text', content: 'Fig. 3　本方法在全部配置下均显著优于基线（p < 0.01），完整体较基线提升 21.4 个百分点。', fontFamily: SERIF, fontSize: 26, color: { $t: 'colors.primary' }, opacity: 0.8, x: 120, y: 950, width: 1680, height: 40, zIndex: 3, editable: { content: true, position: true } }
+      { id: 'df-bars', type: 'image', src: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="380" height="620" viewBox="0 0 380 620"><rect x="18" y="300" width="52" height="320" fill="%23111827" opacity="0.25"/><rect x="92" y="240" width="52" height="380" fill="%23111827" opacity="0.38"/><rect x="166" y="170" width="52" height="450" fill="%23111827" opacity="0.5"/><rect x="240" y="110" width="52" height="510" fill="%23111827" opacity="0.65"/><rect x="314" y="52" width="52" height="568" fill="%23DC2626"/></svg>', x: 1350, y: 226, width: 400, height: 640, opacity: 0, zIndex: 2, animation: { name: 'fadeInUp', duration: 800, delay: 400 } },
+      { id: 'df-bars-cap', type: 'text', content: '示例图 · 右侧柱高为相对预算', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.primary' }, opacity: 0.78, x: 1350, y: 880, width: 400, height: 26, zIndex: 3 },
+      { id: 'df-fig', type: 'text', content: 'Fig. 3　示例图：本方法在全部配置下均优于基线，完整体较基线提升 21.4 个百分点。', fontFamily: SERIF, fontSize: 26, color: { $t: 'colors.primary' }, opacity: 0.8, x: 120, y: 950, width: 1680, height: 40, zIndex: 3, editable: { content: true, position: true } }
     ]
   },
   // 10. 著作引书卡（4:5）
@@ -415,7 +408,7 @@ export const academicTemplates: Template[] = [
           [['#F2EFE9', '#FAF7F0', '#F2F5F0', '#EEF2F7'], ['#26221C', '#1F2937', '#14231B', '#1E3A5F', '#351C15'], ['#7F1D1D', '#0F5132', '#B45309', '#1D4ED8']]),
         paper: { label: '封面纸', default: '#FBF7EC', options: ['#FBF7EC', '#F3F7F1', '#F7EFDD', '#EDF2F9'] }
       },
-      fonts: { heading: { label: '书名字体', default: SONG, options: [SONG, SERIF, 'STZhongsong, SimSun, serif'] } }
+      fonts: { heading: fontTok('书名字体', SONG, [SONG, SERIF, 'STZhongsong, SimSun, serif']) }
     },
     presets: [
       { name: '酒红书房', colors: { bg: '#F2EFE9', primary: '#26221C', accent: '#7F1D1D', paper: '#FBF7EC' } },
@@ -425,27 +418,28 @@ export const academicTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1350, defaultWidth: 1080, defaultHeight: 1350, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'bc-ghost', type: 'text', content: '「', fontFamily: SONG, fontSize: 420, fontWeight: '900', color: { $t: 'colors.primary' }, opacity: 0.06, x: 560, y: 30, width: 480, height: 460, zIndex: 0 },
+      { id: 'bc-ghost', type: 'text', content: '「', fontFamily: SONG, fontSize: 280, fontWeight: '900', color: { $t: 'colors.primary' }, opacity: 0.05, x: 700, y: 40, width: 320, height: 320, zIndex: 0 },
+      { id: 'bc-spines-art', type: 'image', src: bookSpinesArt(), x: 0, y: 330, width: 150, height: 450, objectFit: 'cover', opacity: 0.92, zIndex: 1 },
       { id: 'bc-head', type: 'text', content: '书目卡 · CATALOG CARD Nº 047', fontFamily: MONO, fontSize: 24, fontWeight: '600', color: { $t: 'colors.accent' }, letterSpacing: 4, x: 90, y: 70, width: 700, height: 32, zIndex: 3, animation: { name: 'fadeIn', duration: 600 }, editable: { content: true } },
       { id: 'bc-head-rule', type: 'shape', shapeKind: 'line', x: 90, y: 112, width: 900, height: 2, fill: { $t: 'colors.primary' }, opacity: 0.55, zIndex: 2 },
       { id: 'bc-cover-shadow', type: 'shape', shapeKind: 'rect', x: 102, y: 166, width: 880, height: 500, fill: 'rgba(38,34,28,0.18)', borderRadius: 6, zIndex: 1 },
       { id: 'bc-cover', type: 'shape', shapeKind: 'rect', x: 90, y: 150, width: 880, height: 500, fill: { $t: 'colors.paper' }, border: { color: { $t: 'colors.primary' } as any, width: 2.5, style: 'solid' as const }, borderRadius: 6, zIndex: 2, animation: { name: 'zoomIn', duration: 700 } },
       { id: 'bc-spine', type: 'shape', shapeKind: 'rect', x: 90, y: 150, width: 46, height: 500, fill: { $t: 'colors.accent' }, borderRadius: 6, zIndex: 3 },
       { id: 'bc-frame', type: 'shape', shapeKind: 'rect', x: 168, y: 190, width: 756, height: 420, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.primary' } as any, width: 1.5, style: 'solid' as const }, opacity: 0.4, zIndex: 3 },
-      { id: 'bc-class', type: 'text', content: 'N82 · 艺术理论', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.6, x: 190, y: 212, width: 300, height: 28, zIndex: 4, editable: { content: true } },
+      { id: 'bc-class', type: 'text', content: 'N82 · 艺术理论', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.primary' }, opacity: 0.6, x: 190, y: 212, width: 300, height: 28, zIndex: 4, editable: { content: true } },
       { id: 'bc-title', type: 'text', content: '观看之道\nWays of Seeing', fontFamily: { $t: 'fonts.heading' }, fontSize: 74, fontWeight: '900', color: { $t: 'colors.primary' }, lineHeight: 1.3, x: 190, y: 272, width: 720, height: 210, zIndex: 4, animation: { name: 'inkReveal', duration: 1100 }, editable: { content: true, fontSize: { type: 'range', min: 52, max: 96 }, position: true } },
       { id: 'bc-author', type: 'text', content: '[英] 约翰·伯格 著　·　戴行钺 译', fontFamily: SONG, fontSize: 28, color: { $t: 'colors.primary' }, opacity: 0.75, x: 192, y: 492, width: 700, height: 38, zIndex: 4, editable: { content: true } },
-      { id: 'bc-pub', type: 'text', content: '广西师范大学出版社 · 2015 年版 · 精装', fontFamily: SANS, fontSize: 20, color: { $t: 'colors.accent' }, x: 192, y: 536, width: 700, height: 30, zIndex: 4, editable: { content: true } },
-      { id: 'bc-quote', type: 'text', content: '「我们从未真正观看过一件艺术品；观看的是我们赋予它的意义。」', fontFamily: SONG, fontSize: 32, color: { $t: 'colors.primary' }, opacity: 0.9, lineHeight: 1.6, x: 128, y: 706, width: 830, height: 104, zIndex: 3, animation: { name: 'fadeInUp', duration: 800, delay: 300 }, editable: { content: true, fontSize: { type: 'range', min: 22, max: 40 }, position: true } },
+      { id: 'bc-pub', type: 'text', content: '广西师范大学出版社 · 2015 年版 · 精装', fontFamily: SANS, fontSize: 22, color: { $t: 'colors.accent' }, x: 192, y: 536, width: 700, height: 30, zIndex: 4, editable: { content: true } },
+      { id: 'bc-quote', type: 'text', content: '「观看先于言语：我们先看，然后才说得出看见了什么。」', fontFamily: SONG, fontSize: 32, color: { $t: 'colors.primary' }, opacity: 0.9, lineHeight: 1.6, x: 128, y: 706, width: 830, height: 104, zIndex: 3, animation: { name: 'fadeInUp', duration: 800, delay: 300 }, editable: { content: true, fontSize: { type: 'range', min: 22, max: 40 }, position: true } },
       { id: 'bc-cite-bar', type: 'shape', shapeKind: 'rect', x: 90, y: 846, width: 5, height: 92, fill: { $t: 'colors.accent' }, zIndex: 3 },
-      { id: 'bc-cite', type: 'text', content: 'Berger, J. (2015). Ways of Seeing (1st ed., p. 8). Guangxi Normal University Press.', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.7, lineHeight: 1.55, x: 112, y: 850, width: 870, height: 84, zIndex: 3, editable: { content: true } },
+      { id: 'bc-cite', type: 'text', content: 'Berger, J. (2015). Ways of Seeing (1st ed., p. 8). Guangxi Normal University Press.', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.primary' }, opacity: 0.85, lineHeight: 1.55, x: 112, y: 850, width: 870, height: 84, zIndex: 3, editable: { content: true } },
       { id: 'bc-shelf-base', type: 'shape', shapeKind: 'rect', x: 60, y: 1194, width: 960, height: 10, fill: { $t: 'colors.primary' }, opacity: 0.7, zIndex: 4 },
       ...Array.from({ length: 6 }, (_, i) => ({ id: `bc-spine-${i}`, type: 'shape' as const, shapeKind: 'rect' as const, x: 90 + i * 92, y: 1194 - (150 + (i * 53) % 90), width: 66 + (i * 17) % 26, height: 150 + (i * 53) % 90, fill: i % 2 === 0 ? { $t: 'colors.accent' } : { $t: 'colors.primary' }, opacity: 0.88 - (i % 3) * 0.12, borderRadius: 3, group: 'spine', zIndex: 3 })),
       ...Array.from({ length: 6 }, (_, i) => ({ id: `bc-band-${i}`, type: 'shape' as const, shapeKind: 'rect' as const, x: 90 + i * 92, y: 1194 - (150 + (i * 53) % 90) + 26, width: 66 + (i * 17) % 26, height: 7, fill: { $t: 'colors.paper' } as any, opacity: 0.85, group: 'spine', zIndex: 4 })),
       { id: 'bc-isbn', type: 'image', src: barcode(300, 54, '%2326221C', 33), x: 700, y: 1226, width: 300, height: 54, zIndex: 4 },
-      { id: 'bc-isbn-t', type: 'text', content: 'ISBN 978-7-5495-6627-1', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.6, x: 90, y: 1240, width: 460, height: 28, zIndex: 4, editable: { content: true } },
+      { id: 'bc-isbn-t', type: 'text', content: '书目编号 · 艺术理论', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.primary' }, opacity: 0.8, x: 90, y: 1240, width: 460, height: 28, zIndex: 4, editable: { content: true } },
       { id: 'bc-callno-box', type: 'shape', shapeKind: 'rect', x: 828, y: 106, width: 162, height: 54, fill: '#FFFFFF', border: { color: { $t: 'colors.primary' } as any, width: 1.5, style: 'solid' as const }, zIndex: 2 },
-      { id: 'bc-callno', type: 'text', content: 'N82\nB452', fontFamily: MONO, fontSize: 20, fontWeight: '700', color: { $t: 'colors.primary' }, textAlign: 'center', lineHeight: 1.2, x: 828, y: 110, width: 162, height: 48, zIndex: 3, editable: { content: true } }
+      { id: 'bc-callno', type: 'text', content: 'N82\nB452', fontFamily: MONO, fontSize: 22, fontWeight: '700', color: { $t: 'colors.primary' }, textAlign: 'center', lineHeight: 1.2, x: 828, y: 110, width: 162, height: 48, zIndex: 3, editable: { content: true } }
     ]
   }
 ]

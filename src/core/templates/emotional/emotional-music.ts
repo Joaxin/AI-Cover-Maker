@@ -2,17 +2,8 @@
 // 情绪分类补批 · 音乐·演出 6 个模板：音乐节阵容海报 / 专辑封面 / 演出票根 / 深夜歌单 / 巡演日程 / 歌词卡带
 // 装饰为原创内联 SVG；实拍占位图用 Lorem Picsum（带 seed）
 import type { Template } from '@/types/types'
-import { seededInt } from '../_fx/common'
-
-const seeded = seededInt
-
-const SANS = 'Helvetica, Arial, sans-serif'
-const SONG = 'Songti SC, SimSun, serif'
-const SERIF = 'Didot, "Bodoni MT", Georgia, serif'
-const MONO = 'Consolas, Menlo, "Courier New", monospace'
-const KAI = 'STKaiti, KaiTi, "Kaiti SC", serif'
-const YAHEI = '"Microsoft YaHei", "PingFang SC", sans-serif'
-const IMPACT = 'Impact, "Arial Black", Haettenschweiler, sans-serif'
+import { seededInt as seeded, SANS, SONG, SERIF, MONO, KAITI as KAI, YAHEI, IMPACT, fontTok } from '../_fx/common'
+import { vinylDiscArt, tourRouteArt, cassetteShellArt } from '../_fx/artP2'
 
 /** 星点 / 现场彩屑 */
 function confetti(w: number, h: number, n = 90, seed = 13, fill = 'rgba(248,250,252,0.75)') {
@@ -78,10 +69,7 @@ export const emotionalMusicTemplates: Template[] = [
         cool: { label: '辅助光', default: '#7C3AED', options: ['#7C3AED', '#818CF8', '#0EA5E9', '#DB2777', '#A78BFA', '#22D3EE'] },
         ink: { label: '海报字', default: '#F8FAFC', options: ['#F8FAFC', '#FDF6E3', '#ECFCCB', '#E2E8F0', '#F1F5F9'] }
       },
-      fonts: {
-        heading: { label: '标题字体', default: YAHEI, options: [YAHEI, SONG, SERIF, SANS] },
-        body: { label: '信息字体', default: MONO, options: [MONO, SANS, SERIF, KAI] }
-      }
+      fonts: { heading: fontTok('标题字体', YAHEI, [YAHEI, SONG, SERIF, SANS]), body: fontTok('信息字体', MONO, [MONO, SANS, SERIF, KAI]) }
     },
     presets: [
       { name: '落日橙紫', colors: { bg: '#171029', hot: '#F97316', cool: '#7C3AED', ink: '#F8FAFC' } },
@@ -124,7 +112,7 @@ export const emotionalMusicTemplates: Template[] = [
         accent: { label: '中心标金', default: '#C9A227', options: ['#C9A227', '#B08D3E', '#7DD3FC', '#F97316', '#C2410C'] },
         dim: { label: '暗部', default: '#2C3240', options: ['#2C3240', '#3F3F46', '#4B5563', '#57534E', '#D6D3D1'] }
       },
-      fonts: { heading: { label: '标题字体', default: SERIF, options: [SERIF, SONG, SANS, KAI] } }
+      fonts: { heading: fontTok('标题字体', SERIF, [SERIF, SONG, SANS, KAI]) }
     },
     presets: [
       { name: '黑金母带', colors: { bg: '#0E1116', ink: '#F5F2E8', accent: '#C9A227', dim: '#2C3240' } },
@@ -135,7 +123,7 @@ export const emotionalMusicTemplates: Template[] = [
     canvas: { virtualWidth: 1080, virtualHeight: 1080, defaultWidth: 1080, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
       { id: 'ac-vignette', type: 'overlay', background: 'radial-gradient(circle at 76% 34%, rgba(201,162,39,0.16) 0%, rgba(0,0,0,0) 46%)', x: 0, y: 0, width: 1080, height: 1080, zIndex: 1 },
-      { id: 'ac-vinyl', type: 'image', src: VINYL, x: 596, y: 96, width: 520, height: 520, zIndex: 3, animation: { name: 'spinSlow', duration: 22000, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
+      { id: 'ac-vinyl', type: 'image', src: vinylDiscArt('#C9A227'), x: 596, y: 96, width: 520, height: 520, zIndex: 3, animation: { name: 'spinSlow', duration: 22000, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
       { id: 'ac-groove', type: 'shape', shapeKind: 'circle', x: 132, y: 132, width: 816, height: 816, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.dim' } as any, width: 2, style: 'solid' as const }, opacity: 0.5, zIndex: 2 },
       { id: 'ac-kicker', type: 'text', content: 'SECOND ALBUM · 第二张录音室专辑', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.6, letterSpacing: 5, x: 96, y: 156, width: 560, height: 30, zIndex: 5 },
       { id: 'ac-title', type: 'text', content: '潮 汐', fontFamily: { $t: 'fonts.heading' }, fontSize: 236, fontWeight: '700', color: { $t: 'colors.ink' }, x: 96, y: 322, width: 640, height: 260, zIndex: 5, animation: { name: 'inkReveal', duration: 1300 }, editable: { content: true, fontSize: { type: 'range', min: 160, max: 280 }, position: true } },
@@ -144,8 +132,8 @@ export const emotionalMusicTemplates: Template[] = [
       { id: 'ac-artist', type: 'text', content: '林 声  LIN SHENG', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: '700', color: { $t: 'colors.ink' }, x: 96, y: 712, width: 520, height: 48, zIndex: 5, editable: { content: true } },
       { id: 'ac-tracks', type: 'text', content: 'A1 潮汐　A2 晚风　A3 海的三种形状　A4 无岸\nB1 归途　B2 雾中灯塔　B3 长夜　B4 汐退之后', fontFamily: MONO, fontSize: 25, color: { $t: 'colors.ink' }, lineHeight: 1.85, x: 96, y: 792, width: 872, height: 120, zIndex: 5, editable: { content: true } },
       { id: 'ac-stereo', type: 'shape', shapeKind: 'rect', x: 104, y: 944, width: 250, height: 54, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.ink' } as any, width: 2, style: 'solid' as const }, opacity: 0.7, zIndex: 5 },
-      { id: 'ac-stereo-t', type: 'text', content: 'STEREO · 33⅓', fontFamily: MONO, fontSize: 24, fontWeight: '700', color: { $t: 'colors.ink' }, letterSpacing: 2, textAlign: 'center', x: 96, y: 956, width: 250, height: 30, zIndex: 6 },
-      { id: 'ac-cat', type: 'text', content: 'CAT. LS-026　·　℗ 2026 潮汐唱片　·　_SIDE A 21′48″_', fontFamily: MONO, fontSize: 18, color: { $t: 'colors.ink' }, opacity: 0.55, letterSpacing: 1, textAlign: 'right', x: 400, y: 960, width: 576, height: 28, zIndex: 6 },
+      { id: 'ac-stereo-t', type: 'text', content: 'STEREO · 33 RPM', fontFamily: MONO, fontSize: 24, fontWeight: '700', color: { $t: 'colors.ink' }, letterSpacing: 2, textAlign: 'center', x: 96, y: 956, width: 250, height: 30, zIndex: 6 },
+      { id: 'ac-cat', type: 'text', content: 'CAT. LS-026 · 2026 潮汐唱片 · SIDE A 21:48', fontFamily: MONO, fontSize: 18, color: { $t: 'colors.ink' }, opacity: 0.55, letterSpacing: 1, textAlign: 'right', x: 400, y: 960, width: 576, height: 28, zIndex: 6 },
       { id: 'ac-note', type: 'image', src: NOTE, x: 856, y: 706, width: 120, height: 120, opacity: 0.9, rotation: 12, zIndex: 5, animation: { name: 'float', duration: 5600, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } }
     ]
   },
@@ -162,10 +150,7 @@ export const emotionalMusicTemplates: Template[] = [
         ink: { label: '印刷墨', default: '#12101E', options: ['#12101E', '#111827', '#3F2A1D', '#14231B', '#0B1B2B', '#1A0F1E'] },
         neon: { label: '舞台色', default: '#C2410C', options: ['#C2410C', '#7C3AED', '#0F766E', '#B23A2E'] }
       },
-      fonts: {
-        heading: { label: '标题字体', default: SONG, options: [SONG, YAHEI, SERIF, KAI] },
-        body: { label: '票面字体', default: MONO, options: [MONO, SANS, SERIF, YAHEI] }
-      }
+      fonts: { heading: fontTok('标题字体', SONG, [SONG, YAHEI, SERIF, KAI]), body: fontTok('票面字体', MONO, [MONO, SANS, SERIF, YAHEI]) }
     },
     presets: [
       { name: '旧纸暖橙', colors: { bg: '#12101E', paper: '#F5F2E8', ink: '#12101E', neon: '#C2410C' } },
@@ -212,7 +197,7 @@ export const emotionalMusicTemplates: Template[] = [
         accent: { label: '月亮黄', default: '#E8B04B', options: ['#E8B04B', '#7DD3FC', '#F472B6', '#A3E635'] },
         deep: { label: '暗部蓝', default: '#22304A', options: ['#22304A', '#3B2E52', '#1F2937', '#2A3B34', '#3A2328'] }
       },
-      fonts: { heading: { label: '标题字体', default: SONG, options: [SONG, KAI, SERIF, YAHEI] } }
+      fonts: { heading: fontTok('标题字体', SONG, [SONG, KAI, SERIF, YAHEI]) }
     },
     presets: [
       { name: '月白风清', colors: { bg: '#0B1020', ink: '#F1F5F9', accent: '#E8B04B', deep: '#22304A' } },
@@ -229,7 +214,7 @@ export const emotionalMusicTemplates: Template[] = [
       { id: 'np-kicker', type: 'text', content: 'MIDNIGHT PLAYLIST · 深 夜 歌 单', fontFamily: MONO, fontSize: 24, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 6, x: 90, y: 128, width: 700, height: 32, zIndex: 5, animation: { name: 'fadeIn', duration: 700 } },
       { id: 'np-title', type: 'text', content: '失眠的人\n请戴上耳机', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: '800', color: { $t: 'colors.ink' }, lineHeight: 1.2, x: 90, y: 180, width: 720, height: 260, zIndex: 5, animation: { name: 'rise', duration: 950 }, editable: { content: true, fontSize: { type: 'range', min: 68, max: 122 }, position: true } },
       { id: 'np-sub', type: 'text', content: '03:07 AM　·　48 SONGS　·　连续播放第 4 晚', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.ink' }, opacity: 0.6, letterSpacing: 3, x: 90, y: 456, width: 700, height: 32, zIndex: 5, editable: { content: true } },
-      { id: 'np-photo', type: 'image', src: '/images/photo/rainy-window-midnight-city-900x640.jpg', objectFit: 'cover', borderRadius: 20, x: 90, y: 528, width: 900, height: 560, zIndex: 5, editable: { src: { type: 'upload' }, position: true } },
+      { id: 'np-photo', type: 'image', src: '/images/photo/rainy-window-midnight-city-900x640.v2.webp', objectFit: 'cover', borderRadius: 20, x: 90, y: 528, width: 900, height: 560, zIndex: 5, editable: { src: { type: 'upload' }, position: true } },
       { id: 'np-photo-scrim', type: 'overlay', background: 'linear-gradient(180deg, rgba(11,16,32,0) 48%, rgba(11,16,32,0.82) 100%)', borderRadius: 20, x: 90, y: 528, width: 900, height: 560, zIndex: 6 },
       { id: 'np-now', type: 'text', content: '正在播放 · 告五人《在这座城市遗失了你》', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, color: { $t: 'colors.ink' }, x: 122, y: 966, width: 700, height: 40, zIndex: 7, editable: { content: true } },
       { id: 'np-bar-bg', type: 'shape', shapeKind: 'rect', x: 122, y: 1028, width: 836, height: 6, fill: { $t: 'colors.ink' }, opacity: 0.22, borderRadius: 3, zIndex: 7 },
@@ -262,7 +247,7 @@ export const emotionalMusicTemplates: Template[] = [
         route: { label: '路线红', default: '#C2410C', options: ['#C2410C', '#B23A2E', '#1D6FA5', '#166534'] },
         soft: { label: '辅助灰', default: '#8A8577', options: ['#8A8577', '#94A3B8', '#A3B18A', '#B7A99A'] }
       },
-      fonts: { heading: { label: '标题字体', default: SONG, options: [SONG, SERIF, YAHEI, KAI] } }
+      fonts: { heading: fontTok('标题字体', SONG, [SONG, SERIF, YAHEI, KAI]) }
     },
     presets: [
       { name: '米纸赭红', colors: { paper: '#F5F2E8', ink: '#12101E', route: '#C2410C', soft: '#8A8577' } },
@@ -277,8 +262,8 @@ export const emotionalMusicTemplates: Template[] = [
       { id: 'tour-kicker', type: 'text', content: 'ON TOUR 2026 · 秋 季 巡 演', fontFamily: MONO, fontSize: 25, fontWeight: '700', color: { $t: 'colors.route' }, letterSpacing: 8, x: 92, y: 106, width: 700, height: 34, zIndex: 5 },
       { id: 'tour-title', type: 'text', content: '潮汐\n巡回演出表', fontFamily: { $t: 'fonts.heading' }, fontSize: 120, fontWeight: '800', color: { $t: 'colors.ink' }, lineHeight: 1.16, x: 92, y: 150, width: 640, height: 320, zIndex: 5, animation: { name: 'inkReveal', duration: 1200 }, editable: { content: true, fontSize: { type: 'range', min: 84, max: 148 }, position: true } },
       { id: 'tour-artist', type: 'text', content: '林 声 与 潮 汐 乐 队', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: '700', color: { $t: 'colors.route' }, letterSpacing: 6, x: 92, y: 494, width: 620, height: 52, zIndex: 5, editable: { content: true } },
-      { id: 'tour-note', type: 'text', content: '六城剧场巡演 · 全席位对号入座 · 演出时长约 110 分钟（含返场 3 首）', fontFamily: { $t: 'fonts.heading' }, fontSize: 25, color: { $t: 'colors.soft' }, lineHeight: 1.6, x: 92, y: 560, width: 620, height: 80, zIndex: 5, editable: { content: true } },
-      { id: 'tour-route', type: 'image', src: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="260" height="420" viewBox="0 0 260 420" fill="none"><path d="M40 386C104 350 16 300 76 254S214 214 168 156 60 96 118 40" stroke="%23C2410C" stroke-width="6" stroke-dasharray="18 16" stroke-linecap="round"/><circle cx="40" cy="386" r="12" fill="%23C2410C"/><circle cx="76" cy="254" r="10" fill="%2312101E"/><circle cx="168" cy="156" r="10" fill="%2312101E"/><circle cx="118" cy="40" r="12" fill="%23C2410C"/></svg>', x: 744, y: 150, width: 260, height: 420, objectFit: 'fill', zIndex: 4 },
+      { id: 'tour-note', type: 'text', content: '六城剧场巡演 · 对号入座 · 约 110 分钟（含返场 3 首）\n巡演路由：@声音旅行 · 儿童凭票入场', fontFamily: { $t: 'fonts.heading' }, fontSize: 25, color: { $t: 'colors.soft' }, lineHeight: 1.6, x: 92, y: 560, width: 620, height: 80, zIndex: 5, editable: { content: true } },
+      { id: 'tour-route', type: 'image', src: tourRouteArt('#C2410C', '#12101E'), x: 744, y: 150, width: 260, height: 420, objectFit: 'fill', zIndex: 4 },
       { id: 'tour-rule', type: 'shape', shapeKind: 'line', x: 92, y: 672, width: 896, height: 4, fill: { $t: 'colors.ink' }, zIndex: 5 },
       ...[['10.11', '上 海', '梅赛德斯奔驰文化中心', '售罄', true], ['10.18', '杭 州', '大剧院 · 紫金厅', '余票少量', false], ['10.25', '成 都', '城市音乐厅', '预售中', false], ['11.08', '武 汉', 'Cdca 戏院', '预售中', false], ['11.15', '西 安', '音乐厅 · 交响厅', '余票充足', false], ['11.29', '北 京', '星光现场 · 收官场', '加场', false]].map((r, i) => ([
         { id: `tour-city-${i}`, type: 'text' as const, content: r[1], fontFamily: { $t: 'fonts.heading' } as any, fontSize: 52, fontWeight: '800' as any, color: { $t: 'colors.ink' } as any, letterSpacing: 3, x: 92, y: 700 + i * 100, width: 240, height: 60, zIndex: 5, animation: { name: 'fadeInUp' as const, duration: 620, delay: 200 + i * 90 } as any, editable: { content: true } as any },
@@ -287,8 +272,8 @@ export const emotionalMusicTemplates: Template[] = [
         { id: `tour-tag-${i}`, type: 'shape' as const, shapeKind: 'rect' as const, x: 812, y: 710 + i * 100, width: 176, height: 48, fill: r[4] ? ({ $t: 'colors.ink' } as any) : 'rgba(0,0,0,0)', border: { color: { $t: 'colors.route' } as any, width: 2, style: 'solid' as const }, opacity: 1, zIndex: 5 },
         { id: `tour-tag-t-${i}`, type: 'text' as const, content: r[3], fontFamily: { $t: 'fonts.heading' } as any, fontSize: 25, fontWeight: '700' as any, color: r[4] ? ({ $t: 'colors.paper' } as any) : ({ $t: 'colors.route' } as any), textAlign: 'center' as any, x: 812, y: 720 + i * 100, width: 176, height: 32, zIndex: 6, editable: { content: true } as any }
       ])).flat() as any,
-      { id: 'tour-tickets', type: 'text', content: '大麦 / 秀动 / 乐队官方商店　·　每单限购 4 张　·　儿童凭票入场', fontFamily: { $t: 'fonts.heading' }, fontSize: 24, color: { $t: 'colors.ink' }, opacity: 0.7, textAlign: 'center', x: 92, y: 1236, width: 896, height: 32, zIndex: 5, editable: { content: true } },
-      { id: 'tour-org', type: 'text', content: '主办：潮汐唱片　·　巡演路由：@声音旅行', fontFamily: MONO, fontSize: 21, color: { $t: 'colors.soft' }, letterSpacing: 2, textAlign: 'center', x: 92, y: 1276, width: 896, height: 28, zIndex: 5 }
+      { id: 'tour-tickets', type: 'text', content: '大麦 / 秀动 / 乐队官方商店 · 每单限购 4 张', fontFamily: { $t: 'fonts.heading' }, fontSize: 21, color: { $t: 'colors.ink' }, opacity: 0.75, textAlign: 'left', x: 92, y: 1312, width: 640, height: 28, zIndex: 5, editable: { content: true } },
+      { id: 'tour-org', type: 'text', content: '主办：潮汐唱片', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.soft' }, letterSpacing: 2, textAlign: 'right', x: 700, y: 1312, width: 288, height: 28, zIndex: 5 }
     ]
   },
 
@@ -304,18 +289,18 @@ export const emotionalMusicTemplates: Template[] = [
         ink: { label: '手写字', default: '#1F2430', options: ['#1F2430', '#111827', '#3F2A1D', '#14231B', '#14181F'] },
         accent: { label: '侧标橙', default: '#C2410C', options: ['#C2410C', '#0F766E', '#7C3AED', '#B23A2E'] }
       },
-      fonts: { heading: { label: '手写体', default: KAI, options: [KAI, SONG, SERIF, YAHEI] } }
+      fonts: { heading: fontTok('手写体', KAI, [KAI, SONG, SERIF, YAHEI]) }
     },
     presets: [
       { name: '旧卡带橙', colors: { shell: '#1F2430', label: '#F3EFE0', ink: '#1F2430', accent: '#C2410C' } },
       { name: '石墨青调', colors: { shell: '#0E1116', label: '#EAF1EC', ink: '#111827', accent: '#0F766E' } },
-      { name: '复古紫罗兰', colors: { shell: '#232019', label: '#FBF3DE', ink: '#3F2A1D', accent: '#7C3AED' } },
+      { name: '复古棕橙', colors: { shell: '#232019', label: '#FBF3DE', ink: '#3F2A1D', accent: '#B45309' } },
       { name: '素白卡带', colors: { shell: '#E7E5E4', label: '#FFFFFF', ink: '#14181F', accent: '#B23A2E' } }
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1080, defaultWidth: 1080, defaultHeight: 1080, backgroundColor: { $t: 'colors.label' } },
     elements: [
       { id: 'cs-grain', type: 'image', src: confetti(1080, 1080, 130, 61, 'rgba(31,36,48,0.16)'), x: 0, y: 0, width: 1080, height: 1080, objectFit: 'fill', zIndex: 1 },
-      { id: 'cs-cassette', type: 'image', src: CASSETTE, x: 220, y: 96, width: 640, height: 409, zIndex: 3, animation: { name: 'float', duration: 6200, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
+      { id: 'cs-cassette', type: 'image', src: cassetteShellArt('#1F2430', '#F3EFE0', '#C2410C'), x: 220, y: 96, width: 640, height: 409, zIndex: 3, animation: { name: 'float', duration: 6200, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
       { id: 'cs-side', type: 'text', content: 'SIDE A　·　04:12', fontFamily: MONO, fontSize: 26, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 6, x: 92, y: 548, width: 400, height: 34, zIndex: 5 },
       { id: 'cs-title', type: 'text', content: '在这座城市\n遗失了你', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: '700', color: { $t: 'colors.ink' }, lineHeight: 1.2, x: 92, y: 590, width: 904, height: 250, zIndex: 5, animation: { name: 'inkReveal', duration: 1200 }, editable: { content: true, fontSize: { type: 'range', min: 68, max: 122 }, position: true } },
       { id: 'cs-rule', type: 'shape', shapeKind: 'line', x: 92, y: 862, width: 896, height: 3, fill: { $t: 'colors.ink' }, opacity: 0.7, zIndex: 5 },

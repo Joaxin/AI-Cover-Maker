@@ -3,7 +3,9 @@
 import type { Template } from '@/types/types'
 import { HEI, SONG, IMPACT, MONO, SANS, SERIF } from '../_fx/trend'
 import { gridBg, dotsBg } from '../knowledge/_decor'
-import { svgUri } from '../_fx/common'
+import { svgUri, fontTok } from '../_fx/common'
+import { top10Art, stepsArt } from '../_fx/artI'
+import { faceShockArt, arrowArt, vlogRoomArt, caseBoardArt, avatarArt } from '../_fx/artP4'
 
 // 胶片齿孔条：黑条 + 12 个透明孔（孔透出画布底色，换预设也不露馅）
 function filmStrip() {
@@ -28,7 +30,7 @@ export const biliCoverExtraTemplates: Template[] = [
         accent: { label: '强调色', default: '#FF4D6D', options: ['#FF4D6D', '#E63A2E', '#171512', '#FF6B35'] },
         pop: { label: '贴纸白', default: '#FFFFFF', options: ['#FFFFFF', '#FFF9DB', '#FFFDF8'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, IMPACT] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, IMPACT]) }
     },
     presets: [
       { name: '薄荷炸', colors: { bg: '#0BCFB6', ink: '#0B2B27', accent: '#FF4D6D', pop: '#FFFFFF' } },
@@ -41,7 +43,8 @@ export const biliCoverExtraTemplates: Template[] = [
       { id: 'rt-dots', type: 'image', src: dotsBg(1920, 1080, 60, 'rgba(0,0,0,0.06)'), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1 },
       { id: 'rt-shock', type: 'image', src: SHOCK_URI, x: 1120, y: 70, width: 420, height: 230, objectFit: 'contain', zIndex: 2, animation: { name: 'wobble', duration: 1500 } },
       { id: 'rt-face', type: 'shape', shapeKind: 'circle', x: 1230, y: 250, width: 560, height: 560, border: { width: 8, style: 'dashed', color: { $t: 'colors.pop' } }, zIndex: 3 },
-      { id: 'rt-face-t', type: 'text', content: '这里放你的脸', imageSlot: 'rt-face', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.ink' }, opacity: 0.75, textAlign: 'center', x: 1230, y: 510, width: 560, height: 44, zIndex: 4, editable: { content: true } },
+      { id: 'rt-face-art', type: 'image', src: faceShockArt('#0B2B27', '#FF4D6D', '#FFFFFF'), x: 1230, y: 250, width: 560, height: 560, objectFit: 'contain', zIndex: 3 },
+      { id: 'rt-face-t', type: 'text', content: '本人出镜 · 笑到扶墙', imageSlot: 'rt-face', fontFamily: HEI, fontSize: 30, fontWeight: 900, color: { $t: 'colors.pop' }, textAlign: 'center', x: 1230, y: 736, width: 560, height: 44, zIndex: 4, editable: { content: true } },
       { id: 'rt-kicker', type: 'shape', shapeKind: 'rect', x: 120, y: 96, width: 300, height: 62, borderRadius: 999, fill: { $t: 'colors.accent' }, zIndex: 4 },
       { id: 'rt-kicker-t', type: 'text', content: '反应太真实', fontFamily: HEI, fontSize: 30, fontWeight: 700, color: { $t: 'colors.pop' }, textAlign: 'center', x: 120, y: 110, width: 300, height: 36, zIndex: 5, editable: { content: true } },
       { id: 'rt-t1', type: 'text', content: '我直接笑到', fontFamily: { $t: 'fonts.heading' }, fontSize: 150, fontWeight: 900, color: { $t: 'colors.ink' }, letterSpacing: 4, x: 140, y: 280, width: 1020, height: 175, zIndex: 5, animation: { name: 'slideInLeft', duration: 480 }, editable: { content: true, fontSize: { type: 'range', min: 90, max: 200 } } },
@@ -55,7 +58,7 @@ export const biliCoverExtraTemplates: Template[] = [
       { id: 'rt-play', type: 'shape', shapeKind: 'rect', x: 452, y: 96, width: 340, height: 62, borderRadius: 999, fill: { $t: 'colors.ink' }, zIndex: 4 },
       { id: 'rt-play-t', type: 'text', content: '播放 512.3万', fontFamily: HEI, fontSize: 26, fontWeight: 700, color: { $t: 'colors.pop' }, textAlign: 'center', x: 452, y: 111, width: 340, height: 32, zIndex: 5, editable: { content: true } },
       { id: 'rt-ep', type: 'text', content: 'EP.06', fontFamily: IMPACT, fontSize: 68, color: { $t: 'colors.accent' }, x: 120, y: 186, width: 240, height: 78, zIndex: 5, editable: { content: true } },
-      { id: 'rt-arrow', type: 'text', content: '→', fontFamily: SANS, fontSize: 96, fontWeight: 700, color: { $t: 'colors.accent' }, x: 1080, y: 520, width: 130, height: 110, zIndex: 6, animation: { name: 'wobble', duration: 1500 } },
+      { id: 'rt-arrow', type: 'image', src: arrowArt('#FF4D6D', '#0B2B27'), x: 1066, y: 520, width: 150, height: 110, objectFit: 'contain', zIndex: 6, animation: { name: 'wobble', duration: 1500 } },
       { id: 'rt-face-cap', type: 'text', content: '原片《全球最尬十段视频》', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.8, textAlign: 'center', x: 1230, y: 830, width: 560, height: 40, zIndex: 4, editable: { content: true } },
       { id: 'rt-dur', type: 'shape', shapeKind: 'rect', x: 1500, y: 900, width: 260, height: 64, borderRadius: 999, fill: { $t: 'colors.accent' }, zIndex: 6 },
       { id: 'rt-dur-t', type: 'text', content: '12:07', fontFamily: MONO, fontSize: 30, fontWeight: 700, color: { $t: 'colors.pop' }, textAlign: 'center', x: 1500, y: 917, width: 260, height: 32, zIndex: 7, editable: { content: true } },
@@ -67,9 +70,10 @@ export const biliCoverExtraTemplates: Template[] = [
 
   // 2. 十大盘点倒计时封面 —— 左巨字 TOP10 + 右侧榜单行，盘点/排行区高频
   {
-    id: 'video-bili-top10', name: '十大盘点倒计时封面', version: '1.0.0', category: 'video',
+    // 领奖台金杯 + 纸屑雨，左三行巨字只讲一个悬念
+    id: 'video-bili-top10', name: '十大盘点倒计时封面', version: '2.0.0', category: 'video',
     tags: ['video', 'bilibili', 'top10', 'ranking', '16:9'],
-    thumbnail: svgUri('<rect width="160" height="90" fill="%23101828"/><text x="12" y="34" font-family="Impact,sans-serif" font-size="14" fill="%23F8FAFC">TOP</text><text x="12" y="72" font-family="Impact,sans-serif" font-size="42" fill="%23FBBF24">10</text><rect x="70" y="16" width="80" height="14" rx="3" fill="none" stroke="%2394A3B8" stroke-dasharray="3 2"/><rect x="70" y="38" width="80" height="14" rx="3" fill="none" stroke="%2394A3B8" stroke-dasharray="3 2"/><rect x="70" y="60" width="80" height="14" rx="3" fill="none" stroke="%2394A3B8" stroke-dasharray="3 2"/><rect x="70" y="16" width="12" height="14" rx="6" fill="%23FBBF24"/><rect x="70" y="38" width="12" height="14" rx="6" fill="%23FBBF24"/><rect x="70" y="60" width="12" height="14" rx="6" fill="%23FBBF24"/>', 160, 90),
+    thumbnail: svgUri('<rect width="160" height="90" fill="%23101828"/><polygon points="118,14 132,14 140,66 106,66" fill="%23FBBF24" opacity="0.25"/><path d="M108 22h36v8c0 14-8 22-18 22s-18-8-18-22Z" fill="%23FBBF24"/><rect x="100" y="66" width="52" height="14" fill="%23274B78"/><rect x="10" y="24" width="62" height="13" rx="2" fill="%23F8FAFC"/><rect x="10" y="43" width="80" height="13" rx="2" fill="%23FBBF24"/><rect x="10" y="64" width="48" height="6" rx="3" fill="%2394A3B8"/>', 160, 90),
     tokens: {
       colors: {
         bg: { label: '底色', default: '#101828', options: ['#101828', '#1A0B0F', '#0B1D2E', '#241A0B'] },
@@ -77,7 +81,7 @@ export const biliCoverExtraTemplates: Template[] = [
         gold: { label: '榜单金', default: '#FBBF24', options: ['#FBBF24', '#FF4D6D', '#4CC9F0', '#A78BFA'] },
         dim: { label: '弱文字', default: '#94A3B8', options: ['#94A3B8', '#C98BA7', '#7DA3C0', '#BFA76E'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, IMPACT] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, IMPACT]) }
     },
     presets: [
       { name: '藏青金', colors: { bg: '#101828', ink: '#F8FAFC', gold: '#FBBF24', dim: '#94A3B8' } },
@@ -87,23 +91,14 @@ export const biliCoverExtraTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1920, virtualHeight: 1080, defaultWidth: 1920, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'tp-grid', type: 'image', src: gridBg(1920, 1080, 64, 'rgba(255,255,255,0.05)'), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1 },
-      { id: 'tp-top', type: 'text', content: 'TOP', fontFamily: IMPACT, fontSize: 130, letterSpacing: 12, color: { $t: 'colors.ink' }, x: 120, y: 150, width: 560, height: 150, zIndex: 3, editable: { content: true } },
-      { id: 'tp-ten', type: 'text', content: '10', fontFamily: IMPACT, fontSize: 460, color: { $t: 'colors.gold' }, x: 110, y: 280, width: 580, height: 480, zIndex: 3, shadow: { offsetX: 0, offsetY: 0, blur: 64, color: { $t: 'colors.gold' } }, animation: { name: 'zoomIn', duration: 520 }, editable: { content: true, fontSize: { type: 'range', min: 280, max: 520 } } },
-      { id: 'tp-row1-n', type: 'shape', shapeKind: 'circle', x: 700, y: 190, width: 104, height: 104, fill: { $t: 'colors.gold' }, zIndex: 4 },
-      { id: 'tp-row1-t', type: 'text', content: '10', fontFamily: IMPACT, fontSize: 48, color: { $t: 'colors.bg' }, textAlign: 'center', x: 700, y: 218, width: 104, height: 52, zIndex: 5, editable: { content: true } },
-      { id: 'tp-row1-bar', type: 'shape', shapeKind: 'rect', x: 830, y: 200, width: 970, height: 84, borderRadius: 16, border: { width: 3, color: { $t: 'colors.dim' } }, zIndex: 4, animation: { name: 'slideInRight', duration: 460 } },
-      { id: 'tp-row1-cap', type: 'text', content: '榜单第 10 名 · 点我改标题', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, x: 870, y: 222, width: 880, height: 40, zIndex: 5, editable: { content: true } },
-      { id: 'tp-row2-n', type: 'shape', shapeKind: 'circle', x: 700, y: 396, width: 104, height: 104, fill: { $t: 'colors.gold' }, zIndex: 4 },
-      { id: 'tp-row2-t', type: 'text', content: '09', fontFamily: IMPACT, fontSize: 48, color: { $t: 'colors.bg' }, textAlign: 'center', x: 700, y: 424, width: 104, height: 52, zIndex: 5, editable: { content: true } },
-      { id: 'tp-row2-bar', type: 'shape', shapeKind: 'rect', x: 830, y: 406, width: 970, height: 84, borderRadius: 16, border: { width: 3, color: { $t: 'colors.dim' } }, zIndex: 4, animation: { name: 'slideInRight', duration: 460, delay: 130 } },
-      { id: 'tp-row2-cap', type: 'text', content: '榜单第 9 名 · 点我改标题', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, x: 870, y: 428, width: 880, height: 40, zIndex: 5, editable: { content: true } },
-      { id: 'tp-row3-n', type: 'shape', shapeKind: 'circle', x: 700, y: 602, width: 104, height: 104, fill: { $t: 'colors.gold' }, zIndex: 4 },
-      { id: 'tp-row3-t', type: 'text', content: '08', fontFamily: IMPACT, fontSize: 48, color: { $t: 'colors.bg' }, textAlign: 'center', x: 700, y: 630, width: 104, height: 52, zIndex: 5, editable: { content: true } },
-      { id: 'tp-row3-bar', type: 'shape', shapeKind: 'rect', x: 830, y: 612, width: 970, height: 84, borderRadius: 16, border: { width: 3, color: { $t: 'colors.dim' } }, zIndex: 4, animation: { name: 'slideInRight', duration: 460, delay: 260 } },
-      { id: 'tp-row3-cap', type: 'text', content: '榜单第 8 名 · 点我改标题', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, x: 870, y: 634, width: 880, height: 40, zIndex: 5, editable: { content: true } },
-      { id: 'tp-title', type: 'text', content: '这些作品，看完直接改变人生', fontFamily: { $t: 'fonts.heading' }, fontSize: 76, fontWeight: 900, color: { $t: 'colors.ink' }, x: 700, y: 800, width: 1100, height: 96, zIndex: 6, animation: { name: 'fadeInUp', duration: 520, delay: 200 }, editable: { content: true, fontSize: { type: 'range', min: 48, max: 100 } } },
-      { id: 'tp-sub', type: 'text', content: '个人向榜单 · 评论区欢迎对线', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, x: 700, y: 916, width: 800, height: 40, zIndex: 6, editable: { content: true } }
+      { id: 'tp-art', type: 'image', src: top10Art(), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1, animation: { name: 'fadeIn', duration: 700 } },
+      { id: 'tp-chip', type: 'shape', shapeKind: 'rect', x: 110, y: 104, width: 300, height: 66, borderRadius: 999, fill: { $t: 'colors.gold' }, zIndex: 4 },
+      { id: 'tp-chip-t', type: 'text', content: '个人向榜单', fontFamily: HEI, fontSize: 32, fontWeight: 900, letterSpacing: 4, color: { $t: 'colors.bg' }, textAlign: 'center', x: 110, y: 119, width: 300, height: 42, zIndex: 5, editable: { content: true } },
+      { id: 'tp-top', type: 'text', content: 'TOP 10', fontFamily: IMPACT, fontSize: 84, letterSpacing: 6, color: { $t: 'colors.gold' }, x: 110, y: 206, width: 560, height: 96, zIndex: 5, animation: { name: 'slideInLeft', duration: 560 }, editable: { content: true } },
+      { id: 'tp-t1', type: 'text', content: '第一名', fontFamily: { $t: 'fonts.heading' }, fontSize: 196, fontWeight: 900, letterSpacing: 2, color: { $t: 'colors.ink' }, x: 104, y: 316, width: 760, height: 224, zIndex: 6, animation: { name: 'slideInLeft', duration: 620, delay: 100 }, editable: { content: true, fontSize: { type: 'range', min: 140, max: 240 } } },
+      { id: 'tp-t2', type: 'text', content: '谁都没猜到', fontFamily: { $t: 'fonts.heading' }, fontSize: 168, fontWeight: 900, letterSpacing: 2, color: { $t: 'colors.gold' }, x: 104, y: 552, width: 920, height: 196, zIndex: 6, animation: { name: 'slideInLeft', duration: 620, delay: 220 }, editable: { content: true, fontSize: { type: 'range', min: 120, max: 200 } } },
+      { id: 'tp-sub', type: 'text', content: '这些作品，看完直接改变人生', fontFamily: HEI, fontSize: 44, fontWeight: 700, color: { $t: 'colors.ink' }, x: 110, y: 786, width: 900, height: 58, zIndex: 6, animation: { name: 'fadeInUp', duration: 600, delay: 340 }, editable: { content: true } },
+      { id: 'tp-foot', type: 'text', content: '倒计时揭晓 · 评论区欢迎对线', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.dim' }, x: 110, y: 868, width: 800, height: 46, zIndex: 6, editable: { content: true } }
     ]
   },
 
@@ -119,7 +114,7 @@ export const biliCoverExtraTemplates: Template[] = [
         accent: { label: '点缀橙', default: '#E8590C', options: ['#E8590C', '#3B82F6', '#C2255C', '#2F9E44'] },
         dim: { label: '弱文字', default: '#8C7A66', options: ['#8C7A66', '#6B7A8C', '#8C6B82', '#6B8C74'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SERIF] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SERIF]) }
     },
     presets: [
       { name: '奶油底', colors: { bg: '#FFF6E9', ink: '#2B2118', accent: '#E8590C', dim: '#8C7A66' } },
@@ -132,7 +127,8 @@ export const biliCoverExtraTemplates: Template[] = [
       { id: 'vl-strip-t', type: 'image', src: filmStrip(), x: 0, y: 0, width: 1920, height: 80, objectFit: 'fill', zIndex: 2 },
       { id: 'vl-strip-b', type: 'image', src: filmStrip(), x: 0, y: 1000, width: 1920, height: 80, objectFit: 'fill', zIndex: 2 },
       { id: 'vl-slot', type: 'shape', shapeKind: 'rect', x: 140, y: 190, width: 720, height: 640, borderRadius: 20, border: { width: 5, style: 'dashed', color: { $t: 'colors.ink' } }, zIndex: 3 },
-      { id: 'vl-slot-t', type: 'text', content: '照片位 · 拖图替换', fontFamily: HEI, fontSize: 32, color: { $t: 'colors.dim' }, textAlign: 'center', x: 140, y: 490, width: 720, height: 44, zIndex: 4, editable: { content: true } },
+      { id: 'vl-room-art', type: 'image', src: vlogRoomArt('#2B2118', '#E8590C', '#8C7A66'), x: 140, y: 190, width: 720, height: 640, objectFit: 'fill', zIndex: 3 },
+      { id: 'vl-slot-t', type: 'text', content: '猫先入住，我后到', fontFamily: HEI, fontSize: 34, fontWeight: 900, color: { $t: 'colors.ink' }, x: 176, y: 700, width: 460, height: 46, zIndex: 4, editable: { content: true } },
       { id: 'vl-tape1', group: 'vl-tape', type: 'shape', shapeKind: 'rect', x: 70, y: 168, width: 190, height: 52, fill: 'rgba(255,255,255,0.62)', rotation: -38, zIndex: 5 },
       { id: 'vl-tape2', group: 'vl-tape', type: 'shape', shapeKind: 'rect', x: 740, y: 764, width: 190, height: 52, fill: 'rgba(255,255,255,0.62)', rotation: 34, zIndex: 5 },
       { id: 'vl-tag', type: 'shape', shapeKind: 'rect', x: 960, y: 196, width: 320, height: 64, borderRadius: 999, fill: { $t: 'colors.accent' }, zIndex: 4 },
@@ -152,17 +148,18 @@ export const biliCoverExtraTemplates: Template[] = [
       { id: 'vl-gps-n', type: 'text', content: '31.2304°N  121.4737°E', fontFamily: MONO, fontSize: 28, letterSpacing: 2, color: { $t: 'colors.dim' }, x: 400, y: 866, width: 520, height: 38, zIndex: 5, editable: { content: true } },
       { id: 'vl-gps-c', type: 'text', content: '上海 · 徐汇 · 老小区 6 楼', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.ink' }, opacity: 0.85, x: 140, y: 930, width: 700, height: 44, zIndex: 5, editable: { content: true } },
       { id: 'vl-todo-h', type: 'text', content: '今日三件事 · 都是小事', fontFamily: HEI, fontSize: 30, fontWeight: 700, color: { $t: 'colors.accent' }, x: 960, y: 846, width: 700, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'vl-todo1', type: 'text', content: '□ 换客厅灯泡 · 拧了半小时', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.ink' }, x: 960, y: 890, width: 820, height: 32, zIndex: 4, editable: { content: true } },
-      { id: 'vl-todo2', type: 'text', content: '□ 修厨房水龙头 · 待求助', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.ink' }, x: 960, y: 924, width: 820, height: 32, zIndex: 4, editable: { content: true } },
-      { id: 'vl-todo3', type: 'text', content: '☑ 给猫洗澡 · 已阵亡（是我）', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.dim' }, x: 960, y: 958, width: 820, height: 32, zIndex: 4, editable: { content: true } }
+      { id: 'vl-todo1', type: 'text', content: '待办 · 换客厅灯泡，拧了半小时', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.ink' }, x: 960, y: 890, width: 820, height: 32, zIndex: 4, editable: { content: true } },
+      { id: 'vl-todo2', type: 'text', content: '待办 · 修厨房水龙头，待求助', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.ink' }, x: 960, y: 924, width: 820, height: 32, zIndex: 4, editable: { content: true } },
+      { id: 'vl-todo3', type: 'text', content: '完成 · 给猫洗澡，已阵亡（是我）', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.dim' }, x: 960, y: 958, width: 820, height: 32, zIndex: 4, editable: { content: true } }
     ]
   },
 
   // 4. 三步教程速成封面 —— 三张步骤卡 + 箭头串联，教程/技能区干货感
   {
-    id: 'video-bili-steps', name: '三步教程速成封面', version: '1.0.0', category: 'video',
+    // 直播间工位实景，封面只给钩子不讲步骤
+    id: 'video-bili-steps', name: '三步教程速成封面', version: '2.0.0', category: 'video',
     tags: ['video', 'bilibili', 'tutorial', 'steps', '16:9'],
-    thumbnail: svgUri('<rect width="160" height="90" fill="%230E5C3F"/><rect x="12" y="12" width="40" height="8" rx="4" fill="%238AC926"/><rect x="12" y="26" width="96" height="10" rx="2" fill="%23F2FAF5"/><rect x="16" y="48" width="38" height="30" rx="4" fill="%23FFFFFF" opacity="0.14"/><rect x="60" y="48" width="38" height="30" rx="4" fill="%23FFFFFF" opacity="0.14"/><rect x="104" y="48" width="38" height="30" rx="4" fill="%23FFFFFF" opacity="0.14"/><circle cx="22" cy="46" r="6" fill="%238AC926"/><circle cx="66" cy="46" r="6" fill="%238AC926"/><circle cx="110" cy="46" r="6" fill="%238AC926"/><rect x="12" y="82" width="52" height="4" rx="2" fill="%23A7C9BC"/>', 160, 90),
+    thumbnail: svgUri('<rect width="160" height="90" fill="%230E5C3F"/><circle cx="104" cy="40" r="17" fill="none" stroke="%23FFF3C4" stroke-width="5"/><rect x="122" y="24" width="34" height="26" rx="3" fill="%230B1F16"/><circle cx="139" cy="38" r="7" fill="%23F2C49B"/><rect x="8" y="20" width="66" height="14" rx="2" fill="%23F2FAF5"/><rect x="8" y="40" width="84" height="14" rx="2" fill="%238AC926"/><rect x="8" y="62" width="52" height="6" rx="3" fill="%23A7C9BC"/>', 160, 90),
     tokens: {
       colors: {
         bg: { label: '底色', default: '#0E5C3F', options: ['#0E5C3F', '#143C63', '#5C1428', '#233A94'] },
@@ -171,7 +168,7 @@ export const biliCoverExtraTemplates: Template[] = [
         card: { label: '卡片底', default: 'rgba(255,255,255,0.08)', options: ['rgba(255,255,255,0.08)', 'rgba(0,0,0,0.18)', 'rgba(255,255,255,0.14)'] },
         dim: { label: '弱文字', default: '#A7C9BC', options: ['#A7C9BC', '#9DB6CC', '#CC9DB0', '#ADB4D6'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, IMPACT] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, IMPACT]) }
     },
     presets: [
       { name: '黑板绿', colors: { bg: '#0E5C3F', ink: '#F2FAF5', accent: '#8AC926', card: 'rgba(255,255,255,0.08)', dim: '#A7C9BC' } },
@@ -181,28 +178,13 @@ export const biliCoverExtraTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1920, virtualHeight: 1080, defaultWidth: 1920, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'st-grid', type: 'image', src: gridBg(1920, 1080, 72, 'rgba(255,255,255,0.06)'), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1 },
-      { id: 'st-kicker', type: 'shape', shapeKind: 'rect', x: 120, y: 76, width: 260, height: 58, borderRadius: 999, fill: { $t: 'colors.accent' }, zIndex: 3 },
-      { id: 'st-kicker-t', type: 'text', content: '保姆级教程', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.bg' }, textAlign: 'center', x: 120, y: 90, width: 260, height: 32, zIndex: 4, editable: { content: true } },
-      { id: 'st-title', type: 'text', content: '3 步搞定\n直播推流全流程', fontFamily: { $t: 'fonts.heading' }, fontSize: 104, fontWeight: 900, color: { $t: 'colors.ink' }, lineHeight: 1.16, x: 120, y: 170, width: 1500, height: 250, zIndex: 3, animation: { name: 'fadeIn', duration: 460 }, editable: { content: true, fontSize: { type: 'range', min: 64, max: 140 } } },
-      { id: 'st-c1', group: 'st-c', type: 'shape', shapeKind: 'rect', x: 120, y: 500, width: 500, height: 400, borderRadius: 28, fill: { $t: 'colors.card' }, zIndex: 3 },
-      { id: 'st-c1-n', type: 'shape', shapeKind: 'circle', x: 150, y: 462, width: 104, height: 104, fill: { $t: 'colors.accent' }, zIndex: 4 },
-      { id: 'st-c1-nt', type: 'text', content: '01', fontFamily: IMPACT, fontSize: 46, color: { $t: 'colors.bg' }, textAlign: 'center', x: 150, y: 488, width: 104, height: 52, zIndex: 5, editable: { content: true } },
-      { id: 'st-c1-t', type: 'text', content: '准备物料', fontFamily: HEI, fontSize: 52, fontWeight: 700, color: { $t: 'colors.ink' }, x: 160, y: 600, width: 420, height: 66, zIndex: 4, animation: { name: 'rise', duration: 520 }, editable: { content: true } },
-      { id: 'st-c1-s', type: 'text', content: '设备清单与检查项\n一次列全', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, lineHeight: 1.5, x: 160, y: 690, width: 420, height: 110, zIndex: 4, editable: { content: true } },
-      { id: 'st-a1', type: 'text', content: '→', fontFamily: SANS, fontSize: 90, color: { $t: 'colors.accent' }, textAlign: 'center', x: 626, y: 650, width: 78, height: 100, zIndex: 4 },
-      { id: 'st-c2', group: 'st-c', type: 'shape', shapeKind: 'rect', x: 710, y: 500, width: 500, height: 400, borderRadius: 28, fill: { $t: 'colors.card' }, zIndex: 3 },
-      { id: 'st-c2-n', type: 'shape', shapeKind: 'circle', x: 740, y: 462, width: 104, height: 104, fill: { $t: 'colors.accent' }, zIndex: 4 },
-      { id: 'st-c2-nt', type: 'text', content: '02', fontFamily: IMPACT, fontSize: 46, color: { $t: 'colors.bg' }, textAlign: 'center', x: 740, y: 488, width: 104, height: 52, zIndex: 5, editable: { content: true } },
-      { id: 'st-c2-t', type: 'text', content: '参数设置', fontFamily: HEI, fontSize: 52, fontWeight: 700, color: { $t: 'colors.ink' }, x: 750, y: 600, width: 420, height: 66, zIndex: 4, animation: { name: 'rise', duration: 520, delay: 140 }, editable: { content: true } },
-      { id: 'st-c2-s', type: 'text', content: '码率 / 分辨率 /\n音频延迟抄作业', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, lineHeight: 1.5, x: 750, y: 690, width: 420, height: 110, zIndex: 4, editable: { content: true } },
-      { id: 'st-a2', type: 'text', content: '→', fontFamily: SANS, fontSize: 90, color: { $t: 'colors.accent' }, textAlign: 'center', x: 1216, y: 650, width: 78, height: 100, zIndex: 4 },
-      { id: 'st-c3', group: 'st-c', type: 'shape', shapeKind: 'rect', x: 1300, y: 500, width: 500, height: 400, borderRadius: 28, fill: { $t: 'colors.card' }, zIndex: 3 },
-      { id: 'st-c3-n', type: 'shape', shapeKind: 'circle', x: 1330, y: 462, width: 104, height: 104, fill: { $t: 'colors.accent' }, zIndex: 4 },
-      { id: 'st-c3-nt', type: 'text', content: '03', fontFamily: IMPACT, fontSize: 46, color: { $t: 'colors.bg' }, textAlign: 'center', x: 1330, y: 488, width: 104, height: 52, zIndex: 5, editable: { content: true } },
-      { id: 'st-c3-t', type: 'text', content: '一键开播', fontFamily: HEI, fontSize: 52, fontWeight: 700, color: { $t: 'colors.ink' }, x: 1340, y: 600, width: 420, height: 66, zIndex: 4, animation: { name: 'rise', duration: 520, delay: 280 }, editable: { content: true } },
-      { id: 'st-c3-s', type: 'text', content: '自检清单过一遍\n直接推流', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, lineHeight: 1.5, x: 1340, y: 690, width: 420, height: 110, zIndex: 4, editable: { content: true } },
-      { id: 'st-foot', type: 'text', content: '全文参数表放在置顶评论 · 拿走不谢', fontFamily: HEI, fontSize: 32, color: { $t: 'colors.dim' }, x: 120, y: 960, width: 900, height: 44, zIndex: 3, editable: { content: true } }
+      { id: 'st-art', type: 'image', src: stepsArt(), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1, animation: { name: 'fadeIn', duration: 700 } },
+      { id: 'st-chip', type: 'shape', shapeKind: 'rect', x: 110, y: 104, width: 330, height: 66, borderRadius: 999, fill: { $t: 'colors.accent' }, zIndex: 4 },
+      { id: 'st-chip-t', type: 'text', content: '直播翻车现场', fontFamily: HEI, fontSize: 32, fontWeight: 900, letterSpacing: 4, color: { $t: 'colors.bg' }, textAlign: 'center', x: 110, y: 119, width: 330, height: 42, zIndex: 5, editable: { content: true } },
+      { id: 'st-t1', type: 'text', content: '开播前', fontFamily: { $t: 'fonts.heading' }, fontSize: 196, fontWeight: 900, letterSpacing: 2, color: { $t: 'colors.ink' }, x: 104, y: 250, width: 760, height: 224, zIndex: 6, animation: { name: 'slideInLeft', duration: 620 }, editable: { content: true, fontSize: { type: 'range', min: 140, max: 240 } } },
+      { id: 'st-t2', type: 'text', content: '我差点翻车', fontFamily: { $t: 'fonts.heading' }, fontSize: 164, fontWeight: 900, letterSpacing: 2, color: { $t: 'colors.accent' }, x: 104, y: 490, width: 900, height: 192, zIndex: 6, animation: { name: 'slideInLeft', duration: 620, delay: 140 }, editable: { content: true, fontSize: { type: 'range', min: 120, max: 200 } } },
+      { id: 'st-sub', type: 'text', content: '设备全接好了，画面却没有声音', fontFamily: HEI, fontSize: 44, fontWeight: 700, color: { $t: 'colors.ink' }, x: 110, y: 726, width: 920, height: 58, zIndex: 6, animation: { name: 'fadeInUp', duration: 600, delay: 280 }, editable: { content: true } },
+      { id: 'st-foot', type: 'text', content: '救回来只用了一招 · 参数表在置顶评论', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.dim' }, x: 110, y: 812, width: 900, height: 46, zIndex: 6, editable: { content: true } }
     ]
   },
 
@@ -218,7 +200,7 @@ export const biliCoverExtraTemplates: Template[] = [
         red: { label: '机密红', default: '#E11D48', options: ['#E11D48', '#DC2626', '#F97316', '#A3E635'] },
         dim: { label: '弱文字', default: '#9CA3AF', options: ['#9CA3AF', '#A78BC9', '#7FA3B0', '#B0917F'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '档案黑', colors: { bg: '#0B0B0F', ink: '#F5F5F5', red: '#E11D48', dim: '#9CA3AF' } },
@@ -232,9 +214,9 @@ export const biliCoverExtraTemplates: Template[] = [
       { id: 'my-qbg', type: 'text', content: '?', fontFamily: IMPACT, fontSize: 860, color: { $t: 'colors.ink' }, opacity: 0.06, textAlign: 'center', x: 1150, y: 60, width: 720, height: 920, zIndex: 2, animation: { name: 'drift', duration: 6000 } },
       { id: 'my-kicker', type: 'text', content: 'TRUE STORY · 档案 04', fontFamily: MONO, fontSize: 30, letterSpacing: 8, color: { $t: 'colors.red' }, x: 120, y: 120, width: 800, height: 40, zIndex: 4, editable: { content: true } },
       { id: 'my-t1', type: 'text', content: '这件事不能报道', fontFamily: { $t: 'fonts.heading' }, fontSize: 118, fontWeight: 900, letterSpacing: 6, color: { $t: 'colors.ink' }, x: 120, y: 250, width: 1300, height: 150, zIndex: 4, animation: { name: 'fadeInUp', duration: 520 }, editable: { content: true, fontSize: { type: 'range', min: 72, max: 150 } } },
-      { id: 'my-bar1', group: 'my-bar', type: 'shape', shapeKind: 'rect', x: 466, y: 258, width: 256, height: 132, fill: { $t: 'colors.bg' }, zIndex: 5 },
+      { id: 'my-bar1', group: 'my-bar', type: 'shape', shapeKind: 'rect', x: 466, y: 258, width: 256, height: 132, fill: '#000000', border: { width: 3, color: { $t: 'colors.red' } }, zIndex: 5 },
       { id: 'my-t2', type: 'text', content: '也没有人敢讲', fontFamily: { $t: 'fonts.heading' }, fontSize: 118, fontWeight: 900, letterSpacing: 6, color: { $t: 'colors.ink' }, x: 120, y: 430, width: 1300, height: 150, zIndex: 4, animation: { name: 'fadeInUp', duration: 520, delay: 130 }, editable: { content: true, fontSize: { type: 'range', min: 72, max: 150 } } },
-      { id: 'my-bar2', group: 'my-bar', type: 'shape', shapeKind: 'rect', x: 472, y: 438, width: 256, height: 132, fill: { $t: 'colors.bg' }, zIndex: 5 },
+      { id: 'my-bar2', group: 'my-bar', type: 'shape', shapeKind: 'rect', x: 472, y: 438, width: 256, height: 132, fill: '#000000', border: { width: 3, color: { $t: 'colors.red' } }, zIndex: 5 },
       { id: 'my-q1', type: 'text', content: '?', fontFamily: IMPACT, fontSize: 120, color: { $t: 'colors.red' }, x: 1560, y: 480, width: 120, height: 140, zIndex: 5, animation: { name: 'twinkle', duration: 2400 } },
       { id: 'my-q2', type: 'text', content: '?', fontFamily: IMPACT, fontSize: 72, color: { $t: 'colors.ink' }, opacity: 0.35, x: 1700, y: 400, width: 90, height: 90, zIndex: 5, animation: { name: 'twinkle', duration: 2400, delay: 800 } },
       { id: 'my-stamp', type: 'shape', shapeKind: 'circle', x: 1420, y: 660, width: 300, height: 300, border: { width: 10, color: { $t: 'colors.red' } }, rotation: -12, zIndex: 6, animation: { name: 'zoomIn', duration: 420, delay: 320 } },
@@ -249,14 +231,15 @@ export const biliCoverExtraTemplates: Template[] = [
       { id: 'my-thread-b', type: 'shape', shapeKind: 'line', x: 695, y: 365, width: 731.5, height: 4, border: { width: 4, color: { $t: 'colors.red' } }, fill: { $t: 'colors.red' }, opacity: 0.32, rotation: -22, zIndex: 3 },
       { id: 'my-pin1', type: 'shape', shapeKind: 'circle', x: 456, y: 246, width: 22, height: 22, fill: { $t: 'colors.red' }, zIndex: 6 },
       { id: 'my-pin2', type: 'shape', shapeKind: 'circle', x: 700, y: 424, width: 22, height: 22, fill: { $t: 'colors.red' }, zIndex: 6 },
-      { id: 'my-arrow', type: 'text', content: '↘', fontFamily: SANS, fontSize: 92, fontWeight: 700, color: { $t: 'colors.red' }, x: 372, y: 166, width: 104, height: 82, zIndex: 6 },
+      { id: 'my-arrow', type: 'image', src: arrowArt('#E11D48', '#F5F5F5'), x: 372, y: 150, width: 150, height: 110, objectFit: 'contain', rotation: 38, zIndex: 6 },
       // 档案信息列：编号 / 未结说明 / 时长胶囊
-      { id: 'my-bar3', group: 'my-bar', type: 'shape', shapeKind: 'rect', x: 470, y: 124, width: 150, height: 34, fill: { $t: 'colors.bg' }, zIndex: 5 },
+      { id: 'my-bar3', group: 'my-bar', type: 'shape', shapeKind: 'rect', x: 470, y: 124, width: 150, height: 34, fill: '#000000', border: { width: 3, color: { $t: 'colors.red' } }, zIndex: 5 },
       { id: 'my-no', type: 'text', content: 'NO.0417', fontFamily: MONO, fontSize: 30, fontWeight: 700, letterSpacing: 6, color: { $t: 'colors.red' }, x: 120, y: 620, width: 320, height: 40, zIndex: 5, editable: { content: true } },
       { id: 'my-tag', type: 'text', content: '未结档案 · 全城共 3 起同类', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.ink' }, opacity: 0.82, x: 120, y: 672, width: 760, height: 42, zIndex: 5, editable: { content: true } },
       { id: 'my-dur', type: 'shape', shapeKind: 'rect', x: 120, y: 736, width: 230, height: 58, borderRadius: 999, border: { width: 3, color: { $t: 'colors.red' } }, zIndex: 5 },
       { id: 'my-dur-t', type: 'text', content: '32:14', fontFamily: MONO, fontSize: 30, fontWeight: 700, color: { $t: 'colors.red' }, textAlign: 'center', x: 120, y: 750, width: 230, height: 40, zIndex: 6, editable: { content: true } },
-      { id: 'my-dur-cap', type: 'text', content: '正片时长', fontFamily: HEI, fontSize: 24, color: { $t: 'colors.dim' }, x: 370, y: 752, width: 170, height: 36, zIndex: 5, editable: { content: true } }
+      { id: 'my-dur-cap', type: 'text', content: '正片时长', fontFamily: HEI, fontSize: 24, color: { $t: 'colors.dim' }, x: 370, y: 752, width: 170, height: 36, zIndex: 5, editable: { content: true } },
+      { id: 'my-board-art', type: 'image', src: caseBoardArt('#E11D48', '#F5F5F5', '#9CA3AF'), x: 820, y: 626, width: 560, height: 360, objectFit: 'contain', zIndex: 3 }
     ]
   },
 
@@ -273,7 +256,7 @@ export const biliCoverExtraTemplates: Template[] = [
         amber: { label: '强调琥珀', default: '#F59E0B', options: ['#F59E0B', '#22C55E', '#38BDF8', '#A78BFA'] },
         dim: { label: '弱文字', default: '#A8A29E', options: ['#A8A29E', '#8A93A3', '#9B8AAE', '#7FA291'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SERIF] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SERIF]) }
     },
     presets: [
       { name: '暖褐', colors: { bg: '#1C1917', ink: '#FAF3E8', bubble: '#FAF3E8', amber: '#F59E0B', dim: '#A8A29E' } },
@@ -294,8 +277,10 @@ export const biliCoverExtraTemplates: Template[] = [
       { id: 'pd-b2-tail', type: 'shape', shapeKind: 'rect', x: 1642, y: 590, width: 48, height: 48, fill: { $t: 'colors.amber' }, rotation: 45, zIndex: 4 },
       { id: 'pd-b2-t', type: 'text', content: '因为工资涨得\n比不过利息', fontFamily: HEI, fontSize: 44, fontWeight: 700, color: { $t: 'colors.bg' }, lineHeight: 1.35, x: 920, y: 468, width: 800, height: 130, zIndex: 5, editable: { content: true } },
       { id: 'pd-av-l', type: 'shape', shapeKind: 'circle', x: 140, y: 660, width: 150, height: 150, border: { width: 5, style: 'dashed', color: { $t: 'colors.dim' } }, zIndex: 5 },
+      { id: 'pd-av-l-art', type: 'image', src: avatarArt('#1C1917', '#F59E0B', '#FAF3E8', false), x: 140, y: 660, width: 150, height: 150, objectFit: 'contain', zIndex: 5 },
       { id: 'pd-av-l-t', type: 'text', content: '主播', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.dim' }, x: 310, y: 706, width: 140, height: 36, zIndex: 5, editable: { content: true } },
       { id: 'pd-av-r', type: 'shape', shapeKind: 'circle', x: 1630, y: 660, width: 150, height: 150, border: { width: 5, style: 'dashed', color: { $t: 'colors.amber' } }, zIndex: 5 },
+      { id: 'pd-av-r-art', type: 'image', src: avatarArt('#1C1917', '#FAF3E8', '#F59E0B', true), x: 1630, y: 660, width: 150, height: 150, objectFit: 'contain', zIndex: 5 },
       { id: 'pd-av-r-t', type: 'text', content: '嘉宾', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.amber' }, textAlign: 'right', x: 1440, y: 706, width: 140, height: 36, zIndex: 5, editable: { content: true } },
       { id: 'pd-title', type: 'text', content: '这一期，我们聊聊钱的事', fontFamily: { $t: 'fonts.heading' }, fontSize: 88, fontWeight: 900, color: { $t: 'colors.ink' }, textAlign: 'center', letterSpacing: 3, x: 260, y: 860, width: 1400, height: 110, zIndex: 6, animation: { name: 'slideUpFade', duration: 520, delay: 260 }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 120 } } }
     ]

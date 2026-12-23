@@ -4,7 +4,9 @@
 // 颜色全走 token（每个 3~5 色 · 4 套预设）；装饰底纹一律 rgba 以跟随换色。
 import type { Template } from '@/types/types'
 import {HEI, SONG, MONO, SANS, IMPACT, SERIF, halftone, star, tapeSoft, scribble, tape} from '../_fx/trend'
-import { svgUri } from '../_fx/common'
+import { svgUri, fontTok } from '../_fx/common'
+import { vaccineArt } from '../_fx/artK'
+import { parentTipArt, parentCheckArt, parentGrowthArt, parentMealArt, parentPlayArt, parentOutingArt, parentBookArt } from '../_fx/artP6'
 
 // 成长曲线：双折线（实线主指标 + 虚线次指标）+ 网格 + 月龄刻度，颜色走中性 rgba 以适配任意预设
 function growthChart(w: number, h: number, v1: number[], v2: number[]) {
@@ -64,7 +66,7 @@ export const parentingTemplates: Template[] = [
         seal: { label: '印章红', default: '#C2452E', options: ['#C2452E', '#C0563E', '#C2612E', '#B23A48'] },
         dim: { label: '弱文字', default: '#8A7A63', options: ['#8A7A63', '#7D8F9C', '#85907A', '#9C8089'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '燕麦暖纸', colors: { bg: '#FBF3E4', ink: '#2C2419', accent: '#3F7D6B', seal: '#C2452E', dim: '#8A7A63' } },
@@ -83,21 +85,19 @@ export const parentingTemplates: Template[] = [
       { id: 'pc-t2', type: 'text', content: '改成一觉', fontFamily: { $t: 'fonts.heading' }, fontSize: 120, fontWeight: 900, letterSpacing: 2, color: { $t: 'colors.accent' }, x: 48, y: 356, width: 620, height: 186, zIndex: 3, animation: { name: 'fadeInUp', duration: 520, delay: 130 }, editable: { content: true, fontSize: { type: 'range', min: 76, max: 140 } } },
       { id: 'pc-u', type: 'image', src: scribble(560, 26, 'rgba(194,69,46,0.6)', 6), x: 48, y: 548, width: 560, height: 26, objectFit: 'fill', zIndex: 4 },
       { id: 'pc-sub', type: 'text', content: '（不是我厉害，是他终于肯睡了）', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.dim' }, x: 48, y: 590, width: 900, height: 56, zIndex: 3, editable: { content: true } },
+      { id: 'pc-scene', type: 'image', src: parentTipArt(), x: 692, y: 164, width: 340, height: 370, objectFit: 'fill', zIndex: 2, borderRadius: 18 },
       { id: 'pc-c1', group: 'pc-c', type: 'shape', shapeKind: 'circle', x: 48, y: 698, width: 42, height: 42, fill: { $t: 'colors.accent' }, zIndex: 3 },
-      { id: 'pc-tick1', type: 'text', content: '✓', fontFamily: SANS, fontSize: 28, fontWeight: 700, color: { $t: 'colors.bg' }, textAlign: 'center', x: 48, y: 702, width: 42, height: 36, zIndex: 4 },
       { id: 'pc-r1', type: 'text', content: '睡前那顿喂够 · 奶量提到 240ml', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.ink' }, x: 116, y: 690, width: 880, height: 58, zIndex: 3, animation: { name: 'rise', duration: 480, delay: 260 }, editable: { content: true } },
       { id: 'pc-c2', group: 'pc-c', type: 'shape', shapeKind: 'circle', x: 48, y: 790, width: 42, height: 42, fill: { $t: 'colors.accent' }, zIndex: 3 },
-      { id: 'pc-tick2', type: 'text', content: '✓', fontFamily: SANS, fontSize: 28, fontWeight: 700, color: { $t: 'colors.bg' }, textAlign: 'center', x: 48, y: 794, width: 42, height: 36, zIndex: 4 },
       { id: 'pc-r2', type: 'text', content: '放下前拍哄 3 分钟 · 不抱睡', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.ink' }, x: 116, y: 782, width: 880, height: 58, zIndex: 3, animation: { name: 'rise', duration: 480, delay: 260 }, editable: { content: true } },
       { id: 'pc-c3', group: 'pc-c', type: 'shape', shapeKind: 'circle', x: 48, y: 882, width: 42, height: 42, fill: { $t: 'colors.accent' }, zIndex: 3 },
-      { id: 'pc-tick3', type: 'text', content: '✓', fontFamily: SANS, fontSize: 28, fontWeight: 700, color: { $t: 'colors.bg' }, textAlign: 'center', x: 48, y: 886, width: 42, height: 36, zIndex: 4 },
+      { id: 'pc-checks', type: 'image', src: parentCheckArt(), x: 40, y: 690, width: 58, height: 290, objectFit: 'fill', zIndex: 4 },
       { id: 'pc-r3', type: 'text', content: '夜里哼唧先等 30 秒 · 他能自己接上', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.ink' }, x: 116, y: 874, width: 880, height: 58, zIndex: 3, animation: { name: 'rise', duration: 480, delay: 260 }, editable: { content: true } },
       { id: 'pc-stamp-ring', type: 'shape', shapeKind: 'rect', x: 744, y: 980, width: 264, height: 264, borderRadius: 999, border: { width: 9, color: { $t: 'colors.seal' } }, rotation: -14, zIndex: 6, animation: { name: 'float', duration: 5200, iterationCount: 'infinite' } },
       { id: 'pc-stamp-t', type: 'text', content: '亲测有效', fontFamily: { $t: 'fonts.heading' }, fontSize: 58, fontWeight: 900, color: { $t: 'colors.seal' }, textAlign: 'center', rotation: -14, x: 744, y: 1048, width: 264, height: 90, zIndex: 7, editable: { content: true } },
       { id: 'pc-stamp-s', type: 'text', content: '真不是广告', fontFamily: HEI, fontSize: 24, letterSpacing: 2, color: { $t: 'colors.seal' }, textAlign: 'center', rotation: -14, x: 744, y: 1146, width: 264, height: 42, zIndex: 7, editable: { content: true } },
       { id: 'pc-foot', type: 'text', content: '记录人：一个困到产生幻觉的妈', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.ink' }, x: 48, y: 1000, width: 660, height: 58, zIndex: 4, editable: { content: true } },
-      { id: 'pc-foot2', type: 'text', content: '干货目录 → 主页置顶（更新很慢，抱歉）', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 48, y: 1072, width: 660, height: 48, zIndex: 4, editable: { content: true } },
-      { id: 'pc-star', type: 'image', src: star(52, 'rgba(194,69,46,0.5)'), x: 908, y: 190, width: 52, height: 52, objectFit: 'contain', zIndex: 5, animation: { name: 'twinkle', duration: 2400, iterationCount: 'infinite' } }
+      { id: 'pc-foot2', type: 'text', content: '干货目录在主页置顶（更新很慢，抱歉）', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 48, y: 1072, width: 660, height: 48, zIndex: 4, editable: { content: true } },
     ]
   },
 
@@ -114,7 +114,7 @@ export const parentingTemplates: Template[] = [
         warm: { label: '强调橙', default: '#D98A46', options: ['#D98A46', '#C2703D', '#B4553F', '#7E6BC4'] },
         dim: { label: '弱文字', default: '#8D8577', options: ['#8D8577', '#7B8B84', '#94837A', '#7C8091'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '奶油档案', colors: { bg: '#F6F2E9', ink: '#243038', accent: '#4F7D8C', warm: '#D98A46', dim: '#8D8577' } },
@@ -133,15 +133,15 @@ export const parentingTemplates: Template[] = [
       { id: 'gl-k1', group: 'gl-k', type: 'shape', shapeKind: 'rect', x: 48, y: 424, width: 300, height: 196, borderRadius: 24, fill: 'rgba(36,48,56,0.06)', zIndex: 3 },
       { id: 'gl-k1-l', type: 'text', content: '身高', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, textAlign: 'center', x: 48, y: 448, width: 300, height: 44, zIndex: 4, editable: { content: true } },
       { id: 'gl-k1-n', type: 'text', content: '68.2 cm', fontFamily: MONO, fontSize: 58, fontWeight: 700, color: { $t: 'colors.accent' }, textAlign: 'center', x: 48, y: 500, width: 300, height: 82, zIndex: 4, editable: { content: true } },
-      { id: 'gl-k1-d', type: 'text', content: '↑ 2.1 cm', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.warm' }, textAlign: 'center', x: 48, y: 578, width: 300, height: 36, zIndex: 4, editable: { content: true } },
+      { id: 'gl-k1-d', type: 'text', content: '涨了 2.1 cm', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.warm' }, textAlign: 'center', x: 48, y: 578, width: 300, height: 36, zIndex: 4, editable: { content: true } },
       { id: 'gl-k2', group: 'gl-k', type: 'shape', shapeKind: 'rect', x: 390, y: 424, width: 300, height: 196, borderRadius: 24, fill: 'rgba(36,48,56,0.06)', zIndex: 3 },
       { id: 'gl-k2-l', type: 'text', content: '体重', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, textAlign: 'center', x: 390, y: 448, width: 300, height: 44, zIndex: 4, editable: { content: true } },
       { id: 'gl-k2-n', type: 'text', content: '8.1 kg', fontFamily: MONO, fontSize: 58, fontWeight: 700, color: { $t: 'colors.accent' }, textAlign: 'center', x: 390, y: 500, width: 300, height: 82, zIndex: 4, editable: { content: true } },
-      { id: 'gl-k2-d', type: 'text', content: '↑ 0.4 kg', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.warm' }, textAlign: 'center', x: 390, y: 578, width: 300, height: 36, zIndex: 4, editable: { content: true } },
+      { id: 'gl-k2-d', type: 'text', content: '涨了 0.4 kg', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.warm' }, textAlign: 'center', x: 390, y: 578, width: 300, height: 36, zIndex: 4, editable: { content: true } },
       { id: 'gl-k3', group: 'gl-k', type: 'shape', shapeKind: 'rect', x: 732, y: 424, width: 300, height: 196, borderRadius: 24, fill: 'rgba(36,48,56,0.06)', zIndex: 3 },
       { id: 'gl-k3-l', type: 'text', content: '头围', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, textAlign: 'center', x: 732, y: 448, width: 300, height: 44, zIndex: 4, editable: { content: true } },
       { id: 'gl-k3-n', type: 'text', content: '43.5 cm', fontFamily: MONO, fontSize: 58, fontWeight: 700, color: { $t: 'colors.accent' }, textAlign: 'center', x: 732, y: 500, width: 300, height: 82, zIndex: 4, editable: { content: true } },
-      { id: 'gl-k3-d', type: 'text', content: '↑ 0.6 cm', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.warm' }, textAlign: 'center', x: 732, y: 578, width: 300, height: 36, zIndex: 4, editable: { content: true } },
+      { id: 'gl-k3-d', type: 'text', content: '涨了 0.6 cm', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.warm' }, textAlign: 'center', x: 732, y: 578, width: 300, height: 36, zIndex: 4, editable: { content: true } },
       { id: 'gl-sec1', type: 'text', content: '身高体重曲线', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: 900, color: { $t: 'colors.ink' }, x: 48, y: 682, width: 560, height: 62, zIndex: 3, editable: { content: true } },
       { id: 'gl-chart', type: 'image', src: growthChart(888, 300, [0.12, 0.26, 0.38, 0.5, 0.62, 0.74, 0.83, 0.9, 0.98], [0.16, 0.3, 0.42, 0.55, 0.63, 0.72, 0.79, 0.85, 0.9]), x: 96, y: 762, width: 888, height: 300, objectFit: 'fill', zIndex: 3, editable: { content: true } },
       { id: 'gl-lg1', type: 'text', content: '— 身高', fontFamily: HEI, fontSize: 24, color: { $t: 'colors.accent' }, x: 48, y: 1082, width: 176, height: 40, zIndex: 3, editable: { content: true } },
@@ -155,14 +155,12 @@ export const parentingTemplates: Template[] = [
       { id: 'gl-b3', group: 'gl-b', type: 'shape', shapeKind: 'circle', x: 48, y: 1446, width: 36, height: 36, border: { width: 3, color: { $t: 'colors.dim' } }, zIndex: 3 },
       { id: 'gl-r3', type: 'text', content: '叫人 · 会喊「妈」，只喊一次', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.dim' }, x: 112, y: 1436, width: 880, height: 58, zIndex: 3, editable: { content: true } },
       { id: 'gl-photo', type: 'shape', shapeKind: 'rect', x: 48, y: 1540, width: 452, height: 288, borderRadius: 12, border: { width: 5, style: 'dashed', color: { $t: 'colors.ink' } }, zIndex: 3, animation: { name: 'float', duration: 5200, iterationCount: 'infinite' } },
-      { id: 'gl-photo-t', type: 'text', content: '本月最佳一张', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.ink' }, opacity: 0.8, textAlign: 'center', x: 48, y: 1656, width: 452, height: 44, zIndex: 4, editable: { content: true } },
-      { id: 'gl-photo-c', type: 'text', content: '拖图替换（背景乱是正常的）', fontFamily: HEI, fontSize: 24, color: { $t: 'colors.dim' }, textAlign: 'center', x: 48, y: 1704, width: 452, height: 40, zIndex: 4, editable: { content: true } },
+      { id: 'gl-baby', type: 'image', src: parentGrowthArt(), x: 48, y: 1540, width: 452, height: 288, objectFit: 'fill', zIndex: 3, borderRadius: 12 },
       { id: 'gl-tape', type: 'image', src: tapeSoft(190, 52, 'rgba(255,255,255,0.75)'), x: 30, y: 1512, width: 190, height: 52, objectFit: 'contain', rotation: -34, zIndex: 5 },
       { id: 'gl-n1', type: 'text', content: '本月关键词：站', fontFamily: { $t: 'fonts.heading' }, fontSize: 34, fontWeight: 700, color: { $t: 'colors.accent' }, x: 548, y: 1552, width: 484, height: 58, zIndex: 3, editable: { content: true } },
       { id: 'gl-n2', type: 'text', content: '睡整觉：2 晚（另外 5 晚不算）', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.ink' }, x: 548, y: 1624, width: 484, height: 48, zIndex: 3, editable: { content: true } },
-      { id: 'gl-n3', type: 'text', content: '总结：体重 ↑ 钱包 ↓', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.dim' }, x: 548, y: 1686, width: 484, height: 40, zIndex: 3, editable: { content: true } },
+      { id: 'gl-n3', type: 'text', content: '总结：体重涨，钱包瘦', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.dim' }, x: 548, y: 1686, width: 484, height: 40, zIndex: 3, editable: { content: true } },
       { id: 'gl-n4', type: 'text', content: '下月目标：他少哭一次，我多睡两小时', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.warm' }, x: 548, y: 1742, width: 484, height: 48, zIndex: 3, animation: { name: 'fadeInUp', duration: 480, delay: 130 }, editable: { content: true } },
-      { id: 'gl-star', type: 'image', src: star(56, 'rgba(217,138,70,0.55)'), x: 950, y: 690, width: 56, height: 56, objectFit: 'contain', zIndex: 5, animation: { name: 'twinkle', duration: 2600, iterationCount: 'infinite' } }
     ]
   },
 
@@ -179,7 +177,7 @@ export const parentingTemplates: Template[] = [
         warn: { label: '避雷红', default: '#C0563C', options: ['#C0563C', '#B8453F', '#C2612E', '#9E3B57'] },
         dim: { label: '弱文字', default: '#7C8674', options: ['#7C8674', '#75838C', '#8C7B6D', '#7F7A8A'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '田园绿', colors: { bg: '#F3EFE4', ink: '#2D3A2C', veg: '#6E8B4F', warn: '#C0563C', dim: '#7C8674' } },
@@ -190,8 +188,9 @@ export const parentingTemplates: Template[] = [
     canvas: { virtualWidth: 1080, virtualHeight: 1080, defaultWidth: 1080, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
       { id: 'mp-bg', type: 'image', src: ledgerBg(1080, 1080, 72), x: 0, y: 0, width: 1080, height: 1080, objectFit: 'fill', zIndex: 1 },
-      { id: 'mp-t1', type: 'text', content: '一周辅食计划', fontFamily: { $t: 'fonts.heading' }, fontSize: 58, fontWeight: 900, letterSpacing: 2, color: { $t: 'colors.ink' }, x: 48, y: 56, width: 620, height: 92, zIndex: 3, animation: { name: 'slideInLeft', duration: 500, delay: 0 }, editable: { content: true, fontSize: { type: 'range', min: 40, max: 72 } } },
+      { id: 'mp-t1', type: 'text', content: '一周辅食计划', fontFamily: { $t: 'fonts.heading' }, fontSize: 70, fontWeight: 900, letterSpacing: 2, color: { $t: 'colors.ink' }, x: 48, y: 56, width: 620, height: 92, zIndex: 3, animation: { name: 'slideInLeft', duration: 500, delay: 0 }, editable: { content: true, fontSize: { type: 'range', min: 40, max: 72 } } },
       { id: 'mp-sub', type: 'text', content: '（做得完做不完，看你俩谁的脾气大）', fontFamily: HEI, fontSize: 24, color: { $t: 'colors.dim' }, x: 48, y: 150, width: 640, height: 40, zIndex: 3, editable: { content: true } },
+      { id: 'mp-food', type: 'image', src: parentMealArt(), x: 668, y: 30, width: 186, height: 166, objectFit: 'fill', zIndex: 2 },
       { id: 'mp-flag', type: 'image', src: cornerFlag(156, 'rgba(192,86,60,0.95)'), x: 876, y: 48, width: 156, height: 156, objectFit: 'fill', zIndex: 4 },
       { id: 'mp-flag-t', type: 'text', content: '避雷', fontFamily: { $t: 'fonts.heading' }, fontSize: 34, fontWeight: 900, color: { $t: 'colors.bg' }, textAlign: 'center', rotation: 45, x: 928, y: 76, width: 128, height: 60, zIndex: 5, animation: { name: 'wobble', duration: 3200, iterationCount: 'infinite' }, editable: { content: true } },
       { id: 'mp-d1', group: 'mp-d', type: 'shape', shapeKind: 'rect', x: 48, y: 214, width: 116, height: 58, borderRadius: 14, fill: 'rgba(45,58,44,0.10)', zIndex: 3 },
@@ -216,7 +215,7 @@ export const parentingTemplates: Template[] = [
       { id: 'mp-d7-t', type: 'text', content: '周日', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.ink' }, textAlign: 'center', x: 48, y: 850, width: 116, height: 40, zIndex: 4, editable: { content: true } },
       { id: 'mp-r7', type: 'text', content: '全家吃啥他吃啥 · 今天是饺子皮', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.ink' }, x: 190, y: 846, width: 842, height: 46, zIndex: 4, editable: { content: true } },
       { id: 'mp-warn-bar', type: 'shape', shapeKind: 'rect', x: 48, y: 928, width: 984, height: 88, borderRadius: 22, fill: 'rgba(192,86,60,0.12)', zIndex: 3 },
-      { id: 'mp-warn-t', type: 'text', content: '避雷：✗ 蜂蜜（1 岁内）✗ 盐糖 ✗ 整颗坚果', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.warn' }, x: 76, y: 946, width: 900, height: 48, zIndex: 4, editable: { content: true } },
+      { id: 'mp-warn-t', type: 'text', content: '避雷：蜂蜜（1 岁内）、盐糖、整颗坚果', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.warn' }, x: 76, y: 946, width: 900, height: 48, zIndex: 4, editable: { content: true } },
       { id: 'mp-u', type: 'image', src: scribble(300, 18, 'rgba(110,139,79,0.65)', 5), x: 48, y: 146, width: 300, height: 18, objectFit: 'fill', zIndex: 3 },
       { id: 'mp-dot1', group: 'mp-dot', type: 'shape', shapeKind: 'circle', x: 916, y: 168, width: 20, height: 20, fill: { $t: 'colors.veg' }, zIndex: 4, animation: { name: 'twinkle', duration: 2200, iterationCount: 'infinite' } },
       { id: 'mp-dot2', group: 'mp-dot', type: 'shape', shapeKind: 'circle', x: 956, y: 168, width: 20, height: 20, fill: { $t: 'colors.warn' }, zIndex: 4, animation: { name: 'twinkle', duration: 2200, delay: 700, iterationCount: 'infinite' } },
@@ -237,7 +236,7 @@ export const parentingTemplates: Template[] = [
         warm: { label: '热闹橙', default: '#D8683F', options: ['#D8683F', '#E0A244', '#C2456B', '#3F8EA8'] },
         dim: { label: '弱文字', default: '#8A8171', options: ['#8A8171', '#77828A', '#8C7A72', '#7E8474'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, IMPACT] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, IMPACT]) }
     },
     presets: [
       { name: '奶黄卡纸', colors: { bg: '#FCF6E7', ink: '#2F2921', accent: '#37776E', warm: '#D8683F', dim: '#8A8171' } },
@@ -257,9 +256,10 @@ export const parentingTemplates: Template[] = [
       { id: 'pg-t2', type: 'text', content: '抽抽乐', fontFamily: { $t: 'fonts.heading' }, fontSize: 150, fontWeight: 900, letterSpacing: 4, color: { $t: 'colors.warm' }, x: 48, y: 390, width: 700, height: 226, zIndex: 3, animation: { name: 'zoomIn', duration: 520, delay: 130 }, editable: { content: true, fontSize: { type: 'range', min: 96, max: 170 } } },
       { id: 'pg-u', type: 'image', src: scribble(420, 24, 'rgba(55,119,110,0.6)', 6), x: 48, y: 618, width: 420, height: 24, objectFit: 'fill', zIndex: 4 },
       { id: 'pg-sub', type: 'text', content: '（一个空盒子，换我 15 分钟上厕所）', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.dim' }, x: 48, y: 650, width: 900, height: 58, zIndex: 3, editable: { content: true } },
+      { id: 'pg-scene', type: 'image', src: parentPlayArt(), x: 716, y: 164, width: 320, height: 430, objectFit: 'fill', zIndex: 2 },
       { id: 'pg-tags', type: 'shape', shapeKind: 'rect', x: 48, y: 736, width: 984, height: 92, borderRadius: 22, fill: 'rgba(47,41,33,0.07)', zIndex: 3 },
       { id: 'pg-tag1', type: 'text', content: '时长 15 分钟', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.ink' }, x: 76, y: 758, width: 260, height: 48, zIndex: 4, editable: { content: true } },
-      { id: 'pg-tag2', type: 'text', content: '难度 ★★☆', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.ink' }, x: 380, y: 758, width: 240, height: 48, zIndex: 4, editable: { content: true } },
+      { id: 'pg-tag2', type: 'text', content: '难度 低', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.ink' }, x: 380, y: 758, width: 240, height: 48, zIndex: 4, editable: { content: true } },
       { id: 'pg-tag3', type: 'text', content: '场面 有点乱', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.accent' }, x: 664, y: 758, width: 300, height: 48, zIndex: 4, editable: { content: true } },
       { id: 'pg-sec', type: 'text', content: '准备材料（家里全有）', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: 900, color: { $t: 'colors.ink' }, x: 48, y: 866, width: 780, height: 62, zIndex: 3, editable: { content: true } },
       { id: 'pg-m1', group: 'pg-m', type: 'shape', shapeKind: 'circle', x: 48, y: 966, width: 30, height: 30, fill: { $t: 'colors.warm' }, zIndex: 3 },
@@ -273,7 +273,6 @@ export const parentingTemplates: Template[] = [
       { id: 'pg-card', type: 'shape', shapeKind: 'rect', x: 48, y: 1244, width: 984, height: 148, borderRadius: 24, fill: 'rgba(55,119,110,0.14)', zIndex: 3 },
       { id: 'pg-how', type: 'text', content: '玩法：塞进去，让他一只只掏出来；掏完再塞，循环到他烦为止。', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.ink' }, x: 76, y: 1266, width: 900, height: 48, zIndex: 4, editable: { content: true } },
       { id: 'pg-tip', type: 'text', content: '翻车实录：20 分钟后盒子归他，我归沙发。', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.accent' }, x: 76, y: 1324, width: 900, height: 48, zIndex: 4, animation: { name: 'fadeInUp', duration: 460, delay: 130 }, editable: { content: true } },
-      { id: 'pg-star', type: 'image', src: star(72, 'rgba(216,104,63,0.55)'), x: 924, y: 200, width: 72, height: 72, objectFit: 'contain', zIndex: 5, animation: { name: 'twinkle', duration: 2600, iterationCount: 'infinite' } },
       { id: 'pg-note', type: 'image', src: stickyNote(128, 'rgba(224,162,68,0.5)'), x: 872, y: 400, width: 128, height: 128, objectFit: 'contain', rotation: 10, zIndex: 4, animation: { name: 'float', duration: 5200, iterationCount: 'infinite' } },
       { id: 'pg-note-t', type: 'text', content: '不用买', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.ink' }, textAlign: 'center', rotation: 10, x: 872, y: 446, width: 128, height: 40, zIndex: 5, editable: { content: true } }
     ]
@@ -292,7 +291,7 @@ export const parentingTemplates: Template[] = [
         warn: { label: '路况橙', default: '#C25E3A', options: ['#C25E3A', '#C27A2E', '#B23A48', '#5A6BB0'] },
         dim: { label: '弱文字', default: '#78877A', options: ['#78877A', '#77828F', '#8C8267', '#8F7A85'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '草坪绿', colors: { bg: '#EAF0E6', ink: '#26362C', accent: '#3F7A57', warn: '#C25E3A', dim: '#78877A' } },
@@ -309,8 +308,7 @@ export const parentingTemplates: Template[] = [
       { id: 'ot-t1', type: 'text', content: '共青森林公园', fontFamily: { $t: 'fonts.heading' }, fontSize: 84, fontWeight: 900, letterSpacing: 3, color: { $t: 'colors.ink' }, x: 48, y: 168, width: 900, height: 132, zIndex: 3, animation: { name: 'slideInLeft', duration: 520, delay: 0 }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 100 } } },
       { id: 'ot-sub', type: 'text', content: '（地铁不直达，带娃请直接打车，别问我怎么知道的）', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 48, y: 306, width: 960, height: 48, zIndex: 3, animation: { name: 'fadeIn', duration: 460, delay: 130 }, editable: { content: true } },
       { id: 'ot-photo', type: 'shape', shapeKind: 'rect', x: 48, y: 388, width: 984, height: 396, borderRadius: 16, border: { width: 5, style: 'dashed', color: { $t: 'colors.ink' } }, zIndex: 3 },
-      { id: 'ot-photo-t', type: 'text', content: '实拍位 · 门口那排小吃摊', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.ink' }, opacity: 0.85, textAlign: 'center', x: 48, y: 552, width: 984, height: 58, zIndex: 4, editable: { content: true } },
-      { id: 'ot-photo-c', type: 'text', content: '拖图替换 · 糊了也算真实', fontFamily: HEI, fontSize: 24, color: { $t: 'colors.dim' }, textAlign: 'center', x: 48, y: 614, width: 984, height: 40, zIndex: 4, editable: { content: true } },
+      { id: 'ot-scene', type: 'image', src: parentOutingArt(), x: 48, y: 388, width: 984, height: 396, objectFit: 'fill', zIndex: 3, borderRadius: 16 },
       { id: 'ot-tape1', type: 'image', src: tapeSoft(200, 54, 'rgba(255,255,255,0.78)'), x: 36, y: 360, width: 200, height: 54, objectFit: 'contain', rotation: -34, zIndex: 5 },
       { id: 'ot-tape2', type: 'image', src: tapeSoft(200, 54, 'rgba(255,255,255,0.78)'), x: 844, y: 716, width: 200, height: 54, objectFit: 'contain', rotation: 30, zIndex: 5 },
       { id: 'ot-corner', type: 'image', src: photoCorners(96, 'rgba(38,54,44,0.35)'), x: 936, y: 400, width: 96, height: 96, objectFit: 'contain', zIndex: 5 },
@@ -348,7 +346,7 @@ export const parentingTemplates: Template[] = [
         energy: { label: '电量色', default: '#D89A3E', options: ['#D89A3E', '#5AA07A', '#C56A8E', '#5B8CC4'] },
         dim: { label: '弱文字', default: '#8B7F6E', options: ['#8B7F6E', '#7A8590', '#91807C', '#7C8879'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SERIF] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SERIF]) }
     },
     presets: [
       { name: '奶油打卡', colors: { bg: '#F7F1E8', ink: '#38302A', mood: '#B4553F', energy: '#D89A3E', dim: '#8B7F6E' } },
@@ -400,7 +398,7 @@ export const parentingTemplates: Template[] = [
         seal: { label: '印章红', default: '#C2452E', options: ['#C2452E', '#C0563E', '#C2612E', '#B23A48'] },
         dim: { label: '弱文字', default: '#8A7A63', options: ['#8A7A63', '#7D8F9C', '#85907A', '#9C8089'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '燕麦暖纸', colors: { bg: '#FBF3E4', ink: '#2C2419', accent: '#3F7D6B', seal: '#C2452E', dim: '#8A7A63' } },
@@ -416,76 +414,55 @@ export const parentingTemplates: Template[] = [
       { id: 'bk-kicker', type: 'text', content: '书房常备 · 第 09 周', fontFamily: HEI, fontSize: 28, letterSpacing: 1, color: { $t: 'colors.dim' }, x: 300, y: 80, width: 560, height: 44, zIndex: 4, editable: { content: true } },
       { id: 'bk-title', type: 'text', content: '本周绘本三选一', fontFamily: { $t: 'fonts.heading' }, fontSize: 84, fontWeight: '900', letterSpacing: 2, color: { $t: 'colors.ink' }, x: 48, y: 120, width: 900, height: 130, zIndex: 3, animation: { name: 'slideInLeft', duration: 520 }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 100 } } },
       { id: 'bk-r1-c', type: 'shape', shapeKind: 'rect', x: 76, y: 250, width: 240, height: 300, borderRadius: 12, border: { width: 5, style: 'dashed', color: { $t: 'colors.ink' } }, zIndex: 3 },
-      { id: 'bk-r1-ct', type: 'text', content: '封面位', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.6, textAlign: 'center', x: 76, y: 384, width: 240, height: 40, zIndex: 4, editable: { content: true } },
+      { id: 'bk-r1-art', type: 'image', src: parentBookArt(0), x: 76, y: 250, width: 240, height: 300, objectFit: 'fill', zIndex: 3, borderRadius: 12 },
       { id: 'bk-r1-n', type: 'text', content: '小熊宝宝 绘本系列', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: '800', color: { $t: 'colors.ink' }, x: 360, y: 270, width: 660, height: 58, zIndex: 4, editable: { content: true } },
       { id: 'bk-r1-a', type: 'shape', shapeKind: 'rect', x: 360, y: 346, width: 160, height: 52, borderRadius: 999, fill: { $t: 'colors.seal' }, opacity: 0.9, zIndex: 4 },
       { id: 'bk-r1-at', type: 'text', content: '适读 1-3 岁', fontFamily: HEI, fontSize: 26, fontWeight: '700', color: { $t: 'colors.bg' }, textAlign: 'center', x: 360, y: 358, width: 160, height: 40, zIndex: 5, editable: { content: true } },
       { id: 'bk-r1-d', type: 'text', content: '吃饭刷牙不抗拒，\n温柔到犯规。', fontFamily: HEI, fontSize: 32, color: { $t: 'colors.dim' }, lineHeight: 1.5, x: 360, y: 430, width: 660, height: 100, zIndex: 4, editable: { content: true } },
       { id: 'bk-r2-c', type: 'shape', shapeKind: 'rect', x: 76, y: 580, width: 240, height: 300, borderRadius: 12, border: { width: 5, style: 'dashed', color: { $t: 'colors.ink' } }, zIndex: 3 },
-      { id: 'bk-r2-ct', type: 'text', content: '封面位', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.6, textAlign: 'center', x: 76, y: 714, width: 240, height: 40, zIndex: 4, editable: { content: true } },
+      { id: 'bk-r2-art', type: 'image', src: parentBookArt(1), x: 76, y: 580, width: 240, height: 300, objectFit: 'fill', zIndex: 3, borderRadius: 12 },
       { id: 'bk-r2-n', type: 'text', content: '点点点 互动绘本', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: '800', color: { $t: 'colors.ink' }, x: 360, y: 600, width: 660, height: 58, zIndex: 4, editable: { content: true } },
       { id: 'bk-r2-a', type: 'shape', shapeKind: 'rect', x: 360, y: 676, width: 160, height: 52, borderRadius: 999, fill: { $t: 'colors.seal' }, opacity: 0.9, zIndex: 4 },
       { id: 'bk-r2-at', type: 'text', content: '适读 2-4 岁', fontFamily: HEI, fontSize: 26, fontWeight: '700', color: { $t: 'colors.bg' }, textAlign: 'center', x: 360, y: 688, width: 160, height: 40, zIndex: 5, editable: { content: true } },
       { id: 'bk-r2-d', type: 'text', content: '按一按就会变多，\n娃能自己玩半小时。', fontFamily: HEI, fontSize: 32, color: { $t: 'colors.dim' }, lineHeight: 1.5, x: 360, y: 760, width: 660, height: 100, zIndex: 4, editable: { content: true } },
       { id: 'bk-r3-c', type: 'shape', shapeKind: 'rect', x: 76, y: 910, width: 240, height: 300, borderRadius: 12, border: { width: 5, style: 'dashed', color: { $t: 'colors.ink' } }, zIndex: 3 },
-      { id: 'bk-r3-ct', type: 'text', content: '封面位', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.6, textAlign: 'center', x: 76, y: 1044, width: 240, height: 40, zIndex: 4, editable: { content: true } },
+      { id: 'bk-r3-art', type: 'image', src: parentBookArt(2), x: 76, y: 910, width: 240, height: 300, objectFit: 'fill', zIndex: 3, borderRadius: 12 },
       { id: 'bk-r3-n', type: 'text', content: '猜猜我有多爱你', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: '800', color: { $t: 'colors.ink' }, x: 360, y: 930, width: 660, height: 58, zIndex: 4, editable: { content: true } },
       { id: 'bk-r3-a', type: 'shape', shapeKind: 'rect', x: 360, y: 1006, width: 160, height: 52, borderRadius: 999, fill: { $t: 'colors.seal' }, opacity: 0.9, zIndex: 4 },
       { id: 'bk-r3-at', type: 'text', content: '适读 3-6 岁', fontFamily: HEI, fontSize: 26, fontWeight: '700', color: { $t: 'colors.bg' }, textAlign: 'center', x: 360, y: 1018, width: 160, height: 40, zIndex: 5, editable: { content: true } },
       { id: 'bk-r3-d', type: 'text', content: '睡前一本，\n比讲道理管用。', fontFamily: HEI, fontSize: 32, color: { $t: 'colors.dim' }, lineHeight: 1.5, x: 360, y: 1090, width: 660, height: 100, zIndex: 4, editable: { content: true } },
       { id: 'bk-foot', type: 'text', content: '陪读 15 分钟，比说教管用', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.ink' }, x: 48, y: 1250, width: 620, height: 58, zIndex: 4, editable: { content: true } },
-      { id: 'bk-star', type: 'image', src: star(56, 'rgba(194,69,46,0.5)'), x: 916, y: 1262, width: 56, height: 56, objectFit: 'contain', zIndex: 5, animation: { name: 'twinkle', duration: 2600, iterationCount: 'infinite' } }
     ]
   },
 
   // 8. 疫苗接种时间表（1:1）—— 月龄→疫苗→备注
   {
-    id: 'parenting-vaccine-cal', name: '疫苗接种时间表', version: '1.0.0', category: 'parenting',
+    id: 'parenting-vaccine-cal', name: '疫苗接种时间表', version: '2.0.0', category: 'parenting',
     tags: ['parenting', 'vaccine', 'schedule', 'health', '1:1'],
     thumbnail: svgUri('<rect width="160" height="160" fill="%23F6F2E9"/><g fill="rgba(36,48,56,0.06)"><circle cx="30" cy="30" r="1.4"/><circle cx="120" cy="20" r="1.4"/><circle cx="60" cy="146" r="1.4"/></g><rect x="12" y="14" width="46" height="11" rx="5.5" fill="%234F7D8C"/><rect x="12" y="34" width="92" height="14" rx="2" fill="%23243038"/><g fill="%234F7D8C"><rect x="12" y="58" width="64" height="20" rx="4"/><rect x="12" y="88" width="64" height="20" rx="4"/><rect x="12" y="118" width="64" height="20" rx="4"/></g><g fill="%23243038" opacity="0.7"><rect x="92" y="60" width="56" height="4" rx="2"/><rect x="92" y="68" width="40" height="4" rx="2"/><rect x="92" y="90" width="56" height="4" rx="2"/><rect x="92" y="98" width="44" height="4" rx="2"/><rect x="92" y="120" width="50" height="4" rx="2"/><rect x="92" y="128" width="38" height="4" rx="2"/></g>', 160, 160),
     tokens: {
       colors: {
         bg: { label: '档案纸', default: '#F6F2E9', options: ['#F6F2E9', '#EEF3F1', '#F7F0EC', '#EFF1F6'] },
         ink: { label: '主文字', default: '#243038', options: ['#243038', '#1C2E28', '#38271F', '#232733'] },
-        accent: { label: '记录蓝', default: '#4F7D8C', options: ['#4F7D8C', '#4C8B6B', '#9A6B4F', '#5A6B96'] },
-        warm: { label: '强调橙', default: '#D98A46', options: ['#D98A46', '#C2703D', '#B4553F', '#7E6BC4'] },
+        accent: { label: '记录蓝', default: '#4F7D8C', options: ['#4F7D8C', '#4C8B6B', '#5E7F72', '#3E6B7A'] },
+        warm: { label: '强调橙', default: '#D98A46', options: ['#D98A46', '#C2703D', '#B4553F', '#C96A38'] },
         dim: { label: '弱文字', default: '#8D8577', options: ['#8D8577', '#7B8B84', '#94837A', '#7C8091'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '奶油档案', colors: { bg: '#F6F2E9', ink: '#243038', accent: '#4F7D8C', warm: '#D98A46', dim: '#8D8577' } },
       { name: '豆绿体检', colors: { bg: '#EEF3F1', ink: '#1C2E28', accent: '#4C8B6B', warm: '#C2703D', dim: '#7B8B84' } },
-      { name: '燕麦清晨', colors: { bg: '#F7F0EC', ink: '#38271F', accent: '#9A6B4F', warm: '#B4553F', dim: '#94837A' } },
-      { name: '雾紫深夜', colors: { bg: '#EFF1F6', ink: '#232733', accent: '#5A6B96', warm: '#7E6BC4', dim: '#7C8091' } }
+      { name: '燕麦清晨', colors: { bg: '#F7F0EC', ink: '#38271F', accent: '#5E7F72', warm: '#B4553F', dim: '#94837A' } },
+      { name: '雾蓝晨检', colors: { bg: '#EFF3F2', ink: '#232E33', accent: '#3E6B7A', warm: '#C96A38', dim: '#7C8A8A' } }
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1080, defaultWidth: 1080, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'vc-bg', type: 'image', src: ledgerBg(1080, 1080, 72), x: 0, y: 0, width: 1080, height: 1080, objectFit: 'fill', zIndex: 1 },
-      { id: 'vc-kicker', type: 'text', content: '免疫规划 · 0-6 月龄要点', fontFamily: HEI, fontSize: 28, letterSpacing: 2, color: { $t: 'colors.dim' }, x: 48, y: 64, width: 620, height: 44, zIndex: 3, editable: { content: true } },
-      { id: 'vc-title', type: 'text', content: '疫苗接种时间表', fontFamily: { $t: 'fonts.heading' }, fontSize: 80, fontWeight: '900', letterSpacing: 2, color: { $t: 'colors.ink' }, x: 48, y: 100, width: 900, height: 120, zIndex: 3, animation: { name: 'slideInLeft', duration: 520 }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 96 } } },
-      { id: 'vc-sub', type: 'text', content: '按时接种，别提前囤苗 · 以社区医院安排为准', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 48, y: 230, width: 960, height: 44, zIndex: 3, editable: { content: true } },
-      { id: 'vc-m1', group: 'vc-m', type: 'shape', shapeKind: 'rect', x: 48, y: 300, width: 120, height: 64, borderRadius: 16, fill: { $t: 'colors.accent' }, zIndex: 3 },
-      { id: 'vc-m1-t', type: 'text', content: '出生', fontFamily: HEI, fontSize: 28, fontWeight: '700', color: { $t: 'colors.bg' }, textAlign: 'center', x: 48, y: 318, width: 120, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'vc-n1', type: 'text', content: '乙肝① + 卡介苗', fontFamily: { $t: 'fonts.heading' }, fontSize: 36, fontWeight: '700', color: { $t: 'colors.ink' }, x: 220, y: 304, width: 760, height: 56, zIndex: 4, editable: { content: true } },
-      { id: 'vc-d1', type: 'text', content: '医院直接打，出院前别漏', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 220, y: 360, width: 760, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'vc-m2', group: 'vc-m', type: 'shape', shapeKind: 'rect', x: 48, y: 426, width: 120, height: 64, borderRadius: 16, fill: { $t: 'colors.accent' }, zIndex: 3 },
-      { id: 'vc-m2-t', type: 'text', content: '1 月龄', fontFamily: HEI, fontSize: 28, fontWeight: '700', color: { $t: 'colors.bg' }, textAlign: 'center', x: 48, y: 444, width: 120, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'vc-n2', type: 'text', content: '乙肝②', fontFamily: { $t: 'fonts.heading' }, fontSize: 36, fontWeight: '700', color: { $t: 'colors.ink' }, x: 220, y: 430, width: 760, height: 56, zIndex: 4, editable: { content: true } },
-      { id: 'vc-d2', type: 'text', content: '满月体检一起，别单独跑', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 220, y: 486, width: 760, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'vc-m3', group: 'vc-m', type: 'shape', shapeKind: 'rect', x: 48, y: 552, width: 120, height: 64, borderRadius: 16, fill: { $t: 'colors.accent' }, zIndex: 3 },
-      { id: 'vc-m3-t', type: 'text', content: '2 月龄', fontFamily: HEI, fontSize: 28, fontWeight: '700', color: { $t: 'colors.bg' }, textAlign: 'center', x: 48, y: 570, width: 120, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'vc-n3', type: 'text', content: '脊灰①', fontFamily: { $t: 'fonts.heading' }, fontSize: 36, fontWeight: '700', color: { $t: 'colors.ink' }, x: 220, y: 556, width: 760, height: 56, zIndex: 4, editable: { content: true } },
-      { id: 'vc-d3', type: 'text', content: '口服滴剂，注意当天腹泻', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 220, y: 612, width: 760, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'vc-m4', group: 'vc-m', type: 'shape', shapeKind: 'rect', x: 48, y: 678, width: 120, height: 64, borderRadius: 16, fill: { $t: 'colors.accent' }, zIndex: 3 },
-      { id: 'vc-m4-t', type: 'text', content: '3 月龄', fontFamily: HEI, fontSize: 28, fontWeight: '700', color: { $t: 'colors.bg' }, textAlign: 'center', x: 48, y: 696, width: 120, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'vc-n4', type: 'text', content: '百白破①', fontFamily: { $t: 'fonts.heading' }, fontSize: 36, fontWeight: '700', color: { $t: 'colors.ink' }, x: 220, y: 682, width: 760, height: 56, zIndex: 4, editable: { content: true } },
-      { id: 'vc-d4', type: 'text', content: '可能低烧，多观察精神', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 220, y: 738, width: 760, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'vc-m5', group: 'vc-m', type: 'shape', shapeKind: 'rect', x: 48, y: 804, width: 120, height: 64, borderRadius: 16, fill: { $t: 'colors.warm' }, zIndex: 3 },
-      { id: 'vc-m5-t', type: 'text', content: '6 月龄', fontFamily: HEI, fontSize: 28, fontWeight: '700', color: { $t: 'colors.bg' }, textAlign: 'center', x: 48, y: 822, width: 120, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'vc-n5', type: 'text', content: '乙肝③ + 流脑', fontFamily: { $t: 'fonts.heading' }, fontSize: 36, fontWeight: '700', color: { $t: 'colors.ink' }, x: 220, y: 808, width: 760, height: 56, zIndex: 4, editable: { content: true } },
-      { id: 'vc-d5', type: 'text', content: '半岁小节点，记得约号', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 220, y: 864, width: 760, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'vc-foot', type: 'text', content: '早产 / 过敏 / 生病请先问医生，别自行延后', fontFamily: HEI, fontSize: 24, color: { $t: 'colors.dim' }, x: 48, y: 930, width: 960, height: 40, zIndex: 4, editable: { content: true } }
+      { id: 'vc-art', type: 'image', src: vaccineArt(), objectFit: 'fill', x: 0, y: 308, width: 1080, height: 760, zIndex: 1, animation: { name: 'fadeIn', duration: 1000 } },
+      { id: 'vc-kicker', type: 'text', content: '免疫规划 · 0-6 月龄', fontFamily: HEI, fontSize: 28, fontWeight: '700', letterSpacing: 3, color: { $t: 'colors.accent' }, x: 64, y: 58, width: 700, height: 44, zIndex: 3, editable: { content: true } },
+      { id: 'vc-title', type: 'text', content: '宝宝疫苗本', fontFamily: { $t: 'fonts.heading' }, fontSize: 104, fontWeight: '900', letterSpacing: 4, color: { $t: 'colors.ink' }, x: 60, y: 110, width: 960, height: 140, zIndex: 3, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 118 } } },
+      { id: 'vc-sub', type: 'text', content: '打一针，盖一个章，下次别记错日子', fontFamily: HEI, fontSize: 36, fontWeight: '700', color: { $t: 'colors.warm' }, x: 64, y: 258, width: 960, height: 52, zIndex: 3, animation: { name: 'rise', duration: 800, delay: 220 }, editable: { content: true } },
+      { id: 'vc-foot', type: 'text', content: '以社区医院安排为准 · 生病过敏先问医生', fontFamily: HEI, fontSize: 25, color: { $t: 'colors.ink' }, opacity: 0.62, textAlign: 'center', x: 90, y: 1020, width: 900, height: 40, zIndex: 4, editable: { content: true } }
     ]
   }
 ]

@@ -7,8 +7,12 @@ export const ANCHOR_MAP: Record<string, [number, number]> = {
 }
 // 元素「视觉包围盒」（原生坐标，已含 rotation）：rotation 是绕盒心的视觉 transform，
 // 故包围盒 = 以盒心为中心、半宽高按 |cos|/|sin| 混合外扩。未旋转时退化为布局盒。
-export function rotAABB(el: any) {
-  const [mx, my] = ANCHOR_MAP[el.anchor || 'top-left']
+export interface RotAABBInput {
+  anchor?: string
+  x?: unknown; y?: unknown; width?: unknown; height?: unknown; rotation?: unknown
+}
+export function rotAABB(el: RotAABBInput) {
+  const [mx, my] = (el.anchor ? ANCHOR_MAP[el.anchor] : undefined) || ANCHOR_MAP['top-left']
   const w = Number(el.width) || 0, h = Number(el.height) || 0
   const tlx = (Number(el.x) || 0) + w * mx, tly = (Number(el.y) || 0) + h * my
   const cx = tlx + w / 2, cy = tly + h / 2

@@ -2,7 +2,8 @@
 // 铅字凸版印刷：暖米白手工纸 + 深墨粗衬线大字（活字压印）+ 细密网点 + 油墨不均做旧色块 + 版口边线与页码。
 // ST 标记：id / 导出名 / tags 带 st，信息栏嵌入「ST 凸版印刷」与「NO.ST-03」铅字小字。
 import type { Template } from '@/types/types'
-import { SANS, HEI, SONG, MONO, SERIF, grainSoft, halftone } from '../_fx/trend'
+import { SANS, HEI, SONG, MONO, SERIF, grainSoft, halftone, fontTok } from '../_fx/trend'
+import { typeCaseArt } from '../_fx/artP4'
 
 export const st03LetterpressTemplates: Template[] = [
   {
@@ -18,11 +19,7 @@ export const st03LetterpressTemplates: Template[] = [
         accent2: { label: '次墨', default: '#6E6552', options: ['#6E6552', '#7B6A45', '#8A5A3C', '#5C6B84'] },
         surface: { label: '纸面板', default: '#EAE1CD', options: ['#EAE1CD', '#DAC9A4', '#EDDFC6', '#E3E1CF'] }
       },
-      fonts: {
-        display: { label: '活字大标题', default: SONG, options: [SONG, HEI, SERIF] },
-        latin: { label: '英文衬线', default: SERIF, options: [SERIF, MONO, SANS] },
-        note: { label: '铅字小字', default: MONO, options: [MONO, SANS, HEI] }
-      }
+      fonts: { display: fontTok('活字大标题', SONG, [SONG, HEI, SERIF]), latin: fontTok('英文衬线', SERIF, [SERIF, MONO, SANS]), note: fontTok('铅字小字', MONO, [MONO, SANS, HEI]) }
     },
     presets: [
       { name: '米白墨黑', colors: { bg: '#F5F0E4', ink: '#211D17', accent: '#8A3A2C', accent2: '#6E6552', surface: '#EAE1CD' } },
@@ -59,6 +56,7 @@ export const st03LetterpressTemplates: Template[] = [
       // —— 书脊题字：竖排铅字小字 ——
       { id: 'lp-spine', type: 'text', content: '凸版\n印刷', fontFamily: { $t: 'fonts.display' }, fontSize: 22, fontWeight: '400', color: { $t: 'colors.ink' }, opacity: 0.55, lineHeight: 1.6, letterSpacing: 2, x: 16, y: 430, width: 42, height: 160, zIndex: 6 },
       // —— 活字存档小字栏 ——
+      { id: 'lp-typecase-art', type: 'image', src: typeCaseArt('#211D17', '#8A3A2C', '#EAE1CD'), x: 584, y: 732, width: 388, height: 252, objectFit: 'contain', zIndex: 6 },
       { id: 'lp-archive-label', type: 'text', content: '活字存档 / TYPE CASE', fontFamily: { $t: 'fonts.note' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.9, letterSpacing: 4, x: 88, y: 930, width: 560, height: 42, zIndex: 8 },
       { id: 'lp-info-rule', type: 'shape', shapeKind: 'rect', x: 88, y: 986, width: 904, height: 2, fill: { $t: 'colors.ink' }, opacity: 0.7, zIndex: 5 },
       { id: 'lp-info-1', type: 'text', content: 'ST 凸版印刷', fontFamily: { $t: 'fonts.note' }, fontSize: 22, fontWeight: '400', color: { $t: 'colors.ink' }, opacity: 0.9, letterSpacing: 6, x: 88, y: 1012, width: 520, height: 32, zIndex: 8, animation: { name: 'fadeIn', duration: 600, delay: 500 } },

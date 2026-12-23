@@ -1,17 +1,11 @@
 // 二次元批 · acg-extra：11 个原创模板（16:9×3 / 9:16×3 / 4:5×3 / 1:1×2）
 // 规格：bg/primary/accent 色板 tokens + fonts.heading + 每模板 4 组预设；装饰全部原创 SVG data-uri；占位图 Lorem Picsum
 import type { Template } from '@/types/types'
-import { seeded01, svgUriNoVb } from '../_fx/common'
-
-const seeded = seeded01
+import { citypopAlleyP3, mechaBustP3, penlightHandsP3, ramuneBottleP3, ramuneCrateP3, speedBoyP3, grimoireP3 } from '../_fx/artP3'
+import { seeded01 as seeded, svgUriNoVb, KAITI, SONG, SERIF, SANS, MONO, fontTok } from '../_fx/common'
+import { keyVisualArt, busterSheetArt, shoujoToneArt } from '../_fx/artB'
 
 const svgUri = svgUriNoVb
-
-const KAITI = 'STKaiti, KaiTi, "Kaiti SC", serif'
-const SONG = 'Songti SC, SimSun, serif'
-const SERIF = 'Didot, "Bodoni MT", Georgia, serif'
-const SANS = 'Helvetica, Arial, sans-serif'
-const MONO = 'Consolas, Menlo, "Courier New", monospace'
 
 const ACG_COLORS = (labels: [string, string, string], defs: [string, string, string], opts: string[][]) => ({
   bg: { label: labels[0], default: defs[0], options: opts[0] },
@@ -75,7 +69,7 @@ export const acgExtraTemplates: Template[] = [
     tokens: {
       colors: ACG_COLORS(['夜幕', '霓虹字', '落日粉'], ['#1A103C', '#F9E3F7', '#F472B6'],
         [['#1A103C', '#241455', '#0F172A', '#2A1233'], ['#F9E3F7', '#FEF3C7', '#E0E7FF', '#FFE4E6'], ['#F472B6', '#FB7185', '#FDBA74', '#22D3EE']]),
-      fonts: { heading: { label: '标题字体', default: KAITI, options: [KAITI, SONG, SANS, SERIF] } }
+      fonts: { heading: fontTok('标题字体', KAITI, [KAITI, SONG, SANS, SERIF]) }
     },
     presets: [
       { name: '霓虹夜航', colors: { bg: '#1A103C', primary: '#F9E3F7', accent: '#F472B6' } },
@@ -96,7 +90,7 @@ export const acgExtraTemplates: Template[] = [
       { id: 'cd-sub', type: 'text', content: 'Midnight Holiday · 末班车还有五分钟', fontFamily: SANS, fontStyle: 'italic', fontSize: 30, color: { $t: 'colors.primary' }, opacity: 0.75, x: 148, y: 472, width: 840, height: 46, zIndex: 4, animation: { name: 'fadeIn', duration: 900, delay: 600 }, editable: { content: true, fontSize: { type: 'range', min: 22, max: 44 }, position: true } },
       { id: 'cd-line', type: 'shape', shapeKind: 'rect', x: 150, y: 545, width: 120, height: 5, fill: { $t: 'colors.accent' }, zIndex: 4 },
       { id: 'cd-photo-frame', type: 'shape', shapeKind: 'rect', x: 142, y: 632, width: 436, height: 316, fill: 'transparent', border: { color: { $t: 'colors.primary' }, width: 2, style: 'solid' }, borderRadius: 6, rotation: -3, zIndex: 4 },
-      { id: 'cd-photo', type: 'image', src: '/images/photo/neon-alley-400x280.jpg', objectFit: 'cover', x: 160, y: 650, width: 400, height: 280, rotation: -3, zIndex: 4, editable: { src: { type: 'upload' }, position: true, size: { type: 'scale' } } },
+      { id: 'cd-photo', type: 'image', src: citypopAlleyP3(), objectFit: 'cover', x: 160, y: 650, width: 400, height: 280, rotation: -3, zIndex: 4, editable: { src: { type: 'upload' }, position: true, size: { type: 'scale' } } },
       { id: 'cd-foot', type: 'text', content: 'BPM 118 · 2026.09 · SIDE A', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.primary' }, opacity: 0.45, textAlign: 'right', x: 1280, y: 990, width: 500, height: 30, zIndex: 4 }
     ]
   },
@@ -108,7 +102,7 @@ export const acgExtraTemplates: Template[] = [
     tokens: {
       colors: ACG_COLORS(['票纸', '油墨', '应援红'], ['#F6F3EC', '#1F2937', '#E11D48'],
         [['#F6F3EC', '#FAFAF9', '#F1F5F9', '#FFF7ED'], ['#1F2937', '#111827', '#1E293B', '#292524'], ['#E11D48', '#2563EB', '#7C3AED', '#059669']]),
-      fonts: { heading: { label: '标题字体', default: SONG, options: [SONG, SANS, KAITI, MONO] } }
+      fonts: { heading: fontTok('标题字体', SONG, [SONG, SANS, KAITI, MONO]) }
     },
     presets: [
       { name: '红组应援', colors: { bg: '#F6F3EC', primary: '#1F2937', accent: '#E11D48' } },
@@ -152,7 +146,7 @@ export const acgExtraTemplates: Template[] = [
     tokens: {
       colors: ACG_COLORS(['深空驾驶舱', '屏幕青', '警戒黄'], ['#0A0F14', '#7DD3FC', '#FACC15'],
         [['#0A0F14', '#0F172A', '#0B1220', '#111827'], ['#7DD3FC', '#A5F3FC', '#93C5FD', '#E0F2FE'], ['#FACC15', '#FB923C', '#F472B6', '#4ADE80']]),
-      fonts: { heading: { label: '标题字体', default: SANS, options: [SANS, MONO, SONG, KAITI] } }
+      fonts: { heading: fontTok('标题字体', SANS, [SANS, MONO, SONG, KAITI]) }
     },
     presets: [
       { name: '标准青黄', colors: { bg: '#0A0F14', primary: '#7DD3FC', accent: '#FACC15' } },
@@ -170,8 +164,9 @@ export const acgExtraTemplates: Template[] = [
         { id: `mb-corv-${i}`, type: 'shape', shapeKind: 'rect', x: c.hx > 0 ? c.x : c.x - 6, y: c.hy > 0 ? c.y : c.y - 90 + 6, width: 6, height: 90, fill: { $t: 'colors.primary' }, opacity: 0.9, zIndex: 2 }
       ]).flat() as any,
       { id: 'mb-ring', type: 'image', src: ringHudUri(), objectFit: 'contain', x: 1150, y: 210, width: 620, height: 620, zIndex: 2, animation: { name: 'spinSlow', duration: 26000, iterationCount: 'infinite', easing: 'linear' } },
+      { id: 'p3-mecha', type: 'image', src: mechaBustP3(), objectFit: 'fill', x: 1150, y: 210, width: 620, height: 620, zIndex: 2 },
       { id: 'mb-core', type: 'shape', shapeKind: 'circle', x: 1330, y: 390, width: 260, height: 260, fill: { $t: 'colors.accent' }, opacity: 0.12, zIndex: 2 },
-      { id: 'mb-core-t', type: 'text', content: 'SYNC\n100%', fontFamily: MONO, fontSize: 34, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', lineHeight: 1.4, x: 1330, y: 468, width: 260, height: 100, zIndex: 3, animation: { name: 'fadeIn', duration: 900, delay: 800 } },
+      { id: 'mb-core-t', type: 'text', content: 'SYNC\n100%', fontFamily: MONO, fontSize: 30, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', lineHeight: 1.4, x: 1330, y: 748, width: 260, height: 100, zIndex: 3, animation: { name: 'fadeIn', duration: 900, delay: 800 } },
       { id: 'mb-kicker', type: 'text', content: 'UNIT-07 // BOOT SEQUENCE', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.accent' }, letterSpacing: 6, x: 140, y: 150, width: 700, height: 34, zIndex: 3, editable: { content: true } },
       { id: 'mb-title', type: 'text', content: '同调 · 启动', fontFamily: { $t: 'fonts.heading' }, fontSize: 120, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 14, x: 140, y: 210, width: 880, height: 160, zIndex: 3, animation: { name: 'slideInLeft', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 70, max: 150 }, position: true } },
       { id: 'mb-sub', type: 'text', content: 'SYSTEM SYNCHRONIZATION // 精神链接稳定', fontFamily: MONO, fontSize: 26, color: { $t: 'colors.primary' }, opacity: 0.65, x: 140, y: 398, width: 860, height: 40, zIndex: 3, editable: { content: true } },
@@ -184,44 +179,35 @@ export const acgExtraTemplates: Template[] = [
         { id: `mb-r-${i}`, type: 'shape', shapeKind: 'rect', x: 140, y: 592 + i * 52, width: 740, height: 1, fill: { $t: 'colors.primary' }, opacity: 0.12, zIndex: 3 }
       ]).flat() as any,
       { id: 'mb-warn-bg', type: 'shape', shapeKind: 'rect', x: 140, y: 858, width: 470, height: 56, fill: 'rgba(250,204,21,0.10)', border: { color: { $t: 'colors.accent' }, width: 2, style: 'solid' }, borderRadius: 6, zIndex: 3, animation: { name: 'blink', duration: 1600, iterationCount: 'infinite' } },
-      { id: 'mb-warn', type: 'text', content: '⚠ WARNING : 灵能负载过高', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.accent' }, x: 166, y: 870, width: 430, height: 32, zIndex: 4, editable: { content: true } },
+      { id: 'mb-warn', type: 'text', content: 'WARNING : 灵能负载过高', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.accent' }, x: 166, y: 870, width: 430, height: 32, zIndex: 4, editable: { content: true } },
       { id: 'mb-coord', type: 'text', content: '34.7°N 135.5°E · ALT 0 m', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.4, textAlign: 'right', x: 1380, y: 966, width: 420, height: 28, zIndex: 3 }
     ]
   },
-  // 4. 动画 KEY VISUAL（9:16）
+  // 4. 动画 KEY VISUAL（9:16）：天台天文台，少女伸手触月，望远镜与猫
   {
-    id: 'acg-key-visual', name: '动画KEY VISUAL', version: '1.0.0', category: 'acg',
+    id: 'acg-key-visual', name: '动画KEY VISUAL', version: '2.0.0', category: 'acg',
     tags: ['acg', 'anime', 'poster', 'key visual', '9:16'],
-    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%230b1b3a"/><circle cx="50" cy="30" r="12" fill="%23fbbf24"/><line x1="50" y1="30" x2="20" y2="0" stroke="%23fbbf24" stroke-width="1" opacity="0.3"/><line x1="50" y1="30" x2="80" y2="0" stroke="%23fbbf24" stroke-width="1" opacity="0.3"/><rect x="34" y="44" width="32" height="26" fill="%23fff" opacity="0.85"/><path d="M0 90 Q25 74 50 88 T100 84 V100 H0 Z" fill="%23071227"/><rect x="18" y="60" width="52" height="6" fill="%23f8fafc"/></svg>',
+    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="90" height="160" viewBox="0 0 90 160"><rect width="90" height="160" fill="%230B1B3A"/><circle cx="64" cy="34" r="17" fill="%23FDE9B8"/><circle cx="48" cy="98" r="11" fill="%23FFE3D0"/><path d="M34 108 h28 l7 40 h-42 Z" fill="%237A3B5E"/><text x="7" y="34" font-family="Arial" font-size="15" font-weight="900" fill="%23FFFFFF">星海</text><text x="7" y="54" font-family="Arial" font-size="15" font-weight="900" fill="%23FBBF24">彼方的你</text></svg>',
     tokens: {
       colors: ACG_COLORS(['深夜幕', '月光白', '星辉金'], ['#0B1B3A', '#F8FAFC', '#FBBF24'],
-        [['#0B1B3A', '#2E1065', '#0C4A6E', '#111827'], ['#F8FAFC', '#F5F3FF', '#ECFEFF', '#F9FAFB'], ['#FBBF24', '#F0ABFC', '#22D3EE', '#A5B4FC']]),
-      fonts: { heading: { label: '标题字体', default: KAITI, options: [KAITI, SONG, SERIF, SANS] } }
+        [['#0B1B3A', '#10264A', '#0E2144', '#12294E'], ['#F8FAFC', '#FFF7EA', '#FDE9B8', '#FFFFFF'], ['#FBBF24', '#F2C230', '#FFD98A', '#E8B33D']]),
+      fonts: { heading: fontTok('标题字体', KAITI, [KAITI, SONG, SERIF, SANS]) }
     },
     presets: [
       { name: '星夜金辉', colors: { bg: '#0B1B3A', primary: '#F8FAFC', accent: '#FBBF24' } },
-      { name: '暮紫幻梦', colors: { bg: '#2E1065', primary: '#F5F3FF', accent: '#F0ABFC' } },
-      { name: '海渊星蓝', colors: { bg: '#0C4A6E', primary: '#ECFEFF', accent: '#22D3EE' } },
-      { name: '墨夜远光', colors: { bg: '#111827', primary: '#F9FAFB', accent: '#A5B4FC' } }
+      { name: '月台暖光', colors: { bg: '#10264A', primary: '#FFF7EA', accent: '#F2C230' } },
+      { name: '深蓝满月', colors: { bg: '#0E2144', primary: '#FDE9B8', accent: '#FFD98A' } },
+      { name: '银河夜', colors: { bg: '#12294E', primary: '#FFFFFF', accent: '#E8B33D' } }
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1920, defaultWidth: 1080, defaultHeight: 1920, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'kv-rays', type: 'image', objectFit: 'contain', objectPosition: 'center 0%', src: (() => { let rays = ''
-          for (let i = 0; i <= 12; i++) { const x = 40 + i * 90; rays += `<polygon points="540,220 ${x},0 ${x + 34},0" fill="%23fbbf24" opacity="${i % 2 ? 0.06 : 0.10}"/>` }
-          return svgUri(rays, 1080, 900) })(), x: 0, y: 0, width: 1080, height: 1920, zIndex: 1 },
-      { id: 'kv-halo', type: 'shape', shapeKind: 'circle', x: 310, y: 150, width: 460, height: 460, fill: { $t: 'colors.accent' }, opacity: 0.14, zIndex: 1 },
-      { id: 'kv-moon', type: 'shape', shapeKind: 'circle', x: 380, y: 220, width: 320, height: 320, fill: { $t: 'colors.accent' }, opacity: 0.92, zIndex: 2, shadow: { color: 'rgba(251,191,36,0.45)', blur: 46, offsetX: 0, offsetY: 0 }, animation: { name: 'glow', duration: 4200, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      ...Array.from({ length: 10 }, (_, i) => { const r = seeded(i * 17 + 5); const x = 40 + r() * 1000; const y = 60 + r() * 820; const s = 6 + r() * 8
-        return { id: `kv-sp-${i}`, type: 'shape', shapeKind: 'circle', x, y, width: s, height: s, fill: { $t: 'colors.primary' }, opacity: 0.4 + r() * 0.5, zIndex: 2, animation: { name: 'twinkle', duration: 2400 + i * 300, delay: i * 220, iterationCount: 'infinite' } } }) as any,
-      { id: 'kv-hills', type: 'image', objectFit: 'contain', objectPosition: 'center 69.75%', src: svgUri(`<path d="M0 190 Q270 60 540 160 T1080 120 V300 H0 Z" fill="%23071227" opacity="0.9"/><path d="M0 230 Q300 130 620 210 T1080 190 V300 H0 Z" fill="%23050c1c"/>`, 1080, 300), x: 0, y: 0, width: 1080, height: 1920, zIndex: 2 },
-      { id: 'kv-photo', type: 'image', src: '/images/photo/anime-hero-560x780.jpg', objectFit: 'cover', x: 260, y: 540, width: 560, height: 700, rotation: -4, borderRadius: 14, zIndex: 3, shadow: { color: 'rgba(2,6,23,0.55)', blur: 34, offsetX: 0, offsetY: 14 }, editable: { src: { type: 'upload' }, position: true, size: { type: 'scale' } } },
-      { id: 'kv-photo-edge', type: 'shape', shapeKind: 'rect', x: 248, y: 528, width: 584, height: 724, fill: 'transparent', border: { color: { $t: 'colors.primary' }, width: 3, style: 'solid' }, rotation: -4, zIndex: 3 },
-      { id: 'kv-kicker', type: 'text', content: '2026 WINTER · 剧场版', fontFamily: MONO, fontSize: 28, color: { $t: 'colors.accent' }, letterSpacing: 8, textAlign: 'center', x: 140, y: 1330, width: 800, height: 40, zIndex: 4, animation: { name: 'fadeIn', duration: 800, delay: 300 }, editable: { content: true } },
-      { id: 'kv-title', type: 'text', content: '星海彼方的你', fontFamily: { $t: 'fonts.heading' }, fontSize: 116, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 6, rotation: -4, x: 60, y: 1400, width: 960, height: 160, zIndex: 4, shadow: { color: 'rgba(251,191,36,0.35)', blur: 28, offsetX: 0, offsetY: 6 }, animation: { name: 'rise', duration: 1000 }, editable: { content: true, fontSize: { type: 'range', min: 70, max: 140 }, position: true } },
-      { id: 'kv-sub', type: 'text', content: 'You, Across the Star Sea', fontFamily: SERIF, fontStyle: 'italic', fontSize: 36, color: { $t: 'colors.primary' }, opacity: 0.8, letterSpacing: 3, textAlign: 'center', x: 140, y: 1586, width: 800, height: 50, zIndex: 4, animation: { name: 'fadeInUp', duration: 900, delay: 500 }, editable: { content: true, fontSize: { type: 'range', min: 26, max: 52 }, position: true } },
-      { id: 'kv-badge', type: 'shape', shapeKind: 'rect', x: 340, y: 1690, width: 400, height: 60, fill: { $t: 'colors.accent' }, borderRadius: 30, zIndex: 4, animation: { name: 'pulse', duration: 2800, iterationCount: 'infinite' } },
-      { id: 'kv-badge-t', type: 'text', content: 'ON AIR 2026.12.24', fontFamily: MONO, fontSize: 26, fontWeight: '700', color: { $t: 'colors.bg' }, textAlign: 'center', x: 340, y: 1704, width: 400, height: 34, zIndex: 5, editable: { content: true } },
-      { id: 'kv-foot', type: 'text', content: '星海制作委员会 · 冬番企划', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.35, textAlign: 'center', x: 140, y: 1816, width: 800, height: 28, zIndex: 4 }
+      { id: 'kv-art', type: 'image', objectFit: 'fill', src: keyVisualArt(), x: 0, y: 0, width: 1080, height: 1920, zIndex: 1, animation: { name: 'fadeIn', duration: 900 } },
+      { id: 'kv-kicker', type: 'text', content: '2026 WINTER · 剧场版', fontFamily: MONO, fontSize: 28, color: { $t: 'colors.accent' }, letterSpacing: 7, x: 84, y: 104, width: 560, height: 40, zIndex: 5, editable: { content: true } },
+      { id: 'kv-title', type: 'text', content: '星海\n彼方的你', fontFamily: { $t: 'fonts.heading' }, fontSize: 128, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 8, lineHeight: 1.24, x: 80, y: 176, width: 560, height: 340, zIndex: 5, shadow: { color: 'rgba(4,10,26,0.6)', blur: 24, offsetX: 0, offsetY: 6 }, animation: { name: 'slideInLeft', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 84, max: 156 }, position: true } },
+      { id: 'kv-sub', type: 'text', content: 'You, Across the Star Sea', fontFamily: SERIF, fontStyle: 'italic', fontSize: 35, color: { $t: 'colors.primary' }, opacity: 0.85, letterSpacing: 2, x: 88, y: 536, width: 620, height: 48, zIndex: 5, editable: { content: true } },
+      { id: 'kv-hook', type: 'text', content: '今晚的月亮，替她把话带到', fontFamily: KAITI, fontSize: 38, color: { $t: 'colors.primary' }, x: 84, y: 1668, width: 620, height: 54, zIndex: 5, editable: { content: true, position: true } },
+      { id: 'kv-badge', type: 'shape', shapeKind: 'rect', x: 84, y: 1760, width: 420, height: 64, fill: { $t: 'colors.accent' }, borderRadius: 32, zIndex: 5 },
+      { id: 'kv-badge-t', type: 'text', content: 'ON AIR 2026.12.24', fontFamily: MONO, fontSize: 27, fontWeight: '700', color: { $t: 'colors.bg' }, textAlign: 'center', x: 84, y: 1777, width: 420, height: 38, zIndex: 6, editable: { content: true } }
     ]
   },
   // 5. 应援棒海（9:16）
@@ -237,7 +223,7 @@ export const acgExtraTemplates: Template[] = [
         'glow-c': { label: '应援三色', default: '#FBBF24', options: ['#FBBF24', '#F472B6', '#A78BFA', '#FDE047'] },
         'glow-d': { label: '应援四色', default: '#34D399', options: ['#34D399', '#22D3EE', '#FB923C', '#A78BFA'] }
       },
-      fonts: { heading: { label: '标题字体', default: KAITI, options: [KAITI, SANS, SONG, SERIF] } }
+      fonts: { heading: fontTok('标题字体', KAITI, [KAITI, SANS, SONG, SERIF]) }
     },
     presets: [
       { name: '粉光海', colors: { bg: '#12101F', primary: '#FFF1F7', accent: '#F472B6', 'glow-b': '#60A5FA', 'glow-c': '#FBBF24', 'glow-d': '#34D399' } },
@@ -256,6 +242,7 @@ export const acgExtraTemplates: Template[] = [
       { id: 'pl-title', type: 'text', content: '一起的光海', fontFamily: { $t: 'fonts.heading' }, fontSize: 122, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 8, textAlign: 'center', x: 60, y: 470, width: 960, height: 170, zIndex: 3, shadow: { color: 'rgba(244,114,182,0.5)', blur: 34, offsetX: 0, offsetY: 6 }, animation: { name: 'rise', duration: 950 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 150 }, position: true } },
       { id: 'pl-sub', type: 'text', content: 'ONE FOR ALL — 2026.08.15 大巨蛋', fontFamily: SANS, fontSize: 32, color: { $t: 'colors.primary' }, opacity: 0.75, letterSpacing: 2, textAlign: 'center', x: 140, y: 680, width: 800, height: 44, zIndex: 3, animation: { name: 'fadeIn', duration: 900, delay: 500 }, editable: { content: true, fontSize: { type: 'range', min: 24, max: 46 }, position: true } },
       { id: 'pl-lineup', type: 'text', content: 'MIO · RIN · AKARI · NOA · YUI', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.accent' }, letterSpacing: 4, textAlign: 'center', x: 140, y: 810, width: 800, height: 34, zIndex: 3, animation: { name: 'fadeInUp', duration: 800, delay: 800 }, editable: { content: true } },
+      { id: 'p3-penlight-hands', type: 'image', src: penlightHandsP3(), objectFit: 'fill', x: 0, y: 880, width: 1080, height: 1020, zIndex: 3 },
       ...Array.from({ length: 21 }, (_, i) => { const row = Math.floor(i / 7); const col = i % 7; const head = 64 + row * 22
           const glows = ['colors.accent', 'colors.glow-b', 'colors.accent', 'colors.glow-c', 'colors.glow-d', 'colors.glow-b']
           const x = 42 + col * 146 + row * 14; const y = 1180 + row * 210
@@ -265,7 +252,7 @@ export const acgExtraTemplates: Template[] = [
           ] }).flat() as any,
       ...Array.from({ length: 8 }, (_, i) => { const r = seeded(i * 23 + 11); const x = 60 + r() * 950; const y = 980 + r() * 240
         return { id: `pl-heart-${i}`, type: 'shape', shapeKind: 'circle', x, y, width: 8 + r() * 8, height: 8 + r() * 8, fill: { $t: 'colors.accent' }, opacity: 0.5 + r() * 0.4, zIndex: 4, animation: { name: 'twinkle', duration: 2200 + i * 280, delay: i * 240, iterationCount: 'infinite' } } }) as any,
-      { id: 'pl-foot', type: 'text', content: 'PENLIGHT OCEAN / 全场一起', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.primary' }, opacity: 0.4, textAlign: 'center', x: 140, y: 1830, width: 800, height: 30, zIndex: 4 }
+      { id: 'pl-foot', type: 'text', content: 'PENLIGHT OCEAN / 全场一起', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.primary' }, opacity: 0.85, textAlign: 'center', x: 140, y: 1830, width: 800, height: 30, zIndex: 4 }
     ]
   },
   // 6. 波子汽水之夏（4:5）
@@ -276,7 +263,7 @@ export const acgExtraTemplates: Template[] = [
     tokens: {
       colors: ACG_COLORS(['汽水天', '深海墨', '波子蓝'], ['#EFFBFF', '#0C4A6E', '#38BDF8'],
         [['#EFFBFF', '#FEF2F2', '#F0FDF4', '#FFFBEB'], ['#0C4A6E', '#7F1D1D', '#365314', '#78350F'], ['#38BDF8', '#F87171', '#A3E635', '#FBBF24']]),
-      fonts: { heading: { label: '标题字体', default: KAITI, options: [KAITI, SONG, SANS, SERIF] } }
+      fonts: { heading: fontTok('标题字体', KAITI, [KAITI, SONG, SANS, SERIF]) }
     },
     presets: [
       { name: '汽水蓝', colors: { bg: '#EFFBFF', primary: '#0C4A6E', accent: '#38BDF8' } },
@@ -296,59 +283,42 @@ export const acgExtraTemplates: Template[] = [
       ...Array.from({ length: 10 }, (_, i) => { const r = seeded(i * 29 + 3); const s = 14 + r() * 26; const side = i % 2 ? 1 : -1; const x = 540 + side * (150 + r() * 240); const y = 300 + r() * 480
         return { id: `rm-bub-${i}`, type: 'shape', shapeKind: 'circle', x, y, width: s, height: s, fill: { $t: 'colors.accent' }, opacity: 0.28 + r() * 0.3, zIndex: 2, animation: { name: 'rise', duration: 3200 + i * 420, delay: i * 300, iterationCount: 'infinite', easing: 'ease-in-out' } } }) as any,
       { id: 'rm-fish', type: 'image', objectFit: 'contain', src: svgUri('<ellipse cx="34" cy="30" rx="24" ry="14" fill="%23fb923c"/><polygon points="58,30 78,18 76,42" fill="%23f97316"/><circle cx="24" cy="27" r="3" fill="%23431407"/><path d="M30 16 Q34 6 42 12" stroke="%23fdba74" stroke-width="4" fill="none"/>', 90, 60), x: 810, y: 300, width: 120, height: 80, zIndex: 3, animation: { name: 'drift', duration: 9000, iterationCount: 'infinite', easing: 'ease-in-out' } },
+      { id: 'p3-ramune-bottle', type: 'image', src: ramuneBottleP3(), objectFit: 'fill', x: 360, y: 116, width: 360, height: 580, zIndex: 5 },
       { id: 'rm-kicker', type: 'text', content: 'SUMMER LIMITED · 夏 No.03', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.accent' }, letterSpacing: 5, x: 120, y: 742, width: 500, height: 34, zIndex: 4, editable: { content: true } },
       { id: 'rm-title', type: 'text', content: '夏日限定', fontFamily: { $t: 'fonts.heading' }, fontSize: 124, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 10, x: 108, y: 790, width: 860, height: 170, zIndex: 4, animation: { name: 'inkReveal', duration: 1100 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 160 }, position: true } },
-      { id: 'rm-sub', type: 'text', content: 'Ramune · Sea Breeze · 傍晚六点的海风', fontFamily: SANS, fontStyle: 'italic', fontSize: 30, color: { $t: 'colors.primary' }, opacity: 0.7, x: 116, y: 978, width: 720, height: 44, zIndex: 4, animation: { name: 'fadeIn', duration: 900, delay: 600 }, editable: { content: true, fontSize: { type: 'range', min: 22, max: 42 }, position: true } },
-      { id: 'rm-photo', type: 'image', src: '/images/photo/summer-sea-440x280.jpg', objectFit: 'cover', x: 116, y: 1050, width: 440, height: 230, rotation: -3, borderRadius: 10, zIndex: 4, shadow: { color: 'rgba(12,74,110,0.25)', blur: 20, offsetX: 0, offsetY: 8 }, editable: { src: { type: 'upload' }, position: true, size: { type: 'scale' } } },
+      { id: 'rm-sub', type: 'text', content: '弹珠沉下去，夏天才开始', fontFamily: SANS, fontStyle: 'italic', fontSize: 30, color: { $t: 'colors.primary' }, opacity: 0.7, x: 116, y: 978, width: 720, height: 44, zIndex: 4, animation: { name: 'fadeIn', duration: 900, delay: 600 }, editable: { content: true, fontSize: { type: 'range', min: 22, max: 42 }, position: true } },
+      { id: 'rm-photo', type: 'image', src: ramuneCrateP3(), objectFit: 'cover', x: 116, y: 1050, width: 440, height: 230, rotation: -3, borderRadius: 10, zIndex: 4, shadow: { color: 'rgba(12,74,110,0.25)', blur: 20, offsetX: 0, offsetY: 8 }, editable: { src: { type: 'upload' }, position: true, size: { type: 'scale' } } },
       { id: 'rm-date', type: 'text', content: '2026.08.15 / 晴 · 34℃', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.primary' }, opacity: 0.5, textAlign: 'right', x: 640, y: 1240, width: 320, height: 30, zIndex: 4, editable: { content: true } }
     ]
   },
-  // 7. 角色设定卡（4:5）
+  // 7. 角色设定卡（4:5）：全身立绘 + 表情小图 + 色卡，右侧档案栏
   {
-    id: 'acg-buster-sheet', name: '角色设定卡', version: '1.0.0', category: 'acg',
+    id: 'acg-buster-sheet', name: '角色设定卡', version: '2.0.0', category: 'acg',
     tags: ['acg', 'buster', 'character', 'profile', '4:5'],
-    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f6f4ee"/><rect x="10" y="10" width="80" height="80" rx="4" fill="%23fff" stroke="%23ec4899"/><rect x="10" y="10" width="80" height="5" fill="%23ec4899"/><rect x="16" y="22" width="26" height="32" fill="%23ec4899" opacity="0.25"/><rect x="48" y="24" width="30" height="6" fill="%2326262b"/><rect x="48" y="34" width="18" height="3" fill="%2326262b" opacity="0.5"/><rect x="16" y="62" width="68" height="3" fill="%2326262b" opacity="0.2"/><rect x="16" y="70" width="68" height="3" fill="%2326262b" opacity="0.2"/><rect x="16" y="78" width="44" height="3" fill="%2326262b" opacity="0.2"/></svg>',
+    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="125" viewBox="0 0 100 125"><rect width="100" height="125" fill="%23F6F4EE"/><rect x="6" y="6" width="88" height="113" fill="%23FFFFFF" stroke="%23EC4899" stroke-dasharray="4 3"/><circle cx="32" cy="52" r="24" fill="%23FDE7F1"/><circle cx="32" cy="42" r="10" fill="%23FFE3D0"/><path d="M20 52 h24 l6 34 h-36 Z" fill="%232E3A67"/><text x="58" y="36" font-family="Arial" font-size="13" font-weight="900" fill="%2326262B">星野</text><text x="58" y="54" font-family="Arial" font-size="13" font-weight="900" fill="%2326262B">小光</text></svg>',
     tokens: {
       colors: ACG_COLORS(['档案纸', '笔触黑', '档案粉'], ['#F6F4EE', '#26262B', '#EC4899'],
-        [['#F6F4EE', '#F5F7FA', '#FFF7ED', '#F0FDF4'], ['#26262B', '#111827', '#292524', '#1E293B'], ['#EC4899', '#3B82F6', '#F59E0B', '#10B981']]),
-      fonts: { heading: { label: '标题字体', default: KAITI, options: [KAITI, SONG, SANS, SERIF] } }
+        [['#F6F4EE', '#FBF3EC', '#F7F1E8', '#FDF2F8'], ['#26262B', '#33202A', '#2A2430', '#26262B'], ['#EC4899', '#DB2777', '#E84A6E', '#F472B6']]),
+      fonts: { heading: fontTok('标题字体', KAITI, [KAITI, SONG, SANS, SERIF]) }
     },
     presets: [
       { name: '档案粉', colors: { bg: '#F6F4EE', primary: '#26262B', accent: '#EC4899' } },
-      { name: '档案蓝', colors: { bg: '#F5F7FA', primary: '#111827', accent: '#3B82F6' } },
-      { name: '档案橙', colors: { bg: '#FFF7ED', primary: '#292524', accent: '#F59E0B' } },
-      { name: '档案绿', colors: { bg: '#F0FDF4', primary: '#1E293B', accent: '#10B981' } }
+      { name: '玫瑰档案', colors: { bg: '#FBF3EC', primary: '#33202A', accent: '#DB2777' } },
+      { name: '珊瑚档案', colors: { bg: '#F7F1E8', primary: '#2A2430', accent: '#E84A6E' } },
+      { name: '樱粉档案', colors: { bg: '#FDF2F8', primary: '#26262B', accent: '#F472B6' } }
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1350, defaultWidth: 1080, defaultHeight: 1350, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'bs-card', type: 'shape', shapeKind: 'rect', x: 80, y: 80, width: 920, height: 1190, fill: '#FFFFFF', borderRadius: 18, border: { color: { $t: 'colors.accent' }, width: 2, style: 'dashed' }, shadow: { color: 'rgba(38,38,43,0.12)', blur: 26, offsetX: 0, offsetY: 10 }, zIndex: 1 },
-      { id: 'bs-band', type: 'shape', shapeKind: 'rect', x: 80, y: 80, width: 920, height: 10, fill: { $t: 'colors.accent' }, borderRadius: 5, zIndex: 2 },
-      { id: 'bs-kicker', type: 'text', content: 'CHARACTER SHEET · 角色设定', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.accent' }, letterSpacing: 5, x: 130, y: 122, width: 560, height: 34, zIndex: 3, editable: { content: true } },
-      { id: 'bs-photo', type: 'image', src: '/images/photo/anime-character-380x480.jpg', objectFit: 'cover', x: 130, y: 190, width: 380, height: 480, borderRadius: 10, zIndex: 3, editable: { src: { type: 'upload' }, position: true, size: { type: 'scale' } } },
-      { id: 'bs-photo-corner', type: 'shape', shapeKind: 'rect', x: 118, y: 178, width: 404, height: 504, fill: 'transparent', border: { color: { $t: 'colors.primary' }, width: 2, style: 'solid' }, zIndex: 4 },
-      { id: 'bs-name', type: 'text', content: '星野 あかり', fontFamily: { $t: 'fonts.heading' }, fontSize: 84, fontWeight: '900', color: { $t: 'colors.primary' }, x: 560, y: 206, width: 420, height: 110, zIndex: 3, animation: { name: 'fadeInUp', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 50, max: 104 }, position: true } },
-      { id: 'bs-name-en', type: 'text', content: 'HOSHINO AKARI', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.primary' }, opacity: 0.5, letterSpacing: 3, x: 562, y: 324, width: 400, height: 30, zIndex: 3, editable: { content: true } },
-      { id: 'bs-role', type: 'text', content: '照明担当 / 队长 / 夜行性', fontFamily: SONG, fontSize: 28, color: { $t: 'colors.accent' }, x: 562, y: 372, width: 400, height: 40, zIndex: 3, editable: { content: true } },
-      { id: 'bs-lb-1', type: 'text', content: '生日 BIRTH', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.55, letterSpacing: 2, x: 130, y: 736, width: 150, height: 28, zIndex: 3 },
-      { id: 'bs-vl-1', type: 'text', content: '4 月 1 日 · 白羊座', fontFamily: SONG, fontSize: 28, color: { $t: 'colors.primary' }, x: 300, y: 728, width: 560, height: 42, zIndex: 3, editable: { content: true } },
-      { id: 'bs-r-1', group: 'bs-r-', type: 'shape', shapeKind: 'rect', x: 130, y: 790, width: 820, height: 1, fill: { $t: 'colors.primary' }, opacity: 0.14, zIndex: 3 },
-      { id: 'bs-lb-2', type: 'text', content: '身高 HEIGHT', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.55, letterSpacing: 2, x: 130, y: 812, width: 150, height: 28, zIndex: 3 },
-      { id: 'bs-vl-2', type: 'text', content: '158 cm（踮脚 161）', fontFamily: SONG, fontSize: 28, color: { $t: 'colors.primary' }, x: 300, y: 804, width: 560, height: 42, zIndex: 3, editable: { content: true } },
-      { id: 'bs-r-2', group: 'bs-r-', type: 'shape', shapeKind: 'rect', x: 130, y: 866, width: 820, height: 1, fill: { $t: 'colors.primary' }, opacity: 0.14, zIndex: 3 },
-      { id: 'bs-lb-3', type: 'text', content: '喜好 LIKE', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.55, letterSpacing: 2, x: 130, y: 888, width: 150, height: 28, zIndex: 3 },
-      { id: 'bs-vl-3', type: 'text', content: '天象观测 · 胶片相机 · 波子汽水', fontFamily: SONG, fontSize: 28, color: { $t: 'colors.primary' }, x: 300, y: 880, width: 620, height: 42, zIndex: 3, editable: { content: true } },
-      { id: 'bs-r-3', group: 'bs-r-', type: 'shape', shapeKind: 'rect', x: 130, y: 942, width: 820, height: 1, fill: { $t: 'colors.primary' }, opacity: 0.14, zIndex: 3 },
-      { id: 'bs-lb-4', type: 'text', content: '声优 CV', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.55, letterSpacing: 2, x: 130, y: 964, width: 150, height: 28, zIndex: 3 },
-      { id: 'bs-vl-4', type: 'text', content: '山根 舞（新人）', fontFamily: SONG, fontSize: 28, color: { $t: 'colors.primary' }, x: 300, y: 956, width: 560, height: 42, zIndex: 3, editable: { content: true } },
-      { id: 'bs-quote-bg', type: 'shape', shapeKind: 'rect', x: 130, y: 1030, width: 820, height: 120, fill: { $t: 'colors.accent' }, opacity: 0.08, borderRadius: 12, zIndex: 3 },
-      { id: 'bs-quote', type: 'text', content: '「光是暗的地方，先准备好的那个人。」', fontFamily: KAITI, fontSize: 32, color: { $t: 'colors.primary' }, x: 160, y: 1064, width: 760, height: 52, zIndex: 4, animation: { name: 'fadeIn', duration: 900, delay: 500 }, editable: { content: true } },
-      ...Array.from(['#光害防治', '#夜行者', '#队长味'], (t, i) => [
-        { id: `bs-pill-${i}`, type: 'shape', shapeKind: 'rect', x: 130 + i * 220, y: 1176, width: 200, height: 48, fill: { $t: 'colors.accent' }, opacity: 0.14, borderRadius: 24, zIndex: 3 },
-        { id: `bs-pill-t-${i}`, type: 'text', content: t, fontFamily: MONO, fontSize: 22, color: { $t: 'colors.accent' }, textAlign: 'center', x: 130 + i * 220, y: 1186, width: 200, height: 30, zIndex: 4 }
-      ]).flat() as any,
-      { id: 'bs-stamp', type: 'shape', shapeKind: 'circle', x: 790, y: 500, width: 150, height: 150, fill: 'transparent', border: { color: { $t: 'colors.accent' }, width: 3, style: 'solid' }, rotation: -12, zIndex: 4, animation: { name: 'pulse', duration: 2800, iterationCount: 'infinite' } },
-      { id: 'bs-stamp-t', type: 'text', content: '设定\n确认', fontFamily: KAITI, fontSize: 34, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', lineHeight: 1.3, rotation: -12, x: 790, y: 530, width: 150, height: 92, zIndex: 5 },
-      { id: 'bs-foot', type: 'text', content: 'NO. BSR-026 / 机密等级 B', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.45, textAlign: 'right', x: 620, y: 1240, width: 360, height: 28, zIndex: 3 }
+      { id: 'bs-art', type: 'image', objectFit: 'fill', src: busterSheetArt(), x: 0, y: 0, width: 1080, height: 1350, zIndex: 1, animation: { name: 'fadeIn', duration: 900 } },
+      { id: 'bs-kicker', type: 'text', content: 'CHARACTER SHEET · 角色设定', fontFamily: MONO, fontSize: 25, color: { $t: 'colors.accent' }, letterSpacing: 5, x: 110, y: 104, width: 640, height: 36, zIndex: 3, editable: { content: true } },
+      { id: 'bs-name', type: 'text', content: '星野小光', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: '900', color: { $t: 'colors.primary' }, x: 596, y: 168, width: 430, height: 126, zIndex: 3, animation: { name: 'slideInLeft', duration: 700 }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 120 }, position: true } },
+      { id: 'bs-name-en', type: 'text', content: 'HOSHINO HIKARI', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.primary' }, opacity: 0.55, letterSpacing: 4, x: 600, y: 306, width: 420, height: 34, zIndex: 3, editable: { content: true } },
+      { id: 'bs-role', type: 'text', content: '天文部部长 / 照明担当', fontFamily: SONG, fontSize: 31, color: { $t: 'colors.accent' }, x: 600, y: 356, width: 420, height: 44, zIndex: 3, editable: { content: true } },
+      { id: 'bs-lb-1', type: 'text', content: '生日 BIRTH', fontFamily: MONO, fontSize: 21, color: { $t: 'colors.primary' }, opacity: 0.55, letterSpacing: 2, x: 110, y: 1084, width: 170, height: 30, zIndex: 3 },
+      { id: 'bs-vl-1', type: 'text', content: '4 月 1 日 · 白羊座', fontFamily: SONG, fontSize: 30, color: { $t: 'colors.primary' }, x: 292, y: 1076, width: 420, height: 44, zIndex: 3, editable: { content: true } },
+      { id: 'bs-lb-2', type: 'text', content: '喜好 LIKE', fontFamily: MONO, fontSize: 21, color: { $t: 'colors.primary' }, opacity: 0.55, letterSpacing: 2, x: 110, y: 1152, width: 170, height: 30, zIndex: 3 },
+      { id: 'bs-vl-2', type: 'text', content: '看星星·胶片相机·波子汽水', fontFamily: SONG, fontSize: 30, color: { $t: 'colors.primary' }, x: 292, y: 1144, width: 500, height: 44, zIndex: 3, editable: { content: true } },
+      { id: 'bs-quote', type: 'text', content: '「光是暗的地方，先准备好的那个人。」', fontFamily: KAITI, fontSize: 33, color: { $t: 'colors.primary' }, x: 110, y: 1224, width: 760, height: 48, zIndex: 3, editable: { content: true, position: true } }
     ]
   },
   // 8. 动画小店暖帘（4:5）
@@ -363,7 +333,7 @@ export const acgExtraTemplates: Template[] = [
         chalk: { label: '粉笔字', default: '#FDF6E3', options: ['#FDF6E3', '#F5F5F4', '#DBEAFE', '#ECFCCB'] },
         hot: { label: '限定色', default: '#FBBF24', options: ['#FBBF24', '#FCD34D', '#FDE047', '#86EFAC'] }
       },
-      fonts: { heading: { label: '标题字体', default: KAITI, options: [KAITI, SONG, SERIF, SANS] } }
+      fonts: { heading: fontTok('标题字体', KAITI, [KAITI, SONG, SERIF, SANS]) }
     },
     presets: [
       { name: '柿染暖冬', colors: { bg: '#FAF5EA', primary: '#3F2E22', accent: '#C2410C', chalk: '#FDF6E3', hot: '#FBBF24' } },
@@ -389,7 +359,7 @@ export const acgExtraTemplates: Template[] = [
       { id: 'ns-i2', type: 'text', content: '玉子烧 · 两份 … ¥18', fontFamily: MONO, fontSize: 26, color: { $t: 'colors.chalk' }, opacity: 0.92, x: 132, y: 700, width: 440, height: 38, zIndex: 3, editable: { content: true } },
       { id: 'ns-i3', type: 'text', content: '今日的主菜 …… ¥28', fontFamily: MONO, fontSize: 26, color: { $t: 'colors.chalk' }, opacity: 0.92, x: 132, y: 764, width: 440, height: 38, zIndex: 3, editable: { content: true } },
       { id: 'ns-i4', type: 'text', content: '限定 · 与番剧同名套餐 ¥66', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.hot' }, x: 132, y: 832, width: 460, height: 36, zIndex: 3, editable: { content: true } },
-      { id: 'ns-photo', type: 'image', src: '/images/photo/izakaya-plate-340x250.jpg', objectFit: 'cover', x: 680, y: 560, width: 320, height: 240, rotation: 3, borderRadius: 12, zIndex: 2, shadow: { color: 'rgba(63,46,34,0.28)', blur: 20, offsetX: 0, offsetY: 8 }, editable: { src: { type: 'upload' }, position: true, size: { type: 'scale' } } },
+      { id: 'ns-photo', type: 'image', src: '/images/photo/izakaya-plate-340x250.v2.webp', objectFit: 'cover', x: 680, y: 560, width: 320, height: 240, rotation: 3, borderRadius: 12, zIndex: 2, shadow: { color: 'rgba(63,46,34,0.28)', blur: 20, offsetX: 0, offsetY: 8 }, editable: { src: { type: 'upload' }, position: true, size: { type: 'scale' } } },
       { id: 'ns-photo-tag', type: 'shape', shapeKind: 'rect', x: 700, y: 770, width: 140, height: 40, fill: { $t: 'colors.accent' }, borderRadius: 20, rotation: 3, zIndex: 3 },
       { id: 'ns-photo-tag-t', type: 'text', content: '实拍', fontFamily: KAITI, fontSize: 22, color: '#FFFFFF', textAlign: 'center', rotation: 3, x: 700, y: 778, width: 140, height: 26, zIndex: 4 },
       { id: 'ns-title', type: 'text', content: '今晚，吃点什么？', fontFamily: { $t: 'fonts.heading' }, fontSize: 78, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 4, x: 100, y: 990, width: 880, height: 110, zIndex: 3, animation: { name: 'rise', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 52, max: 96 }, position: true } },
@@ -405,7 +375,7 @@ export const acgExtraTemplates: Template[] = [
     tokens: {
       colors: ACG_COLORS(['纸白', '墨线', '冲击红'], ['#FFF7ED', '#111827', '#EF4444'],
         [['#FFF7ED', '#FAFAF9', '#FEF2F2', '#F8FAFC'], ['#111827', '#1C1917', '#0F172A', '#292524'], ['#EF4444', '#F97316', '#8B5CF6', '#0EA5E9']]),
-      fonts: { heading: { label: '标题字体', default: KAITI, options: [KAITI, SANS, SONG, SERIF] } }
+      fonts: { heading: fontTok('标题字体', KAITI, [KAITI, SANS, SONG, SERIF]) }
     },
     presets: [
       { name: '周刊红', colors: { bg: '#FFF7ED', primary: '#111827', accent: '#EF4444' } },
@@ -421,7 +391,8 @@ export const acgExtraTemplates: Template[] = [
           return svgUri(ln, 1080, 1080) })(), x: 0, y: 0, width: 1080, height: 1080, zIndex: 1 },
       { id: 'sl-burst', type: 'image', objectFit: 'fill', src: (() => { const pts = Array.from({ length: 20 }, (_, i) => { const a = ((i * 18 - 90) * Math.PI) / 180; const r = i % 2 ? 140 : 270; return `${(540 + r * Math.cos(a)).toFixed(1)},${(540 + r * Math.sin(a)).toFixed(1)}` }).join(' ')
           return svgUri(`<polygon points="${pts}" fill="%23ef4444"/>`, 1080, 1080) })(), x: 0, y: 0, width: 1080, height: 1080, zIndex: 2, animation: { name: 'zoomIn', duration: 700 } },
-      { id: 'sl-boom', type: 'text', content: '大·爆·炸', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: '900', color: '#FFFFFF', letterSpacing: 2, rotation: -8, textAlign: 'center', x: 240, y: 480, width: 600, height: 120, zIndex: 3, animation: { name: 'heartbeat', duration: 2400, iterationCount: 'infinite' }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 130 }, position: true } },
+      { id: 'p3-speed-boy', type: 'image', src: speedBoyP3(), objectFit: 'fill', x: 230, y: 190, width: 600, height: 600, zIndex: 2 },
+      { id: 'sl-boom', type: 'text', content: '这一击！', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: '900', color: '#FFFFFF', letterSpacing: 2, rotation: -8, textAlign: 'center', x: 240, y: 480, width: 600, height: 120, zIndex: 3, animation: { name: 'heartbeat', duration: 2400, iterationCount: 'infinite' }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 130 }, position: true } },
       { id: 'sl-kicker', type: 'text', content: 'SHONEN WEEKLY · 週刊', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.primary' }, opacity: 0.65, letterSpacing: 6, x: 90, y: 80, width: 520, height: 32, zIndex: 3, editable: { content: true } },
       { id: 'sl-ep', type: 'text', content: '第 12 话', fontFamily: KAITI, fontSize: 34, fontWeight: '700', color: { $t: 'colors.primary' }, x: 880, y: 76, width: 130, height: 120, rotation: 90, zIndex: 3, editable: { content: true } },
       ...Array.from({ length: 40 }, (_, i) => { const col = i % 10; const row = Math.floor(i / 10)
@@ -440,13 +411,13 @@ export const acgExtraTemplates: Template[] = [
     tags: ['acg', 'magic', 'grimoire', 'rune', '1:1'],
     thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%230e0b24"/><circle cx="50" cy="50" r="36" fill="none" stroke="%23a78bfa" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="50" cy="50" r="26" fill="none" stroke="%23a78bfa" stroke-width="1"/><polygon points="50,26 71,62 29,62" fill="none" stroke="%23a78bfa" stroke-width="1.2"/><polygon points="50,74 29,38 71,38" fill="none" stroke="%23a78bfa" stroke-width="1.2"/><circle cx="50" cy="50" r="6" fill="%23a78bfa" opacity="0.5"/></svg>',
     tokens: {
-      colors: ACG_COLORS(['禁书页', '咒文光', '法阵紫'], ['#0E0B24', '#E9D5FF', '#A78BFA'],
-        [['#0E0B24', '#0B1220', '#1A0B2E', '#042F2E'], ['#E9D5FF', '#C7D2FE', '#F5D0FE', '#99F6E4'], ['#A78BFA', '#38BDF8', '#E879F9', '#34D399']]),
-      fonts: { heading: { label: '标题字体', default: SERIF, options: [SERIF, SONG, KAITI, SANS] } }
+      colors: ACG_COLORS(['禁书页', '咒文光', '法阵光'], ['#0B1220', '#EAF2FF', '#38BDF8'],
+        [['#0B1220', '#0E0B24', '#1A0B2E', '#042F2E'], ['#EAF2FF', '#E9D5FF', '#F5D0FE', '#99F6E4'], ['#38BDF8', '#A78BFA', '#E879F9', '#34D399']]),
+      fonts: { heading: fontTok('标题字体', SERIF, [SERIF, SONG, KAITI, SANS]) }
     },
     presets: [
-      { name: '紫界禁书', colors: { bg: '#0E0B24', primary: '#E9D5FF', accent: '#A78BFA' } },
-      { name: '苍蓝典页', colors: { bg: '#0B1220', primary: '#C7D2FE', accent: '#38BDF8' } },
+      { name: '苍蓝禁书', colors: { bg: '#0B1220', primary: '#EAF2FF', accent: '#38BDF8' } },
+      { name: '紫界典页', colors: { bg: '#0E0B24', primary: '#E9D5FF', accent: '#A78BFA' } },
       { name: '绯红魔導', colors: { bg: '#1A0B2E', primary: '#F5D0FE', accent: '#E879F9' } },
       { name: '翡翠秘约', colors: { bg: '#042F2E', primary: '#99F6E4', accent: '#34D399' } }
     ],
@@ -463,13 +434,14 @@ export const acgExtraTemplates: Template[] = [
           p.push(`<polygon points="${tri(-30)}" fill="%23a78bfa" fill-opacity="0.06" stroke="%23a78bfa" stroke-width="2.5"/>`)
           p.push('<circle cx="450" cy="450" r="150" fill="none" stroke="%23a78bfa" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.7"/>')
           return svgUri(p.join(''), 900, 900) })(), x: 90, y: 90, width: 900, height: 900, zIndex: 1, animation: { name: 'spinSlow', duration: 42000, iterationCount: 'infinite', easing: 'linear' } },
-      { id: 'mc-glow', type: 'shape', shapeKind: 'circle', x: 330, y: 330, width: 420, height: 420, fill: { $t: 'colors.accent' }, opacity: 0.12, zIndex: 1, animation: { name: 'pulse', duration: 3600, iterationCount: 'infinite' } },
+      { id: 'p3-grimoire', type: 'image', src: grimoireP3(), objectFit: 'fill', x: 290, y: 320, width: 500, height: 500, zIndex: 2 },
+      { id: 'mc-glow', type: 'shape', shapeKind: 'circle', x: 330, y: 330, width: 420, height: 420, fill: { $t: 'colors.accent' }, opacity: 0.05, zIndex: 1, animation: { name: 'pulse', duration: 3600, iterationCount: 'infinite' } },
       ...Array.from({ length: 14 }, (_, i) => { const r = seeded(i * 31 + 9); const a = r() * Math.PI * 2; const rad = 200 + r() * 280; const x = 540 + rad * Math.cos(a); const y = 540 + rad * Math.sin(a); const s = 5 + r() * 9
         return { id: `mc-sp-${i}`, type: 'shape', shapeKind: 'circle', x, y, width: s, height: s, fill: { $t: 'colors.primary' }, opacity: 0.35 + r() * 0.5, zIndex: 2, animation: { name: 'twinkle', duration: 2000 + i * 240, delay: i * 190, iterationCount: 'infinite' } } }) as any,
       { id: 'mc-kicker', type: 'text', content: 'GRIMOIRE · 第 VII 页', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.accent' }, letterSpacing: 8, textAlign: 'center', x: 240, y: 130, width: 600, height: 34, zIndex: 3, editable: { content: true } },
       { id: 'mc-title', type: 'text', content: '禁忌咒文', fontFamily: { $t: 'fonts.heading' }, fontSize: 132, fontWeight: '700', color: { $t: 'colors.primary' }, letterSpacing: 18, textAlign: 'center', x: 140, y: 440, width: 800, height: 180, zIndex: 3, shadow: { color: 'rgba(167,139,250,0.55)', blur: 40, offsetX: 0, offsetY: 0 }, animation: { name: 'inkReveal', duration: 1200 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 170 }, position: true } },
       { id: 'mc-sub', type: 'text', content: 'Incantation of the Forgotten Page', fontFamily: SERIF, fontStyle: 'italic', fontSize: 30, color: { $t: 'colors.accent' }, letterSpacing: 2, textAlign: 'center', x: 190, y: 640, width: 700, height: 44, zIndex: 3, animation: { name: 'fadeIn', duration: 900, delay: 700 }, editable: { content: true, fontSize: { type: 'range', min: 22, max: 44 }, position: true } },
-      { id: 'mc-formula', type: 'text', content: '∮ E·dA = q / ε₀   ·   RANK S · LVL.99', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.primary' }, opacity: 0.5, letterSpacing: 2, textAlign: 'center', x: 240, y: 830, width: 600, height: 32, zIndex: 3, editable: { content: true } },
+      { id: 'mc-formula', type: 'text', content: 'RANK S · 第 VII 页 · 钥匙已醒', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.primary' }, opacity: 0.5, letterSpacing: 2, textAlign: 'center', x: 240, y: 830, width: 600, height: 32, zIndex: 3, editable: { content: true } },
       { id: 'mc-seal', type: 'shape', shapeKind: 'circle', x: 472, y: 900, width: 136, height: 136, fill: 'transparent', border: { color: { $t: 'colors.accent' }, width: 2, style: 'dashed' }, zIndex: 3, animation: { name: 'spinSlow', duration: 30000, iterationCount: 'infinite', easing: 'linear' } },
       { id: 'mc-seal-t', type: 'text', content: '封印中', fontFamily: KAITI, fontSize: 30, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', x: 472, y: 946, width: 136, height: 44, zIndex: 4 },
       { id: 'mc-corner1', group: 'mc-corner', type: 'shape', shapeKind: 'rect', x: 60, y: 60, width: 26, height: 26, fill: { $t: 'colors.accent' }, opacity: 0.8, rotation: 45, zIndex: 3, animation: { name: 'sparkle', duration: 2800, iterationCount: 'infinite' } },
@@ -478,40 +450,30 @@ export const acgExtraTemplates: Template[] = [
       { id: 'mc-corner4', group: 'mc-corner', type: 'shape', shapeKind: 'rect', x: 994, y: 994, width: 26, height: 26, fill: { $t: 'colors.accent' }, opacity: 0.8, rotation: 45, zIndex: 3, animation: { name: 'sparkle', duration: 2800, delay: 2100, iterationCount: 'infinite' } }
     ]
   },
-  // 11. 少女心网点页（9:16）
+  // 11. 少女心网点页（9:16）：双麻花少女抱情书，网点纸 + 集中线 + 玫瑰
   {
-    id: 'acg-shoujo-tone', name: '少女心网点页', version: '1.0.0', category: 'acg',
+    id: 'acg-shoujo-tone', name: '少女心网点页', version: '2.0.0', category: 'acg',
     tags: ['acg', 'shoujo', 'screentone', 'romance', '9:16'],
-    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23fdf2f8"/><rect x="8" y="8" width="84" height="84" fill="none" stroke="%23500724" stroke-width="1.5"/><g fill="%23f472b6" opacity="0.5"><circle cx="30" cy="30" r="2"/><circle cx="42" cy="30" r="2"/><circle cx="54" cy="30" r="2"/><circle cx="36" cy="40" r="2"/><circle cx="48" cy="40" r="2"/><circle cx="60" cy="40" r="2"/></g><circle cx="66" cy="22" r="9" fill="%23fff" stroke="%23500724"/><rect x="20" y="60" width="48" height="8" fill="%23500724"/><circle cx="24" cy="80" r="5" fill="%23f472b6"/></svg>',
+    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="90" height="160" viewBox="0 0 90 160"><rect width="90" height="160" fill="%23FDF2F8"/><circle cx="42" cy="66" r="36" fill="%23FFF9FB" stroke="%23500724" stroke-width="2"/><circle cx="42" cy="56" r="14" fill="%23FFE3D0"/><path d="M28 54 a14 14 0 0 1 28 0 l-4 -6 h-20 Z" fill="%235B3620"/><rect x="28" y="80" width="28" height="18" fill="%23FFFFFF" stroke="%23F472B6"/><text x="8" y="132" font-family="Arial" font-size="14" font-weight="900" fill="%23500724">喜欢藏进</text><text x="8" y="150" font-family="Arial" font-size="14" font-weight="900" fill="%23500724">网点里</text></svg>',
     tokens: {
       colors: ACG_COLORS(['柔粉纸', '深莓墨', '蔷薇色'], ['#FDF2F8', '#500724', '#F472B6'],
-        [['#FDF2F8', '#EFF6FF', '#FEFCE8', '#F5F3FF'], ['#500724', '#1E1B4B', '#713F12', '#312E81'], ['#F472B6', '#818CF8', '#FACC15', '#C084FC']]),
-      fonts: { heading: { label: '标题字体', default: KAITI, options: [KAITI, SONG, SERIF, SANS] } }
+        [['#FDF2F8', '#FFF0F5', '#FDE7F1', '#FBE3EE'], ['#500724', '#5E1030', '#4A0E2E', '#63163A'], ['#F472B6', '#EC4899', '#E84A6E', '#F28BA8']]),
+      fonts: { heading: fontTok('标题字体', KAITI, [KAITI, SONG, SERIF, SANS]) }
     },
     presets: [
       { name: '桃色初恋', colors: { bg: '#FDF2F8', primary: '#500724', accent: '#F472B6' } },
-      { name: '蓝色初恋', colors: { bg: '#EFF6FF', primary: '#1E1B4B', accent: '#818CF8' } },
-      { name: '奶油午后', colors: { bg: '#FEFCE8', primary: '#713F12', accent: '#FACC15' } },
-      { name: '紫罗兰夜', colors: { bg: '#F5F3FF', primary: '#312E81', accent: '#C084FC' } }
+      { name: '玫瑰初恋', colors: { bg: '#FFF0F5', primary: '#5E1030', accent: '#EC4899' } },
+      { name: '樱桃信纸', colors: { bg: '#FDE7F1', primary: '#4A0E2E', accent: '#E84A6E' } },
+      { name: '粉雾清晨', colors: { bg: '#FBE3EE', primary: '#63163A', accent: '#F28BA8' } }
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1920, defaultWidth: 1080, defaultHeight: 1920, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'sj-tone', type: 'image', objectFit: 'fill', src: (() => { let dots = ''
-          for (let row = 0; row < 22; row++) for (let col = 0; col < 46; col++) dots += `<circle cx="${col * 26 + (row % 2) * 13}" cy="${row * 26}" r="4.2" fill="%23f472b6" opacity="0.32"/>`
-          return svgUri(dots, 1200, 570) })(), x: -40, y: 640, width: 1160, height: 550, rotation: -7, zIndex: 1 },
-      { id: 'sj-frame-outer', type: 'shape', shapeKind: 'rect', x: 60, y: 60, width: 960, height: 1800, fill: 'transparent', border: { color: { $t: 'colors.primary' }, width: 3, style: 'solid' }, zIndex: 4 },
-      { id: 'sj-frame-inner', type: 'shape', shapeKind: 'rect', x: 82, y: 82, width: 916, height: 1756, fill: 'transparent', border: { color: { $t: 'colors.accent' }, width: 1.5, style: 'dashed' }, zIndex: 4 },
-      { id: 'sj-photo', type: 'image', src: '/images/photo/shoujo-sketch-520x640.jpg', objectFit: 'cover', x: 280, y: 300, width: 520, height: 640, borderRadius: 260, zIndex: 2, shadow: { color: 'rgba(80,7,36,0.22)', blur: 28, offsetX: 0, offsetY: 10 }, editable: { src: { type: 'upload' }, position: true, size: { type: 'scale' } } },
-      { id: 'sj-photo-ring', type: 'shape', shapeKind: 'rect', x: 262, y: 282, width: 556, height: 676, fill: 'transparent', border: { color: { $t: 'colors.primary' }, width: 2.5, style: 'solid' }, borderRadius: 278, zIndex: 3 },
-      { id: 'sj-bubble', type: 'shape', shapeKind: 'circle', x: 730, y: 190, width: 240, height: 240, fill: '#FFFFFF', border: { color: { $t: 'colors.primary' }, width: 3, style: 'solid' }, zIndex: 3, animation: { name: 'float', duration: 4200, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'sj-bubble-t', type: 'text', content: '喜欢！', fontFamily: KAITI, fontSize: 52, fontWeight: '900', color: { $t: 'colors.primary' }, textAlign: 'center', rotation: 8, x: 730, y: 280, width: 240, height: 66, zIndex: 4, editable: { content: true } },
-      { id: 'sj-bubble-dot', type: 'shape', shapeKind: 'circle', x: 700, y: 420, width: 26, height: 26, fill: '#FFFFFF', border: { color: { $t: 'colors.primary' }, width: 2.5, style: 'solid' }, zIndex: 3 },
-      ...Array.from({ length: 3 }, (_, i) => ({ id: `sj-flower-${i}`, type: 'image', objectFit: 'contain', src: svgUri('<circle cx="30" cy="18" r="11" fill="%23f472b6"/><circle cx="44" cy="28" r="11" fill="%23f9a8d4"/><circle cx="16" cy="28" r="11" fill="%23f9a8d4"/><circle cx="24" cy="42" r="11" fill="%23f472b6"/><circle cx="36" cy="42" r="11" fill="%23fb7185"/><circle cx="30" cy="30" r="7" fill="%23fff7ed"/>', 60, 56), x: [120, 900, 150][i], y: [1560, 1620, 700][i], width: 92, height: 86, zIndex: 3, animation: { name: 'twinkle', duration: 3200 + i * 600, delay: i * 500, iterationCount: 'infinite' } })) as any,
-      { id: 'sj-title-hl', type: 'shape', shapeKind: 'rect', x: 116, y: 1060, width: 848, height: 190, fill: { $t: 'colors.accent' }, opacity: 0.16, zIndex: 2 },
-      { id: 'sj-title', type: 'text', content: '「喜欢」藏进\n网点里', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: '900', color: { $t: 'colors.primary' }, lineHeight: 1.35, x: 140, y: 1080, width: 800, height: 270, zIndex: 3, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 120 }, position: true } },
-      { id: 'sj-sub', type: 'text', content: 'Screentone of First Love · 第 1 话', fontFamily: MONO, fontSize: 26, color: { $t: 'colors.accent' }, letterSpacing: 3, textAlign: 'center', x: 140, y: 1408, width: 800, height: 38, zIndex: 3, animation: { name: 'fadeIn', duration: 800, delay: 500 }, editable: { content: true } },
-      { id: 'sj-side', type: 'text', content: 'SPECIAL FEATURE', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.primary' }, opacity: 0.4, letterSpacing: 8, rotation: -90, x: 26, y: 880, width: 350, height: 30, zIndex: 3 },
-      { id: 'sj-foot', type: 'text', content: '少女 COMIC · 2026 年 10 月号 · 定价 ¥18', fontFamily: SONG, fontSize: 24, color: { $t: 'colors.primary' }, opacity: 0.55, textAlign: 'center', x: 140, y: 1770, width: 800, height: 34, zIndex: 3, editable: { content: true } }
+      { id: 'sj-art', type: 'image', objectFit: 'fill', src: shoujoToneArt(), x: 0, y: 0, width: 1080, height: 1920, zIndex: 1, animation: { name: 'fadeIn', duration: 900 } },
+      { id: 'sj-bubble-t', type: 'text', content: '喜欢！', fontFamily: KAITI, fontSize: 62, fontWeight: '900', color: { $t: 'colors.primary' }, textAlign: 'center', rotation: 6, x: 700, y: 318, width: 276, height: 84, zIndex: 4, editable: { content: true, position: true } },
+      { id: 'sj-kicker', type: 'text', content: 'SHOUJO COMIC · 第 1 话', fontFamily: MONO, fontSize: 26, color: { $t: 'colors.accent' }, letterSpacing: 5, x: 96, y: 1320, width: 700, height: 38, zIndex: 4, editable: { content: true } },
+      { id: 'sj-title', type: 'text', content: '「喜欢」藏进\n网点里', fontFamily: { $t: 'fonts.heading' }, fontSize: 112, fontWeight: '900', color: { $t: 'colors.primary' }, lineHeight: 1.3, x: 92, y: 1384, width: 820, height: 310, zIndex: 4, animation: { name: 'fadeInUp', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 72, max: 136 }, position: true } },
+      { id: 'sj-hook', type: 'text', content: '这封信，她改了十遍才敢递出去', fontFamily: KAITI, fontSize: 38, color: { $t: 'colors.primary' }, opacity: 0.8, x: 96, y: 1712, width: 860, height: 54, zIndex: 4, editable: { content: true } },
+      { id: 'sj-foot', type: 'text', content: '少女漫画月刊 · 本月新连载', fontFamily: SONG, fontSize: 26, color: { $t: 'colors.primary' }, opacity: 0.55, x: 96, y: 1812, width: 700, height: 38, zIndex: 4, editable: { content: true } }
     ]
   }
 ]

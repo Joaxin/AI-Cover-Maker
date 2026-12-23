@@ -1,5 +1,6 @@
 // src/core/index.ts
 import type { Template, TemplateCategory } from '@/types/types'
+import { createTemplateLoader } from './templateLoader'
 
 export const CATEGORY_REGISTRY: Record<TemplateCategory, { name: string }> = {
   minimal:   { name: '极简黑白' }, simple:    { name: '简约风' },
@@ -49,62 +50,25 @@ export function getCategoryGroups() {
   return groups
 }
 
-const modules = import.meta.glob<Record<string, unknown>>('./templates/*/*.ts', { eager: true })
+// 模板按需加载：lazy glob 只把「路径对应动态 import」映射打进首屏（177 个模板文件
+// 约 3.7MB 不再进主包），loadTemplatesByCategory 只拉该分类目录下的文件，结果缓存、
+// 并发去重；校验/顺序/warn 语义见 templateLoader.ts。
+const modules = import.meta.glob<Record<string, unknown>>('./templates/*/*.ts')
 
-// 模板 id → 源文件路径（供开发者面板提示去改哪个文件）
-const templateSourceMap = new Map<string, string>()
+const loader = createTemplateLoader({
+  files: modules,
+  categories: Object.keys(CATEGORY_REGISTRY),
+})
 
-function isTemplate(x: unknown): x is Template {
-  return !!x && typeof x === 'object' && 'id' in (x as any) && 'elements' in (x as any)
-}
-
-function extractTemplates(mod: Record<string, unknown>): Template[] {
-  const out: Template[] = []
-  const push = (v: unknown) => {
-    if (Array.isArray(v)) v.forEach(push)
-    else if (isTemplate(v)) out.push(v)
-  }
-  push((mod as any).default)
-  Object.values(mod).forEach(push)
-  const seen = new Set<string>()
-  return out.filter((t) => (seen.has(t.id) ? false : (seen.add(t.id), true)))
-}
-
-const templateMap = {} as Record<TemplateCategory, Template[]>
-const registeredIds = new Set<string>()
-// 静默丢弃是批量喂模板时最容易漏的事故（category 拼错 / id 撞车），dev 期出声报应
-const dropWarnings: string[] = []
-for (const [file, mod] of Object.entries(modules) as Array<[string, Record<string, unknown>]>) {
-  const src = file.replace(/^\.\//, 'src/core/')
-  const found = extractTemplates(mod)
-  let accepted = 0
-  for (const t of found) {
-    if (!(t.category in CATEGORY_REGISTRY)) {
-      dropWarnings.push(`[模板] ${src} 中「${t.name || t.id}」的 category「${t.category}」不在注册表，未入库`)
-      continue
-    }
-    if (registeredIds.has(t.id)) {
-      dropWarnings.push(`[模板] ${src} 中 id「${t.id}」与已入库模板撞车，整份丢弃`)
-      continue
-    }
-    registeredIds.add(t.id)
-    templateSourceMap.set(t.id, src)
-    ;(templateMap[t.category] ||= []).push(t)
-    accepted++
-  }
-  if (!accepted && found.length) dropWarnings.push(`[模板] ${src} 没有一份模板成功入库`)
-}
-if (dropWarnings.length) console.warn(dropWarnings.join('\n'))
-
+/** 模板 id 对应源文件路径（供开发者面板提示去改哪个文件）；模板未加载时返回 null */
 export function getTemplateSourcePath(id: string): string | null {
-  return templateSourceMap.get(id) ?? null
+  return loader.getSourcePath(id)
 }
 
-export async function loadTemplatesByCategory(cat: TemplateCategory): Promise<Template[]> {
-  return templateMap[cat] ?? []
+export function loadTemplatesByCategory(cat: TemplateCategory): Promise<Template[]> {
+  return loader.loadByCategory(cat)
 }
 
-export async function loadAllTemplates(): Promise<Template[]> {
-  const keys = Object.keys(CATEGORY_REGISTRY) as TemplateCategory[]
-  return keys.flatMap(k => templateMap[k] ?? [])
+export function loadAllTemplates(): Promise<Template[]> {
+  return loader.loadAll()
 }

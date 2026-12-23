@@ -1,4 +1,6 @@
 // src/core/templates/emotional/emotional-midnight.ts —— 深夜蓝致郁系
+import { STSONG, SERIF, fontTok } from '../_fx/common'
+import { midnightCityArt } from '../_fx/artP2'
 import type { Template } from '@/types/types'
 
 // 天际线剪影（凌晨的城市仍未睡）
@@ -17,11 +19,11 @@ export const emotionalMidnightTemplate: Template = {
       primary: { label: '月白', default: '#E2E8F0', options: ['#E2E8F0', '#F8FAFC', '#CBD5E1', '#E9D5FF', '#A5F3FC'] },
       accent: { label: '幽蓝', default: '#64748B', options: ['#64748B', '#475569', '#94A3B8', '#A78BFA', '#22D3EE'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'STSong, Songti SC, SimSun, serif', options: ['STSong, Songti SC, SimSun, serif', "'PingFang SC', 'Microsoft YaHei', sans-serif", 'Didot, "Bodoni MT", Georgia, serif'] } }
+    fonts: { heading: fontTok('标题字体', STSONG, [STSONG, "'PingFang SC', 'Microsoft YaHei', sans-serif", SERIF]) }
   },
   presets: [
     { name: '夜蓝月白', colors: { bg: '#0F172A', primary: '#E2E8F0', accent: '#64748B' } },
-    { name: '墨紫星沉', colors: { bg: '#2E1065', primary: '#E9D5FF', accent: '#A78BFA' } },
+    { name: '暖灯夜蓝', colors: { bg: '#141C33', primary: '#F5EFE0', accent: '#C9A96A' } },
     { name: '深海微光', colors: { bg: '#083344', primary: '#A5F3FC', accent: '#22D3EE' } },
     { name: '灰蓝静夜', colors: { bg: '#1E293B', primary: '#CBD5E1', accent: '#94A3B8' } }
   ],
@@ -41,9 +43,10 @@ export const emotionalMidnightTemplate: Template = {
     { id: 'cloud-1', type: 'image', src: NIGHT_CLOUD_SVG, objectFit: 'contain', x: 60, y: 300, width: 420, height: 70, opacity: 0.7, zIndex: 1, animation: { name: 'drift', duration: 24000, iterationCount: 'infinite' } },
     { id: 'cloud-2', type: 'image', src: NIGHT_CLOUD_SVG, objectFit: 'contain', x: 520, y: 480, width: 340, height: 60, opacity: 0.5, zIndex: 1, animation: { name: 'drift', duration: 30000, delay: 1500, iterationCount: 'infinite' } },
     { id: 'skyline', type: 'image', src: SKYLINE_SVG, objectFit: 'contain', x: 0, y: 780, width: 1000, height: 220, zIndex: 2, animation: { name: 'fadeIn', duration: 1400, delay: 300 }, editable: { position: true, size: { type: 'scale' } } },
+    { id: 'midnight-city', type: 'image', src: midnightCityArt('#E2E8F0', '#64748B'), objectFit: 'fill', x: 0, y: 0, width: 1000, height: 1000, zIndex: 2 },
     { id: 'title-main', type: 'text', content: '有些话\n只说给凌晨三点听', fontFamily: { $t: 'fonts.heading' }, fontSize: 62, fontWeight: '700', color: { $t: 'colors.primary' }, lineHeight: 1.6, x: 130, y: 340, width: 640, height: 320, zIndex: 3, animation: { name: 'inkReveal', duration: 1600 }, editable: { content: true, fontSize: { type: 'range', min: 44, max: 80 }, position: true } },
     { id: 'divider', type: 'shape', shapeKind: 'line', x: 130, y: 700, width: 260, height: 2, border: { color: { $t: 'colors.accent' }, width: 2 }, zIndex: 3, animation: { name: 'fadeIn', duration: 900, delay: 1000 } },
     { id: 'title-sub', type: 'text', content: '失眠的人，都替月亮值过班', fontFamily: { $t: 'fonts.heading' }, fontSize: 26, fontWeight: '400', color: { $t: 'colors.accent' }, letterSpacing: 5, x: 130, y: 730, width: 600, height: 45, zIndex: 3, animation: { name: 'fadeInUp', duration: 1100, delay: 1200 }, editable: { content: true } },
-    { id: 'footer-en', type: 'text', content: '3:00 AM · DEAR MIDNIGHT', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 15, fontWeight: '400', color: { $t: 'colors.accent' }, letterSpacing: 8, x: 130, y: 880, width: 400, height: 30, zIndex: 3, opacity: 0.75, animation: { name: 'fadeIn', duration: 1000, delay: 1800 }, editable: { content: true } }
+    { id: 'footer-en', type: 'text', content: '3:00 AM · DEAR MIDNIGHT', fontFamily: SERIF, fontSize: 18, fontWeight: '400', color: { $t: 'colors.accent' }, letterSpacing: 8, x: 130, y: 880, width: 400, height: 30, zIndex: 3, opacity: 0.75, animation: { name: 'fadeIn', duration: 1000, delay: 1800 }, editable: { content: true } }
   ]
 }

@@ -4,14 +4,46 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B1220" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="封面工厂 · Cover Studio：本地优先的封面编辑器，400+ 模板改文案、换配色，一键导出高清封面。" />
+    <!-- 分享卡片：og:image 用站内相对路径，部署到正式域名后如需跨站抓取可改绝对 URL -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="封面工厂 · Cover Studio" />
+    <meta property="og:title" content="封面工厂 · Cover Studio" />
+    <meta property="og:description" content="本地优先的封面编辑器，400+ 模板改文案、换配色，一键导出高清封面。" />
+    <meta property="og:image" content="/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="封面工厂 · Cover Studio 品牌图" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="封面工厂 · Cover Studio" />
+    <meta name="twitter:description" content="本地优先的封面编辑器，400+ 模板改文案、换配色，一键导出高清封面。" />
+    <meta name="twitter:image" content="/og-cover.png" />
     <title>封面工厂 · Cover Studio</title>
+    <style>
+      /* 首屏装载态：底色与应用 --bg 一致避免挂载跳变；品牌标呼吸 + 琥珀细进度线 */
+      .boot { height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+        background:#0B1220; color:#7E90A8; font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif; }
+      .boot-mark { animation:bootBreathe 1.8s ease-in-out infinite; }
+      .boot-title { font-size:14px; font-weight:600; color:#EDF2F8; }
+      .boot-sub { font-size:13px; }
+      .boot-bar { width:168px; height:3px; border-radius:2px; background:#1A2438; overflow:hidden; }
+      .boot-bar i { display:block; height:100%; width:40%; border-radius:2px; background:#F59E0B;
+        animation:bootSlide 1.2s ease-in-out infinite; }
+      @keyframes bootBreathe { 0%,100% { opacity:.75; transform:scale(.98); } 50% { opacity:1; transform:scale(1); } }
+      @keyframes bootSlide { 0% { transform:translateX(-110%); } 100% { transform:translateX(280%); } }
+      @media (prefers-reduced-motion: reduce) { .boot-mark, .boot-bar i { animation:none; } }
+    </style>
   </head>
   <body>
     <div id="app">
       <!-- 首屏装载态：主包含 400+ 模板需要一两秒，纯黑屏容易被当成没打开再点一次；Vue 挂载后自动替换 -->
-      <div style="height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#111827;color:#9ca3af;font-family:system-ui,'Segoe UI',sans-serif">
-        <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <div class="boot" role="status" aria-label="封面工厂正在装载">
+        <svg class="boot-mark" width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
             <linearGradient id="boot-bg" x1="8" y1="0" x2="56" y2="64" gradientUnits="userSpaceOnUse">
               <stop stop-color="#2B3A52"/>
@@ -31,8 +63,9 @@
           <rect x="35.5" y="25" width="10" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.58"/>
           <rect x="35.5" y="32.5" width="8" height="5" rx="1.5" fill="#7C2D12" fill-opacity="0.22"/>
         </svg>
-        <div style="font-size:14px;font-weight:600;color:#e5e7eb">封面工厂 正在装载全部封面模板…</div>
-        <div style="font-size:12px">第一次显示稍慢，之后走浏览器缓存会快很多</div>
+        <div class="boot-title">封面工厂 正在装载全部封面模板…</div>
+        <div class="boot-bar" aria-hidden="true"><i></i></div>
+        <div class="boot-sub">第一次显示稍慢，之后走浏览器缓存会快很多</div>
       </div>
     </div>
     <script type="module" src="/src/main.ts"></script>

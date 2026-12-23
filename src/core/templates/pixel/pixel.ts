@@ -1,9 +1,10 @@
 // src/core/templates/pixel/pixel.ts
+import { COURIER as PX, COURIER, IMPACT_SANS, SANS, fontTok } from '../_fx/common'
 import type { Template } from '@/types/types'
+import { pixelDungeonArt } from '../_fx/artF'
+import { pixelAlleyArt } from '../_fx/artP4'
 
 // ---------- 像素机厅的公共语汇 ----------
-const PX = 'Courier New, monospace'
-
 /** CRT 扫描线底纹（横向细条 pattern，叠在 colors.bg 上） */
 function scanTile(w: number, h: number, band = 6, fill = 'rgba(255,255,255,0.045)') {
   return 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"><defs><pattern id="pxsc" width="4" height="' + band + '" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="' + fill + '"/></pattern></defs><rect width="' + w + '" height="' + h + '" fill="url(%23pxsc)"/></svg>'
@@ -38,7 +39,7 @@ export const pixelTemplates: Template[] = [
       danger: { label: '血条红', default: '#E11D48', options: ['#E11D48', '#EF4444', '#F87171', '#FB7171', '#F97316'] },
       hud: { label: '机台灰', default: '#94A3B8', options: ['#94A3B8', '#A1A1AA', '#CBD5E1', '#64748B', '#7DD3FC'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'Impact, Courier New, monospace', options: ['Impact, Courier New, monospace', 'Courier New, monospace', 'Impact, sans-serif'] } }
+    fonts: { heading: fontTok('标题字体', 'Impact, Courier New, monospace', ['Impact, Courier New, monospace', COURIER, IMPACT_SANS]) }
   },
   presets: [
     { name: '街机经典黄绿', colors: { bg: '#18181B', primary: '#FACC15', accent: '#4ADE80', danger: '#E11D48', hud: '#94A3B8' } },
@@ -62,7 +63,8 @@ export const pixelTemplates: Template[] = [
     { id: 'frame-out', type: 'shape', shapeKind: 'rect', x: 44, y: 44, width: 912, height: 912, border: { color: { $t: 'colors.primary' }, width: 2, style: 'solid' }, opacity: 0.3, zIndex: 2 },
     ...stairFrame(44, 44, 'colors.primary'),
     // ── HUD 第一行：1UP / SCORE / 金币 / 最高分 ──────────────────
-    { id: 'hud-1up', type: 'text', content: '1UP', fontFamily: PX, fontSize: 26, fontWeight: '900', color: { $t: 'colors.danger' }, x: 104, y: 92, width: 60, height: 34, zIndex: 5, animation: { name: 'blink', duration: 1400, iterationCount: 'infinite' } },
+    { id: 'alley-art', type: 'image', src: pixelAlleyArt('#FACC15', '#4ADE80', '#E11D48'), x: 0, y: 0, width: 1000, height: 1000, objectFit: 'fill', zIndex: 1 },
+    { id: 'hud-1up', type: 'text', content: '1UP', fontFamily: PX, fontSize: 26, fontWeight: '900', color: { $t: 'colors.danger' }, x: 104, y: 92, width: 60, height: 34, zIndex: 5 },
     { id: 'score-bar', type: 'text', content: 'SCORE  004820', fontFamily: PX, fontSize: 26, fontWeight: '700', color: { $t: 'colors.primary' }, letterSpacing: 3, x: 168, y: 90, width: 290, height: 38, zIndex: 5, animation: { name: 'fadeIn', duration: 260, delay: 300 }, editable: { content: true } },
     ...Array.from({ length: 4 }, (_, i) => ({
       id: 'coin-' + i, type: 'shape' as const, shapeKind: 'circle' as const,
@@ -76,7 +78,7 @@ export const pixelTemplates: Template[] = [
     // ── HUD 第二行：关卡铭牌 + 余命 ─────────────────────────────
     { id: 'stage-plate', type: 'shape', shapeKind: 'rect', x: 104, y: 140, width: 340, height: 34, fill: 'rgba(0,0,0,0.45)', border: { color: { $t: 'colors.accent' }, width: 2, style: 'solid' }, opacity: 0.9, zIndex: 4 },
     { id: 'stage-name', type: 'text', content: '第 07 关 · 霓虹后巷', fontFamily: PX, fontSize: 22, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 1, x: 116, y: 145, width: 320, height: 30, zIndex: 5, animation: { name: 'slideInLeft', duration: 320, delay: 420 }, editable: { content: true } },
-    { id: 'life-label', type: 'text', content: 'LIFE', fontFamily: PX, fontSize: 18, fontWeight: '700', color: { $t: 'colors.hud' }, opacity: 0.7, letterSpacing: 3, textAlign: 'right', x: 660, y: 146, width: 80, height: 26, zIndex: 5 },
+    { id: 'life-label', type: 'text', content: 'LIFE', fontFamily: PX, fontSize: 21, fontWeight: '700', color: { $t: 'colors.hud' }, opacity: 0.7, letterSpacing: 3, textAlign: 'right', x: 660, y: 146, width: 80, height: 26, zIndex: 5 },
     { id: 'life-hearts', type: 'text', content: '♥ ♥ ♡', fontFamily: PX, fontSize: 30, fontWeight: '900', color: { $t: 'colors.danger' }, textAlign: 'right', x: 750, y: 138, width: 150, height: 38, zIndex: 5, editable: { content: true } },
     // ── HP / 能量分段条（实心段 + 空槽）──────────────────────────
     { id: 'hp-label', type: 'text', content: 'HP', fontFamily: PX, fontSize: 26, fontWeight: '900', color: { $t: 'colors.danger' }, x: 104, y: 202, width: 48, height: 32, zIndex: 5 },
@@ -94,17 +96,17 @@ export const pixelTemplates: Template[] = [
       x: 168 + i * 56, y: 253, width: 48, height: 12,
       fill: i < 8 ? { $t: 'colors.accent' } : 'rgba(255,255,255,0.07)', opacity: i < 8 ? 0.9 : 1, zIndex: 5
     })),
-    { id: 'bar-note', type: 'text', content: '血量见底 · 冲刺能量还剩 62% · 别急着放弃', fontFamily: PX, fontSize: 18, color: { $t: 'colors.hud' }, opacity: 0.65, letterSpacing: 1, x: 104, y: 280, width: 640, height: 26, zIndex: 5, editable: { content: true } },
+    { id: 'bar-note', type: 'text', content: '血量见底 · 冲刺能量还剩 62% · 别急着放弃', fontFamily: PX, fontSize: 22, color: { $t: 'colors.hud' }, opacity: 0.85, letterSpacing: 1, x: 104, y: 278, width: 720, height: 30, zIndex: 5, editable: { content: true } },
     // ── 标题区：GAME OVER + 硬阴影错位主标 ───────────────────────
     { id: 'title-kicker', type: 'text', content: '★ GAME OVER ★', fontFamily: PX, fontSize: 30, fontWeight: '700', color: { $t: 'colors.accent' }, opacity: 0.85, letterSpacing: 12, textAlign: 'center', x: 100, y: 336, width: 800, height: 42, zIndex: 6, animation: { name: 'fadeInDown', duration: 400, delay: 200 }, editable: { content: true } },
     { id: 'pixel-title-shadow', type: 'text', content: '游戏结束', fontFamily: { $t: 'fonts.heading' }, fontSize: 116, fontWeight: '900', color: { $t: 'colors.danger' }, opacity: 0.85, letterSpacing: 14, textAlign: 'center', x: 112, y: 396, width: 800, height: 148, zIndex: 6 },
     { id: 'pixel-title', type: 'text', content: '游戏结束', fontFamily: { $t: 'fonts.heading' }, fontSize: 116, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 14, textAlign: 'center', x: 100, y: 384, width: 800, height: 148, zIndex: 7, animation: { name: 'zoomIn', duration: 420, delay: 150 }, editable: { content: true, fontSize: { type: 'range', min: 64, max: 140 }, position: true } },
     { id: 'run-stats', type: 'text', content: '本关得分 4820 · 最大连击 17 · 用时 03′41″', fontFamily: PX, fontSize: 26, color: { $t: 'colors.hud' }, letterSpacing: 1, textAlign: 'center', x: 100, y: 554, width: 800, height: 40, zIndex: 6, animation: { name: 'fadeInUp', duration: 320, delay: 620 }, editable: { content: true } },
     // ── PRESS START：闪烁光标行 ────────────────────────────────
-    { id: 'sub-pixel', type: 'text', content: '▶  PRESS START · 按开始键继续', fontFamily: PX, fontSize: 30, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', letterSpacing: 2, x: 100, y: 616, width: 800, height: 48, zIndex: 6, animation: { name: 'blink', duration: 1000, iterationCount: 'infinite' }, editable: { content: true, fontSize: { type: 'range', min: 18, max: 40 }, position: true } },
+    { id: 'sub-pixel', type: 'text', content: '▶  PRESS START · 按开始键继续', fontFamily: PX, fontSize: 30, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', letterSpacing: 2, x: 100, y: 616, width: 800, height: 48, zIndex: 6, editable: { content: true, fontSize: { type: 'range', min: 18, max: 40 }, position: true } },
     // ── CONTINUE? 倒计时 10→1 ─────────────────────────────────
     { id: 'cont-label', type: 'text', content: 'CONTINUE?', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 3, x: 116, y: 700, width: 320, height: 48, zIndex: 6, animation: { name: 'slideInLeft', duration: 360, delay: 900 }, editable: { content: true } },
-    { id: 'cont-cn', type: 'text', content: '面摊还没收，雨也还没停', fontFamily: PX, fontSize: 18, color: { $t: 'colors.hud' }, opacity: 0.7, letterSpacing: 2, x: 118, y: 752, width: 340, height: 26, zIndex: 6, editable: { content: true } },
+    { id: 'cont-cn', type: 'text', content: '面摊还没收，雨也还没停', fontFamily: PX, fontSize: 22, color: { $t: 'colors.hud' }, opacity: 0.9, letterSpacing: 2, x: 118, y: 750, width: 380, height: 30, zIndex: 6, editable: { content: true } },
     ...Array.from({ length: 10 }, (_, i) => ({
       id: 'count-' + i, type: 'text' as const, content: String(10 - i), fontFamily: PX, fontSize: 30, fontWeight: '700' as const,
       color: { $t: 'colors.primary' } as const, textAlign: 'center' as const, opacity: 1 - i * 0.075,
@@ -114,34 +116,44 @@ export const pixelTemplates: Template[] = [
     // ── 机台铭牌 / 底部信息 ───────────────────────────────────
     { id: 'rule-pixel', type: 'shape', shapeKind: 'rect', x: 104, y: 826, width: 792, height: 4, fill: { $t: 'colors.primary' }, opacity: 0.22, zIndex: 5 },
     { id: 'bottom-coins', type: 'text', content: 'CREDIT 02 · 投币续关 · 机台编号 PX-0712', fontFamily: PX, fontSize: 22, fontWeight: '700', color: { $t: 'colors.hud' }, textAlign: 'center', x: 100, y: 848, width: 800, height: 38, zIndex: 5, animation: { name: 'fadeInUp', duration: 300, delay: 700 }, editable: { content: true } },
-    { id: 'cab-plate', type: 'text', content: '星光电子 · 禁止拍打机台 · 本机保修期已过三十二年', fontFamily: PX, fontSize: 18, color: { $t: 'colors.hud' }, opacity: 0.5, letterSpacing: 1, textAlign: 'center', x: 100, y: 898, width: 800, height: 28, zIndex: 5, editable: { content: true } }
+    { id: 'cab-plate', type: 'text', content: '星光电子 · 禁止拍打机台 · 本机保修期已过三十二年', fontFamily: PX, fontSize: 21, color: { $t: 'colors.hud' }, opacity: 0.75, letterSpacing: 1, textAlign: 'center', x: 100, y: 898, width: 800, height: 28, zIndex: 5, editable: { content: true } }
   ]
 },
 {
   id: 'pixel-dungeon-quest', name: '像素地牢冒险', version: '1.1.0', category: 'pixel',
   tags: ['pixel', 'rpg', 'dungeon', 'quest'],
-  thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%232e1065"/><rect x="15" y="15" width="70" height="70" fill="%233b0764" stroke="%23eab308" stroke-width="2"/></svg>',
+  thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%233A3348"/><path d="M36 78 L36 34 Q36 14 50 14 Q64 14 64 34 L64 78 Z" fill="%2314101C"/><rect x="12" y="30" width="6" height="18" fill="%236B4A2E"/><rect x="10" y="20" width="10" height="10" fill="%23E8873D"/><rect x="82" y="30" width="6" height="18" fill="%236B4A2E"/><rect x="80" y="20" width="10" height="10" fill="%23E8873D"/><rect x="18" y="62" width="16" height="16" fill="%237A8FB0"/><rect x="66" y="64" width="20" height="14" fill="%234EA86B"/><rect x="40" y="72" width="20" height="12" fill="%237A5836"/></svg>',
   tokens: {
     colors: {
-      bg: { label: '背景', default: '#2E1065', options: ['#2E1065', '#3B0764', '#1E1B4B', '#052E16', '#450A0A'] },
-      primary: { label: '主色', default: '#FFFFFF', options: ['#FFFFFF', '#F5F3FF', '#EDE9FE', '#ECFDF5', '#FEF2F2'] },
-      accent: { label: '金色', default: '#EAB308', options: ['#EAB308', '#F59E0B', '#FBBF24', '#34D399', '#F97316'] }
+      bg: { label: '背景', default: '#241E30', options: ['#241E30', '#2A2136', '#1E1A28', '#2E2438'] },
+      primary: { label: '主色', default: '#F6ECD4', options: ['#F6ECD4', '#F2E6CC', '#F8F0DC', '#EFE2C4'] },
+      accent: { label: '金色', default: '#E8B33D', options: ['#E8B33D', '#E0A83C', '#F0C65C', '#D9A441'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'Courier New, monospace', options: ['Courier New, monospace', 'Impact, sans-serif', 'Helvetica, Arial, sans-serif'] } }
+    fonts: { heading: fontTok('标题字体', COURIER, [COURIER, IMPACT_SANS, SANS]) }
   },
   presets: [
-    { name: '紫晶地牢', colors: { bg: '#2E1065', primary: '#FFFFFF', accent: '#EAB308' } },
-    { name: '翡翠洞窟', colors: { bg: '#052E16', primary: '#ECFDF5', accent: '#34D399' } },
-    { name: '熔火深渊', colors: { bg: '#450A0A', primary: '#FEF2F2', accent: '#F59E0B' } },
-    { name: '星辉法阵', colors: { bg: '#1E1B4B', primary: '#EDE9FE', accent: '#FBBF24' } }
+    { name: '石牢金火', colors: { bg: '#241E30', primary: '#F6ECD4', accent: '#E8B33D' } },
+    { name: '深窟暖光', colors: { bg: '#2A2136', primary: '#F2E6CC', accent: '#E0A83C' } },
+    { name: '夜牢深处', colors: { bg: '#1E1A28', primary: '#F8F0DC', accent: '#F0C65C' } },
+    { name: '旧牢石壁', colors: { bg: '#2E2438', primary: '#EFE2C4', accent: '#D9A441' } }
   ],
   canvas: { virtualWidth: 1000, virtualHeight: 1000, defaultWidth: 1000, defaultHeight: 1000, backgroundColor: { $t: 'colors.bg' } },
   elements: [
-    { id: 'dialog-box', type: 'shape', shapeKind: 'rect', x: 100, y: 200, width: 800, height: 600, fill: '#3B0764', border: { color: { $t: 'colors.accent' }, width: 6, style: 'solid' }, borderRadius: 8, zIndex: 1, animation: { name: 'zoomIn', duration: 320 }},
-    { id: 'speaker-name', type: 'text', content: '[ ELDER MAGE ]', fontFamily: { $t: 'fonts.heading' }, fontSize: 28, fontWeight: '900', color: { $t: 'colors.accent' }, x: 150, y: 250, width: 700, height: 40, zIndex: 2, animation: { name: 'fadeIn', duration: 240, delay: 320 }, editable: { content: true, fontSize: { type: 'range', min: 18, max: 36 }, position: true } },
-    { id: 'quest-dialog', type: 'text', content: '"The dark woods await.\nTake this sword and venture forth."', fontFamily: { $t: 'fonts.heading' }, fontSize: 32, fontWeight: '700', color: { $t: 'colors.primary' }, lineHeight: 1.6, x: 150, y: 330, width: 700, height: 250, zIndex: 2, animation: { name: 'fadeIn', duration: 420, delay: 480 }, editable: { content: true, fontSize: { type: 'range', min: 24, max: 44 }, position: true } },
-    { id: 'cursor-block', type: 'shape', shapeKind: 'rect', x: 700, y: 540, width: 26, height: 34, fill: { $t: 'colors.accent' }, zIndex: 3, animation: { name: 'blink', duration: 800, iterationCount: 'infinite' } },
-    { id: 'hp-bar', type: 'text', content: 'HP: ■■■■■■■□  MP: ■■■■■□□□', fontFamily: 'Courier New, monospace', fontSize: 24, fontWeight: '700', color: '#EF4444', x: 150, y: 680, width: 700, height: 40, zIndex: 2, animation: { name: 'slideInLeft', duration: 320, delay: 760 }, editable: { content: true, position: true } }
+    // 像素地牢场景主体：石砖墙拱门火把勇者史莱姆宝箱
+    { id: 'dungeon-art', type: 'image', src: pixelDungeonArt(), x: 0, y: 0, width: 1000, height: 1000, objectFit: 'fill', zIndex: 1, editable: { position: true, size: { type: 'scale' } } },
+    { id: 'quest-title', type: 'text', content: '像素地牢', fontFamily: { $t: 'fonts.heading' }, fontSize: 56, fontWeight: '900', color: { $t: 'colors.accent' }, letterSpacing: 10, textAlign: 'center', x: 250, y: 28, width: 500, height: 76, zIndex: 4, animation: { name: 'fadeIn', duration: 500 }, editable: { content: true, fontSize: { type: 'range', min: 40, max: 72 } } },
+    // HP / MP 条（形状绘制，不用符号字形）
+    { id: 'hp-label', type: 'text', content: 'HP', fontFamily: COURIER, fontSize: 24, fontWeight: '900', color: '#F08A7E', x: 56, y: 34, width: 52, height: 32, zIndex: 4 },
+    { id: 'hp-track', type: 'shape', shapeKind: 'rect', x: 112, y: 40, width: 180, height: 18, fill: '#14101C', border: { color: { $t: 'colors.primary' }, width: 2, style: 'solid' }, zIndex: 4 },
+    { id: 'hp-fill', type: 'shape', shapeKind: 'rect', x: 115, y: 43, width: 132, height: 12, fill: '#D92B3A', zIndex: 5 },
+    { id: 'mp-label', type: 'text', content: 'MP', fontFamily: COURIER, fontSize: 24, fontWeight: '900', color: '#8FB8E8', x: 56, y: 74, width: 52, height: 32, zIndex: 4 },
+    { id: 'mp-track', type: 'shape', shapeKind: 'rect', x: 112, y: 80, width: 180, height: 18, fill: '#14101C', border: { color: { $t: 'colors.primary' }, width: 2, style: 'solid' }, zIndex: 4 },
+    { id: 'mp-fill', type: 'shape', shapeKind: 'rect', x: 115, y: 83, width: 96, height: 12, fill: '#2456C8', zIndex: 5 },
+    // 对话框（RPG 式压在场景底部）
+    { id: 'dialog-box', type: 'shape', shapeKind: 'rect', x: 70, y: 806, width: 860, height: 164, fill: { $t: 'colors.bg' }, opacity: 0.94, border: { color: { $t: 'colors.accent' }, width: 5, style: 'solid' }, borderRadius: 8, zIndex: 6, animation: { name: 'fadeInUp', duration: 420, delay: 300 } },
+    { id: 'speaker-name', type: 'text', content: '长老法师', fontFamily: { $t: 'fonts.heading' }, fontSize: 28, fontWeight: '900', color: { $t: 'colors.accent' }, letterSpacing: 4, x: 112, y: 828, width: 400, height: 40, zIndex: 7, editable: { content: true } },
+    { id: 'quest-dialog', type: 'text', content: '黑森林在等你。拿上这把剑，出发吧。', fontFamily: { $t: 'fonts.heading' }, fontSize: 33, fontWeight: '700', color: { $t: 'colors.primary' }, lineHeight: 1.5, x: 112, y: 880, width: 700, height: 64, zIndex: 7, editable: { content: true, fontSize: { type: 'range', min: 26, max: 42 } } },
+    { id: 'cursor-block', type: 'shape', shapeKind: 'rect', x: 862, y: 916, width: 26, height: 34, fill: { $t: 'colors.accent' }, zIndex: 7, animation: { name: 'blink', duration: 800, iterationCount: 'infinite' } }
   ]
 }
 ]

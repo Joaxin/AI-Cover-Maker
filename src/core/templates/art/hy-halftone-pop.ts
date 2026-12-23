@@ -2,7 +2,8 @@
 // HY 署名批 → 艺术风（art） ｜ 波普半调网点（1080×1350 竖版）
 import type { Template } from '@/types/types'
 import { HEI, SANS, IMPACT, halftone } from '../_fx/trend'
-import { svgUri as makeSvg } from '../_fx/common'
+import { svgUri as makeSvg, fontTok } from '../_fx/common'
+import { popCanArt } from '../_fx/artP1'
 
 export const hyHalftonePopTemplates: Template[] = [
   {
@@ -17,7 +18,7 @@ export const hyHalftonePopTemplates: Template[] = [
         bubble: { label: '气泡', default: '#FFFFFF', options: ['#FFFFFF', '#FFFFFF', '#FFFFFF', '#FFFFFF'] },
         sub: { label: '副文', default: '#1A1A1A', options: ['#1A1A1A', '#111111', '#1A1A1A', '#111111'] }
       },
-      fonts: { latin: { label: '大字', default: IMPACT, options: [IMPACT, SANS] }, cjk: { label: '中文', default: HEI, options: [HEI] } }
+      fonts: { latin: fontTok('大字', IMPACT, [IMPACT, SANS]), cjk: fontTok('中文', HEI, [HEI]) }
     },
     presets: [
       { name: '番茄黄', colors: { bg: '#FFE14D', pop: '#FF3D7F', ink: '#2B2BFF', bubble: '#FFFFFF', sub: '#1A1A1A' } },
@@ -33,8 +34,9 @@ export const hyHalftonePopTemplates: Template[] = [
       { id: 'hp-pop', type: 'text', content: 'POP', fontFamily: { $t: 'fonts.latin' }, fontSize: 300, fontWeight: '900', color: { $t: 'colors.ink' }, letterSpacing: -4, x: 80, y: 240, width: 940, height: 340, zIndex: 4, animation: { name: 'bounce', duration: 1200 }, editable: { content: true } },
       { id: 'hp-bubble', type: 'image', src: makeSvg(`<path d='M60 0 H1020 Q1080 0 1080 60 V470 Q1080 530 1020 530 H610 L575 600 L545 530 H60 Q0 530 0 470 V60 Q0 0 60 0 Z' fill='#FFFFFF' stroke='#111111' stroke-width='8'/>`, 1080, 600), x: 90, y: 560, width: 620, height: 345, zIndex: 5 },
       { id: 'hp-title', type: 'text', content: '炸裂出圈', fontFamily: { $t: 'fonts.cjk' }, fontSize: 70, fontWeight: '900', color: { $t: 'colors.ink' }, letterSpacing: 6, textAlign: 'center', x: 150, y: 640, width: 500, height: 120, zIndex: 6, animation: { name: 'zoomIn', duration: 600, delay: 200 }, editable: { content: true } },
+      { id: 'hp-scene', type: 'image', src: popCanArt('#FF3D7F', '#2B2BFF'), objectFit: 'fill', x: 36, y: 806, width: 720, height: 500, zIndex: 2 },
       { id: 'hp-stamp-bg', type: 'shape', shapeKind: 'circle', x: 820, y: 980, width: 190, height: 190, fill: { $t: 'colors.ink' }, rotation: -12, zIndex: 5 },
-      { id: 'hp-stamp', type: 'text', content: 'NEW\nDROP', fontFamily: { $t: 'fonts.latin' }, fontSize: 46, fontWeight: '900', color: { $t: 'colors.bubble' }, letterSpacing: 2, textAlign: 'center', rotation: -12, x: 820, y: 1010, width: 190, height: 130, zIndex: 6, lineHeight: 1.05 },
+      { id: 'hp-stamp', type: 'text', content: '本期\n上新', fontFamily: { $t: 'fonts.latin' }, fontSize: 46, fontWeight: '900', color: { $t: 'colors.bubble' }, letterSpacing: 2, textAlign: 'center', rotation: -12, x: 820, y: 1010, width: 190, height: 130, zIndex: 6, lineHeight: 1.05 },
       { id: 'hp-note', type: 'text', content: 'HY · POP ART', fontFamily: { $t: 'fonts.latin' }, fontSize: 28, color: { $t: 'colors.sub' }, letterSpacing: 4, x: 70, y: 1260, width: 600, height: 40, zIndex: 6 }
     ]
   }

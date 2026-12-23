@@ -1,38 +1,38 @@
 // src/core/templates/tech/hy-chrome-liquid.ts
-// HY 署名批 → 科技风（tech） ｜ 液态铬金属字（1080×1080 方形）
+// HY 署名批 → 科技风（tech）｜ 液态铬滴（1080×1080 方形）
+// 原 8 元素金属字重做：铬滴落入金属池，皇冠水花 + 涟漪 + 拉丝背板。
 import type { Template } from '@/types/types'
-import { SANS, HEI, IMPACT, grain } from '../_fx/trend'
+import { SANS, HEI, IMPACT, grain, fontTok } from '../_fx/trend'
+import { chromeDropArt } from '../_fx/artA'
 
 export const hyChromeLiquidTemplates: Template[] = [
   {
-    id: 'hy-chrome-liquid', name: '液态铬 · 金属字', version: '1.0.0', category: 'tech',
-    tags: ['hy', 'liquid chrome', 'metallic', 'tech', '1:1'],
-    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%230B0D10"/><text x="50" y="62" font-family="Impact" font-size="30" fill="%23E8ECF2" text-anchor="middle">CHROME</text><rect x="0" y="30" width="100" height="2" fill="%238fa8c8" opacity="0.4"/><rect x="0" y="74" width="100" height="2" fill="%238fa8c8" opacity="0.4"/></svg>',
+    id: 'hy-chrome-liquid', name: '液态铬 · 金属滴', version: '2.0.0', category: 'tech',
+    tags: ['hy', 'liquid chrome', 'metallic', 'droplet', 'tech', '1:1'],
+    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%230B0D10"/><path d="M62 18 C66 34 76 42 76 54 a14 13 0 1 1 -28 0 C48 42 58 34 62 18 Z" fill="%23D7DEE6"/><ellipse cx="62" cy="86" rx="36" ry="9" fill="none" stroke="%238FA8C8" stroke-width="2"/><rect x="8" y="12" width="36" height="7" fill="%23E8ECF2"/></svg>',
     tokens: {
       colors: {
-        bg: { label: '底', default: '#0B0D10', options: ['#0B0D10', '#0E0E12', '#0A0F16', '#100C0A'] },
-        metal: { label: '金属', default: '#E8ECF2', options: ['#E8ECF2', '#F3D9D0', '#C9D6E8', '#D9C7A0'] },
-        beam: { label: '高光', default: '#8FA8C8', options: ['#8FA8C8', '#E7B7A8', '#8FB8E8', '#B8A06A'] },
-        glow: { label: '外发光', default: 'rgba(143,168,200,0.5)', options: ['rgba(143,168,200,0.5)', 'rgba(231,183,168,0.5)', 'rgba(143,184,232,0.5)', 'rgba(184,160,106,0.5)'] },
-        sub: { label: '副文', default: 'rgba(232,236,242,0.7)', options: ['rgba(232,236,242,0.7)', 'rgba(243,217,208,0.7)', 'rgba(201,214,232,0.7)', 'rgba(217,199,160,0.7)'] }
+        bg: { label: '底', default: '#0B0D10', options: ['#0B0D10', '#0E1116', '#0A0F16', '#101216'] },
+        metal: { label: '金属字', default: '#E8ECF2', options: ['#E8ECF2', '#EDF1F5', '#DDE6EF', '#E4E7EB'] },
+        beam: { label: '冷光', default: '#8FA8C8', options: ['#8FA8C8', '#9DB4CC', '#7E9BB8', '#A8B6C4'] },
+        glow: { label: '字影', default: 'rgba(143,168,200,0.45)', options: ['rgba(143,168,200,0.45)', 'rgba(157,180,204,0.45)', 'rgba(126,155,184,0.45)', 'rgba(168,182,196,0.45)'] },
+        sub: { label: '副文', default: 'rgba(232,236,242,0.78)', options: ['rgba(232,236,242,0.78)', 'rgba(237,241,245,0.78)', 'rgba(221,230,239,0.78)', 'rgba(228,231,235,0.78)'] }
       },
-      fonts: { latin: { label: '大字', default: IMPACT, options: [IMPACT, SANS] }, cjk: { label: '中文', default: HEI, options: [HEI] } }
+      fonts: { latin: fontTok('大字', IMPACT, [IMPACT, SANS]), cjk: fontTok('中文', HEI, [HEI]) }
     },
     presets: [
-      { name: '镜面银', colors: { bg: '#0B0D10', metal: '#E8ECF2', beam: '#8FA8C8', glow: 'rgba(143,168,200,0.5)', sub: 'rgba(232,236,242,0.7)' } },
-      { name: '玫瑰金', colors: { bg: '#0E0E12', metal: '#F3D9D0', beam: '#E7B7A8', glow: 'rgba(231,183,168,0.5)', sub: 'rgba(243,217,208,0.7)' } },
-      { name: '钛蓝', colors: { bg: '#0A0F16', metal: '#C9D6E8', beam: '#8FB8E8', glow: 'rgba(143,184,232,0.5)', sub: 'rgba(201,214,232,0.7)' } },
-      { name: '暗夜青铜', colors: { bg: '#100C0A', metal: '#D9C7A0', beam: '#B8A06A', glow: 'rgba(184,160,106,0.5)', sub: 'rgba(217,199,160,0.7)' } }
+      { name: '镜面银', colors: { bg: '#0B0D10', metal: '#E8ECF2', beam: '#8FA8C8', glow: 'rgba(143,168,200,0.45)', sub: 'rgba(232,236,242,0.78)' } },
+      { name: '雾银', colors: { bg: '#0E1116', metal: '#EDF1F5', beam: '#9DB4CC', glow: 'rgba(157,180,204,0.45)', sub: 'rgba(237,241,245,0.78)' } },
+      { name: '钛银', colors: { bg: '#0A0F16', metal: '#DDE6EF', beam: '#7E9BB8', glow: 'rgba(126,155,184,0.45)', sub: 'rgba(221,230,239,0.78)' } },
+      { name: '石墨银', colors: { bg: '#101216', metal: '#E4E7EB', beam: '#A8B6C4', glow: 'rgba(168,182,196,0.45)', sub: 'rgba(228,231,235,0.78)' } }
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1080, defaultWidth: 1080, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'cl-bar1', type: 'shape', shapeKind: 'rect', x: -20, y: 300, width: 1120, height: 3, fill: { $t: 'colors.beam' }, opacity: 0.28, zIndex: 2, animation: { name: 'drift', duration: 9000, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'cl-bar2', type: 'shape', shapeKind: 'rect', x: -20, y: 640, width: 1120, height: 2, fill: { $t: 'colors.beam' }, opacity: 0.2, zIndex: 2, animation: { name: 'drift', duration: 11000, iterationCount: 'infinite', easing: 'ease-in-out', delay: 600 } },
-      { id: 'cl-tag', type: 'text', content: 'LIQUID CHROME / 2026', fontFamily: { $t: 'fonts.latin' }, fontSize: 22, fontWeight: '700', color: { $t: 'colors.beam' }, letterSpacing: 5, x: 60, y: 70, width: 700, height: 36, zIndex: 5 },
-      { id: 'cl-title', type: 'text', content: 'CHROME', fontFamily: { $t: 'fonts.latin' }, fontSize: 200, fontWeight: '900', color: { $t: 'colors.metal' }, letterSpacing: -2, x: 60, y: 330, width: 960, height: 250, zIndex: 5, shadow: { offsetX: 0, offsetY: 0, blur: 60, color: { $t: 'colors.glow' } }, animation: { name: 'shimmer', duration: 4000, iterationCount: 'infinite' }, editable: { content: true } },
-      { id: 'cl-echo', type: 'text', content: 'CHROME', fontFamily: { $t: 'fonts.latin' }, fontSize: 150, fontWeight: '900', color: { $t: 'colors.metal' }, letterSpacing: -2, opacity: 0.16, x: 60, y: 560, width: 960, height: 200, zIndex: 4 },
-      { id: 'cl-cn', type: 'text', content: '液态铬 · 金属字体', fontFamily: { $t: 'fonts.cjk' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.sub' }, letterSpacing: 4, x: 60, y: 800, width: 600, height: 44, zIndex: 5, animation: { name: 'fadeIn', duration: 700, delay: 300 }, editable: { content: true } },
-      { id: 'cl-note', type: 'text', content: 'HY · 出图质感', fontFamily: { $t: 'fonts.latin' }, fontSize: 24, color: { $t: 'colors.beam' }, letterSpacing: 3, textAlign: 'right', x: 680, y: 980, width: 340, height: 36, zIndex: 5 },
+      { id: 'cl-art', type: 'image', src: chromeDropArt('#8FA8C8'), objectFit: 'fill', x: 0, y: 0, width: 1080, height: 1080, zIndex: 1, animation: { name: 'fadeIn', duration: 900 } },
+      { id: 'cl-tag', type: 'text', content: 'LIQUID CHROME / 2026', fontFamily: { $t: 'fonts.latin' }, fontSize: 22, fontWeight: '700', color: { $t: 'colors.beam' }, letterSpacing: 5, x: 60, y: 66, width: 700, height: 36, zIndex: 5, editable: { content: true } },
+      { id: 'cl-title', type: 'text', content: 'CHROME', fontFamily: { $t: 'fonts.latin' }, fontSize: 168, fontWeight: '900', color: { $t: 'colors.metal' }, letterSpacing: -2, x: 56, y: 116, width: 720, height: 210, zIndex: 5, shadow: { offsetX: 0, offsetY: 0, blur: 44, color: { $t: 'colors.glow' } }, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 130, max: 190 } } },
+      { id: 'cl-cn', type: 'text', content: '一滴金属，落进自己的池子', fontFamily: { $t: 'fonts.cjk' }, fontSize: 34, fontWeight: '700', color: { $t: 'colors.sub' }, letterSpacing: 3, x: 60, y: 356, width: 640, height: 50, zIndex: 5, animation: { name: 'fadeIn', duration: 700, delay: 300 }, editable: { content: true } },
+      { id: 'cl-note', type: 'text', content: 'HY · 出图质感', fontFamily: { $t: 'fonts.latin' }, fontSize: 24, color: { $t: 'colors.beam' }, letterSpacing: 3, textAlign: 'right', x: 680, y: 996, width: 340, height: 36, zIndex: 5 },
       { id: 'cl-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1080, background: `url("${grain(280, 9, 0.6)}")`, opacity: 0.05, mixBlendMode: 'overlay', zIndex: 9 }
     ]
   }

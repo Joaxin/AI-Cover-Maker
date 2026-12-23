@@ -1,5 +1,8 @@
 // src/core/templates/tech/tech-extra.ts —— 科技风扩展（5 个）
+import { SANS, INTER, fontTok, IMPACT_SANS, COURIER } from '../_fx/common'
 import type { Template } from '@/types/types'
+import { greenhouseArt } from '../_fx/artA'
+import { datacubeStackArt, blueprintLabArt } from '../_fx/artP1'
 
 // 雷达显示器：量程圈 + 方位刻度 + 扫掠扇形 + 目标光点
 const RADAR_SVG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><g fill="none" stroke="%2300f0ff"><circle cx="200" cy="200" r="180" stroke-width="2" opacity="0.8"/><circle cx="200" cy="200" r="126" stroke-width="1" opacity="0.5"/><circle cx="200" cy="200" r="72" stroke-width="1" opacity="0.5"/><circle cx="200" cy="200" r="18" stroke-width="1" opacity="0.6"/><line x1="200" y1="14" x2="200" y2="386" stroke-width="0.8" opacity="0.35"/><line x1="14" y1="200" x2="386" y2="200" stroke-width="0.8" opacity="0.35"/><circle r="178" stroke-width="6" stroke-dasharray="1 13.8" opacity="0.5"/></g><path d="M200 200 L200 20 A180 180 0 0 1 337.9 84.3 Z" fill="%2300f0ff" opacity="0.14"/><path d="M200 200 L200 20 A180 180 0 0 0 200 20 Z" fill="none"/><g fill="%2300f0ff"><circle cx="286" cy="128" r="5"/><circle cx="140" cy="262" r="4" opacity="0.8"/><circle cx="248" cy="300" r="3" opacity="0.6"/></g></svg>'
@@ -58,7 +61,7 @@ export const techExtraTemplates: Template[] = [
         primary: { label: '读数白', default: '#E0F2FE', options: ['#E0F2FE', '#FFFFFF', '#F8FAFC', '#F5F3FF'] },
         accent: { label: '荧光青', default: '#00F0FF', options: ['#00F0FF', '#22D3EE', '#34D399', '#A78BFA'] }
       },
-      fonts: { heading: { label: '标题', default: 'Inter, Helvetica, Arial, sans-serif', options: ['Inter, Helvetica, Arial, sans-serif', 'Helvetica, Arial, sans-serif'] } }
+      fonts: { heading: fontTok('标题', 'Inter, Helvetica, Arial, sans-serif', ['Inter, Helvetica, Arial, sans-serif', SANS]) }
     },
     presets: [
       { name: '极夜荧光青', colors: { bg: '#060D1A', primary: '#E0F2FE', accent: '#00F0FF' } },
@@ -85,27 +88,27 @@ export const techExtraTemplates: Template[] = [
       { id: 'sweep-c', type: 'shape', shapeKind: 'rect', x: 252, y: 398, width: 496, height: 2.5, rotation: 28, fill: { $t: 'colors.accent' }, opacity: 0.16, borderRadius: 2, zIndex: 3, animation: { name: 'spinSlow', duration: 9000, iterationCount: 'infinite', easing: 'linear' } },
       { id: 'core-dot', type: 'shape', shapeKind: 'circle', x: 492, y: 392, width: 16, height: 16, fill: { $t: 'colors.accent' }, opacity: 0.85, zIndex: 4, animation: { name: 'heartbeat', duration: 2600, iterationCount: 'infinite' } },
       // ── 方位刻度
-      { id: 'deg-000', type: 'text', content: '000°', fontFamily: 'Courier New, monospace', fontSize: 16, fontWeight: '700', color: { $t: 'colors.accent' }, opacity: 0.75, letterSpacing: 2, textAlign: 'center', x: 458, y: 110, width: 84, height: 22, zIndex: 5, animation: { name: 'fadeIn', duration: 600, delay: 700 }, editable: { content: true } },
-      { id: 'deg-090', type: 'text', content: '090°', fontFamily: 'Courier New, monospace', fontSize: 16, fontWeight: '700', color: { $t: 'colors.accent' }, opacity: 0.6, letterSpacing: 2, x: 756, y: 388, width: 66, height: 22, zIndex: 5, animation: { name: 'fadeIn', duration: 600, delay: 800 }, editable: { content: true } },
-      { id: 'deg-180', type: 'text', content: '180°', fontFamily: 'Courier New, monospace', fontSize: 16, fontWeight: '700', color: { $t: 'colors.accent' }, opacity: 0.6, letterSpacing: 2, textAlign: 'center', x: 458, y: 664, width: 84, height: 22, zIndex: 5, animation: { name: 'fadeIn', duration: 600, delay: 900 }, editable: { content: true } },
-      { id: 'deg-270', type: 'text', content: '270°', fontFamily: 'Courier New, monospace', fontSize: 16, fontWeight: '700', color: { $t: 'colors.accent' }, opacity: 0.6, letterSpacing: 2, textAlign: 'right', x: 176, y: 388, width: 66, height: 22, zIndex: 5, animation: { name: 'fadeIn', duration: 600, delay: 1000 }, editable: { content: true } },
+      { id: 'deg-000', type: 'text', content: '000°', fontFamily: COURIER, fontSize: 16, fontWeight: '700', color: { $t: 'colors.accent' }, opacity: 0.75, letterSpacing: 2, textAlign: 'center', x: 458, y: 110, width: 84, height: 22, zIndex: 5, animation: { name: 'fadeIn', duration: 600, delay: 700 }, editable: { content: true } },
+      { id: 'deg-090', type: 'text', content: '090°', fontFamily: COURIER, fontSize: 16, fontWeight: '700', color: { $t: 'colors.accent' }, opacity: 0.6, letterSpacing: 2, x: 756, y: 388, width: 66, height: 22, zIndex: 5, animation: { name: 'fadeIn', duration: 600, delay: 800 }, editable: { content: true } },
+      { id: 'deg-180', type: 'text', content: '180°', fontFamily: COURIER, fontSize: 16, fontWeight: '700', color: { $t: 'colors.accent' }, opacity: 0.6, letterSpacing: 2, textAlign: 'center', x: 458, y: 664, width: 84, height: 22, zIndex: 5, animation: { name: 'fadeIn', duration: 600, delay: 900 }, editable: { content: true } },
+      { id: 'deg-270', type: 'text', content: '270°', fontFamily: COURIER, fontSize: 16, fontWeight: '700', color: { $t: 'colors.accent' }, opacity: 0.6, letterSpacing: 2, textAlign: 'right', x: 176, y: 388, width: 66, height: 22, zIndex: 5, animation: { name: 'fadeIn', duration: 600, delay: 1000 }, editable: { content: true } },
       { id: 'bracket-tl', type: 'shape', shapeKind: 'rect', x: 60, y: 60, width: 64, height: 64, border: { color: { $t: 'colors.accent' }, width: 3, style: 'solid' }, zIndex: 3, animation: { name: 'fadeIn', duration: 500 } },
       { id: 'bracket-br', type: 'shape', shapeKind: 'rect', x: 876, y: 876, width: 64, height: 64, border: { color: { $t: 'colors.accent' }, width: 3, style: 'solid' }, zIndex: 3, animation: { name: 'fadeIn', duration: 500, delay: 200 } },
       { id: 'lock-blip', type: 'shape', shapeKind: 'circle', x: 560, y: 280, width: 14, height: 14, fill: { $t: 'colors.accent' }, zIndex: 4, animation: { name: 'twinkle', duration: 1800, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'lock-ring', type: 'shape', shapeKind: 'circle', x: 540, y: 260, width: 54, height: 54, border: { color: { $t: 'colors.accent' }, width: 1.5, style: 'solid' }, zIndex: 4, animation: { name: 'ripple', duration: 2400, iterationCount: 'infinite', easing: 'ease-out' } },
       // ── 目标点：菱形＋编号，另挂一条虚线航迹
       { id: 'tgt-a', type: 'shape', shapeKind: 'rect', x: 647, y: 225, width: 16, height: 16, rotation: 45, fill: { $t: 'colors.accent' }, opacity: 0.92, zIndex: 5, animation: { name: 'twinkle', duration: 2100, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'tgt-a-tag', type: 'text', content: 'T-041 · 前机 M0.84', fontFamily: 'Courier New, monospace', fontSize: 15, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 1, x: 678, y: 216, width: 226, height: 22, zIndex: 5, animation: { name: 'slideInRight', duration: 600, delay: 900 }, editable: { content: true } },
+      { id: 'tgt-a-tag', type: 'text', content: 'T-041 · 前机 M0.84', fontFamily: COURIER, fontSize: 15, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 1, x: 678, y: 216, width: 226, height: 22, zIndex: 5, animation: { name: 'slideInRight', duration: 600, delay: 900 }, editable: { content: true } },
       { id: 'tgt-b', type: 'shape', shapeKind: 'rect', x: 372, y: 498, width: 13, height: 13, rotation: 45, fill: { $t: 'colors.accent' }, opacity: 0.62, zIndex: 5, animation: { name: 'twinkle', duration: 2600, delay: 500, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'tgt-b-tag', type: 'text', content: 'T-077 · 慢速货机', fontFamily: 'Courier New, monospace', fontSize: 15, color: { $t: 'colors.accent' }, opacity: 0.72, letterSpacing: 1, x: 396, y: 520, width: 200, height: 22, zIndex: 5, animation: { name: 'fadeIn', duration: 600, delay: 1100 }, editable: { content: true } },
+      { id: 'tgt-b-tag', type: 'text', content: 'T-077 · 慢速货机', fontFamily: COURIER, fontSize: 15, color: { $t: 'colors.accent' }, opacity: 0.72, letterSpacing: 1, x: 396, y: 520, width: 200, height: 22, zIndex: 5, animation: { name: 'fadeIn', duration: 600, delay: 1100 }, editable: { content: true } },
       { id: 'tgt-b-track', type: 'shape', shapeKind: 'rect', x: 226, y: 518, width: 264, height: 7, rotation: -32, border: { color: { $t: 'colors.accent' }, width: 1.5, style: 'dashed' }, opacity: 0.45, zIndex: 4, animation: { name: 'fadeIn', duration: 700, delay: 1250 } },
-      { id: 'tele-left', type: 'text', content: 'TRK 041 · BRG 274°\nALT 38,000 · SPD M0.86\nLINK ... SECURE', fontFamily: 'Courier New, monospace', fontSize: 19, fontWeight: '700', color: { $t: 'colors.accent' }, lineHeight: 1.8, x: 66, y: 150, width: 300, height: 120, zIndex: 4, animation: { name: 'slideUpFade', duration: 700, delay: 400 }, editable: { content: true } },
-      { id: 'tele-right', type: 'text', content: 'SWEEP 15 rpm\nNOISE FLOOR -92dB\nTHREAT LVL ... LOW', fontFamily: 'Courier New, monospace', fontSize: 19, fontWeight: '700', color: { $t: 'colors.accent' }, opacity: 0.75, lineHeight: 1.8, textAlign: 'right', x: 640, y: 620, width: 296, height: 120, zIndex: 4, animation: { name: 'slideUpFade', duration: 700, delay: 650 }, editable: { content: true } },
+      { id: 'tele-left', type: 'text', content: 'TRK 041 · BRG 274°\nALT 38,000 · SPD M0.86\nLINK ... SECURE', fontFamily: COURIER, fontSize: 19, fontWeight: '700', color: { $t: 'colors.accent' }, lineHeight: 1.8, x: 66, y: 150, width: 300, height: 120, zIndex: 4, animation: { name: 'slideUpFade', duration: 700, delay: 400 }, editable: { content: true } },
+      { id: 'tele-right', type: 'text', content: 'SWEEP 15 rpm\nNOISE FLOOR -92dB\nTHREAT LVL ... LOW', fontFamily: COURIER, fontSize: 19, fontWeight: '700', color: { $t: 'colors.accent' }, opacity: 0.75, lineHeight: 1.8, textAlign: 'right', x: 640, y: 620, width: 296, height: 120, zIndex: 4, animation: { name: 'slideUpFade', duration: 700, delay: 650 }, editable: { content: true } },
       { id: 'title-cn', type: 'text', content: '全域态势感知', fontFamily: { $t: 'fonts.heading' }, fontSize: 68, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 14, textAlign: 'center', x: 150, y: 712, width: 700, height: 92, zIndex: 5, animation: { name: 'zoomIn', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 44, max: 88 }, position: true } },
-      { id: 'title-sub', type: 'text', content: 'REAL-TIME OPERATIONS CENTER // UPLINK ESTABLISHED', fontFamily: 'Courier New, monospace', fontSize: 17, color: { $t: 'colors.primary' }, opacity: 0.55, letterSpacing: 4, textAlign: 'center', x: 180, y: 820, width: 640, height: 28, zIndex: 5, animation: { name: 'fadeIn', duration: 700, delay: 900 }, editable: { content: true } },
+      { id: 'title-sub', type: 'text', content: 'REAL-TIME OPERATIONS CENTER // UPLINK ESTABLISHED', fontFamily: COURIER, fontSize: 17, color: { $t: 'colors.primary' }, opacity: 0.55, letterSpacing: 4, textAlign: 'center', x: 180, y: 820, width: 640, height: 28, zIndex: 5, animation: { name: 'fadeIn', duration: 700, delay: 900 }, editable: { content: true } },
       // ── 量程条
       { id: 'rng-bar', type: 'shape', shapeKind: 'rect', x: 60, y: 900, width: 288, height: 14, fill: { $t: 'colors.accent' }, opacity: 0.34, border: { color: { $t: 'colors.accent' }, width: 1.5, style: 'dashed' }, zIndex: 5, animation: { name: 'slideInLeft', duration: 800, delay: 1000 } },
-      { id: 'rng-tag', type: 'text', content: 'RANGE 120 NM · 每格 30 NM', fontFamily: 'Courier New, monospace', fontSize: 16, color: { $t: 'colors.primary' }, opacity: 0.62, letterSpacing: 2, x: 360, y: 894, width: 320, height: 24, zIndex: 5, animation: { name: 'fadeIn', duration: 600, delay: 1200 }, editable: { content: true } }
+      { id: 'rng-tag', type: 'text', content: 'RANGE 120 NM · 每格 30 NM', fontFamily: COURIER, fontSize: 16, color: { $t: 'colors.primary' }, opacity: 0.62, letterSpacing: 2, x: 360, y: 894, width: 320, height: 24, zIndex: 5, animation: { name: 'fadeIn', duration: 600, delay: 1200 }, editable: { content: true } }
     ]
   },
   {
@@ -118,7 +121,7 @@ export const techExtraTemplates: Template[] = [
         primary: { label: '荧光', default: '#4ADE80', options: ['#4ADE80', '#86EFAC', '#38BDF8', '#FBBF24'] },
         accent: { label: '余辉', default: '#166534', options: ['#166534', '#14532D', '#075985', '#78350F'] }
       },
-      fonts: { heading: { label: '字体', default: 'Courier New, monospace', options: ['Courier New, monospace', 'Menlo, Consolas, monospace'] } }
+      fonts: { heading: fontTok('字体', COURIER, [COURIER, 'Menlo, Consolas, monospace']) }
     },
     presets: [
       { name: '磷光绿', colors: { bg: '#060A06', primary: '#4ADE80', accent: '#166534' } },
@@ -168,59 +171,35 @@ export const techExtraTemplates: Template[] = [
     ]
   },
   {
-    id: 'tech-glass-aurora', name: '玻璃弥光', version: '1.0.0', category: 'tech',
-    tags: ['tech', 'glassmorphism', 'aurora', 'light', 'gradient'],
-    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><defs><radialGradient id="b1" cx="30%" cy="30%" r="70%"><stop offset="0%" stop-color="%2338bdf8" stop-opacity="0.6"/><stop offset="100%" stop-color="%2338bdf8" stop-opacity="0"/></radialGradient><radialGradient id="b2" cx="60%" cy="40%" r="70%"><stop offset="0%" stop-color="%23a78bfa" stop-opacity="0.55"/><stop offset="100%" stop-color="%23a78bfa" stop-opacity="0"/></radialGradient><radialGradient id="b3" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="%23f472b6" stop-opacity="0.4"/><stop offset="100%" stop-color="%23f472b6" stop-opacity="0"/></radialGradient><linearGradient id="ab" x1="0" y1="1" x2="1" y2="0"><stop offset="20%" stop-color="%2338bdf8" stop-opacity="0"/><stop offset="45%" stop-color="%23818cf8" stop-opacity="0.35"/><stop offset="70%" stop-color="%23f472b6" stop-opacity="0"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></linearGradient></defs><rect width="100" height="100" fill="%23f2f6fb"/><rect width="100" height="100" fill="url(%23ab)"/><circle cx="26" cy="24" r="30" fill="url(%23b1)"/><circle cx="76" cy="66" r="30" fill="url(%23b2)"/><circle cx="34" cy="84" r="24" fill="url(%23b3)"/><circle cx="56" cy="-24" r="46" fill="none" stroke="%23ffffff" stroke-width="1.6" opacity="0.9"/><rect x="12" y="20" width="60" height="48" rx="9" fill="%23ffffff" opacity="0.3" stroke="%23ffffff" stroke-opacity="0.7"/><rect x="18" y="28" width="60" height="46" rx="8" fill="%23ffffff" opacity="0.78" stroke="%23ffffff" stroke-opacity="0.9"/><rect x="24" y="34" width="14" height="14" rx="4" fill="%23ffffff" stroke="%23cbd5e1" stroke-width="0.8"/><rect x="26" y="38" width="10" height="1.6" fill="%2338bdf8" opacity="0.6"/><rect x="42" y="35" width="30" height="3" fill="%23334155" opacity="0.75"/><rect x="42" y="41" width="20" height="2" fill="%23334155" opacity="0.35"/><rect x="24" y="54" width="48" height="1.4" fill="%23334155" opacity="0.18"/><rect x="24" y="59" width="40" height="1.4" fill="%23334155" opacity="0.13"/><rect x="24" y="64" width="26" height="1.4" fill="%23334155" opacity="0.1"/><g fill="%23818cf8"><circle cx="86" cy="18" r="3" opacity="0.75"/><circle cx="10" cy="58" r="2" opacity="0.5"/><circle cx="92" cy="46" r="1.6" opacity="0.4"/></g><rect x="62" y="76" width="26" height="14" rx="4" fill="%23ffffff" opacity="0.7" stroke="%23ffffff"/><g fill="%2338bdf8"><rect x="66" y="84" width="2.6" height="4"/><rect x="70.5" y="81" width="2.6" height="7" opacity="0.75"/><rect x="75" y="85" width="2.6" height="3" opacity="0.5"/><rect x="79.5" y="79.5" width="2.6" height="8.5" opacity="0.9"/></g></svg>',
+    id: 'tech-glass-aurora', name: '玻璃温室', version: '2.0.0', category: 'tech',
+    tags: ['tech', 'greenhouse', 'glass', 'plants', 'light'],
+    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23DCEEF7"/><circle cx="86" cy="14" r="8" fill="%23F2C230"/><path d="M38 78 L38 48 A26 20 0 0 1 90 48 L90 78 Z" fill="%23CFE9F2" stroke="%23FFFFFF" stroke-width="3"/><path d="M52 78 Q46 58 56 48 Q64 60 60 78 Z" fill="%233E6B45"/><circle cx="76" cy="62" r="4" fill="%23D9534A"/><path d="M0 82 Q50 74 100 82 L100 100 L0 100 Z" fill="%239CC488"/><rect x="8" y="24" width="24" height="7" fill="%231E293B"/><rect x="8" y="36" width="18" height="7" fill="%231E293B" opacity="0.7"/></svg>',
     tokens: {
       colors: {
-        bg: { label: '底色', default: '#F2F6FB', options: ['#F2F6FB', '#FFFFFF', '#EEF2FF', '#F5F3FF', '#ECFEFF'] },
-        primary: { label: '字色', default: '#1E293B', options: ['#1E293B', '#0F172A', '#312E81', '#111827'] },
-        accent: { label: '弥光', default: '#38BDF8', options: ['#38BDF8', '#818CF8', '#22D3EE', '#F472B6'] }
+        bg: { label: '天空底', default: '#EAF3F7', options: ['#EAF3F7', '#EDF5EC', '#E6F2F2', '#F2F6EC'] },
+        primary: { label: '字色', default: '#1E293B', options: ['#1E293B', '#20301F', '#173A3A', '#26331F'] },
+        accent: { label: '温室蓝', default: '#38BDF8', options: ['#38BDF8', '#4AA8D8', '#2FA8A0', '#5BA8C8'] }
       },
-      fonts: { heading: { label: '标题', default: 'Inter, Helvetica, Arial, sans-serif', options: ['Inter, Helvetica, Arial, sans-serif', 'PingFang SC, Microsoft YaHei, sans-serif'] } }
+      fonts: { heading: fontTok('标题', 'Inter, Helvetica, Arial, sans-serif', ['Inter, Helvetica, Arial, sans-serif', 'PingFang SC, Microsoft YaHei, sans-serif']) }
     },
     presets: [
-      { name: '晴空弥光', colors: { bg: '#F2F6FB', primary: '#1E293B', accent: '#38BDF8' } },
-      { name: '晨雾紫罗兰', colors: { bg: '#F5F3FF', primary: '#312E81', accent: '#818CF8' } },
-      { name: '薄荷青雾', colors: { bg: '#ECFEFF', primary: '#111827', accent: '#22D3EE' } },
-      { name: '淡靛粉霞', colors: { bg: '#EEF2FF', primary: '#0F172A', accent: '#F472B6' } }
+      { name: '晴空温室', colors: { bg: '#EAF3F7', primary: '#1E293B', accent: '#38BDF8' } },
+      { name: '晨雾绿园', colors: { bg: '#EDF5EC', primary: '#20301F', accent: '#4AA8D8' } },
+      { name: '薄荷玻璃', colors: { bg: '#E6F2F2', primary: '#173A3A', accent: '#2FA8A0' } },
+      { name: '暖阳花房', colors: { bg: '#F2F6EC', primary: '#26331F', accent: '#5BA8C8' } }
     ],
     canvas: { virtualWidth: 1000, virtualHeight: 1000, defaultWidth: 1000, defaultHeight: 1000, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      // ── 极光层：一条斜穿的主带＋四团低透明度色斑，叠出弥光纵深
-      { id: 'aurora-band', type: 'overlay', background: TE_AURORA_BAND, x: -60, y: 30, width: 1120, height: 940, opacity: 0.85, zIndex: 1, animation: { name: 'drift', duration: 14000, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'blob-1', group: 'blob-', type: 'overlay', background: 'radial-gradient(circle at 30% 30%, rgba(56,189,248,0.55), transparent 62%)', x: -120, y: -140, width: 640, height: 640, zIndex: 1, animation: { name: 'gradientPan', duration: 9000, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'blob-2', group: 'blob-', type: 'overlay', background: 'radial-gradient(circle at 60% 40%, rgba(167,139,250,0.5), transparent 60%)', x: 520, y: 380, width: 620, height: 620, zIndex: 1, animation: { name: 'float', duration: 8000, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'blob-3', group: 'blob-', type: 'overlay', background: 'radial-gradient(circle at 50% 50%, rgba(244,114,182,0.32), transparent 60%)', x: 120, y: 640, width: 460, height: 460, zIndex: 1, animation: { name: 'drift', duration: 11000, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'blob-4', group: 'blob-', type: 'overlay', background: 'radial-gradient(circle at 42% 46%, rgba(129,140,248,0.34), transparent 58%)', x: 560, y: -170, width: 560, height: 560, zIndex: 1, animation: { name: 'float', duration: 9600, delay: 400, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'blob-5', group: 'blob-', type: 'overlay', background: 'radial-gradient(circle at 55% 45%, rgba(45,212,191,0.26), transparent 60%)', x: -170, y: 470, width: 480, height: 480, zIndex: 1, animation: { name: 'drift', duration: 12400, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      // ── 玻璃层：背板 → 主卡 → 内衬细线，三层错位的毛玻璃
-      { id: 'card-back', type: 'shape', shapeKind: 'rect', x: 96, y: 176, width: 706, height: 548, fill: 'rgba(255,255,255,0.34)', borderRadius: 40, border: { color: 'rgba(255,255,255,0.72)', width: 1.5, style: 'solid' }, zIndex: 1, shadow: { offsetX: 0, offsetY: 18, blur: 40, color: 'rgba(30,41,59,0.08)' }, animation: { name: 'fadeInUp', duration: 700, delay: 100 } },
-      { id: 'card-main', type: 'shape', shapeKind: 'rect', x: 130, y: 220, width: 740, height: 560, fill: 'rgba(255,255,255,0.62)', borderRadius: 34, border: { color: 'rgba(255,255,255,0.9)', width: 1.5, style: 'solid' }, zIndex: 2, shadow: { offsetX: 0, offsetY: 24, blur: 48, color: 'rgba(30,41,59,0.12)' }, animation: { name: 'fadeInUp', duration: 900 } },
-      { id: 'card-inset', type: 'shape', shapeKind: 'rect', x: 158, y: 248, width: 684, height: 504, fill: 'rgba(255,255,255,0.2)', borderRadius: 24, border: { color: 'rgba(255,255,255,0.62)', width: 1, style: 'solid' }, zIndex: 2, animation: { name: 'fadeIn', duration: 700, delay: 400 } },
-      { id: 'card-chip', type: 'shape', shapeKind: 'rect', x: 176, y: 268, width: 120, height: 40, fill: 'rgba(255,255,255,0.85)', borderRadius: 20, zIndex: 3, animation: { name: 'fadeIn', duration: 600, delay: 500 } },
-      { id: 'chip-text', type: 'text', content: 'GLASS UI', fontFamily: { $t: 'fonts.heading' }, fontSize: 16, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 2, x: 190, y: 278, width: 100, height: 22, zIndex: 4, editable: { content: true } },
-      { id: 'chip-2', type: 'shape', shapeKind: 'rect', x: 312, y: 268, width: 228, height: 40, fill: 'rgba(255,255,255,0.7)', borderRadius: 20, border: { color: 'rgba(255,255,255,0.9)', width: 1, style: 'solid' }, zIndex: 3, animation: { name: 'fadeIn', duration: 600, delay: 650 } },
-      { id: 'chip-2-text', type: 'text', content: 'blur(28px) saturate(1.8)', fontFamily: 'Courier New, monospace', fontSize: 13, color: { $t: 'colors.primary' }, opacity: 0.6, x: 330, y: 278, width: 200, height: 22, zIndex: 4, editable: { content: true } },
-      { id: 'title-cn', type: 'text', content: '轻界 · 智感', fontFamily: { $t: 'fonts.heading' }, fontSize: 78, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 10, x: 176, y: 356, width: 660, height: 110, zIndex: 3, animation: { name: 'rise', duration: 800, delay: 300 }, editable: { content: true, fontSize: { type: 'range', min: 48, max: 96 }, position: true } },
-      { id: 'title-en', type: 'text', content: 'CLARITY, THROUGH DIFFUSION', fontFamily: { $t: 'fonts.heading' }, fontSize: 22, fontWeight: '600', color: { $t: 'colors.primary' }, opacity: 0.55, letterSpacing: 6, x: 178, y: 486, width: 640, height: 34, zIndex: 3, animation: { name: 'fadeIn', duration: 700, delay: 800 }, editable: { content: true } },
-      { id: 'divider', type: 'shape', shapeKind: 'line', x: 178, y: 560, width: 644, height: 2, fill: 'rgba(30,41,59,0.15)', zIndex: 3 },
-      { id: 'desc', type: 'text', content: '弥光在玻璃上流动，信息在克制中显形。2026 NEXT-GEN INTERFACE SERIES.', fontFamily: { $t: 'fonts.heading' }, fontSize: 21, color: { $t: 'colors.primary' }, opacity: 0.6, lineHeight: 1.7, x: 178, y: 596, width: 644, height: 120, zIndex: 3, editable: { content: true } },
-      { id: 'orb', type: 'shape', shapeKind: 'circle', x: 806, y: 128, width: 26, height: 26, fill: { $t: 'colors.accent' }, opacity: 0.8, zIndex: 3, animation: { name: 'bounce', duration: 3600, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      // ── 悬浮小卡：透光率读数＋迷你柱状图
-      { id: 'mini-card', type: 'shape', shapeKind: 'rect', x: 520, y: 64, width: 262, height: 112, fill: 'rgba(255,255,255,0.58)', borderRadius: 26, border: { color: 'rgba(255,255,255,0.92)', width: 1.5, style: 'solid' }, zIndex: 3, shadow: { offsetX: 0, offsetY: 16, blur: 36, color: 'rgba(30,41,59,0.1)' }, animation: { name: 'float', duration: 7600, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'mini-label', type: 'text', content: '透光率 TRANSMIT', fontFamily: { $t: 'fonts.heading' }, fontSize: 16, fontWeight: '600', color: { $t: 'colors.primary' }, opacity: 0.55, letterSpacing: 1, x: 544, y: 82, width: 200, height: 24, zIndex: 4, editable: { content: true } },
-      { id: 'mini-value', type: 'text', content: '92.4%', fontFamily: { $t: 'fonts.heading' }, fontSize: 36, fontWeight: '900', color: { $t: 'colors.accent' }, x: 544, y: 106, width: 140, height: 42, zIndex: 4, editable: { content: true } },
-      { id: 'spark-0', group: 'spark-', type: 'shape', shapeKind: 'rect', x: 690, y: 130, width: 14, height: 20, fill: { $t: 'colors.accent' }, opacity: 0.35, borderRadius: 4, zIndex: 4, animation: { name: 'pulse', duration: 3400, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'spark-1', group: 'spark-', type: 'shape', shapeKind: 'rect', x: 712, y: 116, width: 14, height: 34, fill: { $t: 'colors.accent' }, opacity: 0.6, borderRadius: 4, zIndex: 4, animation: { name: 'pulse', duration: 3400, delay: 300, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'spark-2', group: 'spark-', type: 'shape', shapeKind: 'rect', x: 734, y: 136, width: 14, height: 14, fill: { $t: 'colors.accent' }, opacity: 0.28, borderRadius: 4, zIndex: 4, animation: { name: 'pulse', duration: 3400, delay: 600, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'spark-3', group: 'spark-', type: 'shape', shapeKind: 'rect', x: 756, y: 108, width: 14, height: 42, fill: { $t: 'colors.accent' }, opacity: 0.85, borderRadius: 4, zIndex: 4, animation: { name: 'pulse', duration: 3400, delay: 900, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      // ── 光斑散点＋边缘高光弧＋规格脚注
-      { id: 'bokeh-1', type: 'shape', shapeKind: 'circle', x: 94, y: 690, width: 16, height: 16, fill: { $t: 'colors.accent' }, opacity: 0.5, zIndex: 3, animation: { name: 'twinkle', duration: 4200, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'bokeh-2', type: 'shape', shapeKind: 'circle', x: 916, y: 436, width: 12, height: 12, fill: { $t: 'colors.accent' }, opacity: 0.35, zIndex: 3, animation: { name: 'twinkle', duration: 5200, delay: 800, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'arc-top', type: 'shape', shapeKind: 'circle', x: 250, y: -540, width: 780, height: 780, border: { color: { $t: 'colors.accent' }, width: 2, style: 'solid' }, opacity: 0.3, zIndex: 3, animation: { name: 'fadeIn', duration: 900, delay: 700 } },
-      { id: 'kicker', type: 'text', content: '弥光玻璃 · 第四号规格卡', fontFamily: { $t: 'fonts.heading' }, fontSize: 18, fontWeight: '700', color: { $t: 'colors.accent' }, opacity: 0.85, letterSpacing: 3, x: 96, y: 112, width: 360, height: 28, zIndex: 4, animation: { name: 'slideInLeft', duration: 700 }, editable: { content: true } },
-      { id: 'caption', type: 'text', content: 'GLASS SPEC SHEET · 4 LAYERS · n=1.52 · 2026', fontFamily: 'Courier New, monospace', fontSize: 16, color: { $t: 'colors.primary' }, opacity: 0.45, letterSpacing: 2, x: 178, y: 812, width: 644, height: 26, zIndex: 3, animation: { name: 'fadeIn', duration: 700, delay: 1100 }, editable: { content: true } }
+      { id: 'gh-art', type: 'image', src: greenhouseArt('#38BDF8', '#3E6B45'), objectFit: 'fill', x: 0, y: 0, width: 1000, height: 1000, zIndex: 1, animation: { name: 'fadeIn', duration: 1000 } },
+      { id: 'kicker', type: 'text', content: '玻璃温室 · 春播季', fontFamily: { $t: 'fonts.heading' }, fontSize: 22, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 4, x: 72, y: 84, width: 360, height: 32, zIndex: 4, animation: { name: 'slideInLeft', duration: 700 }, editable: { content: true } },
+      { id: 'chip-text', type: 'text', content: '育苗中', fontFamily: { $t: 'fonts.heading' }, fontSize: 20, fontWeight: '700', color: { $t: 'colors.primary' }, letterSpacing: 2, x: 72, y: 140, width: 140, height: 30, zIndex: 4, editable: { content: true } },
+      { id: 'chip-2-text', type: 'text', content: '番茄 · 罗勒 · 向日葵', fontFamily: COURIER, fontSize: 17, color: { $t: 'colors.primary' }, opacity: 0.65, x: 72, y: 182, width: 300, height: 26, zIndex: 4, editable: { content: true } },
+      { id: 'title-cn', type: 'text', content: '光进来\n植物自己长', fontFamily: { $t: 'fonts.heading' }, fontSize: 74, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 2, lineHeight: 1.18, x: 72, y: 264, width: 400, height: 220, zIndex: 3, animation: { name: 'rise', duration: 800, delay: 300 }, editable: { content: true, fontSize: { type: 'range', min: 62, max: 96 }, position: true } },
+      { id: 'title-en', type: 'text', content: 'A GLASS HOUSE FOR SPRING', fontFamily: { $t: 'fonts.heading' }, fontSize: 19, fontWeight: '600', color: { $t: 'colors.primary' }, opacity: 0.55, letterSpacing: 4, x: 74, y: 504, width: 360, height: 30, zIndex: 3, animation: { name: 'fadeIn', duration: 700, delay: 800 }, editable: { content: true } },
+      { id: 'desc', type: 'text', content: '不用催。\n给它一面玻璃，\n剩下的交给太阳。', fontFamily: { $t: 'fonts.heading' }, fontSize: 26, color: { $t: 'colors.primary' }, opacity: 0.72, lineHeight: 1.65, x: 72, y: 566, width: 320, height: 150, zIndex: 3, animation: { name: 'fadeInUp', duration: 700, delay: 600 }, editable: { content: true } },
+      { id: 'mini-label', type: 'text', content: '现在', fontFamily: { $t: 'fonts.heading' }, fontSize: 19, fontWeight: '600', color: { $t: 'colors.primary' }, opacity: 0.55, letterSpacing: 3, x: 72, y: 716, width: 160, height: 28, zIndex: 4, editable: { content: true } },
+      { id: 'mini-value', type: 'text', content: '正在发芽', fontFamily: { $t: 'fonts.heading' }, fontSize: 42, fontWeight: '900', color: { $t: 'colors.accent' }, x: 72, y: 748, width: 260, height: 56, zIndex: 4, editable: { content: true } },
+      { id: 'caption', type: 'text', content: 'GREENHOUSE NOTES · SPRING · 2026', fontFamily: COURIER, fontSize: 16, color: { $t: 'colors.primary' }, opacity: 0.45, letterSpacing: 2, x: 72, y: 930, width: 560, height: 26, zIndex: 3, animation: { name: 'fadeIn', duration: 700, delay: 1100 }, editable: { content: true } }
     ]
   },
   {
@@ -233,7 +212,7 @@ export const techExtraTemplates: Template[] = [
         primary: { label: '字白', default: '#ECFEFF', options: ['#ECFEFF', '#FFFFFF', '#E2E8F0', '#F8FAFC'] },
         accent: { label: '电光青', default: '#22D3EE', options: ['#22D3EE', '#06B6D4', '#6366F1', '#F59E0B'] }
       },
-      fonts: { heading: { label: '标题', default: 'Inter, Helvetica, Arial, sans-serif', options: ['Inter, Helvetica, Arial, sans-serif', 'Impact, sans-serif'] } }
+      fonts: { heading: fontTok('标题', 'Inter, Helvetica, Arial, sans-serif', ['Inter, Helvetica, Arial, sans-serif', IMPACT_SANS]) }
     },
     presets: [
       { name: '边缘电光青', colors: { bg: '#08131C', primary: '#ECFEFF', accent: '#22D3EE' } },
@@ -247,13 +226,6 @@ export const techExtraTemplates: Template[] = [
     },
     elements: [
       // ── 等轴地面网格（氛围层：白透细纹，任何深色预设都不刺眼）
-      { id: 'iso-ground', type: 'overlay', background: TE_ISO_GROUND, x: 380, y: 520, width: 600, height: 460, opacity: 0.95, zIndex: 1, animation: { name: 'fadeIn', duration: 900 } },
-      { id: 'plate-3', group: 'plate-', type: 'shape', shapeKind: 'rect', x: 560, y: 210, width: 320, height: 88, fill: { $t: 'colors.bg' }, borderRadius: 16, border: { color: { $t: 'colors.accent' }, width: 2, style: 'solid' }, opacity: 0.85, zIndex: 3, shadow: { offsetX: 0, offsetY: 16, blur: 30, color: 'rgba(0,0,0,0.5)' }, animation: { name: 'float', duration: 6200, iterationCount: 'infinite', delay: 600, easing: 'ease-in-out' } },
-      { id: 'plate-2', group: 'plate-', type: 'shape', shapeKind: 'rect', x: 540, y: 330, width: 360, height: 88, fill: { $t: 'colors.bg' }, borderRadius: 16, border: { color: { $t: 'colors.accent' }, width: 2, style: 'solid' }, zIndex: 2, shadow: { offsetX: 0, offsetY: 16, blur: 30, color: 'rgba(0,0,0,0.5)' }, animation: { name: 'float', duration: 6200, iterationCount: 'infinite', delay: 300, easing: 'ease-in-out' } },
-      { id: 'plate-1', group: 'plate-', type: 'shape', shapeKind: 'rect', x: 520, y: 450, width: 400, height: 88, fill: { $t: 'colors.bg' }, borderRadius: 16, border: { color: { $t: 'colors.accent' }, width: 2.5, style: 'solid' }, zIndex: 1, shadow: { offsetX: 0, offsetY: 18, blur: 34, color: 'rgba(0,0,0,0.55)' }, animation: { name: 'float', duration: 6200, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'led-a', type: 'shape', shapeKind: 'circle', x: 552, y: 482, width: 14, height: 14, fill: { $t: 'colors.accent' }, zIndex: 4, animation: { name: 'heartbeat', duration: 2000, iterationCount: 'infinite' } },
-      { id: 'led-b', type: 'shape', shapeKind: 'circle', x: 576, y: 482, width: 14, height: 14, fill: { $t: 'colors.accent' }, opacity: 0.7, zIndex: 4, animation: { name: 'heartbeat', duration: 2000, delay: 400, iterationCount: 'infinite' } },
-      { id: 'led-c', type: 'shape', shapeKind: 'circle', x: 600, y: 482, width: 14, height: 14, fill: { $t: 'colors.accent' }, opacity: 0.4, zIndex: 4, animation: { name: 'heartbeat', duration: 2000, delay: 800, iterationCount: 'infinite' } },
       // ── 等轴菱形面堆叠：顶层整圈＋两层前缘 V＋三条竖直棱
       ...teRhombus('iso-l1', 700, 640, 180, 90, 2, 'colors.accent', 0.85, 4, { animation: { name: 'fadeIn', duration: 800, delay: 500 } }),
       ...teChevron('iso-l2', 700, 730, 180, 90, 2, 'colors.accent', 0.5, 4, { animation: { name: 'fadeIn', duration: 800, delay: 700 } }),
@@ -262,18 +234,14 @@ export const techExtraTemplates: Template[] = [
       teSeg('iso-v-r', 880, 640, 880, 820, 2, 'colors.accent', 0.45, 4),
       teSeg('iso-v-f', 700, 730, 700, 910, 2, 'colors.accent', 0.38, 4),
       // ── 投影：落影椭圆＋竖直投影虚线＋地面基准虚线
-      { id: 'iso-shadow', type: 'shape', shapeKind: 'circle', x: 530, y: 878, width: 340, height: 104, border: { color: { $t: 'colors.accent' }, width: 1.5, style: 'dashed' }, opacity: 0.3, zIndex: 2, animation: { name: 'pulse', duration: 5200, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'iso-proj-v', type: 'shape', shapeKind: 'rect', x: 698, y: 906, width: 4, height: 46, border: { color: { $t: 'colors.accent' }, width: 1.5, style: 'dashed' }, opacity: 0.5, zIndex: 2 },
-      { id: 'iso-proj-h', type: 'shape', shapeKind: 'rect', x: 560, y: 950, width: 280, height: 4, border: { color: { $t: 'colors.accent' }, width: 1.5, style: 'dashed' }, opacity: 0.42, zIndex: 2, animation: { name: 'slideInLeft', duration: 900, delay: 1000 } },
       // ── 顶点标注＋数据引出线
-      { id: 'iso-vtx', type: 'shape', shapeKind: 'circle', x: 692, y: 542, width: 16, height: 16, fill: { $t: 'colors.accent' }, zIndex: 5, animation: { name: 'heartbeat', duration: 2400, iterationCount: 'infinite' } },
-      { id: 'iso-vtx-tag', type: 'text', content: 'V0 · 0,0,0', fontFamily: 'Courier New, monospace', fontSize: 15, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 1, x: 718, y: 538, width: 168, height: 24, zIndex: 5, animation: { name: 'fadeIn', duration: 600, delay: 1100 }, editable: { content: true } },
       teSeg('iso-lead', 610, 685, 486, 756, 1.5, 'colors.accent', 0.6, 5),
-      { id: 'iso-lead-tag', type: 'text', content: 'COLD TIER · 1.2M IOPS', fontFamily: 'Courier New, monospace', fontSize: 15, color: { $t: 'colors.primary' }, opacity: 0.8, letterSpacing: 1, textAlign: 'right', x: 262, y: 748, width: 214, height: 24, zIndex: 5, animation: { name: 'slideInLeft', duration: 700, delay: 1200 }, editable: { content: true } },
-      { id: 'node-tag', type: 'text', content: 'EDGE NODE 07 / TIER-A', fontFamily: 'Courier New, monospace', fontSize: 18, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 3, x: 96, y: 120, width: 420, height: 28, zIndex: 4, animation: { name: 'slideInLeft', duration: 700 }, editable: { content: true } },
+      { id: 'iso-lead-tag', type: 'text', content: '冷数据层 · 夜里归档', fontFamily: COURIER, fontSize: 15, color: { $t: 'colors.primary' }, opacity: 0.8, letterSpacing: 1, textAlign: 'right', x: 262, y: 748, width: 214, height: 24, zIndex: 5, animation: { name: 'slideInLeft', duration: 700, delay: 1200 }, editable: { content: true } },
+      { id: 'iso-scene', type: 'image', src: datacubeStackArt('#22D3EE', '#ECFEFF'), objectFit: 'fill', x: 424, y: 108, width: 560, height: 820, zIndex: 2 },
+      { id: 'node-tag', type: 'text', content: 'EDGE NODE 07 / TIER-A', fontFamily: COURIER, fontSize: 18, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 3, x: 96, y: 120, width: 420, height: 28, zIndex: 4, animation: { name: 'slideInLeft', duration: 700 }, editable: { content: true } },
       { id: 'title-cn', type: 'text', content: '算力立方', fontFamily: { $t: 'fonts.heading' }, fontSize: 92, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 12, x: 96, y: 300, width: 560, height: 120, zIndex: 4, animation: { name: 'fadeInUp', duration: 800, delay: 300 }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 110 }, position: true } },
       { id: 'title-en', type: 'text', content: 'DISTRIBUTED DATA FABRIC', fontFamily: { $t: 'fonts.heading' }, fontSize: 24, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.6, letterSpacing: 8, x: 96, y: 442, width: 620, height: 38, zIndex: 4, animation: { name: 'fadeIn', duration: 700, delay: 700 }, editable: { content: true } },
-      { id: 'spec-line', type: 'text', content: '8 region · 40 Gbps · P99 < 3ms', fontFamily: 'Courier New, monospace', fontSize: 20, color: { $t: 'colors.accent' }, x: 96, y: 844, width: 520, height: 30, zIndex: 4, animation: { name: 'rise', duration: 700, delay: 900 }, editable: { content: true } }
+      { id: 'spec-line', type: 'text', content: '八个机房 · 夜里自动搬家', fontFamily: COURIER, fontSize: 20, color: { $t: 'colors.accent' }, x: 96, y: 844, width: 520, height: 30, zIndex: 4, animation: { name: 'rise', duration: 700, delay: 900 }, editable: { content: true } }
     ]
   },
   {
@@ -286,7 +254,7 @@ export const techExtraTemplates: Template[] = [
         primary: { label: '标注白', default: '#E0F2FE', options: ['#E0F2FE', '#FFFFFF', '#F8FAFC', '#DCFCE7'] },
         accent: { label: '线稿青', default: '#7DD3FC', options: ['#7DD3FC', '#38BDF8', '#86EFAC', '#FDE68A'] }
       },
-      fonts: { heading: { label: '标题', default: 'Helvetica, Arial, sans-serif', options: ['Helvetica, Arial, sans-serif', 'Inter, sans-serif'] } }
+      fonts: { heading: fontTok('标题', SANS, [SANS, INTER]) }
     },
     presets: [
       { name: '经典晒图蓝', colors: { bg: '#0A1F3C', primary: '#E0F2FE', accent: '#7DD3FC' } },
@@ -299,33 +267,33 @@ export const techExtraTemplates: Template[] = [
       backgroundImage: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000"><defs><pattern id="fine" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0 L0 0 0 25" fill="none" stroke="%2393c5fd" stroke-width="0.5" opacity="0.1"/></pattern><pattern id="bold" width="125" height="125" patternUnits="userSpaceOnUse"><path d="M125 0 L0 0 0 125" fill="none" stroke="%2393c5fd" stroke-width="1" opacity="0.16"/></pattern></defs><rect width="1000" height="1000" fill="url(%23fine)"/><rect width="1000" height="1000" fill="url(%23bold)"/><rect x="36" y="36" width="928" height="928" fill="none" stroke="%237dd3fc" stroke-width="1.5" opacity="0.4"/></svg>'
     },
     elements: [
-      { id: 'device-wire', type: 'image', src: BLUEPRINT_SVG, x: 200, y: 200, width: 620, height: 430, objectFit: 'contain', zIndex: 2, animation: { name: 'fadeIn', duration: 900 }, editable: { position: true, size: { type: 'scale' } } },
+      { id: 'device-wire', type: 'image', src: blueprintLabArt('#7DD3FC', '#E0F2FE'), x: 150, y: 196, width: 700, height: 480, objectFit: 'fill', zIndex: 2, animation: { name: 'fadeIn', duration: 900 }, editable: { position: true, size: { type: 'scale' } } },
       { id: 'pin-blip', type: 'shape', shapeKind: 'circle', x: 272, y: 288, width: 12, height: 12, fill: { $t: 'colors.accent' }, zIndex: 3, animation: { name: 'twinkle', duration: 2400, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'guide-h', type: 'shape', shapeKind: 'line', x: 84, y: 700, width: 832, height: 2, fill: { $t: 'colors.accent' }, opacity: 0.5, zIndex: 2, animation: { name: 'slideInLeft', duration: 1000 } },
       { id: 'guide-v', type: 'shape', shapeKind: 'rect', x: 150, y: 120, width: 2, height: 760, fill: { $t: 'colors.accent' }, opacity: 0.35, zIndex: 1, animation: { name: 'slideInRight', duration: 1000, delay: 200 } },
-      { id: 'anno-1', type: 'text', content: 'MODULE A · 120×86', fontFamily: 'Courier New, monospace', fontSize: 16, color: { $t: 'colors.primary' }, opacity: 0.7, letterSpacing: 1, x: 196, y: 154, width: 280, height: 24, zIndex: 3, animation: { name: 'fadeIn', duration: 600, delay: 800 }, editable: { content: true } },
-      { id: 'anno-2', type: 'text', content: 'REV 2.1 · SCALE 1:1', fontFamily: 'Courier New, monospace', fontSize: 16, color: { $t: 'colors.primary' }, opacity: 0.7, letterSpacing: 1, textAlign: 'right', x: 580, y: 646, width: 300, height: 24, zIndex: 3, animation: { name: 'fadeIn', duration: 600, delay: 1000 }, editable: { content: true } },
-      { id: 'title-cn', type: 'text', content: '从 蓝 图 到 产 品', fontFamily: { $t: 'fonts.heading' }, fontSize: 62, fontWeight: '800', color: { $t: 'colors.primary' }, letterSpacing: 10, x: 150, y: 742, width: 700, height: 84, zIndex: 3, animation: { name: 'zoomIn', duration: 800, delay: 500 }, editable: { content: true, fontSize: { type: 'range', min: 40, max: 80 }, position: true } },
-      { id: 'title-en', type: 'text', content: 'ENGINEERING BLUEPRINT SERIES — DRAWN IN LIGHT', fontFamily: 'Courier New, monospace', fontSize: 17, color: { $t: 'colors.accent' }, letterSpacing: 4, x: 152, y: 846, width: 620, height: 28, zIndex: 3, animation: { name: 'rise', duration: 700, delay: 1100 }, editable: { content: true } },
+      { id: 'anno-1', type: 'text', content: 'FLASK A · 250 mL', fontFamily: COURIER, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.7, letterSpacing: 1, x: 196, y: 154, width: 280, height: 24, zIndex: 3, animation: { name: 'fadeIn', duration: 600, delay: 800 }, editable: { content: true } },
+      { id: 'anno-2', type: 'text', content: 'REV 2.1 · SCALE 1:1', fontFamily: COURIER, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.7, letterSpacing: 1, textAlign: 'right', x: 580, y: 646, width: 300, height: 24, zIndex: 3, animation: { name: 'fadeIn', duration: 600, delay: 1000 }, editable: { content: true } },
+      { id: 'title-cn', type: 'text', content: '从 蓝 图 到 产 品', fontFamily: { $t: 'fonts.heading' }, fontSize: 84, fontWeight: '800', color: { $t: 'colors.primary' }, letterSpacing: 10, x: 150, y: 724, width: 760, height: 104, zIndex: 3, animation: { name: 'zoomIn', duration: 800, delay: 500 }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 96 }, position: true } },
+      { id: 'title-en', type: 'text', content: 'ENGINEERING BLUEPRINT SERIES — DRAWN IN LIGHT', fontFamily: COURIER, fontSize: 20, color: { $t: 'colors.accent' }, letterSpacing: 4, x: 152, y: 846, width: 780, height: 28, zIndex: 3, animation: { name: 'rise', duration: 700, delay: 1100 }, editable: { content: true } },
       // ── 右上详图区：细网格底＋虚线框里的圆底烧瓶（颈／瓶身／液面全部 token 描边）
       { id: 'detail-grid', type: 'overlay', background: TE_FINE_GRID, x: 780, y: 60, width: 200, height: 208, opacity: 0.6, zIndex: 1 },
       { id: 'detail-frame', type: 'shape', shapeKind: 'rect', x: 778, y: 58, width: 204, height: 212, border: { color: { $t: 'colors.accent' }, width: 1, style: 'dashed' }, opacity: 0.38, zIndex: 2, animation: { name: 'fadeIn', duration: 700, delay: 600 } },
       { id: 'flask-neck', type: 'shape', shapeKind: 'rect', x: 862, y: 100, width: 26, height: 58, border: { color: { $t: 'colors.primary' }, width: 1.5, style: 'solid' }, opacity: 0.7, zIndex: 3, animation: { name: 'fadeInDown', duration: 700, delay: 700 } },
       { id: 'flask-body', type: 'shape', shapeKind: 'circle', x: 835, y: 156, width: 80, height: 80, border: { color: { $t: 'colors.primary' }, width: 2, style: 'solid' }, opacity: 0.8, zIndex: 3, animation: { name: 'zoomIn', duration: 700, delay: 750 } },
       { id: 'flask-liquid', type: 'shape', shapeKind: 'circle', x: 851, y: 177, width: 48, height: 48, fill: { $t: 'colors.accent' }, opacity: 0.3, zIndex: 3, animation: { name: 'pulse', duration: 3200, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'flask-tag', type: 'text', content: 'FLASK · 溶剂 250 mL', fontFamily: 'Courier New, monospace', fontSize: 13, color: { $t: 'colors.primary' }, opacity: 0.72, letterSpacing: 1, x: 786, y: 242, width: 190, height: 22, zIndex: 4, animation: { name: 'fadeIn', duration: 600, delay: 1200 }, editable: { content: true } },
+      { id: 'flask-tag', type: 'text', content: 'FLASK · 溶剂 250 mL', fontFamily: COURIER, fontSize: 18, color: { $t: 'colors.primary' }, opacity: 0.72, letterSpacing: 1, x: 770, y: 242, width: 212, height: 22, zIndex: 4, animation: { name: 'fadeIn', duration: 600, delay: 1200 }, editable: { content: true } },
       // ── 顶部尺寸线：两条引出线托住一条度量线，读数压在壳宽正中
       teSeg('ext-l', 248, 250, 248, 204, 1, 'colors.primary', 0.4, 3),
       teSeg('ext-r', 772, 250, 772, 204, 1, 'colors.primary', 0.4, 3),
       { id: 'dim-h', type: 'shape', shapeKind: 'rect', x: 248, y: 206, width: 524, height: 1.5, fill: { $t: 'colors.accent' }, opacity: 0.6, zIndex: 3, animation: { name: 'slideInLeft', duration: 900, delay: 200 } },
-      { id: 'dim-label', type: 'text', content: '524.6 mm', fontFamily: 'Courier New, monospace', fontSize: 20, color: { $t: 'colors.accent' }, opacity: 0.85, textAlign: 'center', letterSpacing: 1, x: 420, y: 174, width: 180, height: 26, zIndex: 4, animation: { name: 'fadeIn', duration: 600, delay: 1000 }, editable: { content: true } },
+      { id: 'dim-label', type: 'text', content: '524.6 mm', fontFamily: COURIER, fontSize: 20, color: { $t: 'colors.accent' }, opacity: 0.85, textAlign: 'center', letterSpacing: 1, x: 420, y: 174, width: 180, height: 26, zIndex: 4, animation: { name: 'fadeIn', duration: 600, delay: 1000 }, editable: { content: true } },
       // ── 引出标注：编号气泡 01／02 各牵一条引线咬住模块 A、B 的角点
       teSeg('lead-a', 209, 218, 291, 296, 1.2, 'colors.accent', 0.85, 3, { animation: { name: 'fadeIn', duration: 600, delay: 700 } }),
       { id: 'bubble-a', type: 'shape', shapeKind: 'circle', x: 182, y: 190, width: 32, height: 32, fill: { $t: 'colors.bg' }, border: { color: { $t: 'colors.accent' }, width: 1.5, style: 'solid' }, zIndex: 4, animation: { name: 'zoomIn', duration: 500, delay: 650 } },
-      { id: 'bubble-a-t', type: 'text', content: '01', fontFamily: 'Courier New, monospace', fontSize: 15, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', x: 182, y: 196, width: 32, height: 20, zIndex: 5 },
+      { id: 'bubble-a-t', type: 'text', content: '01', fontFamily: COURIER, fontSize: 15, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', x: 182, y: 196, width: 32, height: 20, zIndex: 5 },
       teSeg('lead-b', 790, 296, 572, 296, 1.2, 'colors.accent', 0.85, 3, { animation: { name: 'slideInRight', duration: 800, delay: 750 } }),
       { id: 'bubble-b', type: 'shape', shapeKind: 'circle', x: 790, y: 280, width: 32, height: 32, fill: { $t: 'colors.bg' }, border: { color: { $t: 'colors.accent' }, width: 1.5, style: 'solid' }, zIndex: 4, animation: { name: 'zoomIn', duration: 500, delay: 800 } },
-      { id: 'bubble-b-t', type: 'text', content: '02', fontFamily: 'Courier New, monospace', fontSize: 15, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', x: 790, y: 286, width: 32, height: 20, zIndex: 5 },
+      { id: 'bubble-b-t', type: 'text', content: '02', fontFamily: COURIER, fontSize: 15, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', x: 790, y: 286, width: 32, height: 20, zIndex: 5 },
       // ── 左下角芯片走线：一块芯片壳拉一条总线到焊盘
       { id: 'chip-body', type: 'shape', shapeKind: 'rect', x: 96, y: 888, width: 126, height: 64, border: { color: { $t: 'colors.accent' }, width: 2, style: 'solid' }, opacity: 0.85, zIndex: 3, animation: { name: 'zoomIn', duration: 700, delay: 900 } },
       teSeg('chip-trace', 222, 920, 594, 920, 1.5, 'colors.accent', 0.5, 2, { animation: { name: 'slideInLeft', duration: 1000, delay: 1000 } }),
@@ -333,7 +301,7 @@ export const techExtraTemplates: Template[] = [
       // ── 图签角块：删不掉的那一格，落款写的是这张图怎么来的
       { id: 'tb-frame', type: 'shape', shapeKind: 'rect', x: 650, y: 874, width: 300, height: 86, border: { color: { $t: 'colors.accent' }, width: 1.5, style: 'solid' }, opacity: 0.6, zIndex: 3, animation: { name: 'fadeIn', duration: 600, delay: 1100 } },
       { id: 'tb-rule', type: 'shape', shapeKind: 'rect', x: 650, y: 904, width: 300, height: 1, fill: { $t: 'colors.primary' }, opacity: 0.3, zIndex: 3 },
-      { id: 'tb-text', type: 'text', content: 'DWG CV-2026-07 · SHEET 1/1\nDRAWN 由模板生成 · 禁手改', fontFamily: 'Courier New, monospace', fontSize: 13, lineHeight: 1.5, color: { $t: 'colors.primary' }, opacity: 0.72, x: 660, y: 910, width: 282, height: 46, zIndex: 4, animation: { name: 'fadeIn', duration: 600, delay: 1300 }, editable: { content: true } }
+      { id: 'tb-text', type: 'text', content: 'DWG CV-2026-07 · SHEET 1/1\nDRAWN 由模板生成 · 禁手改', fontFamily: COURIER, fontSize: 16, lineHeight: 1.5, color: { $t: 'colors.primary' }, opacity: 0.72, x: 660, y: 910, width: 282, height: 46, zIndex: 4, animation: { name: 'fadeIn', duration: 600, delay: 1300 }, editable: { content: true } }
     ]
   }
 ]

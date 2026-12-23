@@ -1,63 +1,39 @@
 // src/core/templates/simple/hy-05-mesh-gradient.ts
-// HY 系列 · 柔雾渐变（1:1 方形）｜ 多色网格渐变 / Soft Fog Mesh Gradient
+// 一扇半开的窗（1:1）：窗外远山与花枝探进来，窗台一杯水，
+// 阳光斜落在地板上。原柔雾光斑全部撤掉，主体见 _fx/artH。
 import type { Template } from '@/types/types'
-import { SANS, HEI, SONG, MONO, SERIF, grainSoft, aura } from '../_fx/trend'
+import { SANS, HEI, SONG, MONO, SERIF, fontTok } from '../_fx/common'
+import { windowArt } from '../_fx/artH'
 
 export const hy05MeshGradientTemplates: Template[] = [
   {
-    id: 'hy-05-mesh-gradient', name: '柔雾渐变', version: '1.0.0', category: 'simple',
-    tags: ['hy', 'mesh', 'gradient', 'soft fog', 'minimal', '1:1', '小红书'],
-    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23FBF1F4"/><circle cx="22" cy="26" r="26" fill="%23F9A8D4" opacity="0.7"/><circle cx="80" cy="22" r="22" fill="%23FDBA74" opacity="0.7"/><circle cx="18" cy="80" r="22" fill="%23C4B5FD" opacity="0.7"/><circle cx="82" cy="78" r="24" fill="%23FDE68A" opacity="0.7"/><rect x="22" y="46" width="56" height="9" rx="4" fill="%233A2A33"/><rect x="22" y="60" width="38" height="7" rx="3" fill="%233A2A33" opacity="0.5"/></svg>',
+    id: 'hy-05-mesh-gradient', name: '半开的窗', version: '2.0.0', category: 'simple',
+    tags: ['simple', 'window', 'spring', 'still-life', 'svg', '1:1'],
+    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23FBF1F4"/><rect x="56" y="14" width="38" height="62" fill="%23FBEEDC" stroke="%236E4529" stroke-width="4"/><path d="M56 14 L40 22 L40 70 L56 76 Z" fill="%23DCE8E4" stroke="%236E4529" stroke-width="3"/><circle cx="84" cy="30" r="7" fill="%23E8A15C"/><circle cx="72" cy="44" r="6" fill="%23D96C85"/><text x="7" y="38" font-family="Arial" font-size="15" font-weight="800" fill="%233A2A33">推开</text><text x="7" y="58" font-family="Arial" font-size="15" font-weight="800" fill="%233A2A33">这扇窗</text></svg>',
     tokens: {
       colors: {
-        bg: { label: '底色', default: '#FBF1F4', options: ['#FBF1F4', '#EFF6FB', '#1A1426', '#FBF3E8'] },
-        ink: { label: '文字', default: '#3A2A33', options: ['#3A2A33', '#1E2A38', '#F3EEFF', '#3D2B1F'] },
-        c1: { label: '雾色一', default: '#F9A8D4', options: ['#F9A8D4', '#7DD3FC', '#A78BFA', '#FDBA74'] },
-        c2: { label: '雾色二', default: '#FDBA74', options: ['#FDBA74', '#5EEAD4', '#F0ABFC', '#FB923C'] },
-        c3: { label: '雾色三', default: '#C4B5FD', options: ['#C4B5FD', '#A5B4FC', '#818CF8', '#FCD34D'] },
-        c4: { label: '雾色四', default: '#FDE68A', options: ['#FDE68A', '#67E8F9', '#FB7185', '#F9A8A8'] }
+        bg: { label: '墙面', default: '#FBF1F4', options: ['#FBF1F4', '#FBF3E8', '#F7EDE4', '#FDF6EE'] },
+        ink: { label: '文字', default: '#3A2A33', options: ['#3A2A33', '#3D2B1F', '#43302A', '#372A26'] },
+        c1: { label: '花色', default: '#D96C85', options: ['#D96C85', '#C95D74', '#D97B6C', '#C96F4A'] },
+        c2: { label: '日色', default: '#E8A15C', options: ['#E8A15C', '#E0954F', '#D98A4A', '#E8B06B'] },
+        c3: { label: '山色', default: '#B97E63', options: ['#B97E63', '#A96F55', '#C08A6B', '#9E6A52'] },
+        c4: { label: '窗光', default: '#FBEEDC', options: ['#FBEEDC', '#F7E3C8', '#FBE8D8', '#F5E0CC'] }
       },
-      fonts: {
-        display: { label: '英文', default: SANS, options: [SANS, MONO, SERIF] },
-        cjk: { label: '中文', default: HEI, options: [HEI, SONG, SERIF] },
-        serif: { label: '衬线', default: SERIF, options: [SERIF, SONG, SANS] }
-      }
+      fonts: { display: fontTok('英文', SANS, [SANS, MONO, SERIF]), cjk: fontTok('中文', HEI, [HEI, SONG, SERIF]), serif: fontTok('衬线', SERIF, [SERIF, SONG, SANS]) }
     },
     presets: [
-      { name: '晨曦粉', colors: { bg: '#FBF1F4', ink: '#3A2A33', c1: '#F9A8D4', c2: '#FDBA74', c3: '#C4B5FD', c4: '#FDE68A' } },
-      { name: '海岸蓝', colors: { bg: '#EFF6FB', ink: '#1E2A38', c1: '#7DD3FC', c2: '#5EEAD4', c3: '#A5B4FC', c4: '#67E8F9' } },
-      { name: '暮光紫', colors: { bg: '#1A1426', ink: '#F3EEFF', c1: '#A78BFA', c2: '#F0ABFC', c3: '#818CF8', c4: '#FB7185' } },
-      { name: '蜜橘暖', colors: { bg: '#FBF3E8', ink: '#3D2B1F', c1: '#FDBA74', c2: '#FB923C', c3: '#FCD34D', c4: '#F9A8A8' } }
+      { name: '晨光粉墙', colors: { bg: '#FBF1F4', ink: '#3A2A33', c1: '#D96C85', c2: '#E8A15C', c3: '#B97E63', c4: '#FBEEDC' } },
+      { name: '蜜桃暖墙', colors: { bg: '#FBF3E8', ink: '#3D2B1F', c1: '#C95D74', c2: '#E0954F', c3: '#A96F55', c4: '#F7E3C8' } },
+      { name: '陶土浅墙', colors: { bg: '#F7EDE4', ink: '#43302A', c1: '#D97B6C', c2: '#D98A4A', c3: '#C08A6B', c4: '#FBE8D8' } },
+      { name: '奶油窗光', colors: { bg: '#FDF6EE', ink: '#372A26', c1: '#C96F4A', c2: '#E8B06B', c3: '#9E6A52', c4: '#F5E0CC' } }
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1080, defaultWidth: 1080, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      // —— 网格柔雾：四角色团（多层半透明圆叠加出柔和晕染）——
-      ...aura('mg-a', 250, 300, 540, 'colors.c1', 5),
-      ...aura('mg-b', 850, 250, 520, 'colors.c2', 5),
-      ...aura('mg-c', 230, 850, 540, 'colors.c3', 5),
-      ...aura('mg-d', 860, 830, 540, 'colors.c4', 5),
-      // —— 中央柔光，统一雾感 ——
-      { id: 'mg-bloom', type: 'overlay', x: 0, y: 0, width: 1080, height: 1080, background: 'radial-gradient(circle at 50% 44%, rgba(255,255,255,0.38), transparent 60%)', mixBlendMode: 'soft-light', opacity: 0.9, zIndex: 2 },
-      // —— 背景大字水印（装饰，豁免压字）——
-      { id: 'mg-ghost-num', type: 'text', content: '05', fontFamily: { $t: 'fonts.serif' }, fontSize: 300, fontWeight: '800', color: { $t: 'colors.ink' }, opacity: 0.05, textAlign: 'center', x: 310, y: 320, width: 460, height: 420, zIndex: 3 },
-      // —— 边角标记 ——
-      { id: 'mg-corner-tl-h', type: 'shape', shapeKind: 'rect', x: 88, y: 64, width: 64, height: 3, fill: { $t: 'colors.ink' }, opacity: 0.4, zIndex: 5 },
-      { id: 'mg-corner-tl-v', type: 'shape', shapeKind: 'rect', x: 88, y: 64, width: 3, height: 52, fill: { $t: 'colors.ink' }, opacity: 0.4, zIndex: 5 },
-      { id: 'mg-corner-br-h', type: 'shape', shapeKind: 'rect', x: 928, y: 1013, width: 64, height: 3, fill: { $t: 'colors.ink' }, opacity: 0.4, zIndex: 5 },
-      { id: 'mg-corner-br-v', type: 'shape', shapeKind: 'rect', x: 989, y: 960, width: 3, height: 56, fill: { $t: 'colors.ink' }, opacity: 0.4, zIndex: 5 },
-      // —— 顶部 kicker + 期数标签 ——
-      { id: 'mg-kicker', type: 'text', content: 'MESH GRADIENT · 第 05 期', fontFamily: { $t: 'fonts.display' }, fontSize: 26, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.62, letterSpacing: 5, x: 88, y: 128, width: 620, height: 40, zIndex: 6, animation: { name: 'fadeIn', duration: 700 }, editable: { content: true } },
-      { id: 'mg-tag', type: 'shape', shapeKind: 'rect', x: 760, y: 112, width: 200, height: 60, fill: 'transparent', border: { width: 1, color: { $t: 'colors.ink' } }, borderRadius: 30, opacity: 0.7, zIndex: 6 },
-      { id: 'mg-tag-t', type: 'text', content: '柔雾特辑', fontFamily: { $t: 'fonts.cjk' }, fontSize: 26, fontWeight: '700', color: { $t: 'colors.ink' }, textAlign: 'center', lineHeight: 2.3, x: 760, y: 112, width: 200, height: 60, zIndex: 7, editable: { content: true } },
-      // —— 主文案块（左对齐）——
-      { id: 'mg-dot', type: 'shape', shapeKind: 'circle', x: 88, y: 386, width: 20, height: 20, fill: { $t: 'colors.c1' }, zIndex: 6, animation: { name: 'float', duration: 8000, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'mg-eyebrow', type: 'text', content: 'SOFT FOG / 把多云的心情调成柔雾色', fontFamily: { $t: 'fonts.display' }, fontSize: 28, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.7, letterSpacing: 2, x: 124, y: 380, width: 700, height: 40, zIndex: 6, animation: { name: 'fadeIn', duration: 700, delay: 120 }, editable: { content: true } },
-      { id: 'mg-title', type: 'text', content: '被温柔的颜色\n接住一整天', fontFamily: { $t: 'fonts.cjk' }, fontSize: 104, fontWeight: '800', color: { $t: 'colors.ink' }, lineHeight: 1.16, letterSpacing: 2, x: 88, y: 470, width: 904, height: 280, zIndex: 6, animation: { name: 'fadeInUp', duration: 900, delay: 200 }, editable: { content: true, fontSize: { type: 'range', min: 84, max: 120 } } },
-      { id: 'mg-sub', type: 'text', content: '不赶时间，也不急着变好。', fontFamily: { $t: 'fonts.cjk' }, fontSize: 36, fontWeight: '500', color: { $t: 'colors.ink' }, opacity: 0.72, lineHeight: 1.5, x: 88, y: 778, width: 904, height: 60, zIndex: 6, animation: { name: 'rise', duration: 900, delay: 320 }, editable: { content: true } },
-      { id: 'mg-divider', type: 'shape', shapeKind: 'rect', x: 88, y: 856, width: 420, height: 3, fill: { $t: 'colors.ink' }, opacity: 0.45, zIndex: 6 },
-      { id: 'mg-meta', type: 'text', content: '柔雾渐变 · 小红书风格封面', fontFamily: { $t: 'fonts.display' }, fontSize: 26, fontWeight: '600', color: { $t: 'colors.ink' }, opacity: 0.6, letterSpacing: 1, x: 88, y: 902, width: 904, height: 40, zIndex: 6, animation: { name: 'fadeIn', duration: 800, delay: 420 }, editable: { content: true } },
-      // —— 颗粒质感 ——
-      { id: 'mg-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1080, background: `url("${grainSoft(340, 17, 0.7)}")`, opacity: 0.08, mixBlendMode: 'overlay', zIndex: 9 }
+      { id: 'mg-art', type: 'image', src: windowArt('#3A2A33', '#D96C85'), objectFit: 'fill', x: 0, y: 0, width: 1080, height: 1080, zIndex: 1, animation: { name: 'fadeIn', duration: 1000 } },
+      { id: 'mg-kicker', type: 'text', content: '第 05 期 · 窗边', fontFamily: { $t: 'fonts.display' }, fontSize: 25, letterSpacing: 5, color: { $t: 'colors.c1' }, fontWeight: '700', x: 66, y: 84, width: 360, height: 36, zIndex: 4, editable: { content: true } },
+      { id: 'mg-title', type: 'text', content: '推开\n这扇窗', fontFamily: { $t: 'fonts.cjk' }, fontSize: 110, fontWeight: '900', lineHeight: 1.18, color: { $t: 'colors.ink' }, x: 62, y: 150, width: 380, height: 280, zIndex: 4, animation: { name: 'fadeInUp', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 140 }, position: true } },
+      { id: 'mg-sub', type: 'text', content: '早饭还没吃，先和春天\n打个照面。', fontFamily: { $t: 'fonts.cjk' }, fontSize: 33, lineHeight: 1.55, color: { $t: 'colors.ink' }, opacity: 0.78, x: 66, y: 468, width: 330, height: 110, zIndex: 4, editable: { content: true, position: true } },
+      { id: 'mg-foot', type: 'text', content: 'WINDOW SEAT · 靠窗的位置', fontFamily: { $t: 'fonts.display' }, fontSize: 22, letterSpacing: 3, color: { $t: 'colors.ink' }, opacity: 0.55, x: 66, y: 986, width: 480, height: 32, zIndex: 4, editable: { content: true } }
     ]
   }
 ]

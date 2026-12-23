@@ -6,12 +6,11 @@
 import type { CanvasElement, Template } from '@/types/types'
 import { HEI, SONG, MONO, SANS, IMPACT } from '../_fx/trend'
 import { dotsBg } from '../knowledge/_decor'
-import { svgUri } from '../_fx/common'
+import { svgUri, FANG, fontTok } from '../_fx/common'
+import { sealArt, triArt, coinJarArt, sproutArt, diaryArt, scaleArt, checkBoxArt } from '../_fx/artP7'
 
 /** 引用 token 的简写：动态拼 key 时需要（数组批量生成的元素用） */
 const D = (k: string) => ({ $t: k }) as any
-
-const FANG = 'STFangsong, FangSong, "FangSong SC", serif'
 
 /** 打卡格阵缩略图：cols×rows 小格，前 done 格涂满色（供 thumbnail 用，非画布元素） */
 const miniGrid = (cols: number, rows: number, cell: number, gap: number, ox: number, oy: number, done: number, hot: string, pending: string) =>
@@ -34,7 +33,7 @@ export const financeTemplates: Template[] = [
         up: { label: '涨·红', default: '#E14434', options: ['#E14434', '#C8392B', '#FF6A4D', '#F0554F'] },
         down: { label: '跌·绿', default: '#19975F', options: ['#19975F', '#2C7A5B', '#3DDC97', '#4FC793'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG, IMPACT] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG, IMPACT]) }
     },
     presets: [
       { name: '夜盘墨蓝', colors: { bg: '#10151F', ink: '#F2EFE6', dim: '#8B93A3', up: '#E14434', down: '#19975F' } },
@@ -44,7 +43,6 @@ export const financeTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1920, virtualHeight: 1080, defaultWidth: 1920, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'wr-dots', type: 'image', src: dotsBg(1920, 1080, 64, 'rgba(127,127,127,0.13)'), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1 },
       // 关键词区
       { id: 'wr-rule', type: 'shape', shapeKind: 'rect', x: 120, y: 88, width: 1680, height: 3, fill: D('colors.ink'), opacity: 0.26, zIndex: 3, animation: { name: 'slideInLeft', duration: 700 } },
       { id: 'wr-kicker', type: 'text', content: 'WEEKLY REVIEW · 市场周复盘 · 第 38 周', fontFamily: MONO, fontSize: 24, letterSpacing: 6, color: D('colors.dim'), x: 120, y: 118, width: 860, height: 34, zIndex: 4, editable: { content: true } },
@@ -75,7 +73,7 @@ export const financeTemplates: Template[] = [
       })().flat()) as CanvasElement[],
       { id: 'wr-klabel', type: 'text', content: '日 K 走势 · 示意图', fontFamily: MONO, fontSize: 24, color: D('colors.dim'), textAlign: 'right', x: 1540, y: 636, width: 260, height: 34, zIndex: 4, editable: { content: true } },
       // 示例印章（旋转 → 不参与对齐/压字判定）
-      { id: 'wr-stamp', type: 'shape', shapeKind: 'circle', x: 828, y: 196, width: 168, height: 168, border: { width: 5, style: 'solid', color: D('colors.down') }, rotation: -12, opacity: 0.85, zIndex: 5, animation: { name: 'twinkle', duration: 3200, iterationCount: 'infinite' } },
+      { id: 'wr-stamp', type: 'image', src: sealArt(), objectFit: 'contain', x: 828, y: 196, width: 168, height: 168, rotation: -12, zIndex: 5 },
       { id: 'wr-stamp-t', type: 'text', content: '仅为示例', fontFamily: HEI, fontSize: 30, fontWeight: '700', color: D('colors.down'), textAlign: 'center', rotation: -12, x: 828, y: 260, width: 168, height: 42, zIndex: 6, editable: { content: true } },
       // 三指数卡片行
       ...([['上证指数', '3 088.42', '+1.24%', 'colors.up', '周涨 38.2 点'], ['深证成指', '10 462.18', '-0.36%', 'colors.down', '周跌 37.9 点'], ['创业板指', '2 156.04', '+2.05%', 'colors.up', '周涨 43.2 点']] as const).map((r, i) => {
@@ -85,7 +83,7 @@ export const financeTemplates: Template[] = [
           { id: `wr-cname-${i}`, type: 'text', content: r[0], fontFamily: HEI, fontSize: 30, fontWeight: '700', color: D('colors.ink'), x: x + 32, y: 760, width: 300, height: 42, zIndex: 4, editable: { content: true } },
           { id: `wr-cval-${i}`, type: 'text', content: r[1], fontFamily: MONO, fontSize: 56, fontWeight: '700', color: D('colors.ink'), x: x + 32, y: 806, width: 400, height: 79, zIndex: 4, editable: { content: true, fontSize: { type: 'range', min: 34, max: 72 } } },
           { id: `wr-cchg-${i}`, type: 'text', content: r[2], fontFamily: MONO, fontSize: 36, fontWeight: '700', color: D(r[3]), x: x + 32, y: 890, width: 300, height: 51, zIndex: 4, editable: { content: true } },
-          { id: `wr-carrow-${i}`, type: 'text', content: r[2].startsWith('+') ? '▲' : '▼', fontFamily: SANS, fontSize: 36, color: D(r[3]), textAlign: 'right', x: x + 348, y: 890, width: 100, height: 51, zIndex: 4 },
+          { id: `wr-carrow-${i}`, type: 'image', src: triArt(r[2].startsWith('+')), objectFit: 'contain', x: x + 392, y: 894, width: 52, height: 42, zIndex: 4 },
           { id: `wr-cnote-${i}`, type: 'text', content: `${r[4]} · 仅为示例`, fontFamily: HEI, fontSize: 24, color: D('colors.dim'), x: x + 32, y: 946, width: 380, height: 34, zIndex: 4, editable: { content: true } }
         ]
       }).flat() as CanvasElement[],
@@ -107,7 +105,7 @@ export const financeTemplates: Template[] = [
         up: { label: '进攻·红', default: '#C8392B', options: ['#C8392B', '#FF6A4D', '#E14434', '#D0503C'] },
         down: { label: '防守·绿', default: '#2C7A5B', options: ['#2C7A5B', '#3DDC97', '#19975F', '#4FB98C'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG, FANG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG, FANG]) }
     },
     presets: [
       { name: '米纸红绿', colors: { bg: '#F5F2EA', ink: '#231F19', dim: '#8A8478', up: '#C8392B', down: '#2C7A5B' } },
@@ -118,7 +116,7 @@ export const financeTemplates: Template[] = [
     canvas: { virtualWidth: 1080, virtualHeight: 1080, defaultWidth: 1080, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
       { id: 'al-rule', type: 'shape', shapeKind: 'rect', x: 72, y: 68, width: 936, height: 3, fill: D('colors.up'), zIndex: 3, animation: { name: 'slideInLeft', duration: 680 } },
-      { id: 'al-kicker', type: 'text', content: 'ASSET ALLOCATION · 资产配置科普', fontFamily: MONO, fontSize: 18, letterSpacing: 5, color: D('colors.dim'), x: 72, y: 88, width: 620, height: 26, zIndex: 4, editable: { content: true } },
+      { id: 'al-kicker', type: 'text', content: 'ASSET ALLOCATION · 资产配置科普', fontFamily: MONO, fontSize: 21, letterSpacing: 5, color: D('colors.dim'), x: 72, y: 88, width: 620, height: 26, zIndex: 4, editable: { content: true } },
       { id: 'al-title', type: 'text', content: '四笔钱先分好仓', fontFamily: { $t: 'fonts.heading' }, fontSize: 88, fontWeight: '900', color: D('colors.ink'), x: 72, y: 120, width: 936, height: 124, zIndex: 4, animation: { name: 'fadeInUp', duration: 560 }, editable: { content: true, fontSize: { type: 'range', min: 52, max: 108 } } },
       { id: 'al-sub', type: 'text', content: '钱分四份，各干各的活 · 比例仅为示意', fontFamily: HEI, fontSize: 32, color: D('colors.dim'), x: 72, y: 252, width: 900, height: 45, zIndex: 4, editable: { content: true } },
       // 环形：20 段小矩形绕圈拼
@@ -139,7 +137,12 @@ export const financeTemplates: Template[] = [
       { id: 'al-hub', type: 'shape', shapeKind: 'circle', x: 198, y: 518, width: 264, height: 264, fill: D('colors.bg'), opacity: 0.92, zIndex: 3 },
       { id: 'al-hero', type: 'text', content: '40%', fontFamily: MONO, fontSize: 64, fontWeight: '900', color: D('colors.up'), textAlign: 'center', x: 198, y: 596, width: 264, height: 90, zIndex: 5, animation: { name: 'zoomIn', duration: 620, delay: 1100 }, editable: { content: true, fontSize: { type: 'range', min: 40, max: 84 } } },
       { id: 'al-hero-l', type: 'text', content: '长钱占比', fontFamily: HEI, fontSize: 24, color: D('colors.dim'), textAlign: 'center', x: 198, y: 692, width: 264, height: 34, zIndex: 5, editable: { content: true } },
-      { id: 'al-ring-cap', type: 'text', content: '示意比例 · 不是给你的作业', fontFamily: HEI, fontSize: 18, color: D('colors.dim'), x: 72, y: 884, width: 500, height: 26, zIndex: 4, editable: { content: true } },
+      { id: 'al-ring-cap', type: 'text', content: '示意比例 · 不是给你的作业', fontFamily: HEI, fontSize: 21, color: D('colors.dim'), x: 72, y: 884, width: 500, height: 26, zIndex: 4, editable: { content: true } },
+      { id: 'al-jar-art', type: 'image', src: coinJarArt(), objectFit: 'contain', x: 812, y: 92, width: 200, height: 180, borderRadius: 18, zIndex: 4 },
+      { id: 'al-ring-l0', type: 'text', content: '10%', fontFamily: MONO, fontSize: 24, fontWeight: '700', color: D('colors.bg'), textAlign: 'center', x: 285, y: 438, width: 90, height: 34, zIndex: 5 },
+      { id: 'al-ring-l1', type: 'text', content: '20%', fontFamily: MONO, fontSize: 24, fontWeight: '700', color: D('colors.bg'), textAlign: 'center', x: 486, y: 636, width: 90, height: 34, zIndex: 5 },
+      { id: 'al-ring-l2', type: 'text', content: '30%', fontFamily: MONO, fontSize: 24, fontWeight: '700', color: D('colors.bg'), textAlign: 'center', x: 285, y: 836, width: 90, height: 34, zIndex: 5 },
+      { id: 'al-ring-l3', type: 'text', content: '40%', fontFamily: MONO, fontSize: 24, fontWeight: '700', color: D('colors.bg'), textAlign: 'center', x: 86, y: 636, width: 90, height: 34, zIndex: 5 },
       // 四笔钱说明行
       ...([['活钱', '10%', 'colors.dim', '随取随用 · 三个月开销'], ['保障', '20%', 'colors.ink', '专款专用 · 先把底兜住'], ['稳钱', '30%', 'colors.down', '求稳的一档 · 波动小'], ['长钱', '40%', 'colors.up', '五年不动 · 陪企业慢慢长']] as const).map((r, i) => {
         const y = 436 + i * 118
@@ -152,10 +155,8 @@ export const financeTemplates: Template[] = [
       }).flat() as CanvasElement[],
       { id: 'al-div', type: 'shape', shapeKind: 'rect', x: 72, y: 918, width: 936, height: 1.5, fill: D('colors.dim'), opacity: 0.4, zIndex: 3 },
       { id: 'al-end', type: 'text', content: '先分好仓，再谈选股；比例随人生阶段调整。', fontFamily: { $t: 'fonts.heading' }, fontSize: 32, fontWeight: '700', color: D('colors.ink'), x: 72, y: 942, width: 936, height: 45, zIndex: 4, animation: { name: 'rise', duration: 560, delay: 900 }, editable: { content: true, fontSize: { type: 'range', min: 22, max: 46 } } },
-      { id: 'al-foot', type: 'text', content: '比例与表述均为演示示例，不构成任何投资建议。', fontFamily: MONO, fontSize: 18, color: D('colors.dim'), x: 72, y: 1004, width: 620, height: 26, zIndex: 4, editable: { content: true } },
-      { id: 'al-foot-r', type: 'text', content: '4 BUCKETS · 示意版', fontFamily: MONO, fontSize: 18, letterSpacing: 3, color: D('colors.up'), textAlign: 'right', x: 708, y: 1004, width: 300, height: 26, zIndex: 4 },
-      { id: 'al-coin', type: 'shape', shapeKind: 'circle', x: 936, y: 132, width: 34, height: 34, border: { width: 3, style: 'solid', color: D('colors.up') }, zIndex: 4, animation: { name: 'float', duration: 4200, iterationCount: 'infinite' } },
-      { id: 'al-coin-dot', type: 'shape', shapeKind: 'circle', x: 948, y: 144, width: 10, height: 10, fill: D('colors.up'), zIndex: 4, animation: { name: 'float', duration: 4200, iterationCount: 'infinite' } }
+      { id: 'al-foot', type: 'text', content: '比例与表述均为演示示例，不构成任何投资建议。', fontFamily: MONO, fontSize: 21, color: D('colors.dim'), x: 72, y: 1004, width: 620, height: 26, zIndex: 4, editable: { content: true } },
+      { id: 'al-foot-r', type: 'text', content: '4 BUCKETS · 示意版', fontFamily: MONO, fontSize: 21, letterSpacing: 3, color: D('colors.up'), textAlign: 'right', x: 708, y: 1004, width: 300, height: 26, zIndex: 4 },
     ]
   },
 
@@ -172,7 +173,7 @@ export const financeTemplates: Template[] = [
         early: { label: '早开始', default: '#B23A2B', options: ['#B23A2B', '#FF6A4D', '#C2410C', '#E14434'] },
         late: { label: '晚开始', default: '#5F6B78', options: ['#5F6B78', '#9AA6B2', '#8A7B6C', '#8C7BA6'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG, FANG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG, FANG]) }
     },
     presets: [
       { name: '米纸暖棕', colors: { bg: '#F6F2E6', ink: '#241F17', dim: '#8A8478', early: '#B23A2B', late: '#5F6B78' } },
@@ -182,13 +183,14 @@ export const financeTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1350, defaultWidth: 1080, defaultHeight: 1350, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'cp-kicker', type: 'text', content: 'COMPOUND THINKING · 复利思维卡', fontFamily: MONO, fontSize: 20, letterSpacing: 5, color: D('colors.dim'), x: 72, y: 84, width: 620, height: 28, zIndex: 4, editable: { content: true } },
+      { id: 'cp-kicker', type: 'text', content: 'COMPOUND THINKING · 复利思维卡', fontFamily: MONO, fontSize: 22, letterSpacing: 5, color: D('colors.dim'), x: 72, y: 84, width: 620, height: 28, zIndex: 4, editable: { content: true } },
+      { id: 'cp-sprout-art', type: 'image', src: sproutArt(), objectFit: 'contain', x: 888, y: 72, width: 148, height: 148, borderRadius: 18, zIndex: 4 },
       { id: 'cp-title', type: 'text', content: '早十年和晚十年', fontFamily: { $t: 'fonts.heading' }, fontSize: 64, fontWeight: '900', color: D('colors.ink'), x: 72, y: 124, width: 936, height: 90, zIndex: 4, animation: { name: 'inkReveal', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 40, max: 88 } } },
       { id: 'cp-sub', type: 'text', content: '同样一笔钱，晚开始的那十年究竟亏在哪', fontFamily: HEI, fontSize: 28, color: D('colors.dim'), x: 72, y: 226, width: 936, height: 40, zIndex: 4, editable: { content: true } },
       // 曲线面板
       { id: 'cp-panel', type: 'shape', shapeKind: 'rect', x: 72, y: 300, width: 936, height: 480, borderRadius: 20, fill: 'rgba(127,127,127,0.09)', border: { width: 2, style: 'solid', color: 'rgba(127,127,127,0.28)' }, zIndex: 2 },
-      { id: 'cp-panel-t', type: 'text', content: '账户价值（示意）', fontFamily: HEI, fontSize: 20, color: D('colors.dim'), x: 104, y: 326, width: 300, height: 28, zIndex: 4, editable: { content: true } },
-      { id: 'cp-panel-u', type: 'text', content: '横轴：投资年数', fontFamily: MONO, fontSize: 20, color: D('colors.dim'), textAlign: 'right', x: 728, y: 326, width: 248, height: 28, zIndex: 4, editable: { content: true } },
+      { id: 'cp-panel-t', type: 'text', content: '账户价值（示意）', fontFamily: HEI, fontSize: 22, color: D('colors.dim'), x: 104, y: 326, width: 300, height: 28, zIndex: 4, editable: { content: true } },
+      { id: 'cp-panel-u', type: 'text', content: '横轴：投资年数', fontFamily: MONO, fontSize: 22, color: D('colors.dim'), textAlign: 'right', x: 728, y: 326, width: 248, height: 28, zIndex: 4, editable: { content: true } },
       { id: 'cp-axis-x', type: 'shape', shapeKind: 'rect', x: 140, y: 700, width: 800, height: 2, fill: D('colors.ink'), opacity: 0.28, zIndex: 3 },
       { id: 'cp-axis-y', type: 'shape', shapeKind: 'rect', x: 140, y: 372, width: 2, height: 328, fill: D('colors.ink'), opacity: 0.28, zIndex: 3 },
       ...[0.34, 0.67, 1].map((f, i) => (
@@ -213,20 +215,20 @@ export const financeTemplates: Template[] = [
       })()) as CanvasElement[],
       { id: 'cp-early-l', type: 'text', content: '25 岁开始', fontFamily: HEI, fontSize: 28, fontWeight: '700', color: D('colors.early'), x: 660, y: 356, width: 240, height: 40, zIndex: 5, editable: { content: true } },
       { id: 'cp-late-l', type: 'text', content: '35 岁开始', fontFamily: HEI, fontSize: 28, fontWeight: '700', color: D('colors.late'), x: 660, y: 616, width: 240, height: 40, zIndex: 5, editable: { content: true } },
-      { id: 'cp-x1', type: 'text', content: '第 1 年', fontFamily: MONO, fontSize: 20, color: D('colors.dim'), x: 140, y: 722, width: 120, height: 28, zIndex: 4 },
-      { id: 'cp-x2', type: 'text', content: '第 10 年', fontFamily: MONO, fontSize: 20, color: D('colors.dim'), x: 500, y: 722, width: 120, height: 28, zIndex: 4 },
-      { id: 'cp-x3', type: 'text', content: '第 20 年', fontFamily: MONO, fontSize: 20, color: D('colors.dim'), textAlign: 'right', x: 820, y: 722, width: 120, height: 28, zIndex: 4 },
+      { id: 'cp-x1', type: 'text', content: '第 1 年', fontFamily: MONO, fontSize: 22, color: D('colors.dim'), x: 140, y: 722, width: 120, height: 28, zIndex: 4 },
+      { id: 'cp-x2', type: 'text', content: '第 10 年', fontFamily: MONO, fontSize: 22, color: D('colors.dim'), x: 500, y: 722, width: 120, height: 28, zIndex: 4 },
+      { id: 'cp-x3', type: 'text', content: '第 20 年', fontFamily: MONO, fontSize: 22, color: D('colors.dim'), textAlign: 'right', x: 820, y: 722, width: 120, height: 28, zIndex: 4 },
       // 两个结果大字
       { id: 'cp-v1-l', type: 'text', content: '投 10 万 · 拿 20 年', fontFamily: HEI, fontSize: 28, color: D('colors.dim'), x: 72, y: 810, width: 400, height: 40, zIndex: 4, editable: { content: true } },
       { id: 'cp-v1', type: 'text', content: '32 万', fontFamily: MONO, fontSize: 96, fontWeight: '900', color: D('colors.early'), x: 72, y: 852, width: 360, height: 135, zIndex: 4, animation: { name: 'zoomIn', duration: 560, delay: 900 }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 120 } } },
-      { id: 'cp-v1-n', type: 'text', content: '演示示例 · 按年化 6% 估算', fontFamily: HEI, fontSize: 20, color: D('colors.dim'), x: 72, y: 992, width: 400, height: 28, zIndex: 4, editable: { content: true } },
+      { id: 'cp-v1-n', type: 'text', content: '演示示例 · 按年化 6% 估算', fontFamily: HEI, fontSize: 22, color: D('colors.dim'), x: 72, y: 992, width: 400, height: 28, zIndex: 4, editable: { content: true } },
       { id: 'cp-v2-l', type: 'text', content: '同样 10 万 · 只晚 10 年', fontFamily: HEI, fontSize: 28, color: D('colors.dim'), x: 540, y: 810, width: 420, height: 40, zIndex: 4, editable: { content: true } },
       { id: 'cp-v2', type: 'text', content: '18 万', fontFamily: MONO, fontSize: 96, fontWeight: '900', color: D('colors.late'), x: 540, y: 852, width: 360, height: 135, zIndex: 4, animation: { name: 'zoomIn', duration: 560, delay: 1040 }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 120 } } },
-      { id: 'cp-v2-n', type: 'text', content: '差的不是收益率，是年数', fontFamily: HEI, fontSize: 20, color: D('colors.dim'), x: 540, y: 992, width: 420, height: 28, zIndex: 4, editable: { content: true } },
+      { id: 'cp-v2-n', type: 'text', content: '差的不是收益率，是年数（示例）', fontFamily: HEI, fontSize: 22, color: D('colors.dim'), x: 540, y: 992, width: 420, height: 28, zIndex: 4, editable: { content: true } },
       // 结论条
       { id: 'cp-bar', type: 'shape', shapeKind: 'rect', x: 72, y: 1060, width: 936, height: 118, borderRadius: 18, fill: D('colors.early'), zIndex: 3, animation: { name: 'slideUpFade', duration: 620, delay: 1150 } },
       { id: 'cp-bar-t', type: 'text', content: '最难的不是收益率，是早开始', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: '900', color: D('colors.bg'), x: 104, y: 1092, width: 872, height: 56, zIndex: 4, animation: { name: 'fadeInUp', duration: 560, delay: 1280 }, editable: { content: true, fontSize: { type: 'range', min: 26, max: 52 } } },
-      { id: 'cp-foot', type: 'text', content: '本页曲线为四舍五入的演示示例，不构成任何投资建议。', fontFamily: MONO, fontSize: 20, color: D('colors.dim'), x: 72, y: 1214, width: 936, height: 28, zIndex: 4, editable: { content: true } }
+      { id: 'cp-foot', type: 'text', content: '本页曲线为四舍五入的演示示例，不构成任何投资建议。', fontFamily: MONO, fontSize: 22, color: D('colors.dim'), x: 72, y: 1214, width: 936, height: 28, zIndex: 4, editable: { content: true } }
     ]
   },
 
@@ -243,7 +245,7 @@ export const financeTemplates: Template[] = [
         up: { label: '红·涨', default: '#E14434', options: ['#E14434', '#C8392B', '#FF6A4D', '#D0503C'] },
         down: { label: '绿·跌', default: '#19975F', options: ['#19975F', '#2C7A5B', '#3DDC97', '#4FB98C'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG, FANG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG, FANG]) }
     },
     presets: [
       { name: '夜记账黑', colors: { bg: '#12151B', ink: '#EFEAE0', dim: '#8A93A3', up: '#E14434', down: '#19975F' } },
@@ -253,17 +255,18 @@ export const financeTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1920, defaultWidth: 1080, defaultHeight: 1920, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'fd-kicker', type: 'text', content: 'FUND DIARY · 第 12 篇 · 只记自己这一份', fontFamily: MONO, fontSize: 16, letterSpacing: 4, color: D('colors.dim'), x: 72, y: 88, width: 700, height: 24, zIndex: 4, editable: { content: true } },
+      { id: 'fd-kicker', type: 'text', content: 'FUND DIARY · 第 12 篇 · 只记自己这一份', fontFamily: MONO, fontSize: 19, letterSpacing: 4, color: D('colors.dim'), x: 72, y: 88, width: 700, height: 24, zIndex: 4, editable: { content: true } },
       { id: 'fd-title', type: 'text', content: '基金周记', fontFamily: { $t: 'fonts.heading' }, fontSize: 112, fontWeight: '900', letterSpacing: 4, color: D('colors.ink'), x: 72, y: 118, width: 560, height: 157, zIndex: 4, animation: { name: 'fadeInUp', duration: 560 }, editable: { content: true, fontSize: { type: 'range', min: 72, max: 140 } } },
       // 日期竖排
-      { id: 'fd-drail', type: 'shape', shapeKind: 'rect', x: 862, y: 118, width: 2, height: 400, fill: D('colors.dim'), opacity: 0.45, zIndex: 3 },
-      { id: 'fd-dline', type: 'text', content: '9\n月\n22\n日', fontFamily: SONG, fontSize: 80, lineHeight: 1.15, color: D('colors.ink'), opacity: 0.9, textAlign: 'center', x: 888, y: 112, width: 120, height: 400, zIndex: 4, animation: { name: 'fadeIn', duration: 700, delay: 260 }, editable: { content: true, fontSize: { type: 'range', min: 48, max: 100 } } },
+      { id: 'fd-drail', type: 'shape', shapeKind: 'rect', x: 862, y: 118, width: 2, height: 262, fill: D('colors.dim'), opacity: 0.45, zIndex: 3 },
+      { id: 'fd-dline', type: 'text', content: '9\n月\n22\n日', fontFamily: SONG, fontSize: 60, lineHeight: 1.1, color: D('colors.ink'), opacity: 0.9, textAlign: 'center', x: 888, y: 112, width: 120, height: 400, zIndex: 5, animation: { name: 'fadeIn', duration: 700, delay: 260 }, editable: { content: true, fontSize: { type: 'range', min: 48, max: 100 } } },
       { id: 'fd-rule', type: 'shape', shapeKind: 'rect', x: 72, y: 286, width: 700, height: 2, fill: D('colors.up'), opacity: 0.6, zIndex: 3 },
       { id: 'fd-sub', type: 'text', content: '统计区间 9 月 22 日至 9 月 28 日', fontFamily: HEI, fontSize: 22, color: D('colors.dim'), x: 72, y: 300, width: 700, height: 32, zIndex: 4, editable: { content: true } },
       // 本周合计
       { id: 'fd-hl', type: 'text', content: '本周合计', fontFamily: HEI, fontSize: 22, fontWeight: '700', letterSpacing: 4, color: D('colors.dim'), x: 72, y: 366, width: 260, height: 32, zIndex: 4, editable: { content: true } },
       { id: 'fd-hero', type: 'text', content: '-0.24%', fontFamily: MONO, fontSize: 80, fontWeight: '900', color: D('colors.down'), x: 72, y: 402, width: 420, height: 112, zIndex: 4, animation: { name: 'zoomIn', duration: 560, delay: 180 }, editable: { content: true, fontSize: { type: 'range', min: 48, max: 108 } } },
       { id: 'fd-hero-n', type: 'text', content: '四只基，两只飘红，两只装死', fontFamily: HEI, fontSize: 22, color: D('colors.dim'), x: 72, y: 526, width: 700, height: 32, zIndex: 4, editable: { content: true } },
+      { id: 'fd-diary-art', type: 'image', src: diaryArt(), objectFit: 'contain', x: 724, y: 386, width: 284, height: 190, borderRadius: 18, zIndex: 4 },
       // 表头
       { id: 'fd-th', type: 'shape', shapeKind: 'rect', x: 72, y: 586, width: 936, height: 2, fill: D('colors.ink'), opacity: 0.24, zIndex: 3 },
       { id: 'fd-th-n', type: 'text', content: '名称', fontFamily: HEI, fontSize: 22, color: D('colors.dim'), x: 72, y: 604, width: 200, height: 32, zIndex: 4 },
@@ -286,7 +289,7 @@ export const financeTemplates: Template[] = [
           i < 3 ? { id: `fd-sep-${i}`, type: 'shape', shapeKind: 'rect', x: 72, y: y + 106, width: 936, height: 1.5, fill: 'rgba(127,127,127,0.30)', zIndex: 3 } : null
         ].filter(Boolean)
       }).flat() as CanvasElement[],
-      { id: 'fd-cap', type: 'text', content: '以上收益为演示示例 · 进度条按 15% 折算', fontFamily: MONO, fontSize: 16, color: D('colors.dim'), x: 72, y: 1258, width: 700, height: 24, zIndex: 4, editable: { content: true } },
+      { id: 'fd-cap', type: 'text', content: '以上收益为演示示例 · 进度条按 15% 折算', fontFamily: MONO, fontSize: 19, color: D('colors.dim'), x: 72, y: 1258, width: 700, height: 24, zIndex: 4, editable: { content: true } },
       // 心态一句话
       { id: 'fd-mood', type: 'shape', shapeKind: 'rect', x: 72, y: 1316, width: 936, height: 300, borderRadius: 24, fill: 'rgba(127,127,127,0.10)', border: { width: 2, style: 'dashed', color: D('colors.dim') }, zIndex: 3, animation: { name: 'fadeIn', duration: 600, delay: 700 } },
       { id: 'fd-mood-l', type: 'text', content: '本周心态', fontFamily: HEI, fontSize: 22, letterSpacing: 4, color: D('colors.dim'), x: 104, y: 1348, width: 240, height: 32, zIndex: 4, editable: { content: true } },
@@ -294,14 +297,15 @@ export const financeTemplates: Template[] = [
       { id: 'fd-mood-n', type: 'text', content: '本周操作：没操作（这是今年最贵的一次克制）', fontFamily: HEI, fontSize: 22, color: D('colors.dim'), x: 104, y: 1562, width: 872, height: 32, zIndex: 4, editable: { content: true } },
       // 下周给自己的三句话
       { id: 'fd-plan', type: 'text', content: '下周三条自我提醒', fontFamily: HEI, fontSize: 30, fontWeight: '700', color: D('colors.up'), x: 72, y: 1668, width: 600, height: 42, zIndex: 4, editable: { content: true } },
-      ...['□ 每周只看一次账户', '□ 手续费也是成本', '□ 别人的截图不是作业'].map((s, i) => (
-        { id: `fd-todo-${i}`, type: 'text', content: s, fontFamily: HEI, fontSize: 22, color: D('colors.ink'), opacity: 0.85, x: 72, y: 1722 + i * 50, width: 600, height: 34, zIndex: 4, animation: { name: 'fadeInUp', duration: 460, delay: 980 + i * 110 }, editable: { content: true } }
+      ...[0, 1, 2].map(i => ({ id: `fd-check-${i}`, type: 'image', src: checkBoxArt(), objectFit: 'contain', x: 72, y: 1720 + i * 50, width: 38, height: 38, zIndex: 4 })) as CanvasElement[],
+      ...['每周只看一次账户', '手续费也是成本', '别人的截图不是作业'].map((s, i) => (
+        { id: `fd-todo-${i}`, type: 'text', content: s, fontFamily: HEI, fontSize: 22, color: D('colors.ink'), opacity: 0.85, x: 124, y: 1722 + i * 50, width: 600, height: 34, zIndex: 4, animation: { name: 'fadeInUp', duration: 460, delay: 980 + i * 110 }, editable: { content: true } }
       )) as CanvasElement[],
       // 示例角标（旋转章）
-      { id: 'fd-stamp', type: 'shape', shapeKind: 'circle', x: 828, y: 1664, width: 172, height: 172, border: { width: 4, style: 'solid', color: D('colors.up') }, rotation: -12, opacity: 0.9, zIndex: 5, animation: { name: 'twinkle', duration: 3000, iterationCount: 'infinite' } },
+      { id: 'fd-stamp', type: 'image', src: sealArt(), objectFit: 'contain', x: 828, y: 1664, width: 172, height: 172, rotation: -12, zIndex: 5 },
       { id: 'fd-stamp-t', type: 'text', content: '示例数据', fontFamily: HEI, fontSize: 30, fontWeight: '700', color: D('colors.up'), textAlign: 'center', rotation: -12, x: 828, y: 1728, width: 172, height: 44, zIndex: 6, editable: { content: true } },
-      { id: 'fd-foot', type: 'text', content: '本页数字均为个人记录示意，不构成任何参考。', fontFamily: MONO, fontSize: 16, color: D('colors.dim'), x: 72, y: 1856, width: 700, height: 26, zIndex: 4, editable: { content: true } },
-      { id: 'fd-foot-r', type: 'text', content: 'WEEK 39 · 2026', fontFamily: MONO, fontSize: 16, letterSpacing: 2, color: D('colors.up'), textAlign: 'right', x: 800, y: 1856, width: 208, height: 26, zIndex: 4 }
+      { id: 'fd-foot', type: 'text', content: '本页数字均为个人记录示意，不构成任何参考。', fontFamily: MONO, fontSize: 19, color: D('colors.dim'), x: 72, y: 1856, width: 700, height: 26, zIndex: 4, editable: { content: true } },
+      { id: 'fd-foot-r', type: 'text', content: 'WEEK 39 · 2026', fontFamily: MONO, fontSize: 19, letterSpacing: 2, color: D('colors.up'), textAlign: 'right', x: 800, y: 1856, width: 208, height: 26, zIndex: 4 }
     ]
   },
 
@@ -318,7 +322,7 @@ export const financeTemplates: Template[] = [
         hot: { label: '已存颜色', default: '#BE3E2C', options: ['#BE3E2C', '#E14434', '#C2410C', '#D0503C'] },
         cool: { label: '辅助绿', default: '#2F7D5B', options: ['#2F7D5B', '#3DDC97', '#19975F', '#4FB98C'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, IMPACT, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, IMPACT, SONG]) }
     },
     presets: [
       { name: '米纸存钱罐', colors: { bg: '#F5F1E4', ink: '#1F2429', dim: '#7A828C', hot: '#BE3E2C', cool: '#2F7D5B' } },
@@ -328,13 +332,14 @@ export const financeTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1080, defaultWidth: 1080, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'sv-kicker', type: 'text', content: 'SAVING CHALLENGE · 52 WEEKS', fontFamily: MONO, fontSize: 18, letterSpacing: 5, color: D('colors.dim'), x: 72, y: 76, width: 560, height: 26, zIndex: 4, editable: { content: true } },
+      { id: 'sv-kicker', type: 'text', content: 'SAVING CHALLENGE · 52 WEEKS', fontFamily: MONO, fontSize: 20, letterSpacing: 5, color: D('colors.dim'), x: 72, y: 76, width: 560, height: 26, zIndex: 4, editable: { content: true } },
       { id: 'sv-title', type: 'text', content: '存钱挑战打卡表', fontFamily: { $t: 'fonts.heading' }, fontSize: 76, fontWeight: '900', color: D('colors.ink'), x: 72, y: 112, width: 600, height: 110, zIndex: 4, animation: { name: 'fadeInUp', duration: 540 }, editable: { content: true, fontSize: { type: 'range', min: 48, max: 96 } } },
       { id: 'sv-badge', type: 'shape', shapeKind: 'rect', x: 752, y: 136, width: 256, height: 64, borderRadius: 999, fill: D('colors.hot'), zIndex: 3, animation: { name: 'zoomIn', duration: 460, delay: 240 } },
       { id: 'sv-badge-t', type: 'text', content: '第 27 / 52 周', fontFamily: MONO, fontSize: 26, fontWeight: '700', color: D('colors.bg'), textAlign: 'center', x: 752, y: 152, width: 256, height: 37, zIndex: 4, editable: { content: true } },
       { id: 'sv-lbl', type: 'text', content: '已经存下（示意）', fontFamily: HEI, fontSize: 26, color: D('colors.dim'), x: 72, y: 248, width: 400, height: 37, zIndex: 4, editable: { content: true } },
       { id: 'sv-total', type: 'text', content: '￥ 13 500', fontFamily: MONO, fontSize: 110, fontWeight: '900', color: D('colors.hot'), x: 72, y: 288, width: 620, height: 154, zIndex: 4, animation: { name: 'zoomIn', duration: 600, delay: 300 }, editable: { content: true, fontSize: { type: 'range', min: 70, max: 130 } } },
-      { id: 'sv-goal', type: 'text', content: '目标 ￥ 30 000', fontFamily: MONO, fontSize: 26, color: D('colors.dim'), textAlign: 'right', x: 708, y: 358, width: 300, height: 37, zIndex: 4, editable: { content: true } },
+      { id: 'sv-goal', type: 'text', content: '目标 ￥ 30 000', fontFamily: MONO, fontSize: 26, color: D('colors.dim'), textAlign: 'right', x: 708, y: 392, width: 300, height: 37, zIndex: 4, editable: { content: true } },
+      { id: 'sv-jar-art', type: 'image', src: coinJarArt(), objectFit: 'contain', x: 796, y: 198, width: 212, height: 190, borderRadius: 18, zIndex: 4 },
       // 52 周格阵：13×4，前 27 格涂满
       ...Array.from({ length: 52 }, (_, i) => {
         const col = i % 13, row = Math.floor(i / 13)
@@ -356,8 +361,8 @@ export const financeTemplates: Template[] = [
       { id: 'sv-pct', type: 'text', content: '完成 52%', fontFamily: MONO, fontSize: 26, fontWeight: '700', color: D('colors.ink'), x: 72, y: 784, width: 300, height: 37, zIndex: 4, editable: { content: true } },
       { id: 'sv-left', type: 'text', content: '还差 25 周 · 少买 25 杯奶茶', fontFamily: HEI, fontSize: 26, color: D('colors.dim'), textAlign: 'right', x: 640, y: 784, width: 368, height: 37, zIndex: 4, editable: { content: true } },
       { id: 'sv-line', type: 'text', content: '省下来的不是钱，是底气', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: '900', color: D('colors.cool'), x: 72, y: 872, width: 936, height: 56, zIndex: 4, animation: { name: 'rise', duration: 560, delay: 900 }, editable: { content: true, fontSize: { type: 'range', min: 26, max: 56 } } },
-      { id: 'sv-foot', type: 'text', content: '金额与周数均为演示示例，不构成任何理财建议。', fontFamily: MONO, fontSize: 18, color: D('colors.dim'), x: 72, y: 964, width: 620, height: 26, zIndex: 4, editable: { content: true } },
-      { id: 'sv-foot-r', type: 'text', content: 'DAY 189 / 364', fontFamily: MONO, fontSize: 18, letterSpacing: 3, color: D('colors.hot'), textAlign: 'right', x: 778, y: 964, width: 230, height: 26, zIndex: 4 }
+      { id: 'sv-foot', type: 'text', content: '金额与周数均为演示示例，不构成任何理财建议。', fontFamily: MONO, fontSize: 20, color: D('colors.dim'), x: 72, y: 964, width: 620, height: 26, zIndex: 4, editable: { content: true } },
+      { id: 'sv-foot-r', type: 'text', content: 'DAY 189 / 364', fontFamily: MONO, fontSize: 20, letterSpacing: 3, color: D('colors.hot'), textAlign: 'right', x: 778, y: 964, width: 230, height: 26, zIndex: 4 }
     ]
   },
 
@@ -374,7 +379,7 @@ export const financeTemplates: Template[] = [
         gold: { label: '强调金', default: '#C6A15B', options: ['#C6A15B', '#B23A2B', '#C99A2E', '#D97706'] },
         line: { label: '分隔线', default: '#3A3444', options: ['#3A3444', '#D3CDBE', '#C6D2D6', '#D8C8B4'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG, FANG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG, FANG]) }
     },
     presets: [
       { name: '夜读金', colors: { bg: '#1B1620', ink: '#F2EEE6', dim: '#9A93A6', gold: '#C6A15B', line: '#3A3444' } },
@@ -384,13 +389,13 @@ export const financeTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1440, defaultWidth: 1080, defaultHeight: 1440, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'tc-dots', type: 'image', src: dotsBg(1080, 1440, 56, 'rgba(127,127,127,0.10)'), x: 0, y: 0, width: 1080, height: 1440, objectFit: 'fill', zIndex: 1 },
       { id: 'tc-ghost', type: 'text', content: '懵', fontFamily: SONG, fontSize: 420, fontWeight: '900', color: D('colors.ink'), opacity: 0.055, rotation: -8, x: 576, y: 520, width: 480, height: 590, zIndex: 2 },
-      { id: 'tc-kicker', type: 'text', content: 'TERM EXPLAINED · 财经名词解释 第 07 期', fontFamily: MONO, fontSize: 20, letterSpacing: 4, color: D('colors.gold'), x: 72, y: 84, width: 700, height: 28, zIndex: 4, editable: { content: true } },
+      { id: 'tc-kicker', type: 'text', content: 'TERM EXPLAINED · 财经名词解释 第 07 期', fontFamily: MONO, fontSize: 22, letterSpacing: 4, color: D('colors.gold'), x: 72, y: 84, width: 700, height: 28, zIndex: 4, editable: { content: true } },
       { id: 'tc-term', type: 'text', content: '市盈率', fontFamily: { $t: 'fonts.heading' }, fontSize: 150, fontWeight: '900', letterSpacing: 4, color: D('colors.ink'), x: 72, y: 130, width: 600, height: 210, zIndex: 4, animation: { name: 'inkReveal', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 96, max: 180 } } },
       { id: 'tc-tag', type: 'shape', shapeKind: 'rect', x: 726, y: 200, width: 210, height: 62, borderRadius: 999, border: { width: 3, style: 'solid', color: D('colors.gold') }, zIndex: 4, animation: { name: 'float', duration: 4600, iterationCount: 'infinite' } },
       { id: 'tc-tag-t', type: 'text', content: 'PE 20 倍', fontFamily: MONO, fontSize: 26, fontWeight: '700', color: D('colors.gold'), textAlign: 'center', x: 726, y: 214, width: 210, height: 37, zIndex: 5, editable: { content: true } },
-      { id: 'tc-latin', type: 'text', content: 'P / E RATIO · 股价 ÷ 每股收益', fontFamily: MONO, fontSize: 28, letterSpacing: 2, color: D('colors.dim'), x: 72, y: 356, width: 700, height: 40, zIndex: 4, editable: { content: true } },
+      { id: 'tc-latin', type: 'text', content: 'P / E RATIO · 股价除以每股收益', fontFamily: MONO, fontSize: 28, letterSpacing: 2, color: D('colors.dim'), x: 72, y: 356, width: 700, height: 40, zIndex: 4, editable: { content: true } },
+      { id: 'tc-scale-art', type: 'image', src: scaleArt(), objectFit: 'contain', x: 716, y: 248, width: 304, height: 264, zIndex: 3 },
       { id: 'tc-rule', type: 'shape', shapeKind: 'rect', x: 72, y: 404, width: 936, height: 2, fill: D('colors.line'), zIndex: 3, animation: { name: 'slideInLeft', duration: 700 } },
       // 三段翻译
       ...([
@@ -409,7 +414,7 @@ export const financeTemplates: Template[] = [
       // 尾巴
       { id: 'tc-bar', type: 'shape', shapeKind: 'rect', x: 72, y: 1150, width: 936, height: 118, borderRadius: 18, fill: D('colors.gold'), zIndex: 3, animation: { name: 'slideUpFade', duration: 620, delay: 760 } },
       { id: 'tc-bar-t', type: 'text', content: '下次再听到这句，不再懵', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: '900', color: D('colors.bg'), textAlign: 'center', x: 72, y: 1184, width: 936, height: 56, zIndex: 4, animation: { name: 'fadeInUp', duration: 560, delay: 880 }, editable: { content: true, fontSize: { type: 'range', min: 26, max: 52 } } },
-      { id: 'tc-foot', type: 'text', content: '解释为方便理解的简化版本，数字与场景均为示例，不构成任何建议。', fontFamily: MONO, fontSize: 20, color: D('colors.dim'), x: 72, y: 1300, width: 936, height: 28, zIndex: 4, editable: { content: true } }
+      { id: 'tc-foot', type: 'text', content: '解释为方便理解的简化版本，数字与场景均为示例，不构成任何建议。', fontFamily: MONO, fontSize: 22, color: D('colors.dim'), x: 72, y: 1300, width: 936, height: 28, zIndex: 4, editable: { content: true } }
     ]
   }
 ]

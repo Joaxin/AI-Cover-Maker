@@ -1,58 +1,44 @@
-// src/core/templates/event/hy-ticket-glass.ts —— 玻璃票券 Glass Ticket（9:16）
-// 现代电子票根：深色 mesh 光晕 + 半透玻璃卡 + 左右半圆打孔 + 竖直虚线撕口 + 巨号日期 + 条码票号。
-// HY 标记：id / 导出名 / tags 带 hy，票号嵌入「NO.HY-26041」。
+// src/core/templates/event/hy-ticket-glass.ts —— 现场票根 Live Ticket（9:16）
+// 原「玻璃票券」重做：奶油纸质主票（齿孔/存根/条码/二维码/ADMIT 印章）+
+// 斜置副票 + 舞台光束 + 人群举手 + 纸屑。HY 标记：票号 NO.HY-26041。
 import type { Template } from '@/types/types'
 import { HEI, MONO, SANS, SERIF, grain } from '../_fx/trend'
-import { svgUri } from '../_fx/common'
-
-const perf = svgUri(`<line x1="540" y1="300" x2="540" y2="900" stroke="%23FFFFFF" stroke-width="5" stroke-dasharray="16 18"/>`, 1080, 1920)
+import { fontTok } from '../_fx/common'
+import { ticketStubArt } from '../_fx/artA'
 
 export const hyTicketGlassTemplates: Template[] = [
   {
-    id: 'hy-ticket-glass', name: '玻璃票券', version: '1.0.0', category: 'event',
-    tags: ['hy', 'event', 'ticket', 'glassmorphism', 'admit one', '9:16'],
-    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="178" viewBox="0 0 100 178"><rect width="100" height="178" fill="%23101422"/><circle cx="30" cy="30" r="22" fill="%236D5BFF" opacity="0.5"/><circle cx="74" cy="120" r="26" fill="%232DD4BF" opacity="0.45"/><rect x="14" y="20" width="72" height="138" rx="10" fill="%23FFFFFF" opacity="0.12" stroke="%23FFFFFF" stroke-opacity="0.4"/><circle cx="14" cy="89" r="6" fill="%23101422"/><circle cx="86" cy="89" r="6" fill="%23101422"/><rect x="20" y="120" width="56" height="5" rx="2" fill="%23FFFFFF" opacity="0.85"/></svg>',
+    id: 'hy-ticket-glass', name: '现场票根', version: '2.0.0', category: 'event',
+    tags: ['hy', 'event', 'ticket', 'stub', 'live', 'admit one', '9:16'],
+    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="178" viewBox="0 0 100 178"><rect width="100" height="178" fill="%2310182B"/><rect x="14" y="26" width="72" height="112" rx="6" fill="%23F6EFDD"/><path d="M14 32 a6 6 0 0 1 6 -6 h60 a6 6 0 0 1 6 6 v10 h-72 Z" fill="%23E4572E"/><rect x="22" y="54" width="34" height="12" fill="%2323202A"/><rect x="22" y="76" width="26" height="10" fill="%2323202A" opacity="0.75"/><line x1="14" y1="104" x2="86" y2="104" stroke="%23B8A67C" stroke-width="3" stroke-dasharray="3 5"/><g fill="%2323202A"><rect x="22" y="112" width="3" height="18"/><rect x="28" y="112" width="5" height="18"/><rect x="37" y="112" width="2" height="18"/><rect x="43" y="112" width="4" height="18"/></g><path d="M0 178 L0 156 Q50 144 100 156 L100 178 Z" fill="%23050A16"/></svg>',
     tokens: {
       colors: {
-        bg: { label: '底色', default: '#101422', options: ['#101422', '#16121F', '#0E1A17', '#1A1020'] },
-        ink: { label: '文字', default: '#F2F4FF', options: ['#F2F4FF', '#EDEAF2', '#E8FBF4', '#FBEAF4'] },
-        accentA: { label: '光斑一', default: '#6D5BFF', options: ['#6D5BFF', '#7C5CFF', '#39C2A8', '#FF7BC0'] },
-        accentB: { label: '光斑二', default: '#2DD4BF', options: ['#2DD4BF', '#FF9F6B', '#5BD6C0', '#C084FC'] },
-        accentC: { label: '光斑三', default: '#FB7A9C', options: ['#FB7A9C', '#38BDF8', '#FBD36B', '#F472B6'] }
+        bg: { label: '夜场底', default: '#10182B', options: ['#10182B', '#0E2230', '#0C1F1C', '#141A2E'] },
+        ink: { label: '票面字', default: '#23202A', options: ['#23202A', '#1E2A30', '#20302A', '#26222E'] },
+        accentA: { label: '票头红', default: '#E4572E', options: ['#E4572E', '#D9534A', '#E06A3C', '#D94F30'] },
+        accentB: { label: '副票青', default: '#2A9D8F', options: ['#2A9D8F', '#2A8FA8', '#34A853', '#2AA198'] },
+        accentC: { label: '光束金', default: '#F2C230', options: ['#F2C230', '#F5B84C', '#E8A33D', '#F7CE68'] }
       },
-      fonts: { heading: { label: '标题', default: HEI, options: [HEI, SANS, SERIF] }, mono: { label: '小字', default: MONO, options: [MONO, SANS] } }
+      fonts: { heading: fontTok('标题', HEI, [HEI, SANS, SERIF]), mono: fontTok('小字', MONO, [MONO, SANS]) }
     },
     presets: [
-      { name: '午夜紫', colors: { bg: '#101422', ink: '#F2F4FF', accentA: '#6D5BFF', accentB: '#2DD4BF', accentC: '#FB7A9C' } },
-      { name: '焦糖可可', colors: { bg: '#16121F', ink: '#EDEAF2', accentA: '#7C5CFF', accentB: '#FF9F6B', accentC: '#38BDF8' } },
-      { name: '竹林青', colors: { bg: '#0E1A17', ink: '#E8FBF4', accentA: '#39C2A8', accentB: '#5BD6C0', accentC: '#FBD36B' } },
-      { name: '桃石英', colors: { bg: '#1A1020', ink: '#FBEAF4', accentA: '#FF7BC0', accentB: '#C084FC', accentC: '#F472B6' } }
+      { name: '午夜现场', colors: { bg: '#10182B', ink: '#23202A', accentA: '#E4572E', accentB: '#2A9D8F', accentC: '#F2C230' } },
+      { name: '深海现场', colors: { bg: '#0E2230', ink: '#1E2A30', accentA: '#D9534A', accentB: '#2A8FA8', accentC: '#F5B84C' } },
+      { name: '墨绿现场', colors: { bg: '#0C1F1C', ink: '#20302A', accentA: '#E06A3C', accentB: '#34A853', accentC: '#E8A33D' } },
+      { name: '藏青现场', colors: { bg: '#141A2E', ink: '#26222E', accentA: '#D94F30', accentB: '#2AA198', accentC: '#F7CE68' } }
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1920, defaultWidth: 1080, defaultHeight: 1920, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'tk-glow-1', type: 'shape', shapeKind: 'circle', x: 80, y: 140, width: 720, height: 720, fill: { $t: 'colors.accentA' }, opacity: 0.30, zIndex: 2, animation: { name: 'drift', duration: 13000, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'tk-glow-2', type: 'shape', shapeKind: 'circle', x: 460, y: 980, width: 700, height: 700, fill: { $t: 'colors.accentB' }, opacity: 0.26, zIndex: 2, animation: { name: 'float', duration: 15000, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'tk-center', type: 'overlay', x: 0, y: 0, width: 1080, height: 1920, background: 'radial-gradient(circle at 50% 30%, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 60%)', zIndex: 3 },
-      // —— 票体四件套 ——
-      { id: 'tk-card', type: 'shape', shapeKind: 'rect', x: 120, y: 200, width: 840, height: 1300, fill: { $t: 'colors.ink' }, opacity: 0.12, borderRadius: 36, zIndex: 4, shadow: { offsetX: 0, offsetY: 28, blur: 70, color: 'rgba(0,0,0,0.4)' }, animation: { name: 'fadeInUp', duration: 900 } },
-      { id: 'tk-card-edge', type: 'shape', shapeKind: 'rect', x: 120, y: 200, width: 840, height: 1300, fill: 'transparent', borderRadius: 36, border: { width: 1.5, color: { $t: 'colors.ink' } }, opacity: 0.5, zIndex: 5 },
-      { id: 'tk-card-hi', type: 'overlay', x: 120, y: 200, width: 840, height: 1300, background: 'linear-gradient(180deg, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.02) 44%)', borderRadius: 36, zIndex: 6 },
-      // —— 左右半圆打孔（fill 同底色制造缺口）——
-      { id: 'tk-hole-l', type: 'shape', shapeKind: 'circle', x: 65, y: 775, width: 110, height: 110, fill: { $t: 'colors.bg' }, zIndex: 7 },
-      { id: 'tk-hole-r', type: 'shape', shapeKind: 'circle', x: 905, y: 775, width: 110, height: 110, fill: { $t: 'colors.bg' }, zIndex: 7 },
-      // —— 竖直虚线撕口 ——
-      { id: 'tk-perf', type: 'image', src: perf, x: 0, y: 0, width: 1080, height: 1920, opacity: 0.32, zIndex: 7 },
-      // —— 文字（上半票）——
-      { id: 'tk-kicker', type: 'text', content: 'ADMIT ONE / 入场券', fontFamily: { $t: 'fonts.mono' }, fontSize: 24, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.8, letterSpacing: 8, x: 168, y: 260, width: 744, height: 36, zIndex: 8, animation: { name: 'slideInLeft', duration: 700 } },
-      { id: 'tk-date', type: 'text', content: '10·24', fontFamily: { $t: 'fonts.heading' }, fontSize: 190, fontWeight: '800', color: { $t: 'colors.ink' }, letterSpacing: -4, x: 168, y: 360, width: 744, height: 230, zIndex: 8, animation: { name: 'fadeInUp', duration: 900, delay: 120 }, editable: { content: true, fontSize: { type: 'range', min: 150, max: 210 } } },
-      { id: 'tk-when', type: 'text', content: 'SAT · 19:30 开场', fontFamily: { $t: 'fonts.mono' }, fontSize: 30, color: { $t: 'colors.ink' }, opacity: 0.82, letterSpacing: 4, x: 168, y: 620, width: 744, height: 40, zIndex: 8 },
-      // —— 文字（下半票）——
-      { id: 'tk-title', type: 'text', content: '声音\n漫游', fontFamily: { $t: 'fonts.heading' }, fontSize: 84, fontWeight: '800', color: { $t: 'colors.ink' }, lineHeight: 1.05, letterSpacing: -2, x: 168, y: 960, width: 744, height: 230, zIndex: 8, animation: { name: 'fadeInUp', duration: 900, delay: 220 }, editable: { content: true, fontSize: { type: 'range', min: 66, max: 96 } } },
-      { id: 'tk-sub', type: 'text', content: '一场关于夜晚与频率的现场', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, color: { $t: 'colors.ink' }, opacity: 0.84, letterSpacing: 2, lineHeight: 1.4, x: 168, y: 1240, width: 744, height: 46, zIndex: 8, animation: { name: 'rise', duration: 800, delay: 380 }, editable: { content: true } },
-      { id: 'tk-cta', type: 'shape', shapeKind: 'rect', x: 168, y: 1320, width: 260, height: 92, fill: { $t: 'colors.ink' }, opacity: 0.2, borderRadius: 46, zIndex: 7 },
-      { id: 'tk-cta-t', type: 'text', content: 'VIP 区', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.ink' }, textAlign: 'center', lineHeight: 3.07, x: 168, y: 1320, width: 260, height: 92, zIndex: 9, editable: { content: true } },
-      { id: 'tk-no', type: 'text', content: 'NO.HY-26041', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.6, letterSpacing: 4, x: 168, y: 1430, width: 500, height: 30, zIndex: 8 },
-      { id: 'tk-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1920, background: `url("${grain(300, 13, 0.55)}")`, opacity: 0.06, mixBlendMode: 'overlay', zIndex: 20 }
+      { id: 'tk-art', type: 'image', src: ticketStubArt('#E4572E', '#2A9D8F', '#F2C230'), objectFit: 'fill', x: 0, y: 0, width: 1080, height: 1920, zIndex: 1, animation: { name: 'fadeIn', duration: 1000 } },
+      { id: 'tk-kicker', type: 'text', content: 'ADMIT ONE', fontFamily: { $t: 'fonts.mono' }, fontSize: 25, fontWeight: '700', color: { $t: 'colors.accentC' }, letterSpacing: 8, x: 110, y: 196, width: 700, height: 38, zIndex: 8, animation: { name: 'slideInLeft', duration: 700 }, editable: { content: true } },
+      { id: 'tk-date', type: 'text', content: '10·24', fontFamily: { $t: 'fonts.heading' }, fontSize: 184, fontWeight: '800', color: { $t: 'colors.ink' }, letterSpacing: -4, x: 168, y: 436, width: 560, height: 222, zIndex: 8, animation: { name: 'fadeInUp', duration: 900, delay: 120 }, editable: { content: true, fontSize: { type: 'range', min: 140, max: 204 } } },
+      { id: 'tk-when', type: 'text', content: 'SAT · 19:30 开场', fontFamily: { $t: 'fonts.mono' }, fontSize: 31, fontWeight: '700', color: { $t: 'colors.accentA' }, letterSpacing: 4, x: 172, y: 656, width: 560, height: 42, zIndex: 8, editable: { content: true } },
+      { id: 'tk-title', type: 'text', content: '声音\n漫游', fontFamily: { $t: 'fonts.heading' }, fontSize: 92, fontWeight: '800', color: { $t: 'colors.ink' }, lineHeight: 1.08, letterSpacing: 2, x: 168, y: 740, width: 560, height: 216, zIndex: 8, animation: { name: 'fadeInUp', duration: 900, delay: 220 }, editable: { content: true, fontSize: { type: 'range', min: 70, max: 104 } } },
+      { id: 'tk-sub', type: 'text', content: '一场关于夜晚与频率的现场', fontFamily: { $t: 'fonts.heading' }, fontSize: 31, color: { $t: 'colors.ink' }, opacity: 0.72, letterSpacing: 2, lineHeight: 1.4, x: 172, y: 972, width: 680, height: 46, zIndex: 8, animation: { name: 'rise', duration: 800, delay: 380 }, editable: { content: true } },
+      { id: 'tk-cta', type: 'shape', shapeKind: 'rect', x: 548, y: 1206, width: 196, height: 84, fill: { $t: 'colors.accentA' }, borderRadius: 42, zIndex: 7 },
+      { id: 'tk-cta-t', type: 'text', content: '内场站票', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, fontWeight: '700', color: '#FFF6E8', textAlign: 'center', lineHeight: 2.8, x: 548, y: 1206, width: 196, height: 84, zIndex: 9, editable: { content: true } },
+      { id: 'tk-no', type: 'text', content: 'NO.HY-26041 · 请提前入场', fontFamily: { $t: 'fonts.mono' }, fontSize: 24, color: { $t: 'colors.ink' }, opacity: 0.62, letterSpacing: 3, x: 176, y: 1406, width: 620, height: 34, zIndex: 8, editable: { content: true } },
+      { id: 'tk-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1920, background: `url("${grain(300, 13, 0.55)}")`, opacity: 0.05, mixBlendMode: 'overlay', zIndex: 20 }
     ]
   }
 ]

@@ -3,13 +3,10 @@
 //       氛围层（网格/扫描线/暗角/噪点/剖线填充）为中性 rgba，允许写死；发光靠 shadow.blur + glow/twinkle 动画。
 import type { Template } from '@/types/types'
 import {MONO, HEI, grain} from '../_fx/trend'
-import { seeded01 } from '../_fx/common'
-
-const seeded = seeded01
+import { seeded01 as seeded, HEAD, fontTok } from '../_fx/common'
 
 /** 归一化伪随机：返回 0..1（trend 里的 seeded 是原始整数，别混用） */
 
-const HEAD = '"Arial Black", Impact, "PingFang SC", "Microsoft YaHei", sans-serif'
 const MESH = 'repeating-linear-gradient(0deg, rgba(150,220,255,0.05) 0px, rgba(150,220,255,0.05) 1px, rgba(0,0,0,0) 1px, rgba(0,0,0,0) 44px), repeating-linear-gradient(90deg, rgba(150,220,255,0.05) 0px, rgba(150,220,255,0.05) 1px, rgba(0,0,0,0) 1px, rgba(0,0,0,0) 44px)'
 const SCAN = 'repeating-linear-gradient(0deg, rgba(205,240,255,0.055) 0px, rgba(205,240,255,0.055) 1px, rgba(0,0,0,0) 1px, rgba(0,0,0,0) 4px)'
 
@@ -29,7 +26,7 @@ export const scifiHudTemplates: Template[] = [
         accent2: { label: '标注色', default: '#A3E635', options: ['#A3E635', '#F472B6', '#FBBF24', '#22D3EE', '#FB7185'] },
         accent3: { label: '强调色', default: '#F472B6', options: ['#F472B6', '#FBBF24', '#22D3EE', '#A3E635', '#F87171'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEAD, options: [HEAD, MONO, HEI] } }
+      fonts: { heading: fontTok('标题字体', HEAD, [HEAD, MONO, HEI]) }
     },
     presets: [
       { name: '冷蓝工程', colors: { bg: '#040A10', panel: '#0A1522', ink: '#E6F6FF', muted: '#7CA0B6', line: '#1B3348', accent: '#38BDF8', accent2: '#A3E635', accent3: '#F472B6' } },
@@ -143,7 +140,7 @@ export const scifiHudTemplates: Template[] = [
         accent2: { label: '告警态', default: '#FBBF24', options: ['#FBBF24', '#F472B6', '#F87171', '#38BDF8', '#A3E635'] },
         accent3: { label: '强调态', default: '#5EEAD4', options: ['#5EEAD4', '#818CF8', '#F59E0B', '#F472B6', '#4ADE80'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEAD, options: [HEAD, MONO, HEI] } }
+      fonts: { heading: fontTok('标题字体', HEAD, [HEAD, MONO, HEI]) }
     },
     presets: [
       { name: '翡翠机房', colors: { bg: '#03080D', panel: '#081420', ink: '#DFF3EA', muted: '#79A08E', line: '#183427', accent: '#34D399', accent2: '#FBBF24', accent3: '#5EEAD4' } },
@@ -162,7 +159,7 @@ export const scifiHudTemplates: Template[] = [
       { id: 'tw-title', type: 'text', content: '全域监控墙', fontFamily: { $t: 'fonts.heading' }, fontSize: 72, fontWeight: '900', color: { $t: 'colors.ink' }, letterSpacing: 3, x: 64, y: 112, width: 480, height: 92, zIndex: 5, shadow: { color: { $t: 'colors.accent' }, blur: 26, offsetX: 0, offsetY: 0 }, animation: { name: 'glow', duration: 4600, iterationCount: 'infinite', easing: 'ease-in-out' }, editable: { content: true, fontSize: { type: 'range', min: 44, max: 84 } } },
       { id: 'tw-sub', type: 'text', content: '心跳 · 负载 · 舱段状态 · 组网拓扑　同步于 04:12:07 UTC', fontFamily: MONO, fontSize: 18, color: { $t: 'colors.muted' }, x: 64, y: 214, width: 560, height: 26, zIndex: 5, editable: { content: true } },
       { id: 'tw-alert', type: 'shape', shapeKind: 'rect', x: 640, y: 84, width: 376, height: 56, fill: { $t: 'colors.accent2' }, opacity: 0.14, border: { width: 1.5, color: { $t: 'colors.accent2' } }, zIndex: 4, animation: { name: 'wobble', duration: 4200, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'tw-alert-t', type: 'text', content: '⚠ 告警 2 · 待处理 1', fontFamily: MONO, fontSize: 22, fontWeight: '700', color: { $t: 'colors.accent2' }, textAlign: 'center', letterSpacing: 1, x: 640, y: 96, width: 376, height: 30, zIndex: 5, editable: { content: true } },
+      { id: 'tw-alert-t', type: 'text', content: '▲ 告警 2 · 待处理 1', fontFamily: MONO, fontSize: 22, fontWeight: '700', color: { $t: 'colors.accent2' }, textAlign: 'center', letterSpacing: 1, x: 640, y: 96, width: 376, height: 30, zIndex: 5, editable: { content: true } },
       { id: 'tw-rule', type: 'shape', shapeKind: 'rect', x: 64, y: 250, width: 952, height: 2, fill: { $t: 'colors.accent' }, opacity: 0.5, zIndex: 4, animation: { name: 'slideInLeft', duration: 800, delay: 100 } },
       // ── W1 日志流
       { id: 'tw-w1', group: 'tw-w', type: 'shape', shapeKind: 'rect', x: 64, y: 278, width: 952, height: 336, fill: { $t: 'colors.panel' }, opacity: 0.85, border: { width: 1, color: { $t: 'colors.line' } }, zIndex: 2, animation: { name: 'fadeInUp', duration: 680, delay: 140 } },
@@ -171,7 +168,7 @@ export const scifiHudTemplates: Template[] = [
         { id: `tw-w1-dot-${i}`, type: 'shape', shapeKind: 'circle', x: d[0] as number, y: 292, width: 13, height: 13, fill: { $t: d[1] as string } as any, opacity: 0.9, zIndex: 4, animation: { name: 'twinkle', duration: 3000 + i * 700, delay: i * 260, iterationCount: 'infinite' } }
       )) as any,
       { id: 'tw-w1-title', type: 'text', content: 'syslog @ relay-core-01', fontFamily: MONO, fontSize: 18, color: { $t: 'colors.muted' }, letterSpacing: 1, x: 164, y: 288, width: 480, height: 26, zIndex: 5, editable: { content: true } },
-      ...[['[04:12:07] 心跳包 OK · 时延 12 ms', 'colors.muted', 0.9], ['[04:11:52] 冷泵转速 3 420 rpm', 'colors.muted', 0.9], ['[04:11:38] 舱段 C 气压回升 101.2 kPa', 'colors.accent', 1], ['[04:11:20] 阵列 B 已完成姿态修正', 'colors.muted', 0.9], ['[04:11:04] ⚠ 辐照计数越限（阈值 8.2）', 'colors.accent2', 1], ['[04:10:47] 数据下传 1.84 Gb 已入站', 'colors.muted', 0.9], ['[04:10:31] 备用电池组自检通过', 'colors.muted', 0.9], ['[04:10:12] ⚠ 节点 N5 握手超时重试', 'colors.accent3', 1]].map((l, i) => (
+      ...[['[04:12:07] 心跳包 OK · 时延 12 ms', 'colors.muted', 0.9], ['[04:11:52] 冷泵转速 3 420 rpm', 'colors.muted', 0.9], ['[04:11:38] 舱段 C 气压回升 101.2 kPa', 'colors.accent', 1], ['[04:11:20] 阵列 B 已完成姿态修正', 'colors.muted', 0.9], ['[04:11:04] ▲ 辐照计数越限（阈值 8.2）', 'colors.accent2', 1], ['[04:10:47] 数据下传 1.84 Gb 已入站', 'colors.muted', 0.9], ['[04:10:31] 备用电池组自检通过', 'colors.muted', 0.9], ['[04:10:12] ▲ 节点 N5 握手超时重试', 'colors.accent3', 1]].map((l, i) => (
         { id: `tw-w1-line-${i}`, type: 'text', content: l[0] as string, fontFamily: MONO, fontSize: 18, color: { $t: l[1] as string } as any, opacity: l[2] as number, x: 96, y: 338 + i * 30, width: 880, height: 26, zIndex: 5, editable: { content: true }, animation: { name: 'slideInLeft', duration: 460, delay: 220 + i * 70 } }
       )) as any,
       { id: 'tw-w1-cursor', type: 'shape', shapeKind: 'rect', x: 96, y: 586, width: 15, height: 2, fill: { $t: 'colors.accent' }, zIndex: 5, animation: { name: 'blink', duration: 900, iterationCount: 'infinite', easing: 'steps(1)' } },

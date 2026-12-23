@@ -1,7 +1,8 @@
 // src/core/templates/emotional/st-dusk-layers.ts
 // HY 系列 · 层叠暮色（4:5 竖版）｜ 对标 atmospheric layered hills 的黄昏渐变审美
 import type { Template } from '@/types/types'
-import {SANS, HEI, SERIF, MONO, grainSoft} from '../_fx/trend'
+import { SANS, HEI, SERIF, MONO, grainSoft, fontTok } from '../_fx/trend'
+import { duskRidgeArt } from '../_fx/artP2'
 
 export const stDuskLayersTemplates: Template[] = [
   {
@@ -18,14 +19,10 @@ export const stDuskLayersTemplates: Template[] = [
         layer3: { label: '近景', default: '#3E2A5C', options: ['#3E2A5C', '#2A3A5C', '#4A2A3E', '#2A4A44'] },
         accent: { label: '点缀', default: '#E8748C', options: ['#E8748C', '#E88CA8', '#FF9E7A', '#E8B48C'] }
       },
-      fonts: {
-        display: { label: '英文', default: SERIF, options: [SERIF, SANS, MONO] },
-        cjk: { label: '中文', default: HEI, options: [HEI, SANS, SERIF] },
-        mono: { label: '等宽标注', default: MONO, options: [MONO, SANS, SERIF] }
-      }
+      fonts: { display: fontTok('英文', SERIF, [SERIF, SANS, MONO]), cjk: fontTok('中文', HEI, [HEI, SANS, SERIF]), mono: fontTok('等宽标注', MONO, [MONO, SANS, SERIF]) }
     },
     presets: [
-      { name: '紫橙暮色', colors: { bg: '#2A1B4A', ink: '#FDF3E7', glow: '#F5A25D', layer1: '#A47FB8', layer2: '#6E4E8E', layer3: '#3E2A5C', accent: '#E8748C' } },
+      { name: '紫橙暮色', colors: { bg: '#241A38', ink: '#FDF3E7', glow: '#F5A25D', layer1: '#A47FB8', layer2: '#6E4E8E', layer3: '#3E2A5C', accent: '#E8748C' } },
       { name: '蓝粉黄昏', colors: { bg: '#1B2A4A', ink: '#F0F6FF', glow: '#F5B25D', layer1: '#8FA8CC', layer2: '#4E6A9E', layer3: '#2A3A5C', accent: '#E88CA8' } },
       { name: '玫红夜岭', colors: { bg: '#3A1B33', ink: '#FFF0F3', glow: '#F58A5D', layer1: '#C98FA8', layer2: '#8E4E6E', layer3: '#4A2A3E', accent: '#FF9E7A' } },
       { name: '青绿薄暮', colors: { bg: '#14302E', ink: '#EFFAF5', glow: '#F5C25D', layer1: '#8FB8AE', layer2: '#4E8E7E', layer3: '#2A4A44', accent: '#E8B48C' } }
@@ -58,6 +55,7 @@ export const stDuskLayersTemplates: Template[] = [
       // 第三层（近景）
       { id: 'st-dk-l3', group: 'st-dk-l', type: 'shape', shapeKind: 'circle', x: -520, y: 1010, width: 2100, height: 640, rotation: -3, fill: { $t: 'colors.layer3' }, opacity: 0.92, zIndex: 8, animation: { name: 'drift', duration: 24000, iterationCount: 'infinite', easing: 'ease-in-out' } },
       // 远景灯火（压在远岭线上）
+      { id: 'st-dk-ridge', type: 'image', src: duskRidgeArt('#A47FB8', '#6E4E8E', '#3E2A5C', '#F5A25D'), objectFit: 'fill', x: 0, y: 0, width: 1080, height: 1350, zIndex: 9 },
       { id: 'st-dk-lamp1', type: 'shape', shapeKind: 'circle', x: 250, y: 736, width: 6, height: 6, fill: { $t: 'colors.glow' }, opacity: 0.9, zIndex: 9 },
       { id: 'st-dk-lamp2', type: 'shape', shapeKind: 'circle', x: 832, y: 744, width: 5, height: 5, fill: { $t: 'colors.glow' }, opacity: 0.8, zIndex: 9 },
       // 第四层（前景，与夜色融为一体）

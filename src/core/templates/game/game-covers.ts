@@ -6,7 +6,8 @@
 import type { Template } from '@/types/types'
 import { HEI, SONG, IMPACT, MONO, SANS } from '../_fx/trend'
 import { dotsBg, hatchBg } from '../knowledge/_decor'
-import { svgUri } from '../_fx/common'
+import { svgUri, fontTok } from '../_fx/common'
+import { gameLiveArt, gameGuideArt, gameRankArt, gameEsportsArt } from '../_fx/artP6'
 
 // 聚光灯锥：两道不同宽度的白色多边形叠出体积感（中性 rgba，不跟换色）
 const CONE_URI = svgUri('<polygon points="806,0 1114,0 1560,1080 380,1080" fill="rgba(255,255,255,0.05)"/><polygon points="884,0 1036,0 1320,1080 600,1080" fill="rgba(255,255,255,0.07)"/><ellipse cx="960" cy="1000" rx="520" ry="62" fill="rgba(255,255,255,0.06)"/>', 1920, 1080)
@@ -27,7 +28,7 @@ export const gameCoversTemplates: Template[] = [
         mp: { label: '蓝条色', default: '#4CC9F0', options: ['#4CC9F0', '#52E0A5', '#A78BFA', '#FACC15'] },
         dim: { label: '弱文字', default: '#7C8CA8', options: ['#7C8CA8', '#7FA98F', '#9A86AE', '#A9927C'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, IMPACT] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, IMPACT]) }
     },
     presets: [
       { name: '夜庙红蓝', colors: { bg: '#0B1020', ink: '#F2F6FF', hp: '#FF4D4D', mp: '#4CC9F0', dim: '#7C8CA8' } },
@@ -55,21 +56,15 @@ export const gameCoversTemplates: Template[] = [
       { id: 'gl-chip-t', type: 'text', content: '手残党友好 · 无伤向', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.ink' }, textAlign: 'center', x: 1360, y: 112, width: 420, height: 40, zIndex: 5, animation: { name: 'fadeIn', duration: 420, delay: 260 }, editable: { content: true } },
       // ── 大字关卡名
       { id: 'gl-level', type: 'text', content: 'LEVEL 07', fontFamily: IMPACT, fontSize: 96, letterSpacing: 10, color: { $t: 'colors.mp' }, x: 120, y: 330, width: 720, height: 130, zIndex: 4, animation: { name: 'slideInLeft', duration: 460 }, editable: { content: true } },
-      { id: 'gl-title', type: 'text', content: '沼泽回廊', fontFamily: { $t: 'fonts.heading' }, fontSize: 190, fontWeight: 900, letterSpacing: 8, color: { $t: 'colors.ink' }, x: 120, y: 470, width: 1000, height: 300, zIndex: 5, shadow: { offsetX: 0, offsetY: 0, blur: 44, color: { $t: 'colors.hp' } }, animation: { name: 'slideInLeft', duration: 520, delay: 0 }, editable: { content: true, fontSize: { type: 'range', min: 120, max: 240 } } },
+      { id: 'gl-title', type: 'text', content: '沼泽回廊', fontFamily: { $t: 'fonts.heading' }, fontSize: 190, fontWeight: 900, letterSpacing: 8, color: { $t: 'colors.ink' }, x: 120, y: 470, width: 1000, height: 300, zIndex: 5, animation: { name: 'slideInLeft', duration: 520, delay: 0 }, editable: { content: true, fontSize: { type: 'range', min: 120, max: 240 } } },
       { id: 'gl-sub', type: 'text', content: '第 12 期 · 全流程无伤开荒', fontFamily: HEI, fontSize: 44, fontWeight: 700, color: { $t: 'colors.mp' }, x: 120, y: 800, width: 1000, height: 62, zIndex: 5, animation: { name: 'fadeInUp', duration: 480, delay: 130 }, editable: { content: true } },
       { id: 'gl-note', type: 'text', content: '死亡 0 次 · 键位表在简介第一行', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.dim' }, x: 120, y: 880, width: 1000, height: 50, zIndex: 5, animation: { name: 'fadeInUp', duration: 480, delay: 260 }, editable: { content: true } },
       // ── 手柄虚位（右侧）
       { id: 'gl-pad', type: 'shape', shapeKind: 'rect', x: 1160, y: 400, width: 640, height: 440, borderRadius: 56, border: { width: 6, style: 'dashed', color: { $t: 'colors.dim' } }, zIndex: 3 },
-      { id: 'gl-pad-cap', type: 'text', content: 'GAMEPAD SLOT', fontFamily: MONO, fontSize: 22, letterSpacing: 6, color: { $t: 'colors.dim' }, textAlign: 'center', x: 1160, y: 424, width: 640, height: 34, zIndex: 4, editable: { content: true } },
+      { id: 'gl-scene', type: 'image', src: gameLiveArt(), x: 1176, y: 416, width: 608, height: 408, objectFit: 'fill', zIndex: 2 },
+      { id: 'gl-pad-cap', type: 'text', content: '沼泽回廊 · 实机画面', fontFamily: MONO, fontSize: 22, letterSpacing: 6, color: { $t: 'colors.dim' }, textAlign: 'center', x: 1160, y: 424, width: 640, height: 34, zIndex: 4, editable: { content: true } },
       // 手柄剪影：全部 shape 拼，颜色跟 dim / mp token 走
-      { id: 'gl-pad-body', type: 'shape', shapeKind: 'rect', x: 1270, y: 552, width: 420, height: 200, borderRadius: 96, border: { width: 5, color: { $t: 'colors.dim' } }, zIndex: 4 },
-      { id: 'gl-pad-dv', type: 'shape', shapeKind: 'rect', x: 1344, y: 612, width: 22, height: 80, borderRadius: 10, fill: { $t: 'colors.dim' }, zIndex: 5 },
-      { id: 'gl-pad-dh', type: 'shape', shapeKind: 'rect', x: 1315, y: 641, width: 80, height: 22, borderRadius: 10, fill: { $t: 'colors.dim' }, zIndex: 5 },
-      { id: 'gl-pad-ls', type: 'shape', shapeKind: 'circle', x: 1440, y: 664, width: 52, height: 52, border: { width: 4, color: { $t: 'colors.dim' } }, zIndex: 5 },
-      { id: 'gl-pad-rs', type: 'shape', shapeKind: 'circle', x: 1548, y: 664, width: 52, height: 52, border: { width: 4, color: { $t: 'colors.dim' } }, zIndex: 5 },
-      { id: 'gl-pad-a', type: 'shape', shapeKind: 'circle', x: 1600, y: 580, width: 38, height: 38, fill: { $t: 'colors.mp' }, zIndex: 5, animation: { name: 'heartbeat', duration: 1600, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'gl-pad-b', type: 'shape', shapeKind: 'circle', x: 1552, y: 608, width: 38, height: 38, border: { width: 4, color: { $t: 'colors.mp' } }, zIndex: 5 },
-      { id: 'gl-pad-t', type: 'text', content: '手柄位 · 拖你的截图进来', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, textAlign: 'center', x: 1160, y: 770, width: 640, height: 44, zIndex: 4, editable: { content: true } },
+      { id: 'gl-pad-t', type: 'text', content: '想换自己的截图，拖进来就行', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, textAlign: 'center', x: 1160, y: 770, width: 640, height: 44, zIndex: 4, editable: { content: true } },
       // ── 底部数据胶囊
       { id: 'gl-s1', group: 'gl-s', type: 'shape', shapeKind: 'rect', x: 120, y: 946, width: 300, height: 88, borderRadius: 20, fill: 'rgba(255,255,255,0.06)', zIndex: 4 },
       { id: 'gl-s1-k', type: 'text', content: '用时', fontFamily: HEI, fontSize: 22, color: { $t: 'colors.dim' }, x: 146, y: 962, width: 200, height: 32, zIndex: 5, editable: { content: true } },
@@ -81,7 +76,6 @@ export const gameCoversTemplates: Template[] = [
       { id: 'gl-s3-k', type: 'text', content: '收集', fontFamily: HEI, fontSize: 22, color: { $t: 'colors.dim' }, x: 826, y: 962, width: 200, height: 32, zIndex: 5, editable: { content: true } },
       { id: 'gl-s3-v', type: 'text', content: '12/15', fontFamily: IMPACT, fontSize: 44, color: { $t: 'colors.mp' }, x: 826, y: 996, width: 240, height: 52, zIndex: 5, editable: { content: true } },
       { id: 'gl-rec-d', type: 'shape', shapeKind: 'circle', x: 120, y: 40, width: 16, height: 16, fill: { $t: 'colors.hp' }, zIndex: 5, animation: { name: 'blink', duration: 1300, iterationCount: 'infinite', easing: 'steps(1)' } },
-      { id: 'gl-arrow', type: 'text', content: '↗', fontFamily: SANS, fontSize: 96, fontWeight: 700, color: { $t: 'colors.hp' }, x: 1120, y: 300, width: 120, height: 110, zIndex: 6, animation: { name: 'float', duration: 3600, iterationCount: 'infinite', easing: 'ease-in-out' } }
     ]
   },
 
@@ -97,7 +91,7 @@ export const gameCoversTemplates: Template[] = [
         accent: { label: '印章红', default: '#C8462B', options: ['#C8462B', '#2F7A55', '#A4303F', '#2A4E9B'] },
         dim: { label: '弱文字', default: '#8C7B62', options: ['#8C7B62', '#6F8A76', '#8A6F72', '#6B7A92'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '米纸红印', colors: { bg: '#F5EDDD', ink: '#231A10', accent: '#C8462B', dim: '#8C7B62' } },
@@ -127,8 +121,7 @@ export const gameCoversTemplates: Template[] = [
       // ── 右侧 Boss 虚位
       { id: 'gg-boss', type: 'shape', shapeKind: 'circle', x: 1120, y: 176, width: 680, height: 680, border: { width: 6, style: 'dashed', color: { $t: 'colors.dim' } }, zIndex: 3 },
       { id: 'gg-boss-in', type: 'shape', shapeKind: 'circle', x: 1164, y: 220, width: 592, height: 592, border: { width: 2, color: { $t: 'colors.dim' } }, opacity: 0.6, zIndex: 3, animation: { name: 'pulse', duration: 3400, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'gg-boss-t', type: 'text', content: 'Boss 立绘虚位', fontFamily: SONG, fontSize: 44, color: { $t: 'colors.dim' }, textAlign: 'center', x: 1120, y: 486, width: 680, height: 62, zIndex: 4, editable: { content: true } },
-      { id: 'gg-boss-s', type: 'text', content: '拖张截图进来就能用 · 大小随意', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, textAlign: 'center', x: 1120, y: 562, width: 680, height: 40, zIndex: 4, editable: { content: true } },
+      { id: 'gg-boss-art', type: 'image', src: gameGuideArt(), x: 1140, y: 196, width: 640, height: 640, objectFit: 'fill', zIndex: 2, borderRadius: 320 },
       // ── 亲测通过印章（方形公章：外框 + 内框 + 字）
       { id: 'gg-stamp', type: 'shape', shapeKind: 'rect', x: 1420, y: 706, width: 360, height: 290, borderRadius: 22, border: { width: 12, color: { $t: 'colors.accent' } }, rotation: -10, zIndex: 6, animation: { name: 'zoomIn', duration: 420, delay: 320 } },
       { id: 'gg-stamp-in', type: 'shape', shapeKind: 'rect', x: 1444, y: 730, width: 312, height: 242, borderRadius: 12, border: { width: 3, color: { $t: 'colors.accent' } }, opacity: 0.7, rotation: -10, zIndex: 6 },
@@ -150,7 +143,7 @@ export const gameCoversTemplates: Template[] = [
         gold: { label: '段位金', default: '#E9B949', options: ['#E9B949', '#A78BFA', '#52E0A5', '#F0714A'] },
         dim: { label: '弱文字', default: '#7C8CA8', options: ['#7C8CA8', '#9A86AE', '#7FA98F', '#A9927C'] }
       },
-      fonts: { heading: { label: '标题字体', default: IMPACT, options: [IMPACT, HEI] } }
+      fonts: { heading: fontTok('标题字体', IMPACT, [IMPACT, HEI]) }
     },
     presets: [
       { name: '曜金深夜', colors: { bg: '#0C1120', ink: '#F3F6FF', gold: '#E9B949', dim: '#7C8CA8' } },
@@ -161,18 +154,16 @@ export const gameCoversTemplates: Template[] = [
     canvas: { virtualWidth: 1920, virtualHeight: 1080, defaultWidth: 1920, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
       { id: 'gr-dots', type: 'image', src: dotsBg(1920, 1080, 60, 'rgba(255,255,255,0.05)'), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1 },
-      { id: 'gr-glow', type: 'overlay', background: 'radial-gradient(52% 44% at 22% 42%, rgba(233,185,73,0.20), transparent 70%)', x: 0, y: 0, width: 1920, height: 1080, zIndex: 2 },
       { id: 'gr-kicker', type: 'text', content: '段位结算 · 战绩', fontFamily: MONO, fontSize: 28, fontWeight: 700, letterSpacing: 6, color: { $t: 'colors.gold' }, x: 120, y: 100, width: 900, height: 40, zIndex: 4, animation: { name: 'fadeIn', duration: 420 }, editable: { content: true } },
       { id: 'gr-up', type: 'shape', shapeKind: 'rect', x: 1380, y: 88, width: 400, height: 72, borderRadius: 36, fill: 'rgba(255,255,255,0.06)', border: { width: 3, color: { $t: 'colors.gold' } }, zIndex: 4 },
-      { id: 'gr-up-t', type: 'text', content: '↑ 12 名 · 排名提升', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.ink' }, textAlign: 'center', x: 1380, y: 106, width: 400, height: 40, zIndex: 5, animation: { name: 'fadeIn', duration: 420, delay: 260 }, editable: { content: true } },
+      { id: 'gr-up-t', type: 'text', content: '排名提升 12 名', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.ink' }, textAlign: 'center', x: 1380, y: 106, width: 400, height: 40, zIndex: 5, animation: { name: 'fadeIn', duration: 420, delay: 260 }, editable: { content: true } },
       // ── 段位徽章
-      { id: 'gr-crest-glow', type: 'shape', shapeKind: 'circle', x: 180, y: 310, width: 300, height: 300, fill: { $t: 'colors.gold' }, opacity: 0.10, zIndex: 3, shadow: { offsetX: 0, offsetY: 0, blur: 60, color: { $t: 'colors.gold' } }, animation: { name: 'pulse', duration: 3200, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'gr-crest', type: 'shape', shapeKind: 'circle', x: 120, y: 250, width: 420, height: 420, border: { width: 6, color: { $t: 'colors.gold' } }, zIndex: 4 },
       { id: 'gr-crest-dia', type: 'shape', shapeKind: 'rect', x: 230, y: 360, width: 200, height: 200, border: { width: 3, color: { $t: 'colors.dim' } }, rotation: 45, zIndex: 4 },
-      { id: 'gr-crest-t', type: 'text', content: '52 星', fontFamily: IMPACT, fontSize: 96, color: { $t: 'colors.gold' }, textAlign: 'center', x: 120, y: 396, width: 420, height: 116, zIndex: 5, editable: { content: true } },
+      { id: 'gr-trophy', type: 'image', src: gameRankArt(), x: 165, y: 262, width: 330, height: 330, objectFit: 'fill', zIndex: 3, borderRadius: 165 },
+      { id: 'gr-crest-t', type: 'text', content: '52 星', fontFamily: IMPACT, fontSize: 64, color: { $t: 'colors.gold' }, textAlign: 'center', x: 120, y: 548, width: 420, height: 76, zIndex: 5, editable: { content: true } },
       // ── 段位大字
-      { id: 'gr-rank-ghost', type: 'text', content: '当前段位', fontFamily: { $t: 'fonts.heading' }, fontSize: 190, fontWeight: 900, letterSpacing: 8, color: { $t: 'colors.gold' }, opacity: 0.28, x: 640, y: 268, width: 1000, height: 300, zIndex: 4 },
-      { id: 'gr-rank', type: 'text', content: '当前段位', fontFamily: { $t: 'fonts.heading' }, fontSize: 190, fontWeight: 900, letterSpacing: 8, color: { $t: 'colors.ink' }, x: 620, y: 250, width: 1000, height: 300, zIndex: 5, shadow: { offsetX: 0, offsetY: 0, blur: 56, color: { $t: 'colors.gold' } }, animation: { name: 'slideInLeft', duration: 520, delay: 130 }, editable: { content: true, fontSize: { type: 'range', min: 120, max: 240 } } },
+      { id: 'gr-rank', type: 'text', content: '当前段位', fontFamily: { $t: 'fonts.heading' }, fontSize: 190, fontWeight: 900, letterSpacing: 8, color: { $t: 'colors.ink' }, x: 620, y: 250, width: 1000, height: 300, zIndex: 5, animation: { name: 'slideInLeft', duration: 520, delay: 130 }, editable: { content: true, fontSize: { type: 'range', min: 120, max: 240 } } },
       { id: 'gr-sub', type: 'text', content: '当前排名 · 第 38 名', fontFamily: HEI, fontSize: 44, fontWeight: 700, color: { $t: 'colors.gold' }, x: 620, y: 580, width: 1160, height: 62, zIndex: 5, animation: { name: 'fadeInUp', duration: 480, delay: 260 }, editable: { content: true } },
       // ── 分段进度条
       { id: 'gr-pg-t', type: 'text', content: '距下一目标 · 还差 3 分', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 120, y: 690, width: 700, height: 40, zIndex: 4, editable: { content: true } },
@@ -213,7 +204,7 @@ export const gameCoversTemplates: Template[] = [
         right: { label: '右队色', default: '#F43F5E', options: ['#F43F5E', '#F6A93B', '#EC4899', '#A3E635'] },
         dim: { label: '弱文字', default: '#7E8AA0', options: ['#7E8AA0', '#A08A94', '#7E9AA0', '#9A917E'] }
       },
-      fonts: { heading: { label: '标题字体', default: IMPACT, options: [IMPACT, HEI] } }
+      fonts: { heading: fontTok('标题字体', IMPACT, [IMPACT, HEI]) }
     },
     presets: [
       { name: '青蓝对猩红', colors: { bg: '#080C14', ink: '#F5F8FF', left: '#22D3EE', right: '#F43F5E', dim: '#7E8AA0' } },
@@ -225,6 +216,7 @@ export const gameCoversTemplates: Template[] = [
     elements: [
       { id: 'es-cone', type: 'image', src: CONE_URI, x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1, animation: { name: 'pulse', duration: 5200, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'es-vig', type: 'overlay', background: 'radial-gradient(76% 62% at 50% 40%, rgba(0,0,0,0) 44%, rgba(0,0,0,0.62) 100%)', x: 0, y: 0, width: 1920, height: 1080, zIndex: 2 },
+      { id: 'es-arena', type: 'image', src: gameEsportsArt(), x: 1180, y: 306, width: 600, height: 380, objectFit: 'fill', zIndex: 2 },
       // ── 顶部：直播角标 + 赛事名
       { id: 'es-live-d', type: 'shape', shapeKind: 'circle', x: 120, y: 92, width: 22, height: 22, fill: { $t: 'colors.right' }, zIndex: 5, animation: { name: 'blink', duration: 1300, iterationCount: 'infinite', easing: 'steps(1)' } },
       { id: 'es-kicker', type: 'text', content: '电竞总决赛 · 第五局 · 名场面', fontFamily: HEI, fontSize: 28, fontWeight: 700, letterSpacing: 4, color: { $t: 'colors.right' }, x: 170, y: 84, width: 900, height: 40, zIndex: 5, animation: { name: 'fadeIn', duration: 420 }, editable: { content: true } },

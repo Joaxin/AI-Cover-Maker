@@ -5,15 +5,10 @@
 //     质感批的版本统一加 Soft 后缀。
 import type { CanvasElement } from '@/types/types'
 
-export const SANS = 'Helvetica, Arial, sans-serif'
-
-export const HEI = '"PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif'
-
-export const SONG = 'Songti SC, SimSun, serif'
-
-export const MONO = 'Consolas, Menlo, "Courier New", monospace'
-
-export const IMPACT = 'Impact, "Arial Black", Haettenschweiler, sans-serif'
+// 字体常量与 fontTok 的统一定义在 _fx/common，这里转出保住既有 trend import 路径不变。
+// HEI/SONG 已在 common 改指内置 OFL 字体栈（思源黑/思源宋）；HAND/DISPLAY/KUAILE/BRUSH
+// 为字体线新增的内置栈（霞鹜文楷/得意黑/站酷快乐体/马善政），同样定义在 common 并在此转出。
+export { SANS, HEI, YAHEI, SONG, SONG_ST, STSONG, SERIF, MONO, COURIER, IMPACT, IMPACT_SANS, HEAD, KAITI, CN_HAND, HAND, DISPLAY, KUAILE, BRUSH, FANG, ROUNDED, COMIC, INTER, SYSTEM_UI, fontTok } from './common'
 
 export function seeded(seed: number) { let x = seed; return () => (x = (x * 1103515245 + 12345) & 0x7fffffff) }
 
@@ -97,8 +92,6 @@ export function tornEdge(w: number, h: number, fill: string, teeth = 26) {
   d += ` L${w} ${h} Z`
   return `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d='${d}' fill='${fill}'/></svg>`
 }
-
-export const SERIF = 'Didot, "Bodoni MT", Georgia, serif'
 
 /** 柔光团：一圈圈同心圆由大到小叠出来，等价于径向渐变但跟随 token 换色 */
 export function aura(prefix: string, cx: number, cy: number, maxR: number, token: string, steps = 6): CanvasElement[] {

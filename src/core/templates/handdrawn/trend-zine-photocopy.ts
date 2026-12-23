@@ -2,7 +2,7 @@
 // 当红趋势批 → 归入「手绘风」（handdrawn） ｜ 5. 复印机 Zine（3:4）
 // 迁移自 src/core/templates/trend/：模板内容、素材函数与外观保持不变，只改分类归属。
 import type { Template } from '@/types/types'
-import { SANS, HEI, SONG, MONO, IMPACT, grain, halftone, tape, tornEdge } from '../_fx/trend'
+import { SANS, HEI, SONG, MONO, IMPACT, grain, halftone, tape, tornEdge, fontTok } from '../_fx/trend'
 
 export const trendZinePhotocopyTemplates: Template[] = [
   {
@@ -16,7 +16,7 @@ export const trendZinePhotocopyTemplates: Template[] = [
         accent: { label: '单色荧光', default: '#E11D48', options: ['#E11D48', '#2563EB', '#15803D', '#B45309'] },
         ghost: { label: '重影灰', default: '#B8B4AC', options: ['#B8B4AC', '#D6D3D1', '#9CA3AF', '#A8A29E'] }
       },
-      fonts: { latin: { label: '英文标题', default: IMPACT, options: [IMPACT, '"Courier New", Georgia, monospace', SANS] }, cjk: { label: '中文正文', default: SONG, options: [SONG, HEI, MONO] } }
+      fonts: { latin: fontTok('英文标题', IMPACT, [IMPACT, '"Courier New", Georgia, monospace', SANS]), cjk: fontTok('中文正文', SONG, [SONG, HEI, MONO]) }
     },
     presets: [
       { name: '红黑复印', colors: { paper: '#F2F0EB', ink: '#131313', accent: '#E11D48', ghost: '#B8B4AC' } },

@@ -1,3 +1,6 @@
+import { HAND, IMPACT_SANS, COURIER, fontTok, COMIC } from '../_fx/common'
+import { sketchbookArt } from '../_fx/artC'
+import { markerStickArt } from '../_fx/artP1'
 import type { Template } from '@/types/types'
 
 // 手绘涂鸦装饰（原创 SVG，纸感线稿）
@@ -46,53 +49,31 @@ const SB_RIP_SVG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/s
 
 export const handdrawnTemplates: Template[] = [
   {
-    id: 'handdrawn-sketchbook', name: '草图本手绘随笔', version: '1.2.0', category: 'handdrawn', tags: ['handdrawn', 'sketch', 'pencil', 'doodle', 'kraft'],
-    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23fef3c7"/><g stroke="%23b45309" stroke-width="1" opacity="0.28"><line x1="20" y1="40" x2="84" y2="40"/><line x1="20" y1="55" x2="84" y2="55"/><line x1="20" y1="70" x2="84" y2="70"/><line x1="20" y1="85" x2="84" y2="85"/></g><rect x="15" y="14" width="72" height="72" rx="6" fill="none" stroke="%2378350f" stroke-width="1.6" stroke-dasharray="3,3"/><g fill="%23fef3c7" stroke="%2378350f" stroke-width="1.2"><circle cx="9" cy="24" r="3"/><circle cx="9" cy="42" r="3"/><circle cx="9" cy="60" r="3"/><circle cx="9" cy="78" r="3"/></g><line x1="17" y1="15" x2="85" y2="15" stroke="%2378350f" stroke-width="1" stroke-dasharray="3 3" opacity="0.4"/><g fill="%23fde68a" opacity="0.85"><rect x="2" y="8" width="16" height="6" transform="rotate(-38 10 11)"/><rect x="82" y="8" width="16" height="6" transform="rotate(38 90 11)"/><rect x="2" y="86" width="16" height="6" transform="rotate(38 10 89)"/><rect x="82" y="86" width="16" height="6" transform="rotate(-38 90 89)"/></g><rect x="24" y="24" width="42" height="5" fill="%2378350f"/><rect x="25" y="25" width="42" height="5" fill="%23dc2626" opacity="0.22"/><rect x="24" y="32" width="30" height="4" fill="%2392400e"/><path d="M24 44 C 38 41, 50 47, 66 43" fill="none" stroke="%23dc2626" stroke-width="2" stroke-linecap="round"/><rect x="25" y="47" width="34" height="1.6" fill="%23dc2626" opacity="0.5"/><circle cx="80" cy="58" r="4.5" fill="none" stroke="%23dc2626" stroke-width="1.4"/><rect x="78" y="63" width="5" height="2" fill="%23dc2626"/><text x="60" y="76" font-size="6" fill="%23dc2626" opacity="0.9" font-family="sans-serif" transform="rotate(-6 66 74)">别撕这页</text><path d="M78 78 L88 78 L88 88 Z" fill="%2378350f" opacity="0.18"/></svg>',
+    id: 'handdrawn-sketchbook', name: '草图本手绘随笔', version: '2.0.0', category: 'handdrawn', tags: ['handdrawn', 'sketch', 'pencil', 'doodle', 'kraft'],
+    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23E8D5AE"/><rect x="10" y="8" width="82" height="84" fill="%23FEF6E0"/><circle cx="56" cy="40" r="17" fill="none" stroke="%235B4632" stroke-width="2.4"/><path d="M42 30 L40 16 L52 24 M70 30 L72 16 L60 24" fill="none" stroke="%235B4632" stroke-width="2.4"/><ellipse cx="56" cy="70" rx="19" ry="16" fill="none" stroke="%235B4632" stroke-width="2.4"/><text x="16" y="22" font-family="serif" font-size="9" font-weight="700" fill="%235B4632">SKETCH</text></svg>',
     tokens: {
       colors: {
-        bg: { label: '纸面', default: '#FEF3C7', options: ['#FEF3C7', '#FFFBEB', '#FDF6E3', '#FFEDD5', '#E7E5E4', '#0F172A'] },
-        ink: { label: '主墨色', default: '#78350F', options: ['#78350F', '#92400E', '#292524', '#1C1917', '#1E3A8A', '#FDE047', '#7C2D12'] },
-        body: { label: '正文色', default: '#92400E', options: ['#92400E', '#78350F', '#57534E', '#334155', '#7C2D12', '#FDE68A', '#9A3412'] },
-        accent: { label: '涂鸦强调', default: '#DC2626', options: ['#DC2626', '#EA580C', '#0D9488', '#4338CA', '#FDE047', '#F97316'] },
-        annotation: { label: '注释色', default: '#B45309', options: ['#B45309', '#D97706', '#78716C', '#64748B', '#94A3B8'] }
+        bg: { label: '纸面', default: '#E8D5AE', options: ['#E8D5AE', '#EFE0BC', '#E3D0A4', '#F0E2C4'] },
+        ink: { label: '主墨色', default: '#5B4632', options: ['#5B4632', '#4A3A28', '#6B5138', '#3E3226'] },
+        body: { label: '正文色', default: '#6B5138', options: ['#6B5138', '#7A5F42', '#5C4630', '#4A3A28'] },
+        accent: { label: '涂鸦强调', default: '#C0392B', options: ['#C0392B', '#B23A2E', '#C75146', '#A63A2E'] },
+        annotation: { label: '注释色', default: '#9C6B3A', options: ['#9C6B3A', '#B07B45', '#8A5F30', '#A87848'] }
       },
-      fonts: {
-        hand: { label: '手写字体', default: 'Courier New, Georgia, monospace', options: ['Courier New, Georgia, monospace', 'Courier New, monospace', 'Comic Sans MS, cursive'] }
-      }
+      fonts: { hand: fontTok('手写字', HAND, [HAND, COMIC]) }
     },
     presets: [
-      { name: '牛皮纸暖棕', colors: { bg: '#FEF3C7', ink: '#78350F', body: '#92400E', accent: '#DC2626', annotation: '#B45309' } },
-      { name: '米纸炭墨', colors: { bg: '#FDF6E3', ink: '#292524', body: '#57534E', accent: '#EA580C', annotation: '#78716C' } },
-      { name: '橘调速写', colors: { bg: '#FFEDD5', ink: '#7C2D12', body: '#9A3412', accent: '#0D9488', annotation: '#B45309' } },
-      { name: '黑板粉彩', colors: { bg: '#0F172A', ink: '#FDE047', body: '#FDE68A', accent: '#F97316', annotation: '#94A3B8' } }
+      { name: '牛皮纸暖棕', colors: { bg: '#E8D5AE', ink: '#5B4632', body: '#6B5138', accent: '#C0392B', annotation: '#9C6B3A' } },
+      { name: '米纸炭墨', colors: { bg: '#EFE0BC', ink: '#4A3A28', body: '#7A5F42', accent: '#B23A2E', annotation: '#B07B45' } },
+      { name: '旧速写本', colors: { bg: '#E3D0A4', ink: '#6B5138', body: '#5C4630', accent: '#C75146', annotation: '#8A5F30' } },
+      { name: '浅牛皮', colors: { bg: '#F0E2C4', ink: '#3E3226', body: '#4A3A28', accent: '#A63A2E', annotation: '#A87848' } }
     ],
-    canvas: { virtualWidth: 1000, virtualHeight: 1000, defaultWidth: 1000, defaultHeight: 1000, backgroundColor: { $t: 'colors.bg' }, backgroundImage: KRAFT_DOT_SVG },
+    canvas: { virtualWidth: 1000, virtualHeight: 1000, defaultWidth: 1000, defaultHeight: 1000, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      // —— 纸面层：撕除线 + 螺旋装订孔 + 页面横线 + 装订侧阴影 ——
-      { id: 'sb-rip', type: 'image', src: SB_RIP_SVG, objectFit: 'contain', x: 90, y: 76, width: 820, height: 24, zIndex: 1 },
-      ...SB_HOLES,
-      ...SB_RULES,
-      { id: 'sb-gutter', type: 'shape', shapeKind: 'rect', x: 76, y: 96, width: 20, height: 808, fill: { $t: 'colors.ink' }, opacity: 0.08, borderRadius: 10, zIndex: 1 },
-      { id: 'doodle-box', type: 'shape', shapeKind: 'rect', x: 90, y: 90, width: 820, height: 820, border: { color: { $t: 'colors.ink' }, width: 4, style: 'dashed' }, borderRadius: 16, zIndex: 1 },
-      // —— 标题区：主标题 + 错位回声 + 双层笔触划线 ——
-      { id: 'sketch-title', type: 'text', content: 'CREATIVE\nSKETCHBOOK', fontFamily: { $t: 'fonts.hand' }, fontSize: 64, fontWeight: '900', color: { $t: 'colors.ink' }, lineHeight: 1.2, x: 140, y: 160, width: 720, height: 180, zIndex: 2, animation: { name: 'fadeInUp', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 40, max: 96 }, position: true } },
-      { id: 'sketch-title-echo', type: 'text', content: 'CREATIVE\nSKETCHBOOK', fontFamily: { $t: 'fonts.hand' }, fontSize: 64, fontWeight: '900', color: { $t: 'colors.accent' }, opacity: 0.22, rotation: 1.6, lineHeight: 1.2, x: 155, y: 172, width: 720, height: 180, zIndex: 1 },
-      { id: 'underline-scribble', type: 'image', src: SCRIBBLE_UNDERLINE_SVG, objectFit: 'contain', x: 150, y: 340, width: 380, height: 34, zIndex: 3, animation: { name: 'inkReveal', duration: 900, delay: 400 } },
-      { id: 'sb-stroke-thin', type: 'shape', shapeKind: 'rect', x: 158, y: 372, width: 330, height: 6, fill: { $t: 'colors.accent' }, opacity: 0.45, rotation: 1.4, borderRadius: 3, zIndex: 3 },
-      { id: 'doodle-body', type: 'text', content: '“Art is not what you see, but what you make others see.”\n\n— Handcrafted thoughts, ideas and visual notes from the studio desk.', fontFamily: { $t: 'fonts.hand' }, fontSize: 26, fontWeight: '600', color: { $t: 'colors.body' }, lineHeight: 1.6, x: 140, y: 420, width: 640, height: 240, zIndex: 2, editable: { content: true, fontSize: { type: 'range', min: 18, max: 40 }, position: true } },
-      // —— 散布小速写：灯泡简笔（圆 + 灯座） + 旁注手写字 ——
-      { id: 'sb-doodle-bulb', type: 'shape', shapeKind: 'circle', x: 824, y: 424, width: 54, height: 54, border: { color: { $t: 'colors.accent' }, width: 4, style: 'solid' }, opacity: 0.8, rotation: 8, zIndex: 4, animation: { name: 'twinkle', duration: 3400, iterationCount: 'infinite' } },
-      { id: 'sb-doodle-bulb-base', type: 'shape', shapeKind: 'rect', x: 840, y: 480, width: 22, height: 9, fill: { $t: 'colors.accent' }, opacity: 0.8, rotation: 8, borderRadius: 4, zIndex: 4 },
-      { id: 'sb-side-note', type: 'text', content: '第 47 次改稿\n先别撕这一页', fontFamily: 'Comic Sans MS, cursive', fontSize: 22, fontWeight: '700', color: { $t: 'colors.accent' }, opacity: 0.85, rotation: -6, x: 640, y: 700, width: 200, height: 64, zIndex: 5, editable: { content: true } },
-      { id: 'star-a', type: 'image', src: STAR_DOODLE_SVG, objectFit: 'contain', x: 720, y: 560, width: 84, height: 84, zIndex: 4, animation: { name: 'twinkle', duration: 2600, iterationCount: 'infinite' } },
-      { id: 'curved-arrow', type: 'image', src: CURVED_ARROW_SVG, objectFit: 'contain', x: 300, y: 660, width: 150, height: 120, zIndex: 4, animation: { name: 'swing', duration: 2400, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      // —— 页角翻页 + 四角胶带（压在纸面上方） ——
-      { id: 'sb-corner-curl', type: 'shape', shapeKind: 'rect', x: 838, y: 838, width: 76, height: 76, fill: { $t: 'colors.ink' }, opacity: 0.14, rotation: 45, borderRadius: 12, shadow: { offsetX: 4, offsetY: 6, blur: 12, color: 'rgba(0,0,0,0.18)' }, zIndex: 5 },
-      { id: 'tape-tl', type: 'image', src: TAPE_SVG, objectFit: 'contain', x: 66, y: 74, width: 150, height: 56, rotation: -38, zIndex: 6 },
-      { id: 'tape-tr', type: 'image', src: TAPE_SVG, objectFit: 'contain', x: 784, y: 74, width: 150, height: 56, rotation: 38, zIndex: 6 },
-      { id: 'tape-bl', type: 'image', src: TAPE_SVG, objectFit: 'contain', x: 66, y: 870, width: 150, height: 56, rotation: 38, zIndex: 6 },
-      { id: 'tape-br', type: 'image', src: TAPE_SVG, objectFit: 'contain', x: 786, y: 872, width: 150, height: 56, rotation: -38, zIndex: 6 },
-      { id: 'footer-hand', type: 'text', content: 'sketched by hand · no.01', fontFamily: { $t: 'fonts.hand' }, fontSize: 20, fontWeight: '700', color: { $t: 'colors.annotation' }, x: 520, y: 840, width: 240, height: 34, textAlign: 'right', zIndex: 5, editable: { content: true } }
+      { id: 'page', type: 'image', src: sketchbookArt(), objectFit: 'fill', x: 0, y: 0, width: 1000, height: 1000, zIndex: 1, animation: { name: 'fadeIn', duration: 1000 } },
+      { id: 'sketch-title', type: 'text', content: 'CREATIVE\nSKETCHBOOK', fontFamily: { $t: 'fonts.hand' }, fontSize: 54, fontWeight: '700', lineHeight: 1.18, letterSpacing: 2, color: { $t: 'colors.ink' }, rotation: -2, x: 196, y: 118, width: 440, height: 140, zIndex: 5, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true } },
+      { id: 'sb-side-note', type: 'text', content: '第 47 次改稿\n先别撕这一页', fontFamily: { $t: 'fonts.hand' }, fontSize: 34, lineHeight: 1.4, color: { $t: 'colors.accent' }, rotation: -3, x: 196, y: 356, width: 260, height: 104, zIndex: 5, editable: { content: true } },
+      { id: 'doodle-body', type: 'text', content: '画的不是猫，\n是它睡着的样子。', fontFamily: { $t: 'fonts.hand' }, fontSize: 34, lineHeight: 1.45, color: { $t: 'colors.body' }, x: 628, y: 756, width: 252, height: 112, zIndex: 5, editable: { content: true } },
+      { id: 'footer-hand', type: 'text', content: 'sketched by hand · no.01', fontFamily: { $t: 'fonts.hand' }, fontSize: 28, letterSpacing: 2, color: { $t: 'colors.annotation' }, x: 196, y: 856, width: 420, height: 42, zIndex: 5, editable: { content: true } }
     ]
   },
   {
@@ -106,9 +87,7 @@ export const handdrawnTemplates: Template[] = [
         highlight: { label: '荧光底色', default: '#FEF08A', options: ['#FEF08A', '#BBF7D0', '#BFDBFE', '#FBCFE8', '#FDE047'] },
         annotation: { label: '注释色', default: '#64748B', options: ['#64748B', '#94A3B8', '#78716C'] }
       },
-      fonts: {
-        heading: { label: '标题字体', default: 'Impact, sans-serif', options: ['Impact, sans-serif', 'Arial Black, sans-serif', 'Courier New, monospace'] }
-      }
+      fonts: { heading: fontTok('标题字体', IMPACT_SANS, [IMPACT_SANS, 'Arial Black, sans-serif', COURIER]) }
     },
     presets: [
       { name: '白纸红笔', colors: { bg: '#FFFFFF', ink: '#0F172A', accent: '#DC2626', highlight: '#FEF08A', annotation: '#64748B' } },
@@ -130,7 +109,7 @@ export const handdrawnTemplates: Template[] = [
       // 记号笔粗下划线：双层错位，模仿两遍笔触压不满的毛边
       { id: 'ms-stroke-1', type: 'shape', shapeKind: 'rect', x: 104, y: 546, width: 404, height: 15, fill: { $t: 'colors.accent' }, opacity: 0.9, rotation: -1.4, borderRadius: 8, zIndex: 2 },
       { id: 'ms-stroke-2', type: 'shape', shapeKind: 'rect', x: 114, y: 565, width: 348, height: 8, fill: { $t: 'colors.accent' }, opacity: 0.5, rotation: 1.3, borderRadius: 4, zIndex: 2 },
-      { id: 'pencil-annotation', type: 'text', content: '// drawn with 0.5mm ballpoint pen on recycled paper', fontFamily: 'Courier New, monospace', fontSize: 20, fontWeight: '600', color: { $t: 'colors.annotation' }, x: 100, y: 820, width: 700, height: 40, zIndex: 2, editable: { content: true } },
+      { id: 'pencil-annotation', type: 'text', content: '// drawn with 0.5mm ballpoint pen on recycled paper', fontFamily: COURIER, fontSize: 20, fontWeight: '600', color: { $t: 'colors.annotation' }, x: 100, y: 820, width: 700, height: 40, zIndex: 2, editable: { content: true } },
       // —— 涂鸦层：圈圈 / 星芒 / 闪电 / 箭头 ——
       { id: 'ms-ring-raw', type: 'shape', shapeKind: 'circle', x: 88, y: 172, width: 198, height: 134, border: { color: { $t: 'colors.accent' }, width: 5, style: 'solid' }, opacity: 0.9, rotation: -7, zIndex: 3, animation: { name: 'wobble', duration: 3400, iterationCount: 'infinite' } },
       { id: 'circle-doodle', type: 'shape', shapeKind: 'circle', x: 620, y: 176, width: 260, height: 150, border: { color: { $t: 'colors.accent' }, width: 6, style: 'solid' }, rotation: -10, zIndex: 3, animation: { name: 'wobble', duration: 3000, iterationCount: 'infinite' } },
@@ -138,16 +117,15 @@ export const handdrawnTemplates: Template[] = [
       { id: 'ms-bolt-1', group: 'ms-bolt-', type: 'shape', shapeKind: 'rect', x: 894, y: 566, width: 11, height: 46, fill: { $t: 'colors.accent' }, opacity: 0.9, rotation: 22, borderRadius: 5, zIndex: 3 },
       { id: 'ms-bolt-2', group: 'ms-bolt-', type: 'shape', shapeKind: 'rect', x: 872, y: 604, width: 42, height: 10, fill: { $t: 'colors.accent' }, opacity: 0.9, rotation: -10, borderRadius: 5, zIndex: 3 },
       { id: 'ms-bolt-3', group: 'ms-bolt-', type: 'shape', shapeKind: 'rect', x: 898, y: 612, width: 11, height: 44, fill: { $t: 'colors.accent' }, opacity: 0.9, rotation: 22, borderRadius: 5, zIndex: 3 },
-      { id: 'ms-star-1', type: 'text', content: '★', fontFamily: 'Arial Black, sans-serif', fontSize: 40, fontWeight: '700', color: { $t: 'colors.accent' }, rotation: 16, x: 742, y: 450, width: 62, height: 62, zIndex: 3, animation: { name: 'twinkle', duration: 2600, iterationCount: 'infinite' } },
-      { id: 'ms-star-2', type: 'text', content: '✦', fontFamily: 'Arial Black, sans-serif', fontSize: 34, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.6, rotation: -18, x: 262, y: 866, width: 48, height: 48, zIndex: 3, animation: { name: 'sparkle', duration: 3200, delay: 500, iterationCount: 'infinite' } },
       { id: 'arrow-doodle', type: 'image', src: CURVED_ARROW_SVG, objectFit: 'contain', x: 640, y: 660, width: 170, height: 130, rotation: 30, zIndex: 3, animation: { name: 'swing', duration: 2600, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
       // —— 手写作业：页眉小字 + 圈内批注 + 散落便签 ——
-      { id: 'ms-kicker', type: 'text', content: 'MARKER NOTES NO.07 / 03:47 AM', fontFamily: 'Courier New, monospace', fontSize: 22, fontWeight: '700', color: { $t: 'colors.annotation' }, letterSpacing: 7, x: 102, y: 132, width: 640, height: 32, zIndex: 3 },
-      { id: 'ms-note-circle', type: 'text', content: '三分钟内画完\n不许用橡皮', fontFamily: 'Comic Sans MS, cursive', fontSize: 30, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', lineHeight: 1.35, rotation: -10, x: 640, y: 208, width: 220, height: 88, zIndex: 4, editable: { content: true } },
+      { id: 'ms-kicker', type: 'text', content: 'MARKER NOTES NO.07 / 03:47 AM', fontFamily: COURIER, fontSize: 22, fontWeight: '700', color: { $t: 'colors.annotation' }, letterSpacing: 7, x: 102, y: 132, width: 640, height: 32, zIndex: 3 },
+      { id: 'ms-note-circle', type: 'text', content: '三分钟内画完\n不许用橡皮', fontFamily: COMIC, fontSize: 30, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', lineHeight: 1.35, rotation: -10, x: 640, y: 208, width: 220, height: 88, zIndex: 4, editable: { content: true } },
       // 字号阶梯：46→40（星芒）、32→34（便签主句）拉开 9% 以上的档位差，避免 48≈46、34≈32、32≈30 挤成一团
-      { id: 'ms-note-1', type: 'text', content: '火柴人先站稳，再谈风格', fontFamily: 'Comic Sans MS, cursive', fontSize: 34, fontWeight: '700', color: { $t: 'colors.ink' }, rotation: -1.2, x: 102, y: 602, width: 520, height: 50, zIndex: 3, editable: { content: true, position: true } },
-      { id: 'ms-note-2', type: 'text', content: '涂坏的那一格，常常是最好看的一格', fontFamily: 'Comic Sans MS, cursive', fontSize: 26, fontWeight: '600', color: { $t: 'colors.annotation' }, rotation: 0.9, x: 104, y: 658, width: 560, height: 40, zIndex: 3, editable: { content: true } },
-      { id: 'ms-note-tail', type: 'text', content: '（背面也画满了，别撕）', fontFamily: 'Comic Sans MS, cursive', fontSize: 24, fontWeight: '600', color: { $t: 'colors.annotation' }, textAlign: 'right', rotation: -6, x: 626, y: 872, width: 300, height: 36, zIndex: 3, editable: { content: true } },
+      { id: 'stick-figures', type: 'image', src: markerStickArt('#0F172A', '#DC2626'), objectFit: 'fill', x: 462, y: 528, width: 520, height: 420, zIndex: 3 },
+      { id: 'ms-note-1', type: 'text', content: '火柴人先站稳，再谈风格', fontFamily: COMIC, fontSize: 34, fontWeight: '700', color: { $t: 'colors.ink' }, rotation: -1.2, x: 102, y: 602, width: 520, height: 50, zIndex: 3, editable: { content: true, position: true } },
+      { id: 'ms-note-2', type: 'text', content: '涂坏的那一格，常常是最好看的一格', fontFamily: COMIC, fontSize: 26, fontWeight: '600', color: { $t: 'colors.annotation' }, rotation: 0.9, x: 104, y: 658, width: 560, height: 40, zIndex: 3, editable: { content: true } },
+      { id: 'ms-note-tail', type: 'text', content: '（背面也画满了，别撕）', fontFamily: COMIC, fontSize: 24, fontWeight: '600', color: { $t: 'colors.annotation' }, textAlign: 'right', rotation: -6, x: 626, y: 872, width: 300, height: 36, zIndex: 3, editable: { content: true } },
       // —— 四角胶带条（压在纸面上方）——
       msTape('ms-tape-tl', -12, 88, 170, 44, -36, 9),
       msTape('ms-tape-tr', 714, 10, 170, 44, 34, 9),

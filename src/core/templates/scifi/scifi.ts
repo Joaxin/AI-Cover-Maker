@@ -1,4 +1,6 @@
 // src/core/templates/scifi/scifi.ts
+import { SANS, IMPACT_SANS, COURIER, fontTok } from '../_fx/common'
+import { odysseyShipP3, monolithP3 } from '../_fx/artP3'
 import type { Template } from '@/types/types'
 export const scifiTemplates: Template[] = [
 {
@@ -11,7 +13,7 @@ export const scifiTemplates: Template[] = [
       primary: { label: '主色', default: '#FFFFFF', options: ['#FFFFFF', '#F8FAFC', '#E2E8F0'] },
       accent: { label: '辅色', default: '#818CF8', options: ['#818CF8', '#6366F1', '#A78BFA', '#38BDF8', '#F472B6'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'Helvetica, Arial, sans-serif', options: ['Helvetica, Arial, sans-serif', 'Impact, sans-serif', 'Courier New, monospace'] } }
+    fonts: { heading: fontTok('标题字体', SANS, [SANS, IMPACT_SANS, COURIER]) }
   },
   presets: [
     { name: '靛蓝星云', colors: { bg: '#02040A', primary: '#FFFFFF', accent: '#818CF8' } },
@@ -22,7 +24,7 @@ export const scifiTemplates: Template[] = [
   canvas: { virtualWidth: 1000, virtualHeight: 1000, defaultWidth: 1000, defaultHeight: 1000, backgroundColor: { $t: 'colors.bg' }, backgroundImage: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000"><circle cx="850" cy="150" r="3" fill="%23ffffff" opacity="0.8"/><circle cx="150" cy="450" r="2" fill="%23ffffff" opacity="0.5"/><circle cx="650" cy="750" r="4" fill="%23818cf8" opacity="0.7"/><circle cx="420" cy="260" r="2" fill="%23ffffff" opacity="0.6"/><circle cx="900" cy="620" r="2.5" fill="%23ffffff" opacity="0.5"/></svg>' },
   elements: [
     // ── 星云层：两团低透明椭圆互叠，模拟 blur 出来的气体云
-    { id: 'nebula-core', type: 'shape', shapeKind: 'circle', x: -80, y: -100, width: 880, height: 600, fill: { $t: 'colors.accent' }, opacity: 0.1, zIndex: 1, shadow: { color: { $t: 'colors.accent' }, blur: 120, offsetX: 0, offsetY: 0 }, animation: { name: 'glow', duration: 9000, iterationCount: 'infinite', easing: 'ease-in-out' } },
+    { id: 'nebula-core', type: 'shape', shapeKind: 'circle', x: -80, y: -100, width: 880, height: 600, fill: { $t: 'colors.accent' }, opacity: 0.05, zIndex: 1, shadow: { color: { $t: 'colors.accent' }, blur: 120, offsetX: 0, offsetY: 0 }, animation: { name: 'glow', duration: 9000, iterationCount: 'infinite', easing: 'ease-in-out' } },
     { id: 'nebula-band', type: 'shape', shapeKind: 'circle', x: 300, y: 240, width: 820, height: 460, rotation: 18, fill: { $t: 'colors.primary' }, opacity: 0.05, zIndex: 1 },
     // ── 星海粒子：12 颗，尺寸/透明度/颜色按位推算，一半带 twinkle
     ...Array.from({ length: 12 }, (_, i) => {
@@ -39,17 +41,18 @@ export const scifiTemplates: Template[] = [
     { id: 'distant-moon', type: 'shape', shapeKind: 'circle', x: 300, y: 84, width: 40, height: 40, fill: { $t: 'colors.primary' }, opacity: 0.85, zIndex: 2, shadow: { color: { $t: 'colors.accent' }, blur: 24, offsetX: 0, offsetY: 0 } },
     // ── 坐标系：左侧刻度尺 + 赤道坐标读数
     { id: 'coord-ruler', type: 'overlay', background: 'repeating-linear-gradient(0deg, rgba(226,232,240,0.55) 0px, rgba(226,232,240,0.55) 2px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 38px)', x: 46, y: 244, width: 16, height: 570, opacity: 0.4, zIndex: 2 },
-    { id: 'coord-label', type: 'text', content: 'RA 19h54m36s · DEC +42°50′ · PARSEC 500', fontFamily: 'Courier New, monospace', fontSize: 16, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 2, x: 100, y: 138, width: 560, height: 24, opacity: 0.85, zIndex: 2, editable: { content: true } },
-    { id: 'mission-code', type: 'text', content: 'MISSION // KEPLER-452B', fontFamily: 'Courier New, monospace', fontSize: 22, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 4, x: 100, y: 180, width: 600, height: 40, zIndex: 2, editable: { content: true, position: true } },
-    { id: 'sci-title', type: 'text', content: 'INTERSTELLAR\nHORIZON', fontFamily: { $t: 'fonts.heading' }, fontSize: 80, fontWeight: '900', color: { $t: 'colors.primary' }, lineHeight: 1.1, letterSpacing: -1, x: 100, y: 250, width: 800, height: 220, zIndex: 3, animation: { name: 'fadeIn', duration: 1000 }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 100 }, position: true } },
+    { id: 'coord-label', type: 'text', content: 'RA 19h54m36s · DEC +42°50′ · PARSEC 500', fontFamily: COURIER, fontSize: 20, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 2, x: 100, y: 138, width: 560, height: 24, opacity: 0.85, zIndex: 2, editable: { content: true } },
+    { id: 'mission-code', type: 'text', content: 'MISSION // KEPLER-452B · INTERSTELLAR HORIZON', fontFamily: COURIER, fontSize: 22, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 4, x: 100, y: 180, width: 600, height: 40, zIndex: 2, editable: { content: true, position: true } },
+    { id: 'sci-title', type: 'text', content: '越过航线\n的人', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: '900', color: { $t: 'colors.primary' }, lineHeight: 1.1, letterSpacing: -1, x: 100, y: 250, width: 800, height: 220, zIndex: 3, animation: { name: 'fadeIn', duration: 1000 }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 100 }, position: true } },
     // ── 飞船航线：四段虚线 + 航标圈 + 读数
     ...Array.from({ length: 4 }, (_, i) => (
       { id: `nav-dash-${i}`, type: 'shape', shapeKind: 'rect', x: 118 + i * 170, y: 728 - i * 38, width: 92, height: 2.5, rotation: -13, fill: { $t: 'colors.accent' }, opacity: 0.55, zIndex: 2, animation: { name: 'fadeIn', duration: 520, delay: 420 + i * 130 } }
     )) as any,
     { id: 'nav-waypoint', type: 'shape', shapeKind: 'circle', x: 484, y: 626, width: 34, height: 34, border: { color: { $t: 'colors.primary' }, width: 2, style: 'solid' }, opacity: 0.75, zIndex: 3, shadow: { color: { $t: 'colors.accent' }, blur: 18, offsetX: 0, offsetY: 0 }, animation: { name: 'pulse', duration: 2600, iterationCount: 'infinite', easing: 'ease-in-out' } },
-    { id: 'nav-label', type: 'text', content: 'WAYPOINT KOI-452B · 0.28c', fontFamily: 'Courier New, monospace', fontSize: 16, fontWeight: '700', color: { $t: 'colors.primary' }, letterSpacing: 1, x: 530, y: 610, width: 330, height: 24, opacity: 0.8, zIndex: 3, editable: { content: true } },
-    { id: 'warp-status', type: 'text', content: 'LIGHTSPEED PROPULSION ENGAGED · BEYOND KNOWN REALM', fontFamily: 'Courier New, monospace', fontSize: 18, fontWeight: '400', color: '#94A3B8', letterSpacing: 2, x: 100, y: 812, width: 800, height: 36, zIndex: 2, editable: { content: true, position: true } },
-    { id: 'stardate-note', type: 'text', content: '星历 2387.04 // 越过这条航线的飞船，都没有回来写过日志', fontFamily: 'Helvetica, Arial, sans-serif', fontSize: 20, color: { $t: 'colors.accent' }, letterSpacing: 1, x: 100, y: 866, width: 800, height: 30, opacity: 0.9, zIndex: 3, animation: { name: 'fadeInUp', duration: 800, delay: 640 }, editable: { content: true } }
+    { id: 'p3-odyssey-ship', type: 'image', src: odysseyShipP3(), objectFit: 'fill', x: 80, y: 500, width: 840, height: 300, zIndex: 2 },
+    { id: 'nav-label', type: 'text', content: 'WAYPOINT KOI-452B · 0.28c', fontFamily: COURIER, fontSize: 20, fontWeight: '700', color: { $t: 'colors.primary' }, letterSpacing: 1, x: 530, y: 610, width: 330, height: 24, opacity: 0.8, zIndex: 3, editable: { content: true } },
+    { id: 'warp-status', type: 'text', content: 'LIGHTSPEED PROPULSION ENGAGED · BEYOND KNOWN REALM', fontFamily: COURIER, fontSize: 20, fontWeight: '400', color: '#94A3B8', letterSpacing: 2, x: 100, y: 812, width: 800, height: 36, zIndex: 2, editable: { content: true, position: true } },
+    { id: 'stardate-note', type: 'text', content: '星历 2387.04 // 越过这条航线的飞船，都没有回来写过日志', fontFamily: SANS, fontSize: 20, color: { $t: 'colors.accent' }, letterSpacing: 1, x: 100, y: 866, width: 800, height: 30, opacity: 0.9, zIndex: 3, animation: { name: 'fadeInUp', duration: 800, delay: 640 }, editable: { content: true } }
   ]
 },
 {
@@ -62,7 +65,7 @@ export const scifiTemplates: Template[] = [
       primary: { label: '主色', default: '#FFFFFF', options: ['#FFFFFF', '#F8FAFC', '#E2E8F0', '#FAFAFA'] },
       accent: { label: '光柱', default: '#38BDF8', options: ['#38BDF8', '#0EA5E9', '#06B6D4', '#A78BFA', '#F59E0B'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'Helvetica, Arial, sans-serif', options: ['Helvetica, Arial, sans-serif', 'Impact, sans-serif', 'Courier New, monospace'] } }
+    fonts: { heading: fontTok('标题字体', SANS, [SANS, IMPACT_SANS, COURIER]) }
   },
   presets: [
     { name: '奇点蓝光', colors: { bg: '#09090B', primary: '#FFFFFF', accent: '#38BDF8' } },
@@ -73,7 +76,7 @@ export const scifiTemplates: Template[] = [
   canvas: { virtualWidth: 1000, virtualHeight: 1000, defaultWidth: 1000, defaultHeight: 1000, backgroundColor: { $t: 'colors.bg' } },
   elements: [
     // ── 奇点外溢：大范围柔光 + 四层同心圆环（两环带慢转）
-    { id: 'portal-aura', type: 'shape', shapeKind: 'circle', x: 110, y: 110, width: 780, height: 780, fill: { $t: 'colors.accent' }, opacity: 0.07, zIndex: 1, shadow: { color: { $t: 'colors.accent' }, blur: 140, offsetX: 0, offsetY: 0 }, animation: { name: 'pulse', duration: 7200, iterationCount: 'infinite', easing: 'ease-in-out' } },
+    { id: 'portal-aura', type: 'shape', shapeKind: 'circle', x: 110, y: 110, width: 780, height: 780, fill: { $t: 'colors.accent' }, opacity: 0.04, zIndex: 1, shadow: { color: { $t: 'colors.accent' }, blur: 140, offsetX: 0, offsetY: 0 }, animation: { name: 'pulse', duration: 7200, iterationCount: 'infinite', easing: 'ease-in-out' } },
     { id: 'portal-ring-1', group: 'portal-ring-', type: 'shape', shapeKind: 'circle', x: 300, y: 300, width: 400, height: 400, border: { color: { $t: 'colors.primary' }, width: 1.5, style: 'solid' }, opacity: 0.3, zIndex: 1 },
     { id: 'portal-ring-2', group: 'portal-ring-', type: 'shape', shapeKind: 'circle', x: 211, y: 211, width: 578, height: 578, border: { color: { $t: 'colors.accent' }, width: 2, style: 'dashed' }, opacity: 0.3, zIndex: 1, animation: { name: 'spinSlow', duration: 26000, iterationCount: 'infinite', easing: 'linear' } },
     { id: 'portal-ring-3', group: 'portal-ring-', type: 'shape', shapeKind: 'circle', x: 132, y: 132, width: 736, height: 736, border: { color: { $t: 'colors.primary' }, width: 1, style: 'solid' }, opacity: 0.16, zIndex: 1 },
@@ -90,18 +93,20 @@ export const scifiTemplates: Template[] = [
     { id: 'monolith-pillar', type: 'shape', shapeKind: 'rect', x: 430, y: 150, width: 140, height: 700, fill: { $t: 'colors.accent' }, zIndex: 3, shadow: { color: { $t: 'colors.accent' }, blur: 40, offsetX: 0, offsetY: 0 }, animation: { name: 'glow', duration: 2500, iterationCount: 'infinite' }, editable: { color: { type: 'palette', options: ['#38BDF8', '#0EA5E9', '#06B6D4', '#22D3EE', '#A78BFA'] } } },
     { id: 'horizon-arc-front', type: 'shape', shapeKind: 'circle', x: 220, y: 452, width: 560, height: 96, border: { color: { $t: 'colors.accent' }, width: 2.5, style: 'solid' }, opacity: 0.6, zIndex: 4, shadow: { color: { $t: 'colors.accent' }, blur: 26, offsetX: 0, offsetY: 0 } },
     { id: 'pillar-core-slit', type: 'shape', shapeKind: 'rect', x: 488, y: 150, width: 24, height: 700, fill: { $t: 'colors.primary' }, opacity: 0.92, zIndex: 5, shadow: { color: { $t: 'colors.primary' }, blur: 28, offsetX: 0, offsetY: 0 }, animation: { name: 'glow', duration: 3400, iterationCount: 'infinite', easing: 'ease-in-out' } },
+    { id: 'p3-monolith', type: 'image', src: monolithP3(), objectFit: 'fill', x: 340, y: 110, width: 320, height: 760, zIndex: 6 },
     // ── 两侧竖刻度 + 石碑两翼读数
     { id: 'gauge-left', type: 'overlay', background: 'repeating-linear-gradient(0deg, rgba(226,232,240,0.55) 0px, rgba(226,232,240,0.55) 2px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 34px)', x: 118, y: 300, width: 18, height: 400, opacity: 0.35, zIndex: 2 },
     { id: 'gauge-right', type: 'overlay', background: 'repeating-linear-gradient(0deg, rgba(226,232,240,0.5) 0px, rgba(226,232,240,0.5) 2px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 46px)', x: 864, y: 300, width: 18, height: 400, opacity: 0.3, zIndex: 2 },
     { id: 'scifi-meta-left', type: 'text', content: 'EVENT HORIZON', fontFamily: { $t: 'fonts.heading' }, fontSize: 36, fontWeight: '900', color: { $t: 'colors.primary' }, rotation: 270, x: 180, y: 480, width: 400, height: 50, zIndex: 3, animation: { name: 'slideInLeft', duration: 900, delay: 300 }, editable: { content: true, position: true } },
     { id: 'scifi-meta-right', type: 'text', content: 'T-MINUS ZERO', fontFamily: { $t: 'fonts.heading' }, fontSize: 36, fontWeight: '900', color: { $t: 'colors.primary' }, rotation: 90, x: 440, y: 480, width: 400, height: 50, zIndex: 3, animation: { name: 'slideInRight', duration: 900, delay: 520 }, editable: { content: true } },
-    { id: 'note-mass', type: 'text', content: 'SCHWARZSCHILD RADIUS = 11.8 KM', fontFamily: 'Courier New, monospace', fontSize: 16, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 1, x: 96, y: 116, width: 360, height: 24, opacity: 0.9, zIndex: 4, animation: { name: 'fadeIn', duration: 600, delay: 640 }, editable: { content: true } },
-    { id: 'note-lensing', type: 'text', content: 'T-MINUS 00:00:03.2 · LENSING 12x', fontFamily: 'Courier New, monospace', fontSize: 16, textAlign: 'right', fontWeight: '700', color: { $t: 'colors.primary' }, letterSpacing: 1, x: 500, y: 116, width: 400, height: 24, opacity: 0.75, zIndex: 4, animation: { name: 'fadeIn', duration: 600, delay: 780 }, editable: { content: true } },
+    { id: 'note-mass', type: 'text', content: 'SCHWARZSCHILD RADIUS = 11.8 KM', fontFamily: COURIER, fontSize: 16, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 1, x: 96, y: 116, width: 360, height: 24, opacity: 0.9, zIndex: 4, animation: { name: 'fadeIn', duration: 600, delay: 640 }, editable: { content: true } },
+    { id: 'note-lensing', type: 'text', content: 'T-MINUS 00:00:03.2 · LENSING 12x', fontFamily: COURIER, fontSize: 16, textAlign: 'right', fontWeight: '700', color: { $t: 'colors.primary' }, letterSpacing: 1, x: 500, y: 116, width: 400, height: 24, opacity: 0.75, zIndex: 4, animation: { name: 'fadeIn', duration: 600, delay: 780 }, editable: { content: true } },
     // ── 地面：基准线 + 石碑倒影两段 + 中文脚注
     { id: 'floor-line', type: 'shape', shapeKind: 'rect', x: 120, y: 852, width: 760, height: 2, fill: { $t: 'colors.accent' }, opacity: 0.4, zIndex: 2, animation: { name: 'slideInLeft', duration: 700, delay: 200 } },
     { id: 'reflection-near', type: 'shape', shapeKind: 'rect', x: 432, y: 858, width: 136, height: 56, fill: { $t: 'colors.accent' }, opacity: 0.2, zIndex: 2, borderRadius: 2 },
     { id: 'reflection-far', type: 'shape', shapeKind: 'rect', x: 452, y: 920, width: 96, height: 28, fill: { $t: 'colors.accent' }, opacity: 0.11, zIndex: 2, borderRadius: 2 },
-    { id: 'floor-caption', type: 'text', content: '奇点没有吞掉任何东西，它只是把远处的时间慢慢拉到这里', fontFamily: 'Helvetica, Arial, sans-serif', fontSize: 20, color: { $t: 'colors.primary' }, textAlign: 'center', letterSpacing: 1, x: 100, y: 958, width: 800, height: 30, opacity: 0.72, zIndex: 4, animation: { name: 'fadeInUp', duration: 800, delay: 900 }, editable: { content: true } }
+    { id: 'floor-caption', type: 'text', content: '奇点没有吞掉任何东西，它只是把远处的时间慢慢拉到这里', fontFamily: SANS, fontSize: 20, color: { $t: 'colors.primary' }, textAlign: 'center', letterSpacing: 1, x: 100, y: 958, width: 800, height: 30, opacity: 0.72, zIndex: 4, animation: { name: 'fadeInUp', duration: 800, delay: 900 }, editable: { content: true } },
+    { id: 'p3-title', type: 'text', content: '石碑之外', fontFamily: { $t: 'fonts.heading' }, fontSize: 72, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 8, x: 96, y: 856, width: 420, height: 92, zIndex: 6, editable: { content: true } },
   ]
 }
 ]

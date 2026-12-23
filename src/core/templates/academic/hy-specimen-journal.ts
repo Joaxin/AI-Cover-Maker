@@ -3,7 +3,8 @@
 // + 拉丁学名斜体衬线 + 编号印章 + 分栏小注。HY 标记：id / 导出名 / tags 带 hy，脚注嵌入「HY 标本图鉴 / NO.12」。
 import type { Template } from '@/types/types'
 import { HEI, MONO, SANS, SONG, SERIF, grain } from '../_fx/trend'
-import { svgUri } from '../_fx/common'
+import { svgUri, fontTok } from '../_fx/common'
+import { specimenRoseArt } from '../_fx/artP5'
 
 const INK = '%234A3A2E'
 
@@ -33,7 +34,7 @@ export const hySpecimenJournalTemplates: Template[] = [
         accent: { label: '印泥', default: '#B5482F', options: ['#B5482F', '#3A6E5A', '#9A6A2E', '#7A4A8A'] },
         line: { label: '细框', default: '#4A3A2E', options: ['#4A3A2E', '#33403A', '#5A4326', '#3E3A52'] }
       },
-      fonts: { heading: { label: '标题', default: SONG, options: [SONG, SERIF, HEI] }, mono: { label: '小字', default: MONO, options: [MONO, SANS] } }
+      fonts: { heading: fontTok('标题', SONG, [SONG, SERIF, HEI]), mono: fontTok('小字', MONO, [MONO, SANS]) }
     },
     presets: [
       { name: '褐墨', colors: { bg: '#F5EFE2', ink: '#4A3A2E', accent: '#B5482F', line: '#4A3A2E' } },
@@ -52,14 +53,14 @@ export const hySpecimenJournalTemplates: Template[] = [
       { id: 'sp-title', type: 'text', content: '标本图鉴', fontFamily: { $t: 'fonts.heading' }, fontSize: 92, fontWeight: '700', color: { $t: 'colors.ink' }, letterSpacing: 6, lineHeight: 1.2, x: 140, y: 250, width: 420, height: 120, zIndex: 8, animation: { name: 'fadeInUp', duration: 900, delay: 120 }, editable: { content: true, fontSize: { type: 'range', min: 70, max: 104 } } },
       { id: 'sp-sub', type: 'text', content: '一花一木，皆是被时间\n收存下来的注脚。', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, color: { $t: 'colors.ink' }, opacity: 0.82, letterSpacing: 2, lineHeight: 1.45, x: 140, y: 400, width: 380, height: 100, zIndex: 8, animation: { name: 'rise', duration: 800, delay: 340 }, editable: { content: true } },
       // —— 植物线稿 ——
-      { id: 'sp-plant', type: 'image', src: plant(), x: 470, y: 250, width: 540, height: 612, zIndex: 5, animation: { name: 'fadeIn', duration: 1000, delay: 240 } },
+      { id: 'sp-plant', type: 'image', src: specimenRoseArt(), x: 462, y: 238, width: 548, height: 650, zIndex: 5, animation: { name: 'fadeIn', duration: 1000, delay: 240 } },
       // —— 编号印章 ——
       { id: 'sp-stamp', type: 'shape', shapeKind: 'circle', x: 760, y: 800, width: 150, height: 150, fill: 'transparent', border: { width: 3, color: { $t: 'colors.accent' } }, opacity: 0.8, zIndex: 6, rotation: -8 },
       { id: 'sp-stamp-t', type: 'text', content: 'N°12', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', lineHeight: 3.7, x: 760, y: 800, width: 150, height: 150, rotation: -8, zIndex: 7, editable: { content: true } },
       // —— 拉丁学名 + 分栏小注 ——
-      { id: 'sp-latin', type: 'text', content: 'Botanica\nSilvestris', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, fontStyle: 'italic', color: { $t: 'colors.ink' }, opacity: 0.78, letterSpacing: 2, lineHeight: 1.3, x: 140, y: 720, width: 360, height: 90, zIndex: 8 },
+      { id: 'sp-latin', type: 'text', content: 'Rosa\nchinensis', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, fontStyle: 'italic', color: { $t: 'colors.ink' }, opacity: 0.78, letterSpacing: 2, lineHeight: 1.3, x: 140, y: 720, width: 360, height: 90, zIndex: 8 },
       { id: 'sp-note', type: 'text', content: '采集 春 · 林缘\n标本室 / 第 III 区', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.62, letterSpacing: 3, lineHeight: 1.5, x: 140, y: 880, width: 360, height: 80, zIndex: 8 },
-      { id: 'sp-foot', type: 'text', content: 'HY 标本图鉴 / NO.12', fontFamily: { $t: 'fonts.mono' }, fontSize: 21, color: { $t: 'colors.ink' }, opacity: 0.55, letterSpacing: 5, x: 140, y: 1000, width: 420, height: 30, zIndex: 8 },
+      { id: 'sp-foot', type: 'text', content: 'HY 标本图鉴 / NO.12', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.8, letterSpacing: 5, x: 140, y: 1000, width: 420, height: 30, zIndex: 8 },
       { id: 'sp-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1080, background: `url("${grain(300, 31, 0.55)}")`, opacity: 0.07, mixBlendMode: 'multiply', zIndex: 20 }
     ]
   }

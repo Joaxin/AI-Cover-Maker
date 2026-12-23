@@ -2,16 +2,8 @@
 // 美食·餐饮 6 个模板：黑板菜单 / 深夜食堂 / 手冲小票 / 外卖横幅 / 甜品马卡龙 / 茶饮点单
 // 装饰全部为原创内联 SVG；实拍占位图用 Lorem Picsum（带 seed，可复现）
 import type { Template } from '@/types/types'
-import { seededInt } from '../_fx/common'
-
-const seeded = seededInt
-
-const SANS = 'Helvetica, Arial, sans-serif'
-const SONG = 'Songti SC, SimSun, serif'
-const SERIF = 'Didot, "Bodoni MT", Georgia, serif'
-const KAI = 'STKaiti, KaiTi, "Kaiti SC", serif'
-const MONO = 'Consolas, Menlo, "Courier New", monospace'
-const IMPACT = 'Impact, "Arial Black", Haettenschweiler, sans-serif'
+import { seededInt as seeded, SANS, SONG, SERIF, KAITI as KAI, MONO, IMPACT, fontTok, COMIC } from '../_fx/common'
+import { norenArt, ramenArt, deliveryFoodArt, teaSetArt, tickArt } from '../_fx/artP7'
 
 /** 木纹（横向纤维），低对比，用于托底而不与换色预设冲突 */
 function woodGrain(w: number, h: number, line = '%23000000', seed = 31) {
@@ -74,10 +66,7 @@ export const foodTemplates: Template[] = [
         accent: { label: '高亮黄', default: '#E8B04B', options: ['#E8B04B', '#F472B6', '#7DD3A0', '#60A5FA'] },
         frame: { label: '木框', default: '#8A5A2B', options: ['#8A5A2B', '#5C3A1E', '#B08D3E', '#3F3F46'] }
       },
-      fonts: {
-        heading: { label: '标题字体', default: KAI, options: [KAI, SONG, 'Comic Sans MS, cursive', SERIF] },
-        body: { label: '正文字体', default: SANS, options: [SANS, MONO, SONG] }
-      }
+      fonts: { heading: fontTok('标题字体', KAI, [KAI, SONG, COMIC, SERIF]), body: fontTok('正文字体', SANS, [SANS, MONO, SONG]) }
     },
     presets: [
       { name: '墨绿黑板', colors: { board: '#1F2A24', chalk: '#F3EEE3', accent: '#E8B04B', frame: '#8A5A2B' } },
@@ -123,7 +112,7 @@ export const foodTemplates: Template[] = [
         lantern: { label: '灯笼橙', default: '#E8B04B', options: ['#E8B04B', '#F97316', '#EF4444', '#FDE68A', '#FBCFE8'] },
         paper: { label: '字色', default: '#F3EEE3', options: ['#F3EEE3', '#FFFFFF', '#FDE9C8', '#E2E8F0'] }
       },
-      fonts: { heading: { label: '标题字体', default: SONG, options: [SONG, KAI, SERIF, IMPACT] } }
+      fonts: { heading: fontTok('标题字体', SONG, [SONG, KAI, SERIF, IMPACT]) }
     },
     presets: [
       { name: '赤提灯', colors: { bg: '#141019', noren: '#B23A2E', lantern: '#E8B04B', paper: '#F3EEE3' } },
@@ -134,18 +123,18 @@ export const foodTemplates: Template[] = [
     canvas: { virtualWidth: 1080, virtualHeight: 1920, defaultWidth: 1080, defaultHeight: 1920, backgroundColor: { $t: 'colors.bg' } },
     elements: [
       { id: 'iz-vignette', type: 'overlay', x: 0, y: 0, width: 1080, height: 1920, background: 'radial-gradient(120% 70% at 50% 26%, rgba(232,176,75,0.24) 0%, rgba(0,0,0,0) 60%)', zIndex: 1 },
-      { id: 'iz-noren', type: 'image', src: NOREN, x: 190, y: 92, width: 700, height: 350, zIndex: 4, animation: { name: 'swing', duration: 2600, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
+      { id: 'iz-noren', type: 'image', src: norenArt(), x: 190, y: 92, width: 700, height: 350, zIndex: 4, animation: { name: 'swing', duration: 2600, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
       { id: 'iz-lamp-l', type: 'shape', shapeKind: 'circle', x: 96, y: 150, width: 118, height: 152, fill: { $t: 'colors.lantern' }, opacity: 0.9, borderRadius: 999, zIndex: 3, animation: { name: 'glow', duration: 2800, iterationCount: 'infinite' } },
       { id: 'iz-lamp-r', type: 'shape', shapeKind: 'circle', x: 866, y: 150, width: 118, height: 152, fill: { $t: 'colors.lantern' }, opacity: 0.9, borderRadius: 999, zIndex: 3, animation: { name: 'glow', duration: 3200, delay: 400, iterationCount: 'infinite' } },
       { id: 'iz-lamp-txt-l', type: 'text', content: '酒', fontFamily: { $t: 'fonts.heading' }, fontSize: 76, fontWeight: '700', color: { $t: 'colors.bg' }, textAlign: 'center', x: 96, y: 186, width: 118, height: 88, zIndex: 5 },
       { id: 'iz-lamp-txt-r', type: 'text', content: '食', fontFamily: { $t: 'fonts.heading' }, fontSize: 76, fontWeight: '700', color: { $t: 'colors.bg' }, textAlign: 'center', x: 866, y: 186, width: 118, height: 88, zIndex: 5 },
       { id: 'iz-title', type: 'text', content: '深 夜 食 堂', fontFamily: { $t: 'fonts.heading' }, fontSize: 150, fontWeight: '800', color: { $t: 'colors.paper' }, letterSpacing: 16, textAlign: 'center', lineHeight: 1.2, x: 100, y: 520, width: 880, height: 320, zIndex: 4, animation: { name: 'inkReveal', duration: 1200 }, editable: { content: true, fontSize: { type: 'range', min: 104, max: 190 }, position: true } },
-      { id: 'iz-sub', type: 'text', content: '—— 一 碗 熱 麪 ，治 癒 整 個 夜 晚 ——', fontFamily: { $t: 'fonts.heading' }, fontSize: 34, color: { $t: 'colors.lantern' }, letterSpacing: 3, textAlign: 'center', x: 120, y: 872, width: 840, height: 44, zIndex: 4, editable: { content: true } },
-      { id: 'iz-bowl', type: 'image', src: RAMEN, x: 340, y: 940, width: 400, height: 325, zIndex: 4, animation: { name: 'float', duration: 4200, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
+      { id: 'iz-sub', type: 'text', content: '—— 一 碗 热 面 ，暖 一 整 夜 ——', fontFamily: { $t: 'fonts.heading' }, fontSize: 34, color: { $t: 'colors.lantern' }, letterSpacing: 3, textAlign: 'center', x: 120, y: 872, width: 840, height: 44, zIndex: 4, editable: { content: true } },
+      { id: 'iz-bowl', type: 'image', src: ramenArt(), x: 300, y: 908, width: 480, height: 390, zIndex: 4, animation: { name: 'float', duration: 4200, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
       { id: 'iz-menu-box', type: 'shape', shapeKind: 'rect', x: 150, y: 1300, width: 780, height: 372, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.paper' } as any, width: 2, style: 'dashed' as const }, opacity: 0.42, zIndex: 3 },
       { id: 'iz-menu-title', type: 'text', content: '本 夜 配 料', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: '700', color: { $t: 'colors.lantern' }, letterSpacing: 6, x: 190, y: 1330, width: 700, height: 50, zIndex: 4 },
       ...['豚骨白汤 · 18 小时慢熬', '炙烤叉烧 · 厚切 6 片', '味玉 · 半熟溏心', '手打细面 · 可选硬度'].map((s, i) => (
-        { id: `iz-li-${i}`, type: 'text' as const, content: '◦　' + s, fontFamily: { $t: 'fonts.heading' } as any, fontSize: 32, color: { $t: 'colors.paper' } as any, opacity: 0.88 - i * 0.06, x: 190, y: 1396 + i * 60, width: 700, height: 44, zIndex: 4, animation: { name: 'fadeInUp' as const, duration: 600, delay: 400 + i * 120 }, editable: { content: true } as any }
+        { id: `iz-li-${i}`, type: 'text' as const, content: '·　' + s, fontFamily: { $t: 'fonts.heading' } as any, fontSize: 32, color: { $t: 'colors.paper' } as any, opacity: 0.88 - i * 0.06, x: 190, y: 1396 + i * 60, width: 700, height: 44, zIndex: 4, animation: { name: 'fadeInUp' as const, duration: 600, delay: 400 + i * 120 }, editable: { content: true } as any }
       )),
       { id: 'iz-foot', type: 'text', content: '营业至凌晨三点 · 欢迎空腹而来', fontFamily: { $t: 'fonts.heading' }, fontSize: 28, color: { $t: 'colors.paper' }, opacity: 0.6, letterSpacing: 2, textAlign: 'center', x: 140, y: 1720, width: 800, height: 38, zIndex: 4, editable: { content: true } },
       { id: 'iz-en', type: 'text', content: 'MIDNIGHT DINER · RAMEN & SAKE · SINCE 1987', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.lantern' }, opacity: 0.7, letterSpacing: 4, textAlign: 'center', x: 140, y: 1790, width: 800, height: 28, zIndex: 4 }
@@ -164,7 +153,7 @@ export const foodTemplates: Template[] = [
         ink: { label: '打印墨', default: '#1C1917', options: ['#1C1917', '#3F3F46', '#78350F', '#0F172A'] },
         accent: { label: '烘焙棕', default: '#B45309', options: ['#B45309', '#7C2D12', '#166534', '#0EA5E9'] }
       },
-      fonts: { mono: { label: '小票字体', default: MONO, options: [MONO, SANS, '"Courier New", Georgia, monospace'] } }
+      fonts: { mono: fontTok('小票字体', MONO, [MONO, SANS, '"Courier New", Georgia, monospace']) }
     },
     presets: [
       { name: '奶油纸棕', colors: { bg: '#F5F1E8', paper: '#FFFDF7', ink: '#1C1917', accent: '#B45309' } },
@@ -209,7 +198,7 @@ export const foodTemplates: Template[] = [
         hot: { label: '强调黄', default: '#FDE047', options: ['#FDE047', '#FB923C', '#FBCFE8', '#FFFFFF', '#BEF264'] },
         deep: { label: '压暗色', default: '#7F1D1D', options: ['#7F1D1D', '#9A3412', '#14532D', '#450A0A', '#4C0519'] }
       },
-      fonts: { heading: { label: '标题字体', default: IMPACT, options: [IMPACT, '"Microsoft YaHei", sans-serif', SONG, SANS] } }
+      fonts: { heading: fontTok('标题字体', IMPACT, [IMPACT, '"Microsoft YaHei", sans-serif', SONG, SANS]) }
     },
     presets: [
       { name: '麻辣红金', colors: { bg: '#DC2626', paper: '#FFF7ED', hot: '#FDE047', deep: '#7F1D1D' } },
@@ -222,11 +211,12 @@ export const foodTemplates: Template[] = [
       { id: 'dv-halftone', type: 'image', src: halftone(740, 1080, 46, 7, '%23FFFFFF'), x: 1180, y: 0, width: 740, height: 1080, objectFit: 'fill', opacity: 0.18, zIndex: 1 },
       { id: 'dv-arc', type: 'shape', shapeKind: 'circle', x: 1240, y: 120, width: 840, height: 840, fill: { $t: 'colors.deep' }, opacity: 0.42, zIndex: 1 },
       { id: 'dv-arc-in', type: 'shape', shapeKind: 'circle', x: 1330, y: 210, width: 660, height: 660, fill: { $t: 'colors.hot' }, opacity: 0.95, zIndex: 2, animation: { name: 'pulse', duration: 2400, iterationCount: 'infinite' } },
-      { id: 'dv-badge', type: 'text', content: '限时 3 天', fontFamily: { $t: 'fonts.heading' }, fontSize: 54, fontWeight: '800', color: { $t: 'colors.bg' }, letterSpacing: 2, textAlign: 'center', x: 1420, y: 430, width: 480, height: 70, zIndex: 4, editable: { content: true, position: true } },
+      { id: 'dv-badge', type: 'text', content: '新店开业周', fontFamily: { $t: 'fonts.heading' }, fontSize: 54, fontWeight: '800', color: { $t: 'colors.bg' }, letterSpacing: 2, textAlign: 'center', x: 1420, y: 430, width: 480, height: 70, zIndex: 4, editable: { content: true, position: true } },
       { id: 'dv-off', type: 'text', content: '满 30\n减 15', fontFamily: { $t: 'fonts.heading' }, fontSize: 116, fontWeight: '900', color: { $t: 'colors.bg' }, lineHeight: 1.06, textAlign: 'center', x: 1400, y: 496, width: 520, height: 260, zIndex: 4, animation: { name: 'zoomIn', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 150 }, position: true } },
+      { id: 'dv-food-art', type: 'image', src: deliveryFoodArt(), objectFit: 'contain', x: 940, y: 556, width: 480, height: 480, zIndex: 4 },
       { id: 'dv-kicker', type: 'text', content: 'NEW ARRIVAL · 新店开业', fontFamily: SANS, fontSize: 30, fontWeight: '700', color: { $t: 'colors.hot' }, letterSpacing: 8, x: 120, y: 168, width: 700, height: 40, zIndex: 3, animation: { name: 'slideInLeft', duration: 700 } },
       { id: 'dv-title', type: 'text', content: '今夜吃点\n好的', fontFamily: { $t: 'fonts.heading' }, fontSize: 168, fontWeight: '900', color: { $t: 'colors.paper' }, lineHeight: 1.08, x: 110, y: 216, width: 900, height: 400, zIndex: 3, animation: { name: 'fadeInUp', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 116, max: 210 }, position: true } },
-      { id: 'dv-sub', type: 'text', content: '下单即送手作酸梅汤一份 · 全城 30 分钟送达', fontFamily: SANS, fontSize: 34, color: { $t: 'colors.paper' }, opacity: 0.9, x: 118, y: 640, width: 940, height: 46, zIndex: 3, editable: { content: true } },
+      { id: 'dv-sub', type: 'text', content: '下单送手作酸梅汤一份 · 送达时间以页面为准', fontFamily: SANS, fontSize: 34, color: { $t: 'colors.paper' }, opacity: 0.9, x: 118, y: 640, width: 940, height: 46, zIndex: 3, editable: { content: true } },
       { id: 'dv-tiers', type: 'shape', shapeKind: 'rect', x: 118, y: 720, width: 880, height: 116, fill: 'rgba(0,0,0,0.22)', borderRadius: 14, zIndex: 3 },
       ...[['满20减6', '满45减14', '满88减30', '满158减66']].map(r => r.map((s, i) => (
         { id: `dv-t-${i}`, type: 'text' as const, content: s, fontFamily: SANS as any, fontSize: 34, fontWeight: '700' as any, color: { $t: 'colors.hot' } as any, textAlign: 'center' as any, x: 128 + i * 218, y: 752, width: 206, height: 48, zIndex: 4, editable: { content: true } as any }
@@ -235,7 +225,7 @@ export const foodTemplates: Template[] = [
         { id: `dv-sep-${i}`, type: 'shape' as const, shapeKind: 'rect' as const, x: 118 + i * 218, y: 742, width: 2, height: 72, fill: { $t: 'colors.paper' } as any, opacity: 0.28, zIndex: 4 }
       )),
       { id: 'dv-cta', type: 'shape', shapeKind: 'rect', x: 118, y: 872, width: 420, height: 92, fill: { $t: 'colors.paper' }, borderRadius: 46, zIndex: 3, animation: { name: 'rise', duration: 700, delay: 400 } },
-      { id: 'dv-cta-t', type: 'text', content: '立即领取 →', fontFamily: SANS, fontSize: 38, fontWeight: '800', color: { $t: 'colors.bg' }, textAlign: 'center', x: 118, y: 894, width: 420, height: 50, zIndex: 5, editable: { content: true } },
+      { id: 'dv-cta-t', type: 'text', content: '立即领取', fontFamily: SANS, fontSize: 38, fontWeight: '800', color: { $t: 'colors.bg' }, textAlign: 'center', x: 118, y: 894, width: 420, height: 50, zIndex: 5, editable: { content: true } },
       { id: 'dv-note', type: 'text', content: '活动最终解释权归本店所有 · 有效期至 2026.09.30', fontFamily: SANS, fontSize: 22, color: { $t: 'colors.paper' }, opacity: 0.62, x: 580, y: 908, width: 560, height: 30, zIndex: 5, editable: { content: true } }
     ]
   },
@@ -252,7 +242,7 @@ export const foodTemplates: Template[] = [
         pink: { label: '主粉', default: '#F9A8D4', options: ['#F9A8D4', '#FBCFE8', '#FDBA74', '#C4B5FD', '#D9F99D'] },
         mint: { label: '点缀绿', default: '#86EFAC', options: ['#86EFAC', '#BBF7D0', '#FDE68A', '#A5F3FC'] }
       },
-      fonts: { heading: { label: '标题字体', default: SERIF, options: [SERIF, SONG, SANS, 'Comic Sans MS, cursive'] } }
+      fonts: { heading: fontTok('标题字体', SERIF, [SERIF, SONG, SANS, COMIC]) }
     },
     presets: [
       { name: '莓果奶油', colors: { bg: '#FDF2F8', ink: '#9D174D', pink: '#F9A8D4', mint: '#BBF7D0' } },
@@ -264,7 +254,7 @@ export const foodTemplates: Template[] = [
     elements: [
       { id: 'ds-blob1', type: 'shape', shapeKind: 'circle', x: -120, y: -80, width: 460, height: 460, fill: { $t: 'colors.pink' }, opacity: 0.5, zIndex: 1 },
       { id: 'ds-blob2', type: 'shape', shapeKind: 'circle', x: 780, y: 980, width: 520, height: 520, fill: { $t: 'colors.mint' }, opacity: 0.42, zIndex: 1 },
-      { id: 'ds-photo', type: 'image', src: '/images/photo/dessert-macaroon-900x620.jpg', objectFit: 'cover', x: 90, y: 90, width: 900, height: 560, borderRadius: 280, zIndex: 2, editable: { src: { type: 'upload' }, position: true } },
+      { id: 'ds-photo', type: 'image', src: '/images/photo/dessert-macaroon-900x620.v2.webp', objectFit: 'cover', x: 90, y: 90, width: 900, height: 560, borderRadius: 280, zIndex: 2, editable: { src: { type: 'upload' }, position: true } },
       { id: 'ds-photo-ring', type: 'shape', shapeKind: 'rect', x: 90, y: 90, width: 900, height: 560, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.pink' } as any, width: 8, style: 'solid' as const }, borderRadius: 280, zIndex: 3 },
       { id: 'ds-week', type: 'text', content: 'DESSERT OF THE WEEK', fontFamily: SANS, fontSize: 24, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.7, letterSpacing: 6, textAlign: 'center', x: 140, y: 682, width: 800, height: 32, zIndex: 4 },
       { id: 'ds-title', type: 'text', content: '樱花白桃\n马卡龙', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: '700', color: { $t: 'colors.ink' }, lineHeight: 1.2, textAlign: 'center', x: 140, y: 722, width: 800, height: 240, zIndex: 4, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 68, max: 124 }, position: true } },
@@ -292,7 +282,7 @@ export const foodTemplates: Template[] = [
         leaf: { label: '茶叶绿', default: '#3F6212', options: ['#3F6212', '#166534', '#0F766E', '#B45309', '#86EFAC'] },
         gold: { label: '汤色', default: '#C9A227', options: ['#C9A227', '#D97706', '#B23A2E', '#65A30D', '#B45309', '#E8B04B'] }
       },
-      fonts: { heading: { label: '标题字体', default: SONG, options: [SONG, KAI, SERIF, SANS] } }
+      fonts: { heading: fontTok('标题字体', SONG, [SONG, KAI, SERIF, SANS]) }
     },
     presets: [
       { name: '米纸茶绿', colors: { bg: '#F7F3E8', ink: '#2F3A22', leaf: '#3F6212', gold: '#C9A227' } },
@@ -306,11 +296,11 @@ export const foodTemplates: Template[] = [
       { id: 'to-frame2', type: 'shape', shapeKind: 'rect', x: 54, y: 54, width: 972, height: 972, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.gold' } as any, width: 1, style: 'solid' as const }, opacity: 0.45, zIndex: 4 },
       { id: 'to-title', type: 'text', content: '今日点单', fontFamily: { $t: 'fonts.heading' }, fontSize: 92, fontWeight: '800', color: { $t: 'colors.ink' }, letterSpacing: 12, x: 100, y: 92, width: 560, height: 118, zIndex: 5, animation: { name: 'inkReveal', duration: 1000 }, editable: { content: true, fontSize: { type: 'range', min: 64, max: 116 } } },
       { id: 'to-en', type: 'text', content: 'TEA\nLIST', fontFamily: SANS, fontSize: 30, fontWeight: '700', color: { $t: 'colors.leaf' }, opacity: 0.75, letterSpacing: 3, lineHeight: 1.15, x: 820, y: 100, width: 160, height: 92, zIndex: 5 },
-      { id: 'to-cup', type: 'image', src: TEACUP, x: 780, y: 224, width: 230, height: 212, zIndex: 5, animation: { name: 'float', duration: 4600, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
+      { id: 'to-cup', type: 'image', src: teaSetArt(), x: 726, y: 196, width: 300, height: 268, borderRadius: 18, zIndex: 5, animation: { name: 'float', duration: 4600, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
       { id: 'to-rule', type: 'shape', shapeKind: 'line', x: 100, y: 232, width: 620, height: 3, fill: { $t: 'colors.ink' }, opacity: 0.75, zIndex: 5 },
       ...[['龙井春芽', '热 · 少糖', '26'], ['桂花乌龙', '冷 · 三分糖', '28'], ['陈皮普洱', '热 · 原味', '32'], ['茉莉奶白', '冷 · 去冰', '30'], ['陈年白茶', '热 · 壶泡', '68']].map((r, i) => ([
         { id: `to-box-${i}`, type: 'shape' as const, shapeKind: 'rect' as const, x: 104, y: 268 + i * 124, width: 34, height: 34, fill: 'rgba(0,0,0,0)' as any, border: { color: { $t: 'colors.ink' } as any, width: 2, style: 'solid' as any } as any, opacity: 0.7, zIndex: 5 },
-        { id: `to-tick-${i}`, type: 'text' as const, content: i === 1 ? '✓' : '', fontFamily: SANS as any, fontSize: 34, fontWeight: '700' as any, color: { $t: 'colors.gold' } as any, x: 100, y: 260 + i * 124, width: 44, height: 44, zIndex: 6, animation: { name: 'zoomIn' as const, duration: 500, delay: 600 + i * 80 } as any, editable: { content: true } as any },
+        { id: `to-tick-${i}`, type: 'text' as const, content: '', fontFamily: SANS as any, fontSize: 34, fontWeight: '700' as any, color: { $t: 'colors.gold' } as any, x: 100, y: 260 + i * 124, width: 44, height: 44, zIndex: 6, animation: { name: 'zoomIn' as const, duration: 500, delay: 600 + i * 80 } as any, editable: { content: true } as any },
         { id: `to-n-${i}`, type: 'text' as const, content: r[0], fontFamily: { $t: 'fonts.heading' } as any, fontSize: 42, fontWeight: '700' as any, color: { $t: 'colors.ink' } as any, x: 164, y: 260 + i * 124, width: 320, height: 52, zIndex: 5, editable: { content: true } as any },
         { id: `to-o-${i}`, type: 'text' as const, content: r[1], fontFamily: SANS as any, fontSize: 22, color: { $t: 'colors.ink' } as any, opacity: 0.58, x: 166, y: 312 + i * 124, width: 320, height: 28, zIndex: 5, editable: { content: true } as any },
         { id: `to-p-${i}`, type: 'text' as const, content: '¥' + r[2], fontFamily: SONG as any, fontSize: 38, fontWeight: '700' as any, color: { $t: 'colors.leaf' } as any, textAlign: 'right' as any, x: 500, y: 262 + i * 124, width: 130, height: 48, zIndex: 5, editable: { content: true } as any },
@@ -320,6 +310,8 @@ export const foodTemplates: Template[] = [
       { id: 'to-total-l', type: 'text', content: '合 计', fontFamily: { $t: 'fonts.heading' }, fontSize: 34, color: { $t: 'colors.ink' }, letterSpacing: 6, textAlign: 'center', x: 670, y: 500, width: 320, height: 44, zIndex: 5 },
       { id: 'to-total-v', type: 'text', content: '¥ 28', fontFamily: { $t: 'fonts.heading' }, fontSize: 78, fontWeight: '800', color: { $t: 'colors.gold' }, textAlign: 'center', x: 670, y: 556, width: 320, height: 100, zIndex: 5, animation: { name: 'pulse', duration: 2200, delay: 900, iterationCount: 'infinite' }, editable: { content: true, fontSize: { type: 'range', min: 52, max: 104 } } },
       { id: 'to-sugar', type: 'text', content: '糖度　无糖 / 三分 / 五分 / 全糖\n冰量　去冰 / 少冰 / 正常', fontFamily: SANS, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.66, lineHeight: 1.75, textAlign: 'center', x: 670, y: 686, width: 320, height: 96, zIndex: 5, editable: { content: true } },
+      { id: 'to-tick-art', type: 'image', src: tickArt(), objectFit: 'contain', x: 97, y: 385, width: 48, height: 48, zIndex: 6 },
+      { id: 'to-total-note', type: 'text', content: '已勾选：桂花乌龙 ¥28', fontFamily: SANS, fontSize: 24, fontWeight: '700', color: { $t: 'colors.ink' }, textAlign: 'center', x: 670, y: 806, width: 320, height: 36, zIndex: 5, editable: { content: true } },
       { id: 'to-foot', type: 'text', content: '出示此卡至柜台 · 第二杯半价', fontFamily: { $t: 'fonts.heading' }, fontSize: 28, color: { $t: 'colors.ink' }, opacity: 0.8, letterSpacing: 2, textAlign: 'center', x: 600, y: 940, width: 420, height: 38, zIndex: 5, editable: { content: true, position: true } }
     ]
   }

@@ -2,7 +2,9 @@
 // 口径：大促横幅 / 直播预告 / 拼单券 / 卖点长图 / 战报 / 新品发售预告；颜色全走 token，每个 4 套预设。
 import type { Template } from '@/types/types'
 import { HEI, SONG, IMPACT, MONO, SANS, SERIF, halftone, star, starfield } from '../_fx/trend'
-import { svgUri } from '../_fx/common'
+import { svgUri, fontTok } from '../_fx/common'
+import { chairArt } from '../_fx/artE'
+import { lampSceneArt, promoShelfArt, liveStudioArt, hostArt, gmvWarehouseArt, gmvCurveArt, triArt } from '../_fx/artP7'
 
 // 放射速度线：从画布中心发散的楔形，颜色一律 rgba 以透出底色 token
 function rays(w: number, h: number, n: number, fill: string) {
@@ -65,7 +67,7 @@ export const saleTemplates: Template[] = [
         accent: { label: '价签黄', default: '#FFD23F', options: ['#FFD23F', '#FFE87A', '#FFB020', '#FFDAB0'] },
         deep: { label: '深色块', default: '#7A0A20', options: ['#7A0A20', '#8C3410', '#4E0A1B', '#8A0E46'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, IMPACT] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, IMPACT]) }
     },
     presets: [
       { name: '新年红爆', colors: { bg: '#C4122F', ink: '#FFF3E0', accent: '#FFD23F', deep: '#7A0A20' } },
@@ -75,13 +77,12 @@ export const saleTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1920, virtualHeight: 1080, defaultWidth: 1920, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'bp-rays', type: 'image', src: rays(1920, 1080, 30, 'rgba(0,0,0,0.10)'), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1 },
-      { id: 'bp-dots', type: 'image', src: halftone(1920, 1080, 3, 72, 'rgba(255,255,255,0.09)'), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1 },
+      { id: 'bp-rays', type: 'image', src: promoShelfArt(), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1 },
       { id: 'bp-kicker', type: 'shape', shapeKind: 'rect', x: 120, y: 96, width: 330, height: 62, borderRadius: 999, fill: { $t: 'colors.accent' }, zIndex: 3 },
       { id: 'bp-kicker-t', type: 'text', content: '全年最大的一波', fontFamily: HEI, fontSize: 30, fontWeight: 700, color: { $t: 'colors.deep' }, textAlign: 'center', x: 120, y: 108, width: 330, height: 42, zIndex: 4, editable: { content: true } },
       { id: 'bp-h1', type: 'text', content: '别再攒购物车', fontFamily: { $t: 'fonts.heading' }, fontSize: 122, fontWeight: 900, color: { $t: 'colors.ink' }, letterSpacing: 2, x: 120, y: 200, width: 880, height: 172, zIndex: 4, animation: { name: 'slideInLeft', duration: 480 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 150 } } },
-      { id: 'bp-h2', type: 'text', content: '今晚直接掀底价', fontFamily: { $t: 'fonts.heading' }, fontSize: 122, fontWeight: 900, color: { $t: 'colors.accent' }, letterSpacing: 2, x: 120, y: 396, width: 980, height: 172, zIndex: 4, animation: { name: 'slideInLeft', duration: 480, delay: 130 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 150 } } },
-      { id: 'bp-sub', type: 'text', content: '跨店每满 300 减 50 · 上不封顶（钱包下封顶）', fontFamily: HEI, fontSize: 36, color: { $t: 'colors.ink' }, opacity: 0.92, x: 120, y: 600, width: 900, height: 60, zIndex: 4, animation: { name: 'fadeInUp', duration: 460, delay: 260 }, editable: { content: true } },
+      { id: 'bp-h2', type: 'text', content: '今晚把清单清了', fontFamily: { $t: 'fonts.heading' }, fontSize: 122, fontWeight: 900, color: { $t: 'colors.accent' }, letterSpacing: 2, x: 120, y: 396, width: 980, height: 172, zIndex: 4, animation: { name: 'slideInLeft', duration: 480, delay: 130 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 150 } } },
+      { id: 'bp-sub', type: 'text', content: '跨店每满 300 减 50 · 以结算页为准', fontFamily: HEI, fontSize: 36, color: { $t: 'colors.ink' }, opacity: 0.92, x: 120, y: 600, width: 900, height: 60, zIndex: 4, animation: { name: 'fadeInUp', duration: 460, delay: 260 }, editable: { content: true } },
       { id: 'bp-cd-cap', type: 'text', content: '距本场结束', fontFamily: HEI, fontSize: 30, fontWeight: 700, color: { $t: 'colors.ink' }, opacity: 0.8, x: 120, y: 700, width: 280, height: 46, zIndex: 4, editable: { content: true } },
       { id: 'bp-cd-1', group: 'bp-cd-', type: 'shape', shapeKind: 'rect', x: 120, y: 766, width: 112, height: 112, borderRadius: 18, fill: { $t: 'colors.deep' }, zIndex: 3 },
       { id: 'bp-cd-2', group: 'bp-cd-', type: 'shape', shapeKind: 'rect', x: 306, y: 766, width: 112, height: 112, borderRadius: 18, fill: { $t: 'colors.deep' }, zIndex: 3 },
@@ -94,14 +95,12 @@ export const saleTemplates: Template[] = [
       { id: 'bp-cd-l1', type: 'text', content: '时', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.7, textAlign: 'center', x: 120, y: 890, width: 112, height: 42, zIndex: 4 },
       { id: 'bp-cd-l2', type: 'text', content: '分', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.7, textAlign: 'center', x: 306, y: 890, width: 112, height: 42, zIndex: 4 },
       { id: 'bp-cd-l3', type: 'text', content: '秒', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.7, textAlign: 'center', x: 492, y: 890, width: 112, height: 42, zIndex: 4 },
-      { id: 'bp-foot', type: 'text', content: '库存 2000 件 · 抢完即止（真不补，别问）', fontFamily: HEI, fontSize: 36, color: { $t: 'colors.ink' }, opacity: 0.85, x: 120, y: 956, width: 820, height: 60, zIndex: 4, editable: { content: true } },
+      { id: 'bp-foot', type: 'text', content: '活动价以结算页为准 · 部分商品不参加', fontFamily: HEI, fontSize: 36, color: { $t: 'colors.ink' }, opacity: 0.85, x: 120, y: 956, width: 820, height: 60, zIndex: 4, editable: { content: true } },
       { id: 'bp-tag', type: 'shape', shapeKind: 'rect', x: 1120, y: 140, width: 620, height: 620, borderRadius: 44, fill: { $t: 'colors.accent' }, rotation: -5, zIndex: 3, animation: { name: 'wobble', duration: 2400, iterationCount: 'infinite' } },
       { id: 'bp-tag-hi', type: 'shape', shapeKind: 'rect', x: 1148, y: 168, width: 564, height: 564, borderRadius: 32, border: { width: 5, style: 'dashed', color: { $t: 'colors.deep' } }, opacity: 0.55, rotation: -5, zIndex: 4 },
       { id: 'bp-hole', type: 'shape', shapeKind: 'circle', x: 1160, y: 176, width: 46, height: 46, fill: { $t: 'colors.bg' }, zIndex: 5 },
       { id: 'bp-num', type: 'text', content: '2', fontFamily: IMPACT, fontSize: 460, color: { $t: 'colors.deep' }, textAlign: 'center', x: 1150, y: 190, width: 560, height: 650, zIndex: 5, animation: { name: 'zoomIn', duration: 520, delay: 260 }, editable: { content: true, fontSize: { type: 'range', min: 300, max: 520 } } },
       { id: 'bp-zhe', type: 'text', content: '折起', fontFamily: { $t: 'fonts.heading' }, fontSize: 84, fontWeight: 900, color: { $t: 'colors.deep' }, x: 1580, y: 560, width: 190, height: 120, zIndex: 5, editable: { content: true } },
-      { id: 'bp-burst', type: 'image', src: burst(200, 'rgba(255,255,255,0.95)'), x: 1030, y: 660, width: 200, height: 200, objectFit: 'contain', rotation: -12, zIndex: 6, animation: { name: 'twinkle', duration: 2600, iterationCount: 'infinite' } },
-      { id: 'bp-burst-t', type: 'text', content: '限量', fontFamily: HEI, fontSize: 30, fontWeight: 900, color: { $t: 'colors.deep' }, textAlign: 'center', rotation: -12, x: 1030, y: 742, width: 200, height: 42, zIndex: 7, editable: { content: true } }
     ]
   },
 
@@ -118,7 +117,7 @@ export const saleTemplates: Template[] = [
         gold: { label: '时间金', default: '#FFC24B', options: ['#FFC24B', '#FFE08A', '#F7B267', '#BFE8C2'] },
         dim: { label: '弱文字', default: '#A395AF', options: ['#A395AF', '#B0998F', '#8FA3B5', '#9BAF8F'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, IMPACT] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, IMPACT]) }
     },
     presets: [
       { name: '暗紫霓虹', colors: { bg: '#17101F', ink: '#FFF6EA', accent: '#FF3D68', gold: '#FFC24B', dim: '#A395AF' } },
@@ -128,30 +127,29 @@ export const saleTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1350, defaultWidth: 1080, defaultHeight: 1350, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'lv-fog', type: 'overlay', background: 'radial-gradient(circle at 78% 34%, rgba(255,61,104,0.20), transparent 48%)', x: 0, y: 0, width: 1080, height: 1350, zIndex: 1 },
-      { id: 'lv-dots', type: 'image', src: halftone(1080, 1350, 2.4, 66, 'rgba(255,255,255,0.07)'), x: 0, y: 0, width: 1080, height: 1350, objectFit: 'fill', zIndex: 1 },
+      { id: 'lv-dots', type: 'image', src: liveStudioArt(), x: 0, y: 0, width: 1080, height: 1350, objectFit: 'fill', zIndex: 1 },
       { id: 'lv-kicker', type: 'shape', shapeKind: 'rect', x: 72, y: 80, width: 268, height: 58, borderRadius: 999, fill: { $t: 'colors.accent' }, zIndex: 3 },
       { id: 'lv-kicker-t', type: 'text', content: 'LIVE 直播预告', fontFamily: MONO, fontSize: 26, fontWeight: 700, letterSpacing: 2, color: { $t: 'colors.bg' }, textAlign: 'center', x: 72, y: 90, width: 268, height: 40, zIndex: 4, editable: { content: true } },
       { id: 'lv-badge', type: 'shape', shapeKind: 'rect', x: 772, y: 84, width: 236, height: 54, borderRadius: 999, fill: 'rgba(255,255,255,0.12)', zIndex: 3 },
       { id: 'lv-dot', type: 'shape', shapeKind: 'circle', x: 792, y: 101, width: 20, height: 20, fill: { $t: 'colors.accent' }, zIndex: 4, animation: { name: 'blink', duration: 1200, iterationCount: 'infinite' } },
-      { id: 'lv-badge-t', type: 'text', content: '已预约 1.2 万', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.ink' }, textAlign: 'center', x: 818, y: 95, width: 184, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'lv-t1', type: 'text', content: '今晚不整活\n只把价格打下来', fontFamily: { $t: 'fonts.heading' }, fontSize: 100, fontWeight: 900, color: { $t: 'colors.ink' }, lineHeight: 1.22, letterSpacing: 2, x: 72, y: 170, width: 860, height: 268, zIndex: 3, animation: { name: 'slideInLeft', duration: 520 }, editable: { content: true, fontSize: { type: 'range', min: 64, max: 116 } } },
+      { id: 'lv-badge-t', type: 'text', content: '预约提醒已开', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.ink' }, textAlign: 'center', x: 818, y: 95, width: 184, height: 40, zIndex: 4, editable: { content: true } },
+      { id: 'lv-t1', type: 'text', content: '今晚不整活\n先看实物再说', fontFamily: { $t: 'fonts.heading' }, fontSize: 100, fontWeight: 900, color: { $t: 'colors.ink' }, lineHeight: 1.22, letterSpacing: 2, x: 72, y: 170, width: 860, height: 268, zIndex: 3, animation: { name: 'slideInLeft', duration: 520 }, editable: { content: true, fontSize: { type: 'range', min: 64, max: 116 } } },
       { id: 'lv-time', type: 'shape', shapeKind: 'rect', x: 72, y: 478, width: 520, height: 92, borderRadius: 999, fill: { $t: 'colors.gold' }, zIndex: 3 },
       { id: 'lv-time-t', type: 'text', content: '3月18日 20:00 开播', fontFamily: HEI, fontSize: 42, fontWeight: 900, color: { $t: 'colors.bg' }, textAlign: 'center', x: 72, y: 496, width: 520, height: 60, zIndex: 4, animation: { name: 'zoomIn', duration: 460, delay: 130 }, editable: { content: true } },
-      { id: 'lv-avatar', type: 'shape', shapeKind: 'circle', x: 700, y: 470, width: 308, height: 308, border: { width: 6, style: 'dashed', color: { $t: 'colors.accent' } }, zIndex: 3, animation: { name: 'float', duration: 4600, iterationCount: 'infinite' } },
-      { id: 'lv-avatar-t', type: 'text', content: '主播头像位', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.ink' }, opacity: 0.85, textAlign: 'center', x: 700, y: 596, width: 308, height: 44, zIndex: 4, editable: { content: true } },
-      { id: 'lv-avatar-cap', type: 'text', content: '拖图替换', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.dim' }, textAlign: 'center', x: 700, y: 644, width: 308, height: 40, zIndex: 4, editable: { content: true } },
+      { id: 'lv-avatar', type: 'image', src: hostArt(), objectFit: 'cover', x: 700, y: 470, width: 308, height: 308, borderRadius: 154, zIndex: 3, editable: { src: { type: 'upload' } } },
+      { id: 'lv-avatar-t', type: 'text', content: '主播阿棠', fontFamily: HEI, fontSize: 30, fontWeight: 700, color: { $t: 'colors.ink' }, textAlign: 'center', x: 700, y: 790, width: 308, height: 44, zIndex: 4, editable: { content: true } },
+      { id: 'lv-avatar-cap', type: 'text', content: '今晚拆箱 12 款', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.dim' }, textAlign: 'center', x: 700, y: 832, width: 308, height: 40, zIndex: 4, editable: { content: true } },
       { id: 'lv-list-h', type: 'text', content: '今晚福利清单', fontFamily: { $t: 'fonts.heading' }, fontSize: 36, fontWeight: 900, color: { $t: 'colors.gold' }, x: 72, y: 610, width: 300, height: 54, zIndex: 3, editable: { content: true } },
       { id: 'lv-b1', group: 'lv-b', type: 'shape', shapeKind: 'circle', x: 76, y: 690, width: 22, height: 22, fill: { $t: 'colors.accent' }, zIndex: 3 },
       { id: 'lv-b2', group: 'lv-b', type: 'shape', shapeKind: 'circle', x: 76, y: 758, width: 22, height: 22, fill: { $t: 'colors.gold' }, zIndex: 3 },
       { id: 'lv-b3', group: 'lv-b', type: 'shape', shapeKind: 'circle', x: 76, y: 826, width: 22, height: 22, fill: { $t: 'colors.accent' }, zIndex: 3 },
       { id: 'lv-b4', group: 'lv-b', type: 'shape', shapeKind: 'circle', x: 76, y: 894, width: 22, height: 22, fill: { $t: 'colors.gold' }, zIndex: 3 },
-      { id: 'lv-r1', type: 'text', content: '整点抽免单 · 每小时 1 次', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.ink' }, x: 118, y: 680, width: 520, height: 50, zIndex: 3, animation: { name: 'rise', duration: 460, delay: 260 }, editable: { content: true } },
+      { id: 'lv-r1', type: 'text', content: '整点拆箱看细节 · 每小时 1 款', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.ink' }, x: 118, y: 680, width: 520, height: 50, zIndex: 3, animation: { name: 'rise', duration: 460, delay: 260 }, editable: { content: true } },
       { id: 'lv-r2', type: 'text', content: '备注「老粉」再减 20', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.ink' }, x: 118, y: 748, width: 520, height: 50, zIndex: 3, animation: { name: 'rise', duration: 460, delay: 260 }, editable: { content: true } },
       { id: 'lv-r3', type: 'text', content: '满 399 送保温杯（颜色随机）', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.ink' }, x: 118, y: 816, width: 520, height: 50, zIndex: 3, animation: { name: 'rise', duration: 460, delay: 260 }, editable: { content: true } },
       { id: 'lv-r4', type: 'text', content: '包邮送运费险 · 退货不心疼', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.ink' }, x: 118, y: 884, width: 520, height: 50, zIndex: 3, animation: { name: 'rise', duration: 460, delay: 260 }, editable: { content: true } },
       { id: 'lv-bar', type: 'shape', shapeKind: 'rect', x: 72, y: 970, width: 936, height: 104, borderRadius: 24, fill: { $t: 'colors.accent' }, zIndex: 3 },
-      { id: 'lv-bar-t', type: 'text', content: '提前 5 分钟进场 · 前 100 名抽免单', fontFamily: HEI, fontSize: 36, fontWeight: 900, color: { $t: 'colors.ink' }, textAlign: 'center', x: 72, y: 998, width: 936, height: 56, zIndex: 4, editable: { content: true } },
+      { id: 'lv-bar-t', type: 'text', content: '提前 5 分钟进场 · 先看实物再下单', fontFamily: HEI, fontSize: 36, fontWeight: 900, color: { $t: 'colors.ink' }, textAlign: 'center', x: 72, y: 998, width: 936, height: 56, zIndex: 4, editable: { content: true } },
       { id: 'lv-note', type: 'text', content: '淘宝 / 抖音 / 视频号 同步开播（哪个顺手点哪个）', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.dim' }, x: 72, y: 1104, width: 880, height: 46, zIndex: 3, editable: { content: true } },
       { id: 'lv-foot', type: 'text', content: '点关注不迷路 · 迷路了我也不接你', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.ink' }, opacity: 0.9, x: 72, y: 1196, width: 640, height: 50, zIndex: 3, editable: { content: true } }
     ]
@@ -170,7 +168,7 @@ export const saleTemplates: Template[] = [
         accent: { label: '券红', default: '#E23A2E', options: ['#E23A2E', '#2F9E44', '#C2255C', '#2563EB'] },
         gold: { label: '副强调', default: '#F0A106', options: ['#F0A106', '#B08D57', '#74B08D', '#5B8DB8'] }
       },
-      fonts: { heading: { label: '数字字体', default: IMPACT, options: [IMPACT, MONO] } }
+      fonts: { heading: fontTok('数字字体', IMPACT, [IMPACT, MONO]) }
     },
     presets: [
       { name: '奶油番茄', colors: { bg: '#FBF1DE', card: '#FFFFFF', ink: '#3B2A1A', accent: '#E23A2E', gold: '#F0A106' } },
@@ -205,9 +203,9 @@ export const saleTemplates: Template[] = [
 
   // 4. 商品卖点长图 —— 竖排四宫格卖点 + 价格锚点（原价划线 / 到手价）（9:16）
   {
-    id: 'sale-selling-points', name: '商品卖点长图', version: '1.0.0', category: 'sale',
-    tags: ['sale', 'selling-points', 'detail', 'price-anchor', '9:16'],
-    thumbnail: svgUri('<rect width="160" height="284" fill="%23F7F3EC"/><rect x="14" y="16" width="36" height="9" rx="4.5" fill="%23E8590C"/><rect x="14" y="34" width="76" height="14" rx="2" fill="%231F1B16"/><rect x="14" y="52" width="60" height="14" rx="2" fill="%23E8590C"/><g><rect x="14" y="76" width="64" height="46" rx="5" fill="%23FFFFFF" stroke="%231F1B16" stroke-opacity="0.12"/><rect x="82" y="76" width="64" height="46" rx="5" fill="%23FFFFFF" stroke="%231F1B16" stroke-opacity="0.12"/><rect x="14" y="128" width="64" height="46" rx="5" fill="%23FFFFFF" stroke="%231F1B16" stroke-opacity="0.12"/><rect x="82" y="128" width="64" height="46" rx="5" fill="%23FFFFFF" stroke="%231F1B16" stroke-opacity="0.12"/></g><g fill="%23E8590C"><rect x="20" y="82" width="12" height="6" rx="2"/><rect x="88" y="82" width="12" height="6" rx="2"/><rect x="20" y="134" width="12" height="6" rx="2"/><rect x="88" y="134" width="12" height="6" rx="2"/></g><g fill="%231F1B16" opacity="0.3"><rect x="20" y="96" width="50" height="4" rx="1"/><rect x="88" y="96" width="42" height="4" rx="1"/><rect x="20" y="148" width="46" height="4" rx="1"/><rect x="88" y="148" width="52" height="4" rx="1"/></g><line x1="14" y1="196" x2="146" y2="196" stroke="%231F1B16" stroke-opacity="0.15"/><text x="14" y="222" font-family="Impact,sans-serif" font-size="24" fill="%231F1B16" opacity="0.4">¥899</text><line x1="14" y1="214" x2="66" y2="214" stroke="%23E8590C" stroke-width="2"/><text x="76" y="224" font-family="Impact,sans-serif" font-size="30" fill="%23E8590C">¥599</text><rect x="14" y="244" width="132" height="22" rx="6" fill="%23E8590C"/><rect x="14" y="272" width="70" height="6" rx="2" fill="%238A8177"/>', 160, 284),
+    id: 'sale-selling-points', name: '商品卖点长图', version: '2.0.0', category: 'sale',
+    tags: ['sale', '椅子', '卖点', '长图', '9:16', 'svg'],
+    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="90" height="160" viewBox="0 0 90 160"><rect width="90" height="160" fill="%23F7F3EC"/><rect x="10" y="12" width="58" height="11" fill="%231F1B16"/><rect x="10" y="28" width="44" height="11" fill="%23E8590C"/><path d="M58 52 q8 26 2 52" stroke="%231C2430" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M44 56 q16 -6 18 12 q2 20 -6 34 l-16 2 q-4 -30 4 -48 Z" fill="%233A4A5E"/><rect x="18" y="104" width="44" height="11" rx="5" fill="%232E3A4A"/><path d="M40 115 v18 M40 133 l-18 10 M40 133 l18 10" stroke="%2339434F" stroke-width="6" stroke-linecap="round"/></svg>',
     tokens: {
       colors: {
         bg: { label: '纸色', default: '#F7F3EC', options: ['#F7F3EC', '#EDF1F4', '#F6EDEF', '#EFF3E9'] },
@@ -216,7 +214,7 @@ export const saleTemplates: Template[] = [
         accent: { label: '品牌橙', default: '#E8590C', options: ['#E8590C', '#2563EB', '#C2255C', '#2F9E44'] },
         dim: { label: '弱文字', default: '#8A8177', options: ['#8A8177', '#7A8A80', '#8A7A82', '#7A838A'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '燕麦奶白', colors: { bg: '#F7F3EC', card: '#FFFFFF', ink: '#1F1B16', accent: '#E8590C', dim: '#8A8177' } },
@@ -226,40 +224,18 @@ export const saleTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1920, defaultWidth: 1080, defaultHeight: 1920, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'sp-dots', type: 'image', src: halftone(1080, 1920, 2.6, 72, 'rgba(31,27,22,0.08)'), x: 0, y: 0, width: 1080, height: 1920, objectFit: 'fill', zIndex: 1 },
-      { id: 'sp-kicker', type: 'shape', shapeKind: 'rect', x: 72, y: 80, width: 256, height: 56, borderRadius: 999, fill: { $t: 'colors.accent' }, zIndex: 3 },
-      { id: 'sp-kicker-t', type: 'text', content: '自用 30 天实测', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.card' }, textAlign: 'center', x: 72, y: 90, width: 256, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'sp-h1', type: 'text', content: '一把椅子', fontFamily: { $t: 'fonts.heading' }, fontSize: 118, fontWeight: 900, color: { $t: 'colors.ink' }, x: 72, y: 160, width: 560, height: 168, zIndex: 3, animation: { name: 'fadeInUp', duration: 520 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 130 } } },
-      { id: 'sp-h2', type: 'text', content: '治好了我的腰', fontFamily: { $t: 'fonts.heading' }, fontSize: 118, fontWeight: 900, color: { $t: 'colors.accent' }, x: 72, y: 340, width: 800, height: 168, zIndex: 3, animation: { name: 'fadeInUp', duration: 520, delay: 130 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 130 } } },
-      { id: 'sp-sub', type: 'text', content: '连坐 30 天 · 人话版总结', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 72, y: 536, width: 460, height: 44, zIndex: 3, editable: { content: true } },
-      { id: 'sp-c1', group: 'sp-c', type: 'shape', shapeKind: 'rect', x: 72, y: 620, width: 450, height: 280, borderRadius: 24, fill: { $t: 'colors.card' }, border: { width: 2, color: 'rgba(31,27,22,0.12)' }, zIndex: 2, animation: { name: 'slideInLeft', duration: 460, delay: 260 } },
-      { id: 'sp-c1-n', type: 'text', content: '01', fontFamily: IMPACT, fontSize: 46, color: { $t: 'colors.accent' }, x: 100, y: 648, width: 110, height: 66, zIndex: 3, editable: { content: true } },
-      { id: 'sp-c1-t', type: 'text', content: '三段靠背', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: 900, color: { $t: 'colors.ink' }, x: 100, y: 724, width: 260, height: 56, zIndex: 3, editable: { content: true } },
-      { id: 'sp-c1-d', type: 'text', content: '腰窝自己贴合\n不用手拧半天', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, lineHeight: 1.45, x: 100, y: 792, width: 396, height: 90, zIndex: 3, editable: { content: true } },
-      { id: 'sp-c2', group: 'sp-c', type: 'shape', shapeKind: 'rect', x: 558, y: 620, width: 450, height: 280, borderRadius: 24, fill: { $t: 'colors.card' }, border: { width: 2, color: 'rgba(31,27,22,0.12)' }, zIndex: 2, animation: { name: 'slideInRight', duration: 460, delay: 260 } },
-      { id: 'sp-c2-n', type: 'text', content: '02', fontFamily: IMPACT, fontSize: 46, color: { $t: 'colors.accent' }, x: 586, y: 648, width: 110, height: 66, zIndex: 3, editable: { content: true } },
-      { id: 'sp-c2-t', type: 'text', content: '4D 扶手', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: 900, color: { $t: 'colors.ink' }, x: 586, y: 724, width: 300, height: 56, zIndex: 3, editable: { content: true } },
-      { id: 'sp-c2-d', type: 'text', content: '前后左右都能调\n打字不架胳膊', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, lineHeight: 1.45, x: 586, y: 792, width: 396, height: 90, zIndex: 3, editable: { content: true } },
-      { id: 'sp-c3', group: 'sp-c', type: 'shape', shapeKind: 'rect', x: 72, y: 930, width: 450, height: 280, borderRadius: 24, fill: { $t: 'colors.card' }, border: { width: 2, color: 'rgba(31,27,22,0.12)' }, zIndex: 2, animation: { name: 'slideInLeft', duration: 460, delay: 260 } },
-      { id: 'sp-c3-n', type: 'text', content: '03', fontFamily: IMPACT, fontSize: 46, color: { $t: 'colors.accent' }, x: 100, y: 958, width: 110, height: 66, zIndex: 3, editable: { content: true } },
-      { id: 'sp-c3-t', type: 'text', content: '160° 后仰', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: 900, color: { $t: 'colors.ink' }, x: 100, y: 1034, width: 320, height: 56, zIndex: 3, editable: { content: true } },
-      { id: 'sp-c3-d', type: 'text', content: '午休能躺平\n老板路过自动坐直', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, lineHeight: 1.45, x: 100, y: 1102, width: 396, height: 90, zIndex: 3, editable: { content: true } },
-      { id: 'sp-c4', group: 'sp-c', type: 'shape', shapeKind: 'rect', x: 558, y: 930, width: 450, height: 280, borderRadius: 24, fill: { $t: 'colors.card' }, border: { width: 2, color: 'rgba(31,27,22,0.12)' }, zIndex: 2, animation: { name: 'slideInRight', duration: 460, delay: 260 } },
-      { id: 'sp-c4-n', type: 'text', content: '04', fontFamily: IMPACT, fontSize: 46, color: { $t: 'colors.accent' }, x: 586, y: 958, width: 110, height: 66, zIndex: 3, editable: { content: true } },
-      { id: 'sp-c4-t', type: 'text', content: '全网布坐面', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: 900, color: { $t: 'colors.ink' }, x: 586, y: 1034, width: 340, height: 56, zIndex: 3, editable: { content: true } },
-      { id: 'sp-c4-d', type: 'text', content: '夏天不闷腿\n久坐不留印子', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, lineHeight: 1.45, x: 586, y: 1102, width: 396, height: 90, zIndex: 3, editable: { content: true } },
-      { id: 'sp-anchor-h', type: 'text', content: '价格锚点 · 别急着自己算', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.dim' }, x: 72, y: 1268, width: 480, height: 44, zIndex: 3, editable: { content: true } },
-      { id: 'sp-old-l', type: 'text', content: '日常价', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 72, y: 1330, width: 150, height: 44, zIndex: 3, editable: { content: true } },
-      { id: 'sp-old', type: 'text', content: '¥899', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, color: { $t: 'colors.dim' }, x: 232, y: 1322, width: 200, height: 56, zIndex: 3, editable: { content: true } },
-      { id: 'sp-strike', type: 'shape', shapeKind: 'rect', x: 226, y: 1348, width: 214, height: 5, fill: { $t: 'colors.accent' }, opacity: 0.8, zIndex: 4 },
-      { id: 'sp-save', type: 'text', content: '立省 300', fontFamily: HEI, fontSize: 40, fontWeight: 900, color: { $t: 'colors.accent' }, x: 690, y: 1322, width: 318, height: 56, zIndex: 3, editable: { content: true } },
-      { id: 'sp-price-l', type: 'text', content: '今晚到手价', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.ink' }, x: 72, y: 1408, width: 260, height: 44, zIndex: 3, editable: { content: true } },
-      { id: 'sp-price', type: 'text', content: '¥599', fontFamily: { $t: 'fonts.heading' }, fontSize: 118, fontWeight: 900, color: { $t: 'colors.accent' }, x: 72, y: 1462, width: 400, height: 168, zIndex: 3, animation: { name: 'zoomIn', duration: 520 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 150 } } },
-      { id: 'sp-price-note', type: 'text', content: '含 12 期免息\n折合每天 1.6 元（一杯奶茶钱）', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.ink' }, lineHeight: 1.5, x: 500, y: 1470, width: 508, height: 100, zIndex: 3, editable: { content: true } },
-      { id: 'sp-rule', type: 'shape', shapeKind: 'rect', x: 72, y: 1664, width: 936, height: 3, fill: { $t: 'colors.dim' }, opacity: 0.4, zIndex: 2 },
-      { id: 'sp-cta', type: 'shape', shapeKind: 'rect', x: 72, y: 1690, width: 936, height: 104, borderRadius: 22, fill: { $t: 'colors.accent' }, zIndex: 2 },
-      { id: 'sp-cta-t', type: 'text', content: '评论区扣 1 领 100 元隐藏券', fontFamily: HEI, fontSize: 40, fontWeight: 900, color: { $t: 'colors.card' }, textAlign: 'center', x: 72, y: 1718, width: 936, height: 56, zIndex: 3, animation: { name: 'blink', duration: 2400, iterationCount: 'infinite' }, editable: { content: true } },
-      { id: 'sp-tag', type: 'image', src: star(64, 'rgba(232,89,12,0.85)'), x: 928, y: 96, width: 64, height: 64, objectFit: 'contain', rotation: 14, zIndex: 4, animation: { name: 'twinkle', duration: 2600, iterationCount: 'infinite' } }
+      { id: 'chair-art', type: 'image', src: chairArt('#E8590C'), objectFit: 'fill', x: 0, y: 0, width: 1080, height: 1920, zIndex: 1, animation: { name: 'fadeIn', duration: 1000 } },
+      { id: 'chair-kicker', type: 'text', content: '自用 30 天实测 · 人体工学椅', fontFamily: { $t: 'fonts.heading' }, fontSize: 26, fontWeight: '800', color: { $t: 'colors.accent' }, letterSpacing: 3, x: 80, y: 76, width: 680, height: 40, zIndex: 4, editable: { content: true } },
+      { id: 'chair-title', type: 'text', content: '坐了一天，\n椅子得跟上', fontFamily: { $t: 'fonts.heading' }, fontSize: 102, fontWeight: '900', color: { $t: 'colors.ink' }, lineHeight: 1.2, x: 76, y: 132, width: 720, height: 270, zIndex: 4, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 120 } } },
+      { id: 'chair-hook', type: 'text', content: '三段靠背加网布，久坐的人先看结构', fontFamily: { $t: 'fonts.heading' }, fontSize: 35, fontWeight: '700', color: { $t: 'colors.dim' }, x: 80, y: 416, width: 880, height: 52, zIndex: 4, animation: { name: 'rise', duration: 800, delay: 200 }, editable: { content: true } },
+      { id: 'label-headrest', type: 'text', content: '可调头枕', fontFamily: { $t: 'fonts.heading' }, fontSize: 31, fontWeight: '800', color: { $t: 'colors.ink' }, textAlign: 'right', x: 56, y: 492, width: 228, height: 44, zIndex: 5, editable: { content: true } },
+      { id: 'label-back', type: 'text', content: '三段靠背', fontFamily: { $t: 'fonts.heading' }, fontSize: 31, fontWeight: '800', color: { $t: 'colors.ink' }, textAlign: 'right', x: 56, y: 720, width: 228, height: 44, zIndex: 5, editable: { content: true } },
+      { id: 'label-arm', type: 'text', content: '可调扶手', fontFamily: { $t: 'fonts.heading' }, fontSize: 31, fontWeight: '800', color: { $t: 'colors.ink' }, textAlign: 'right', x: 56, y: 910, width: 228, height: 44, zIndex: 5, editable: { content: true } },
+      { id: 'label-seat', type: 'text', content: '网布坐面', fontFamily: { $t: 'fonts.heading' }, fontSize: 31, fontWeight: '800', color: { $t: 'colors.ink' }, x: 896, y: 1160, width: 160, height: 44, zIndex: 5, editable: { content: true } },
+      { id: 'label-base', type: 'text', content: '五星脚', fontFamily: { $t: 'fonts.heading' }, fontSize: 31, fontWeight: '800', color: { $t: 'colors.ink' }, x: 896, y: 1540, width: 140, height: 44, zIndex: 5, editable: { content: true } },
+      { id: 'chair-cta', type: 'shape', shapeKind: 'rect', x: 80, y: 1746, width: 540, height: 92, fill: { $t: 'colors.accent' }, borderRadius: 46, zIndex: 5 },
+      { id: 'chair-cta-t', type: 'text', content: '¥599 · 查看详情', fontFamily: { $t: 'fonts.heading' }, fontSize: 38, fontWeight: '900', color: '#FFFFFF', textAlign: 'center', lineHeight: 2.42, x: 80, y: 1746, width: 540, height: 92, zIndex: 6, editable: { content: true } },
+      { id: 'chair-price-note', type: 'text', content: '日常价 ¥899', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.dim' }, textAlign: 'right', x: 700, y: 1774, width: 300, height: 44, zIndex: 5, editable: { content: true } }
     ]
   },
 
@@ -276,7 +252,7 @@ export const saleTemplates: Template[] = [
         up: { label: '增长色', default: '#3DDC97', options: ['#3DDC97', '#4CC9F0', '#FF6B6B', '#A3E635'] },
         dim: { label: '弱文字', default: '#8B857A', options: ['#8B857A', '#7F8B99', '#997F88', '#7F9985'] }
       },
-      fonts: { heading: { label: '大数字', default: IMPACT, options: [IMPACT, MONO] } }
+      fonts: { heading: fontTok('大数字', IMPACT, [IMPACT, MONO]) }
     },
     presets: [
       { name: '黑金战报', colors: { bg: '#10100E', ink: '#F4EFE4', gold: '#E6B325', up: '#3DDC97', dim: '#8B857A' } },
@@ -286,18 +262,17 @@ export const saleTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1440, defaultWidth: 1080, defaultHeight: 1440, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'gr-fog', type: 'overlay', background: 'radial-gradient(circle at 50% 30%, rgba(230,179,37,0.18), transparent 52%)', x: 0, y: 0, width: 1080, height: 1440, zIndex: 1 },
-      { id: 'gr-dots', type: 'image', src: halftone(1080, 1440, 2.2, 66, 'rgba(244,239,228,0.06)'), x: 0, y: 0, width: 1080, height: 1440, objectFit: 'fill', zIndex: 1 },
+      { id: 'gr-dots', type: 'image', src: gmvWarehouseArt(), x: 0, y: 0, width: 1080, height: 1440, objectFit: 'fill', zIndex: 1 },
       { id: 'gr-kicker', type: 'shape', shapeKind: 'rect', x: 72, y: 80, width: 296, height: 56, borderRadius: 999, fill: { $t: 'colors.gold' }, zIndex: 3 },
       { id: 'gr-kicker-t', type: 'text', content: '2026 618 战报', fontFamily: MONO, fontSize: 28, fontWeight: 700, color: { $t: 'colors.bg' }, textAlign: 'center', x: 72, y: 90, width: 296, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'gr-live-t', type: 'text', content: '实时数据 · 截至 24:00', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, textAlign: 'right', x: 610, y: 92, width: 398, height: 40, zIndex: 4, editable: { content: true } },
+      { id: 'gr-live-t', type: 'text', content: '示例战报 · 数字为演示', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, textAlign: 'right', x: 610, y: 92, width: 398, height: 40, zIndex: 4, editable: { content: true } },
       { id: 'gr-label', type: 'text', content: '全场总成交额', fontFamily: { $t: 'fonts.heading' }, fontSize: 42, fontWeight: 900, color: { $t: 'colors.ink' }, letterSpacing: 4, x: 72, y: 178, width: 420, height: 62, zIndex: 3, editable: { content: true } },
       { id: 'gr-num', type: 'text', content: '1,286', fontFamily: { $t: 'fonts.heading' }, fontSize: 280, fontWeight: 900, color: { $t: 'colors.ink' }, lineHeight: 1.05, x: 72, y: 262, width: 830, height: 380, zIndex: 3, shadow: { offsetX: 0, offsetY: 0, blur: 60, color: 'rgba(230,179,37,0.35)' }, animation: { name: 'zoomIn', duration: 560 }, editable: { content: true, fontSize: { type: 'range', min: 180, max: 300 } } },
       { id: 'gr-unit', type: 'text', content: '万元', fontFamily: { $t: 'fonts.heading' }, fontSize: 60, fontWeight: 900, color: { $t: 'colors.gold' }, x: 812, y: 470, width: 196, height: 92, zIndex: 3, animation: { name: 'slideInRight', duration: 460, delay: 130 }, editable: { content: true } },
-      { id: 'gr-growth', type: 'text', content: '同比 +218% · 环比 +64%', fontFamily: HEI, fontSize: 34, fontWeight: 700, color: { $t: 'colors.up' }, x: 72, y: 660, width: 620, height: 50, zIndex: 3, animation: { name: 'fadeInUp', duration: 460, delay: 260 }, editable: { content: true } },
-      { id: 'gr-arrow', type: 'text', content: '↑', fontFamily: SANS, fontSize: 34, fontWeight: 700, color: { $t: 'colors.up' }, x: 610, y: 660, width: 60, height: 50, zIndex: 3, animation: { name: 'float', duration: 3600, iterationCount: 'infinite' } },
-      { id: 'gr-curve', type: 'image', src: growth(936, 300, [0.08, 0.16, 0.12, 0.34, 0.44, 0.38, 0.62, 0.78, 1], 'rgba(230,179,37,0.95)', 'rgba(230,179,37,0.16)'), x: 72, y: 740, width: 936, height: 300, objectFit: 'fill', zIndex: 2 },
-      { id: 'gr-curve-cap', type: 'text', content: '27 天走势 · 最后 3 天占了半条命', fontFamily: HEI, fontSize: 24, color: { $t: 'colors.dim' }, x: 72, y: 1052, width: 620, height: 40, zIndex: 3, editable: { content: true } },
+      { id: 'gr-growth', type: 'text', content: '同比 +218% · 环比 +64%（示例）', fontFamily: HEI, fontSize: 34, fontWeight: 700, color: { $t: 'colors.up' }, x: 72, y: 660, width: 620, height: 50, zIndex: 3, animation: { name: 'fadeInUp', duration: 460, delay: 260 }, editable: { content: true } },
+      { id: 'gr-arrow', type: 'image', src: triArt(true), objectFit: 'contain', x: 706, y: 662, width: 56, height: 45, zIndex: 3 },
+      { id: 'gr-curve', type: 'image', src: gmvCurveArt(), x: 72, y: 740, width: 936, height: 300, objectFit: 'fill', zIndex: 2 },
+      { id: 'gr-curve-cap', type: 'text', content: '27 天走势（示例）· 最后 3 天占了半条命', fontFamily: HEI, fontSize: 24, color: { $t: 'colors.dim' }, x: 72, y: 1052, width: 620, height: 40, zIndex: 3, editable: { content: true } },
       { id: 'gr-rule', type: 'shape', shapeKind: 'rect', x: 72, y: 1108, width: 936, height: 2, fill: { $t: 'colors.dim' }, opacity: 0.5, zIndex: 2 },
       { id: 'gr-ms-h', type: 'text', content: '里程碑', fontFamily: { $t: 'fonts.heading' }, fontSize: 42, fontWeight: 900, color: { $t: 'colors.gold' }, x: 72, y: 1130, width: 260, height: 62, zIndex: 3, editable: { content: true } },
       { id: 'gr-m1', group: 'gr-m', type: 'shape', shapeKind: 'rect', x: 72, y: 1216, width: 18, height: 18, fill: { $t: 'colors.gold' }, zIndex: 3 },
@@ -306,50 +281,39 @@ export const saleTemplates: Template[] = [
       { id: 'gr-m2-t', type: 'text', content: 'D14 累计 800 万 · 补了三次货', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.ink' }, x: 110, y: 1256, width: 830, height: 46, zIndex: 3, animation: { name: 'rise', duration: 460, delay: 260 }, editable: { content: true } },
       { id: 'gr-m3', group: 'gr-m', type: 'shape', shapeKind: 'rect', x: 72, y: 1328, width: 18, height: 18, fill: { $t: 'colors.gold' }, zIndex: 3 },
       { id: 'gr-m3-t', type: 'text', content: 'D27 收官 1,286 万 · 客服已关机', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.ink' }, x: 110, y: 1312, width: 830, height: 46, zIndex: 3, animation: { name: 'rise', duration: 460, delay: 260 }, editable: { content: true } },
-      { id: 'gr-spark', type: 'image', src: star(70, 'rgba(230,179,37,0.9)'), x: 940, y: 150, width: 70, height: 70, objectFit: 'contain', zIndex: 4, animation: { name: 'twinkle', duration: 2400, iterationCount: 'infinite' } },
       { id: 'gr-foot', type: 'text', content: '谢谢每一位冲动下单的你 · 双十一见', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 72, y: 1378, width: 640, height: 42, zIndex: 3, editable: { content: true } }
     ]
   },
 
   // 6. 新品发售预告 —— 黑金极简悬念 + 发售日期 + 提醒条（1:1）
   {
-    id: 'sale-drop-teaser', name: '新品发售预告', version: '1.0.0', category: 'sale',
-    tags: ['sale', 'new-drop', 'teaser', 'countdown', '1:1'],
-    thumbnail: svgUri('<rect width="160" height="160" fill="%230C0B0A"/><g fill="%23F3EEE4" opacity="0.5"><circle cx="24" cy="20" r="1"/><circle cx="132" cy="28" r="1.2"/><circle cx="104" cy="14" r="0.8"/><circle cx="52" cy="34" r="0.9"/></g><rect x="14" y="14" width="132" height="132" fill="none" stroke="%23C9A227" stroke-width="1" opacity="0.5"/><text x="80" y="42" font-family="Georgia,serif" font-size="8" fill="%23C9A227" text-anchor="middle" letter-spacing="2">NEW DROP 02</text><rect x="60" y="52" width="40" height="3" fill="%23C9A227"/><text x="80" y="104" font-family="Impact,sans-serif" font-size="34" fill="%23F3EEE4" text-anchor="middle">03.28</text><rect x="44" y="116" width="72" height="12" rx="6" fill="none" stroke="%23C9A227" stroke-width="1"/><rect x="52" y="120" width="56" height="4" rx="2" fill="%23C9A227" opacity="0.6"/><rect x="56" y="138" width="48" height="4" rx="1" fill="%238A8378"/>', 160, 160),
+    id: 'sale-drop-teaser', name: '新品发售预告', version: '2.0.0', category: 'sale',
+    tags: ['sale', '新品', '台灯', '预告', '1:1', 'svg'],
+    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%2314100C"/><rect x="10" y="12" width="56" height="11" fill="%23F3EEE3"/><rect x="10" y="28" width="40" height="11" fill="%23C9A227"/><path d="M82 92 C82 58 76 42 62 36" stroke="%23C9A227" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M46 40 a16 16 0 0 1 32 0 Z" fill="%23C9A227"/><circle cx="62" cy="46" r="6" fill="%23FFE9A8"/><path d="M62 46 L84 88 L40 88 Z" fill="%23F6CE54" opacity="0.25"/></svg>',
     tokens: {
       colors: {
-        bg: { label: '墨黑', default: '#0C0B0A', options: ['#0C0B0A', '#0E1210', '#110C0C', '#0B0E14'] },
+        bg: { label: '墨黑', default: '#14100C', options: ['#14100C', '#0E1210', '#110C0C', '#0B0E14'] },
         ink: { label: '主文字', default: '#F3EEE3', options: ['#F3EEE3', '#E8EFEA', '#F2E8E8', '#E4EAF3'] },
         gold: { label: '香槟金', default: '#C9A227', options: ['#C9A227', '#D8BEC0', '#B08D57', '#9FB6CD'] },
         dim: { label: '弱文字', default: '#8A8378', options: ['#8A8378', '#7F8A83', '#8A7F7F', '#7F8794'] }
       },
-      fonts: { heading: { label: '标题字体', default: SONG, options: [SONG, SERIF] }, latin: { label: '西文字', default: SERIF, options: [SERIF, MONO] } }
+      fonts: { heading: fontTok('标题字体', SONG, [SONG, SERIF]), latin: fontTok('西文字', SERIF, [SERIF, MONO]) }
     },
     presets: [
-      { name: '黑金悬念', colors: { bg: '#0C0B0A', ink: '#F3EEE3', gold: '#C9A227', dim: '#8A8378' } },
+      { name: '黑金悬念', colors: { bg: '#14100C', ink: '#F3EEE3', gold: '#C9A227', dim: '#8A8378' } },
       { name: '墨绿香槟', colors: { bg: '#0E1210', ink: '#E8EFEA', gold: '#B08D57', dim: '#7F8A83' } },
       { name: '深棕铜光', colors: { bg: '#110C0C', ink: '#F2E8E8', gold: '#D8BEC0', dim: '#8A7F7F' } },
       { name: '藏蓝银月', colors: { bg: '#0B0E14', ink: '#E4EAF3', gold: '#9FB6CD', dim: '#7F8794' } }
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1080, defaultWidth: 1080, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'dt-stars', type: 'image', src: starfield(1080, 1080, 70, 'rgba(243,238,227,0.55)', 33), x: 0, y: 0, width: 1080, height: 1080, objectFit: 'fill', zIndex: 1 },
-      { id: 'dt-glow', type: 'overlay', background: 'radial-gradient(circle at 50% 42%, rgba(201,162,39,0.16), transparent 55%)', x: 0, y: 0, width: 1080, height: 1080, zIndex: 1 },
-      { id: 'dt-frame', type: 'shape', shapeKind: 'rect', x: 60, y: 60, width: 960, height: 960, border: { width: 3, color: { $t: 'colors.gold' } }, opacity: 0.55, zIndex: 2 },
-      { id: 'dt-frame-in', type: 'shape', shapeKind: 'rect', x: 78, y: 78, width: 924, height: 924, border: { width: 1, style: 'dashed', color: { $t: 'colors.gold' } }, opacity: 0.35, zIndex: 2 },
-      { id: 'dt-kicker', type: 'text', content: 'NEW DROP · 第二次上架', fontFamily: { $t: 'fonts.latin' }, fontSize: 28, letterSpacing: 6, color: { $t: 'colors.gold' }, textAlign: 'center', x: 72, y: 126, width: 936, height: 40, zIndex: 3, editable: { content: true } },
-      { id: 'dt-rule', type: 'shape', shapeKind: 'rect', x: 470, y: 186, width: 140, height: 3, fill: { $t: 'colors.gold' }, zIndex: 3 },
-      { id: 'dt-name', type: 'text', content: '「不好好睡觉」台灯', fontFamily: { $t: 'fonts.heading' }, fontSize: 46, fontWeight: 700, color: { $t: 'colors.ink' }, textAlign: 'center', x: 72, y: 214, width: 936, height: 66, zIndex: 3, animation: { name: 'fadeInUp', duration: 520 }, editable: { content: true } },
-      { id: 'dt-ghost', type: 'text', content: '?', fontFamily: IMPACT, fontSize: 520, color: { $t: 'colors.ink' }, opacity: 0.05, textAlign: 'center', x: 300, y: 230, width: 480, height: 740, zIndex: 2, animation: { name: 'drift', duration: 9000, iterationCount: 'infinite' } },
-      { id: 'dt-date', type: 'text', content: '03.28', fontFamily: IMPACT, fontSize: 260, color: { $t: 'colors.ink' }, textAlign: 'center', x: 90, y: 300, width: 900, height: 380, zIndex: 3, animation: { name: 'zoomIn', duration: 560, delay: 130 }, editable: { content: true, fontSize: { type: 'range', min: 180, max: 300 } } },
-      { id: 'dt-time', type: 'text', content: '20:00 准时开抢 · 首批只有 200 件', fontFamily: HEI, fontSize: 36, color: { $t: 'colors.gold' }, textAlign: 'center', x: 72, y: 690, width: 936, height: 56, zIndex: 3, animation: { name: 'fadeInUp', duration: 460, delay: 260 }, editable: { content: true } },
-      { id: 'dt-rule2', type: 'shape', shapeKind: 'rect', x: 340, y: 762, width: 400, height: 2, fill: { $t: 'colors.dim' }, opacity: 0.6, zIndex: 3 },
-      { id: 'dt-hint', type: 'text', content: '这次的东西，我还没敢让我妈看', fontFamily: { $t: 'fonts.heading' }, fontSize: 36, color: { $t: 'colors.ink' }, opacity: 0.9, textAlign: 'center', x: 72, y: 792, width: 936, height: 56, zIndex: 3, editable: { content: true } },
-      { id: 'dt-remind', type: 'shape', shapeKind: 'rect', x: 240, y: 872, width: 600, height: 96, borderRadius: 999, border: { width: 3, color: { $t: 'colors.gold' } }, zIndex: 3 },
-      { id: 'dt-remind-t', type: 'text', content: '开抢前 10 分钟提醒我', fontFamily: HEI, fontSize: 36, fontWeight: 700, color: { $t: 'colors.gold' }, textAlign: 'center', x: 240, y: 898, width: 600, height: 56, zIndex: 4, animation: { name: 'blink', duration: 2600, iterationCount: 'infinite' }, editable: { content: true } },
-      { id: 'dt-foot', type: 'text', content: '剧透到此为止 · 剩下的等开播再说', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, textAlign: 'center', x: 72, y: 962, width: 936, height: 44, zIndex: 3, editable: { content: true } },
-      { id: 'dt-spark-l', type: 'image', src: star(58, 'rgba(201,162,39,0.85)'), x: 128, y: 330, width: 58, height: 58, objectFit: 'contain', zIndex: 4, animation: { name: 'twinkle', duration: 2800, iterationCount: 'infinite' } },
-      { id: 'dt-spark-r', type: 'image', src: star(42, 'rgba(243,238,227,0.7)'), x: 900, y: 560, width: 42, height: 42, objectFit: 'contain', zIndex: 4, animation: { name: 'twinkle', duration: 2400, delay: 700, iterationCount: 'infinite' } }
+      { id: 'lamp-art', type: 'image', src: lampSceneArt(), objectFit: 'fill', x: 0, y: 0, width: 1080, height: 1080, zIndex: 1, animation: { name: 'fadeIn', duration: 1000 } },
+      { id: 'drop-kicker', type: 'text', content: 'NEW DROP · 新品上架', fontFamily: { $t: 'fonts.latin' }, fontSize: 24, fontWeight: '700', color: { $t: 'colors.gold' }, letterSpacing: 6, x: 80, y: 70, width: 560, height: 36, zIndex: 4 },
+      { id: 'drop-title', type: 'text', content: '「不好好睡觉」\n台灯', fontFamily: { $t: 'fonts.heading' }, fontSize: 86, fontWeight: '900', color: { $t: 'colors.ink' }, lineHeight: 1.22, x: 76, y: 122, width: 640, height: 220, zIndex: 4, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 64, max: 102 } } },
+      { id: 'drop-hook', type: 'text', content: '灯一亮，猫先睡了', fontFamily: { $t: 'fonts.heading' }, fontSize: 34, fontWeight: '700', color: { $t: 'colors.gold' }, x: 80, y: 356, width: 480, height: 50, zIndex: 4, animation: { name: 'rise', duration: 800, delay: 200 }, editable: { content: true } },
+      { id: 'drop-cta', type: 'shape', shapeKind: 'rect', x: 80, y: 432, width: 360, height: 72, fill: { $t: 'colors.gold' }, borderRadius: 36, zIndex: 5 },
+      { id: 'drop-cta-t', type: 'text', content: '上架前提醒我', fontFamily: { $t: 'fonts.heading' }, fontSize: 31, fontWeight: '900', color: '#14100C', textAlign: 'center', lineHeight: 2.32, x: 80, y: 432, width: 360, height: 72, zIndex: 6, editable: { content: true } },
+      { id: 'drop-date', type: 'text', content: '03.28 20:00 上架', fontFamily: { $t: 'fonts.latin' }, fontSize: 34, fontWeight: '700', color: { $t: 'colors.gold' }, textAlign: 'right', x: 472, y: 446, width: 340, height: 50, zIndex: 4, editable: { content: true } }
     ]
   }
 ]

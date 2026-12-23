@@ -2,7 +2,8 @@
 // 当红趋势批 → 归入「复古风」（retro） ｜ 6. 70s 复古未来（9:16）
 // 迁移自 src/core/templates/trend/：模板内容、素材函数与外观保持不变，只改分类归属。
 import type { Template } from '@/types/types'
-import { HEI, SONG, MONO, IMPACT, grain, scribble, sunDisc, starfield } from '../_fx/trend'
+import { HEI, SONG, MONO, IMPACT, grain, scribble, sunDisc, starfield, fontTok } from '../_fx/trend'
+import { retroRoadArt } from '../_fx/artP4'
 
 export const trendRetroFuturismTemplates: Template[] = [
   {
@@ -16,7 +17,7 @@ export const trendRetroFuturismTemplates: Template[] = [
         ring: { label: '光环', default: '#22D3EE', options: ['#22D3EE', '#F472B6', '#FBBF24', '#F8FAFC'] },
         cream: { label: '米白字', default: '#F5F0E1', options: ['#F5F0E1', '#1B1464', '#FEF3C7', '#ECFEFF'] }
       },
-      fonts: { latin: { label: '复古标题', default: '"Copperplate", Didot, "Bodoni MT", Georgia, serif', options: ['"Copperplate", Didot, "Bodoni MT", Georgia, serif', IMPACT, MONO] }, cjk: { label: '中文体', default: SONG, options: [SONG, HEI, MONO] } }
+      fonts: { latin: fontTok('复古标题', '"Copperplate", Didot, "Bodoni MT", Georgia, serif', ['"Copperplate", Didot, "Bodoni MT", Georgia, serif', IMPACT, MONO]), cjk: fontTok('中文体', SONG, [SONG, HEI, MONO]) }
     },
     presets: [
       { name: '靛紫落日', colors: { sky: '#1B1464', sun: '#F59E0B', ring: '#22D3EE', cream: '#F5F0E1' } },
@@ -38,9 +39,10 @@ export const trendRetroFuturismTemplates: Template[] = [
       { id: 'rf-body', type: 'text', content: '七十年代的乐观劲儿：圆、橙、\n和一条永远通向前方的地平线。', fontFamily: { $t: 'fonts.cjk' }, fontSize: 30, color: { $t: 'colors.cream' }, opacity: 0.78, lineHeight: 1.8, textAlign: 'center', x: 140, y: 1188, width: 800, height: 116, zIndex: 7, animation: { name: 'fadeIn', duration: 800, delay: 320 }, editable: { content: true } },
       { id: 'rf-horizon', type: 'shape', shapeKind: 'rect', x: 0, y: 1362, width: 1080, height: 4, fill: { $t: 'colors.ring' }, opacity: 0.85, zIndex: 7 },
       { id: 'rf-grid', type: 'image', src: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="558" viewBox="0 0 1080 558"><g stroke='%2322D3EE' stroke-width='2' opacity='0.5'>` + Array.from({ length: 15 }, (_, i) => `<line x1='540' y1='0' x2='${-900 + i * 170}' y2='558'/>`).join('') + Array.from({ length: 9 }, (_, i) => `<line x1='0' y1='${((i + 1) * (i + 1) * 6.6).toFixed(0)}' x2='1080' y2='${((i + 1) * (i + 1) * 6.6).toFixed(0)}' stroke-opacity='${(0.16 + i * 0.07).toFixed(2)}'/>`).join('') + `</g></svg>`, x: 0, y: 1364, width: 1080, height: 558, objectFit: 'fill', zIndex: 6 },
+      { id: 'rf-road-art', type: 'image', src: retroRoadArt('#F59E0B', '#22D3EE', '#F5F0E1', '#1B1464'), x: 0, y: 1360, width: 1080, height: 560, objectFit: 'fill', zIndex: 7 },
       { id: 'rf-pill', type: 'shape', shapeKind: 'rect', x: 330, y: 1560, width: 420, height: 96, fill: { $t: 'colors.sun' }, borderRadius: 48, zIndex: 8, animation: { name: 'zoomIn', duration: 560, delay: 480 } },
-      { id: 'rf-pill-t', type: 'text', content: '倒计时 · 第一场', fontFamily: { $t: 'fonts.cjk' }, fontSize: 34, fontWeight: '900', color: { $t: 'colors.sky' }, textAlign: 'center', lineHeight: 2.8, x: 330, y: 1560, width: 420, height: 96, zIndex: 9, editable: { content: true } },
-      { id: 'rf-foot', type: 'text', content: 'SIDE A / 01 · 1974.07 → 2026.09 · 复古未来主义', fontFamily: { $t: 'fonts.latin' }, fontSize: 22, color: { $t: 'colors.cream' }, opacity: 0.6, letterSpacing: 4, textAlign: 'center', x: 90, y: 1730, width: 900, height: 32, zIndex: 8 },
+      { id: 'rf-pill-t', type: 'text', content: '下一站：明天', fontFamily: { $t: 'fonts.cjk' }, fontSize: 34, fontWeight: '900', color: { $t: 'colors.sky' }, textAlign: 'center', lineHeight: 2.8, x: 330, y: 1560, width: 420, height: 96, zIndex: 9, editable: { content: true } },
+      { id: 'rf-foot', type: 'text', content: 'SIDE A / 01 · 1974.07 到 2026.09 · 复古未来主义', fontFamily: { $t: 'fonts.latin' }, fontSize: 22, color: { $t: 'colors.cream' }, opacity: 0.6, letterSpacing: 4, textAlign: 'center', x: 90, y: 1730, width: 900, height: 32, zIndex: 8 },
       { id: 'rf-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1920, background: `url("${grain(300, 3, 0.6)}")`, opacity: 0.09, mixBlendMode: 'overlay', zIndex: 10 }
     ]
   }

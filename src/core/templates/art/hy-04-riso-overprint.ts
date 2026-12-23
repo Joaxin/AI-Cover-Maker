@@ -2,7 +2,7 @@
 // HY 署名批 → 艺术风（art） ｜ Riso 叠印网点（1080×1350 竖版 4:5）
 // 2–3 个高饱和专色用半调网点叠印，错位套印 + mixBlendMode 叠色，粗黑描边字带错位重影。
 import type { Template } from '@/types/types'
-import { HEI, SANS, halftone, grainSoft, star } from '../_fx/trend'
+import { HEI, SANS, halftone, grainSoft, star, fontTok } from '../_fx/trend'
 
 export const hy04RisoOverprintTemplates: Template[] = [
   {
@@ -18,7 +18,7 @@ export const hy04RisoOverprintTemplates: Template[] = [
         accent3: { label: '专色·明黄', default: '#FFD23E', options: ['#FFD23E', '#FF6A3D', '#FFB23E', '#2BE0D0'] },
         surface: { label: '面板/印戳', default: '#FFFFFF', options: ['#FFFFFF', '#FFFFFF', '#FFFFFF', '#FFFFFF'] }
       },
-      fonts: { display: { label: '大标题', default: HEI, options: [HEI, SANS] }, latin: { label: '英文', default: SANS, options: [SANS, HEI] }, cjk: { label: '中文', default: HEI, options: [HEI, SANS] } }
+      fonts: { display: fontTok('大标题', HEI, [HEI, SANS]), latin: fontTok('英文', SANS, [SANS, HEI]), cjk: fontTok('中文', HEI, [HEI, SANS]) }
     },
     presets: [
       { name: '荧光粉蓝', colors: { bg: '#F4EFE6', ink: '#16110F', accent: '#FF3EA5', accent2: '#1E66FF', accent3: '#FFD23E', surface: '#FFFFFF' } },

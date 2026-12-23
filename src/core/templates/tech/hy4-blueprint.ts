@@ -2,7 +2,8 @@
 // 蓝图语言：深蓝底 + 网格细线 + 技术圆与尺寸标注 + 等宽小字。
 // HY4 标记：id / 导出名 / tags 带 hy4，右下角图签嵌入「HY4 / DWG-02」。
 import type { Template } from '@/types/types'
-import { HEI, MONO, SANS, grain } from '../_fx/trend'
+import { HEI, MONO, SANS, grain, fontTok } from '../_fx/trend'
+import { blueprintBikeArt } from '../_fx/artP1'
 
 export const hy4BlueprintTemplates: Template[] = [
   {
@@ -16,7 +17,7 @@ export const hy4BlueprintTemplates: Template[] = [
         line: { label: '网格线', default: '#7FD4F5', options: ['#7FD4F5', '#8FE3FF', '#63E6C3', '#A9B8FF'] },
         accent: { label: '标注色', default: '#FFB347', options: ['#FFB347', '#FFD166', '#FF8B6B', '#7CE7B8'] }
       },
-      fonts: { heading: { label: '标题', default: HEI, options: [HEI, SANS] }, note: { label: '标注', default: MONO, options: [MONO, SANS] } }
+      fonts: { heading: fontTok('标题', HEI, [HEI, SANS]), note: fontTok('标注', MONO, [MONO, SANS]) }
     },
     presets: [
       { name: '经典蓝', colors: { bg: '#0E2340', ink: '#F2F7FB', line: '#7FD4F5', accent: '#FFB347' } },
@@ -42,19 +43,12 @@ export const hy4BlueprintTemplates: Template[] = [
       { id: 'hy4-bp-h6', group: 'hy4-bp-h', type: 'shape', shapeKind: 'rect', x: 60, y: 840, width: 960, height: 1, fill: { $t: 'colors.line' }, opacity: 0.20, zIndex: 2 },
       { id: 'hy4-bp-h7', group: 'hy4-bp-h', type: 'shape', shapeKind: 'rect', x: 60, y: 990, width: 960, height: 1, fill: { $t: 'colors.line' }, opacity: 0.20, zIndex: 2 },
       // 技术圆
-      { id: 'hy4-bp-ring', type: 'shape', shapeKind: 'circle', x: 300, y: 200, width: 480, height: 480, fill: 'transparent', border: { width: 2, color: { $t: 'colors.line' } }, opacity: 0.85, zIndex: 4, animation: { name: 'zoomIn', duration: 900 } },
-      { id: 'hy4-bp-ring2', type: 'shape', shapeKind: 'circle', x: 390, y: 290, width: 300, height: 300, fill: 'transparent', border: { width: 1.5, color: { $t: 'colors.line' } }, opacity: 0.6, zIndex: 4 },
-      { id: 'hy4-bp-core', type: 'shape', shapeKind: 'circle', x: 500, y: 400, width: 80, height: 80, fill: { $t: 'colors.accent' }, opacity: 0.9, zIndex: 5, animation: { name: 'pulse', duration: 3200, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'hy4-bp-cross-v', type: 'shape', shapeKind: 'rect', x: 539, y: 150, width: 2, height: 580, fill: { $t: 'colors.line' }, opacity: 0.5, zIndex: 5 },
-      { id: 'hy4-bp-cross-h', type: 'shape', shapeKind: 'rect', x: 230, y: 439, width: 620, height: 2, fill: { $t: 'colors.line' }, opacity: 0.5, zIndex: 5 },
       // 尺寸标注
-      { id: 'hy4-bp-dim', type: 'shape', shapeKind: 'rect', x: 300, y: 712, width: 480, height: 2, fill: { $t: 'colors.accent' }, opacity: 0.8, zIndex: 6 },
-      { id: 'hy4-bp-dim-l', type: 'shape', shapeKind: 'rect', x: 300, y: 692, width: 2, height: 42, fill: { $t: 'colors.accent' }, opacity: 0.8, zIndex: 6 },
-      { id: 'hy4-bp-dim-r', type: 'shape', shapeKind: 'rect', x: 778, y: 692, width: 2, height: 42, fill: { $t: 'colors.accent' }, opacity: 0.8, zIndex: 6 },
       // 文字
+      { id: 'hy4-bp-scene', type: 'image', src: blueprintBikeArt('#7FD4F5', '#FFB347'), objectFit: 'fill', x: 70, y: 158, width: 940, height: 580, zIndex: 2 },
       { id: 'hy4-bp-kicker', type: 'text', content: 'TECHNICAL DRAWING / 结构草图', fontFamily: { $t: 'fonts.note' }, fontSize: 24, fontWeight: '700', color: { $t: 'colors.line' }, opacity: 0.9, letterSpacing: 6, x: 90, y: 96, width: 700, height: 34, zIndex: 8, animation: { name: 'slideInLeft', duration: 700 } },
-      { id: 'hy4-bp-title', type: 'text', content: '结构\n草图', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: '800', color: { $t: 'colors.ink' }, lineHeight: 1.06, letterSpacing: 2, x: 90, y: 800, width: 620, height: 220, zIndex: 8, animation: { name: 'fadeInUp', duration: 900, delay: 160 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 108 } } },
-      { id: 'hy4-bp-scale', type: 'text', content: 'SCALE 1:1　Ø480　REV.C', fontFamily: { $t: 'fonts.note' }, fontSize: 22, color: { $t: 'colors.line' }, opacity: 0.75, letterSpacing: 3, x: 90, y: 742, width: 640, height: 30, zIndex: 8 },
+      { id: 'hy4-bp-title', type: 'text', content: '一辆车的\n结构草图', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: '800', color: { $t: 'colors.ink' }, lineHeight: 1.06, letterSpacing: 2, x: 90, y: 800, width: 620, height: 220, zIndex: 8, animation: { name: 'fadeInUp', duration: 900, delay: 160 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 108 } } },
+      { id: 'hy4-bp-scale', type: 'text', content: 'SCALE 1:8　车架 540　REV.C', fontFamily: { $t: 'fonts.note' }, fontSize: 22, color: { $t: 'colors.line' }, opacity: 0.75, letterSpacing: 3, x: 90, y: 742, width: 640, height: 30, zIndex: 8 },
       { id: 'hy4-bp-hy', type: 'text', content: 'HY4 / DWG-02', fontFamily: { $t: 'fonts.note' }, fontSize: 20, color: { $t: 'colors.ink' }, opacity: 0.55, letterSpacing: 4, x: 760, y: 940, width: 280, height: 28, zIndex: 8 },
       { id: 'hy4-bp-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1080, background: `url("${grain(300, 23, 0.5)}")`, opacity: 0.06, mixBlendMode: 'overlay', zIndex: 20 }
     ]

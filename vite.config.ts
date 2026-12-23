@@ -180,6 +180,22 @@ export default defineConfig(({ command }) => ({
     tailwindcss(),
     ...(command === 'serve' ? [devAssets()] : []),
   ],
+  build: {
+    rolldownOptions: {
+      output: {
+        // 模板按分类合并 chunk：懒加载 glob 原本 177 个模板文件各成一 chunk（首分类要发 8 个请求），
+        // 按 src/core/templates/<分类>/ 合并后约 34 个分类 chunk + 1 个 _fx 共享 chunk，与
+        // loadTemplatesByCategory 的分类加载语义对齐；非模板模块返回 undefined 走默认分包。
+        // 代价：缓存粒度变粗（改一个模板失效整分类 chunk）。manualChunks 在 Rolldown 下为兼容
+        // 形式（内部转 codeSplitting groups，对象形式不支持，故用函数形式）。
+        manualChunks(id) {
+          const m = id.replace(/\\/g, '/').match(/\/src\/core\/templates\/([^/]+)\//)
+          if (!m) return undefined
+          return m[1] === '_fx' ? 'tpl-fx' : `tpl-${m[1]}`
+        },
+      },
+    },
+  },
   server: { port: 3000, host: '0.0.0.0', allowedHosts: true },
   preview: { host: '0.0.0.0', allowedHosts: true },
 }))

@@ -1,6 +1,16 @@
 // src/utils/fontRegistry.ts
 // 字体选择器的单一数据源：短标签 + 完整 stack + 归类。
 // 模板 tokens.fonts.*.options 里作者自定义的串不在此表内，由 classifyFont 现场归类兜底。
+// 内置 OFL 字体（标注「内置」）随包分发、跨设备一致，定义见 src/fonts/bundledFonts.ts；
+// 其余为系统字体，换设备可能回退。旧 Design JSON 里的系统字体串不迁移、照常渲染。
+import {
+  COVER_BRUSH_STACK,
+  COVER_DISPLAY_STACK,
+  COVER_KUAILE_STACK,
+  COVER_SANS_STACK,
+  COVER_SERIF_STACK,
+  COVER_WENKAI_STACK
+} from '@/fonts/bundledFonts'
 
 export type FontCategoryId = 'template' | 'sans' | 'serif' | 'mono' | 'decor' | 'other'
 
@@ -17,6 +27,8 @@ export const FONT_CATEGORIES: { id: FontCategoryId; label: string }[] = [
 ]
 
 export const FONT_REGISTRY: (FontOption & { category: FontCategoryId })[] = [
+  { label: '思源黑（内置）', stack: COVER_SANS_STACK, category: 'sans' },
+  { label: '得意黑（内置）', stack: COVER_DISPLAY_STACK, category: 'sans' },
   { label: '系统默认', stack: 'system-ui', category: 'sans' },
   { label: 'Helvetica / Arial', stack: 'Helvetica, Arial, sans-serif', category: 'sans' },
   { label: 'Inter', stack: 'Inter, sans-serif', category: 'sans' },
@@ -25,6 +37,7 @@ export const FONT_REGISTRY: (FontOption & { category: FontCategoryId })[] = [
   { label: '黑体', stack: 'SimHei', category: 'sans' },
   { label: 'Impact 重黑标题', stack: 'Impact, sans-serif', category: 'sans' },
 
+  { label: '思源宋（内置）', stack: COVER_SERIF_STACK, category: 'serif' },
   { label: 'Georgia', stack: 'Georgia', category: 'serif' },
   { label: 'Times New Roman', stack: "'Times New Roman'", category: 'serif' },
   { label: 'Didot 时尚衬线', stack: 'Didot, Bodoni MT, Georgia, serif', category: 'serif' },
@@ -33,15 +46,18 @@ export const FONT_REGISTRY: (FontOption & { category: FontCategoryId })[] = [
   { label: 'Courier 等宽', stack: 'Courier New, monospace', category: 'mono' },
   { label: '打字机（手绘随笔）', stack: 'Courier New, Georgia, monospace', category: 'mono' },
 
+  { label: '霞鹜文楷（内置）', stack: COVER_WENKAI_STACK, category: 'decor' },
+  { label: '站酷快乐体（内置）', stack: COVER_KUAILE_STACK, category: 'decor' },
+  { label: '马善政毛笔（内置）', stack: COVER_BRUSH_STACK, category: 'decor' },
   { label: '楷体', stack: 'STKaiti', category: 'decor' },
   { label: 'Comic Sans', stack: 'Comic Sans MS, Impact, sans-serif', category: 'decor' },
   { label: 'Comic Sans（手写）', stack: 'Comic Sans MS, cursive', category: 'decor' }
 ]
 
 const MONO = /courier|monospace|consolas|menlo|monaco|jetbrains|ibm plex mono|sf mono/i
-const DECOR = /comic|kai|楷|cursive|handwrit|brush|marker|script(?![a-z])|li(?![a-z])|隶|seal/i
-const SANS = /sans-serif|hei|黑|gothic|pingfang|yahei|苹方|helvetica|arial|inter|impact|verdana|segoe|roboto|system-ui/i
-const SERIF_TOKENS = /song|宋|ming|明|didot|bodoni|georgia|times|garamond|playfair|serif|songti/i
+const DECOR = /comic|kai|楷|cursive|handwrit|brush|marker|script(?![a-z])|li(?![a-z])|隶|seal|coverwenkai|coverkuaile|coverbrush/i
+const SANS = /sans-serif|hei|黑|gothic|pingfang|yahei|苹方|helvetica|arial|inter|impact|verdana|segoe|roboto|system-ui|coversanssc/i
+const SERIF_TOKENS = /song|宋|ming|明|didot|bodoni|georgia|times|garamond|playfair|serif|songti|coverserifsc/i
 
 export function classifyFont(stack: string): FontCategoryId {
   // "sans-serif" 里含子串 "serif"，必须先摘掉再判断衬线

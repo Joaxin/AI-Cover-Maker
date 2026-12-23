@@ -4,7 +4,8 @@
 // 文案口径：铲屎官第一人称，猫狗梗（爪印 / 拆家 / 罐头）自然融入，风趣不幼稚。
 import type { CanvasElement, Template, TemplateAnimation } from '@/types/types'
 import {HEI, SONG, MONO, SANS, IMPACT, halftone, aura, tape} from '../_fx/trend'
-import { svgUri } from '../_fx/common'
+import { svgUri, fontTok } from '../_fx/common'
+import { petDailyArt, petGuideArt, petAdoptArt, petStarsArt, petBirthdayArt, petCommandArt } from '../_fx/artP6'
 
 /** 内联 SVG → data URI；inner 只写内容，不再自带 <svg>，# 一律写成 %23 */
 
@@ -72,7 +73,7 @@ export const petTemplates: Template[] = [
         accent: { label: '主色', default: '#F4A259', options: ['#F4A259', '#57C69B', '#A78BFA', '#5FA8D3'] },
         pop: { label: '贴纸色', default: '#FF8FA3', options: ['#FF8FA3', '#FFB4C2', '#FFC2D1', '#FFD27F'] }
       },
-      fonts: { heading: { label: '判词字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('判词字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '奶油橘', colors: { bg: '#FFF7EC', ink: '#3A2A21', accent: '#F4A259', pop: '#FF8FA3' } },
@@ -87,7 +88,7 @@ export const petTemplates: Template[] = [
       { id: 'dv-ear-l', type: 'shape', shapeKind: 'rect', x: 350, y: 92, width: 112, height: 112, borderRadius: 36, fill: { $t: 'colors.ink' }, opacity: 0.9, rotation: -32, zIndex: 2, animation: { name: 'float', duration: 4200, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'dv-ear-r', type: 'shape', shapeKind: 'rect', x: 618, y: 92, width: 112, height: 112, borderRadius: 36, fill: { $t: 'colors.ink' }, opacity: 0.9, rotation: 32, zIndex: 2, animation: { name: 'float', duration: 4200, delay: 400, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'dv-slot', type: 'shape', shapeKind: 'circle', x: 325, y: 110, width: 430, height: 430, border: { width: 7, style: 'dashed', color: { $t: 'colors.ink' } }, zIndex: 3 },
-      { id: 'dv-slot-t', type: 'text', content: '这里放主子的脸', imageSlot: 'dv-slot', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.ink' }, opacity: 0.6, textAlign: 'center', x: 325, y: 308, width: 430, height: 44, zIndex: 4, editable: { content: true } },
+      { id: 'dv-cat', type: 'image', src: petDailyArt(), x: 335, y: 120, width: 410, height: 410, objectFit: 'fill', zIndex: 3, borderRadius: 205 },
       { id: 'dv-rule-l', type: 'shape', shapeKind: 'rect', x: 250, y: 594, width: 110, height: 6, borderRadius: 3, fill: { $t: 'colors.accent' }, opacity: 0.55, zIndex: 3 },
       { id: 'dv-rule-r', type: 'shape', shapeKind: 'rect', x: 720, y: 594, width: 110, height: 6, borderRadius: 3, fill: { $t: 'colors.accent' }, opacity: 0.55, zIndex: 3 },
       { id: 'dv-kicker', type: 'text', content: '今日行为判词', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: 700, color: { $t: 'colors.accent' }, textAlign: 'center', x: 360, y: 572, width: 360, height: 56, zIndex: 4, animation: { name: 'fadeInUp', duration: 520 }, editable: { content: true } },
@@ -116,7 +117,7 @@ export const petTemplates: Template[] = [
         card: { label: '卡底', default: 'rgba(47,42,36,0.07)', options: ['rgba(47,42,36,0.07)', 'rgba(29,43,51,0.08)', 'rgba(58,31,44,0.08)', 'rgba(30,51,36,0.08)'] },
         dim: { label: '弱文字', default: '#8B7F72', options: ['#8B7F72', '#6E7C86', '#8A6E7C', '#6E8B72'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '暖陶橘', colors: { bg: '#FFFDF7', ink: '#2F2A24', accent: '#E76F51', card: 'rgba(47,42,36,0.07)', dim: '#8B7F72' } },
@@ -134,6 +135,7 @@ export const petTemplates: Template[] = [
       { id: 'gd-tag2-t', type: 'text', content: '进阶可选', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.ink' }, textAlign: 'center', x: 870, y: 94, width: 150, height: 40, zIndex: 4, editable: { content: true } },
       { id: 'gd-title', type: 'text', content: '幼猫到家\n第一周怎么过', fontFamily: { $t: 'fonts.heading' }, fontSize: 100, fontWeight: 900, color: { $t: 'colors.ink' }, lineHeight: 1.2, x: 60, y: 170, width: 880, height: 290, zIndex: 3, animation: { name: 'fadeInUp', duration: 560 }, editable: { content: true, fontSize: { type: 'range', min: 72, max: 124 } } },
       { id: 'gd-sub', type: 'text', content: '照着做，头七天不手忙脚乱', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, x: 60, y: 428, width: 780, height: 46, zIndex: 3, editable: { content: true } },
+      { id: 'gd-cat', type: 'image', src: petGuideArt(), x: 676, y: 176, width: 344, height: 324, objectFit: 'fill', zIndex: 2 },
       { id: 'gd-c1', group: 'gd-c', type: 'shape', shapeKind: 'rect', x: 60, y: 530, width: 960, height: 210, borderRadius: 26, fill: { $t: 'colors.card' }, zIndex: 2 },
       { id: 'gd-b1', group: 'gd-b', type: 'shape', shapeKind: 'circle', x: 100, y: 500, width: 92, height: 92, fill: { $t: 'colors.accent' }, zIndex: 3, animation: { name: 'zoomIn', duration: 440 } },
       { id: 'gd-b1-t', type: 'text', content: '01', fontFamily: IMPACT, fontSize: 42, color: { $t: 'colors.bg' }, textAlign: 'center', x: 100, y: 522, width: 92, height: 60, zIndex: 4, editable: { content: true } },
@@ -168,7 +170,7 @@ export const petTemplates: Template[] = [
         paper: { label: '卡纸', default: 'rgba(255,255,255,0.78)', options: ['rgba(255,255,255,0.78)', 'rgba(255,255,255,0.82)', 'rgba(255,255,255,0.8)', 'rgba(255,255,255,0.8)'] },
         dim: { label: '弱文字', default: '#6F7E72', options: ['#6F7E72', '#8A7566', '#6F7686', '#8A6F78'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '救助绿', colors: { bg: '#F4F7F2', ink: '#1E2A22', accent: '#4D9B6A', paper: 'rgba(255,255,255,0.78)', dim: '#6F7E72' } },
@@ -181,11 +183,11 @@ export const petTemplates: Template[] = [
       { id: 'ad-dots', type: 'image', src: halftone(1080, 1440, 2.2, 60, 'rgba(30,42,34,0.09)'), x: 0, y: 0, width: 1080, height: 1440, objectFit: 'fill', zIndex: 1 },
       { id: 'ad-kicker', type: 'text', content: '毛孩子档案 · NO.0187', fontFamily: HEI, fontSize: 26, fontWeight: 700, letterSpacing: 3, color: { $t: 'colors.accent' }, x: 60, y: 74, width: 520, height: 40, zIndex: 3, editable: { content: true } },
       { id: 'ad-title', type: 'text', content: '领养代替购买', fontFamily: { $t: 'fonts.heading' }, fontSize: 86, fontWeight: 900, color: { $t: 'colors.ink' }, x: 60, y: 124, width: 880, height: 128, zIndex: 3, animation: { name: 'fadeInUp', duration: 520 }, editable: { content: true, fontSize: { type: 'range', min: 64, max: 104 } } },
-      { id: 'ad-title-en', type: 'text', content: "ADOPT, DON'T SHOP · 本城 38 只待领养", fontFamily: MONO, fontSize: 26, color: { $t: 'colors.dim' }, x: 60, y: 256, width: 860, height: 40, zIndex: 3, editable: { content: true } },
+      { id: 'ad-title-en', type: 'text', content: "ADOPT, DON'T SHOP", fontFamily: MONO, fontSize: 26, color: { $t: 'colors.dim' }, x: 60, y: 256, width: 860, height: 40, zIndex: 3, editable: { content: true } },
       { id: 'ad-card', type: 'shape', shapeKind: 'rect', x: 60, y: 316, width: 960, height: 560, borderRadius: 28, fill: { $t: 'colors.paper' }, zIndex: 2, animation: { name: 'fadeIn', duration: 620 } },
       { id: 'ad-photo', type: 'shape', shapeKind: 'rect', x: 100, y: 356, width: 320, height: 400, borderRadius: 18, border: { width: 5, style: 'dashed', color: { $t: 'colors.ink' } }, zIndex: 3 },
+      { id: 'ad-cat', type: 'image', src: petAdoptArt(), x: 100, y: 356, width: 320, height: 400, objectFit: 'fill', zIndex: 3, borderRadius: 12 },
       ...pawShapes('ad-photo-paw', 218, 620, 96, 'colors.accent', -10, 0.32, 3),
-      { id: 'ad-photo-t', type: 'text', content: '这里放正脸照', imageSlot: 'ad-photo', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, textAlign: 'center', x: 100, y: 496, width: 320, height: 44, zIndex: 4, editable: { content: true } },
       { id: 'ad-l1', type: 'text', content: '名字', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.dim' }, x: 470, y: 372, width: 110, height: 48, zIndex: 3, editable: { content: true } },
       { id: 'ad-v1', type: 'text', content: '布丁', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: 700, color: { $t: 'colors.ink' }, x: 590, y: 366, width: 400, height: 66, zIndex: 3, editable: { content: true } },
       { id: 'ad-r1', group: 'ad-r', type: 'image', src: dotted(500, 10, 3, 16, 'rgba(30,42,34,0.30)'), x: 470, y: 444, width: 500, height: 10, objectFit: 'fill', zIndex: 2 },
@@ -235,7 +237,7 @@ export const petTemplates: Template[] = [
         accent: { label: '强调', default: '#E76F51', options: ['#E76F51', '#2A9D8F', '#7C5CD6', '#3F8F55'] },
         dim: { label: '弱文字', default: '#9A8C7E', options: ['#9A8C7E', '#7E8C9A', '#9A8CA0', '#8C9A7E'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '复古红', colors: { bg: '#2A2320', paper: '#FFFDF6', ink: '#2B231C', accent: '#E76F51', dim: '#9A8C7E' } },
@@ -290,7 +292,7 @@ export const petTemplates: Template[] = [
         gold: { label: '星级金', default: '#FFD166', options: ['#FFD166', '#9BF6B4', '#FFB4C2', '#A0C4FF'] },
         dim: { label: '弱文字', default: '#A6958F', options: ['#A6958F', '#8FA6A0', '#B0958F', '#93A0B5'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, IMPACT] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, IMPACT]) }
     },
     presets: [
       { name: '暗夜珊瑚', colors: { bg: '#2B2135', ink: '#F7F1E6', accent: '#FF8A5B', gold: '#FFD166', dim: '#A6958F' } },
@@ -304,42 +306,37 @@ export const petTemplates: Template[] = [
       { id: 'rk-kicker', type: 'text', content: 'PET CRIME RANKING · 本月 6 起', fontFamily: MONO, fontSize: 26, letterSpacing: 3, color: { $t: 'colors.accent' }, x: 80, y: 104, width: 780, height: 40, zIndex: 3, editable: { content: true } },
       { id: 'rk-title', type: 'text', content: '主子行为大赏', fontFamily: { $t: 'fonts.heading' }, fontSize: 104, fontWeight: 900, color: { $t: 'colors.ink' }, x: 80, y: 150, width: 920, height: 150, zIndex: 3, animation: { name: 'fadeInUp', duration: 560 }, editable: { content: true, fontSize: { type: 'range', min: 76, max: 120 } } },
       { id: 'rk-sub', type: 'text', content: '按荒谬程度排序 · 铲屎官含泪打分', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, x: 80, y: 316, width: 760, height: 46, zIndex: 3, editable: { content: true } },
+      { id: 'rk-stars', type: 'image', src: petStarsArt(), x: 740, y: 390, width: 260, height: 1300, objectFit: 'fill', zIndex: 2 },
       ...pawShapes('rk-paw-a', 900, 96, 110, 'colors.gold', 18, 0.45, 2),
       ...pawShapes('rk-paw-b', 940, 336, 76, 'colors.accent', -12, 0.4, 2, { name: 'float', duration: 5600, iterationCount: 'infinite', easing: 'ease-in-out' }),
       { id: 'rk-r1', type: 'text', content: '01', fontFamily: IMPACT, fontSize: 76, color: { $t: 'colors.accent' }, x: 80, y: 396, width: 120, height: 112, zIndex: 3, animation: { name: 'zoomIn', duration: 420 }, editable: { content: true } },
       { id: 'rk-t1', type: 'text', content: '凌晨四点全屋跑酷', fontFamily: { $t: 'fonts.heading' }, fontSize: 46, fontWeight: 700, color: { $t: 'colors.ink' }, x: 230, y: 404, width: 620, height: 70, zIndex: 3, animation: { name: 'slideInLeft', duration: 460 }, editable: { content: true } },
       { id: 'rk-c1', type: 'text', content: '床头跳到床尾，像在追隐形同事', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 230, y: 468, width: 620, height: 44, zIndex: 3, editable: { content: true } },
-      { id: 'rk-s1', type: 'text', content: '★★★★★', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.gold' }, textAlign: 'right', x: 740, y: 406, width: 260, height: 48, zIndex: 3, editable: { content: true } },
       { id: 'rk-sl1', type: 'text', content: '荒谬程度', fontFamily: HEI, fontSize: 22, color: { $t: 'colors.dim' }, textAlign: 'right', x: 740, y: 458, width: 260, height: 34, zIndex: 3 },
       { id: 'rk-dv1', group: 'rk-dv', type: 'shape', shapeKind: 'rect', x: 80, y: 536, width: 920, height: 3, fill: { $t: 'colors.ink' }, opacity: 0.16, zIndex: 2 },
       { id: 'rk-r2', type: 'text', content: '02', fontFamily: IMPACT, fontSize: 76, color: { $t: 'colors.accent' }, x: 80, y: 632, width: 120, height: 112, zIndex: 3, animation: { name: 'zoomIn', duration: 420, delay: 100 }, editable: { content: true } },
       { id: 'rk-t2', type: 'text', content: '精准把水杯推下桌', fontFamily: { $t: 'fonts.heading' }, fontSize: 46, fontWeight: 700, color: { $t: 'colors.ink' }, x: 230, y: 640, width: 620, height: 70, zIndex: 3, animation: { name: 'slideInLeft', duration: 460, delay: 100 }, editable: { content: true } },
       { id: 'rk-c2', type: 'text', content: '推完看我一眼，等我叫它名字', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 230, y: 704, width: 620, height: 44, zIndex: 3, editable: { content: true } },
-      { id: 'rk-s2', type: 'text', content: '★★★★★', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.gold' }, textAlign: 'right', x: 740, y: 642, width: 260, height: 48, zIndex: 3, editable: { content: true } },
       { id: 'rk-sl2', type: 'text', content: '荒谬程度', fontFamily: HEI, fontSize: 22, color: { $t: 'colors.dim' }, textAlign: 'right', x: 740, y: 694, width: 260, height: 34, zIndex: 3 },
       { id: 'rk-dv2', group: 'rk-dv', type: 'shape', shapeKind: 'rect', x: 80, y: 772, width: 920, height: 3, fill: { $t: 'colors.ink' }, opacity: 0.16, zIndex: 2 },
       { id: 'rk-r3', type: 'text', content: '03', fontFamily: IMPACT, fontSize: 76, color: { $t: 'colors.accent' }, x: 80, y: 868, width: 120, height: 112, zIndex: 3, animation: { name: 'zoomIn', duration: 420, delay: 200 }, editable: { content: true } },
       { id: 'rk-t3', type: 'text', content: '八百块的窝不如纸箱', fontFamily: { $t: 'fonts.heading' }, fontSize: 46, fontWeight: 700, color: { $t: 'colors.ink' }, x: 230, y: 876, width: 620, height: 70, zIndex: 3, animation: { name: 'slideInLeft', duration: 460, delay: 200 }, editable: { content: true } },
       { id: 'rk-c3', type: 'text', content: '它只钻快递箱，还顺便搬一次家', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 230, y: 940, width: 620, height: 44, zIndex: 3, editable: { content: true } },
-      { id: 'rk-s3', type: 'text', content: '★★★★☆', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.gold' }, textAlign: 'right', x: 740, y: 878, width: 260, height: 48, zIndex: 3, editable: { content: true } },
       { id: 'rk-sl3', type: 'text', content: '荒谬程度', fontFamily: HEI, fontSize: 22, color: { $t: 'colors.dim' }, textAlign: 'right', x: 740, y: 930, width: 260, height: 34, zIndex: 3 },
       { id: 'rk-dv3', group: 'rk-dv', type: 'shape', shapeKind: 'rect', x: 80, y: 1008, width: 920, height: 3, fill: { $t: 'colors.ink' }, opacity: 0.16, zIndex: 2 },
       { id: 'rk-r4', type: 'text', content: '04', fontFamily: IMPACT, fontSize: 76, color: { $t: 'colors.accent' }, x: 80, y: 1104, width: 120, height: 112, zIndex: 3, animation: { name: 'zoomIn', duration: 420, delay: 300 }, editable: { content: true } },
       { id: 'rk-t4', type: 'text', content: '视频会议时尖叫', fontFamily: { $t: 'fonts.heading' }, fontSize: 46, fontWeight: 700, color: { $t: 'colors.ink' }, x: 230, y: 1112, width: 620, height: 70, zIndex: 3, animation: { name: 'slideInLeft', duration: 460, delay: 300 }, editable: { content: true } },
       { id: 'rk-c4', type: 'text', content: '我一发言它就叫，还看镜头', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 230, y: 1176, width: 620, height: 44, zIndex: 3, editable: { content: true } },
-      { id: 'rk-s4', type: 'text', content: '★★★★☆', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.gold' }, textAlign: 'right', x: 740, y: 1114, width: 260, height: 48, zIndex: 3, editable: { content: true } },
       { id: 'rk-sl4', type: 'text', content: '荒谬程度', fontFamily: HEI, fontSize: 22, color: { $t: 'colors.dim' }, textAlign: 'right', x: 740, y: 1166, width: 260, height: 34, zIndex: 3 },
       { id: 'rk-dv4', group: 'rk-dv', type: 'shape', shapeKind: 'rect', x: 80, y: 1244, width: 920, height: 3, fill: { $t: 'colors.ink' }, opacity: 0.16, zIndex: 2 },
       { id: 'rk-r5', type: 'text', content: '05', fontFamily: IMPACT, fontSize: 76, color: { $t: 'colors.accent' }, x: 80, y: 1340, width: 120, height: 112, zIndex: 3, animation: { name: 'zoomIn', duration: 420, delay: 400 }, editable: { content: true } },
       { id: 'rk-t5', type: 'text', content: '凌晨坐在我脸上', fontFamily: { $t: 'fonts.heading' }, fontSize: 46, fontWeight: 700, color: { $t: 'colors.ink' }, x: 230, y: 1348, width: 620, height: 70, zIndex: 3, animation: { name: 'slideInLeft', duration: 460, delay: 400 }, editable: { content: true } },
       { id: 'rk-c5', type: 'text', content: '坐稳后提醒我：罐头时间到了', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 230, y: 1412, width: 620, height: 44, zIndex: 3, editable: { content: true } },
-      { id: 'rk-s5', type: 'text', content: '★★★☆☆', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.gold' }, textAlign: 'right', x: 740, y: 1350, width: 260, height: 48, zIndex: 3, editable: { content: true } },
       { id: 'rk-sl5', type: 'text', content: '荒谬程度', fontFamily: HEI, fontSize: 22, color: { $t: 'colors.dim' }, textAlign: 'right', x: 740, y: 1402, width: 260, height: 34, zIndex: 3 },
       { id: 'rk-dv5', group: 'rk-dv', type: 'shape', shapeKind: 'rect', x: 80, y: 1480, width: 920, height: 3, fill: { $t: 'colors.ink' }, opacity: 0.16, zIndex: 2 },
       { id: 'rk-r6', type: 'text', content: '06', fontFamily: IMPACT, fontSize: 76, color: { $t: 'colors.accent' }, x: 80, y: 1576, width: 120, height: 112, zIndex: 3, animation: { name: 'zoomIn', duration: 420, delay: 500 }, editable: { content: true } },
       { id: 'rk-t6', type: 'text', content: '拆家后一脸无辜', fontFamily: { $t: 'fonts.heading' }, fontSize: 46, fontWeight: 700, color: { $t: 'colors.ink' }, x: 230, y: 1584, width: 620, height: 70, zIndex: 3, animation: { name: 'slideInLeft', duration: 460, delay: 500 }, editable: { content: true } },
       { id: 'rk-c6', type: 'text', content: '现场最慌张的人，其实是我', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 230, y: 1648, width: 620, height: 44, zIndex: 3, editable: { content: true } },
-      { id: 'rk-s6', type: 'text', content: '★★☆☆☆', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.gold' }, textAlign: 'right', x: 740, y: 1586, width: 260, height: 48, zIndex: 3, editable: { content: true } },
       { id: 'rk-sl6', type: 'text', content: '荒谬程度', fontFamily: HEI, fontSize: 22, color: { $t: 'colors.dim' }, textAlign: 'right', x: 740, y: 1638, width: 260, height: 34, zIndex: 3 },
       ...boneShapes('rk-bone', 80, 1690, 170, 80, 'colors.gold', -8, 0.55, 3, { name: 'wobble', duration: 3600, iterationCount: 'infinite', easing: 'ease-in-out' }),
       { id: 'rk-foot1', type: 'text', content: '榜首那位，已经在沙发底下住了三天', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.accent' }, x: 80, y: 1770, width: 880, height: 42, zIndex: 3, animation: { name: 'fadeInUp', duration: 520, delay: 600 }, editable: { content: true } },
@@ -360,7 +357,7 @@ export const petTemplates: Template[] = [
         signal: { label: '醒目黄', default: '#F5D020', options: ['#F5D020', '#FFB703', '#4CC9F0', '#F4A259'] },
         dim: { label: '弱文字', default: '#6E675A', options: ['#6E675A', '#7A6A55', '#5A6570', '#74605E'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '告示黄', colors: { bg: '#F7F2E4', ink: '#14120F', alert: '#D91E36', signal: '#F5D020', dim: '#6E675A' } },
@@ -419,7 +416,7 @@ export const petTemplates: Template[] = [
         pop: { label: '气球色', default: '#FFC24B', options: ['#FFC24B', '#FFD27F', '#FFC2D1', '#FFB4C2'] },
         dim: { label: '弱文字', default: '#8A7F8E', options: ['#8A7F8E', '#74867E', '#8A7F9C', '#74868F'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '草莓奶霜', colors: { bg: '#FFF4EF', ink: '#2B2233', accent: '#FF7A9C', pop: '#FFC24B', dim: '#8A7F8E' } },
@@ -438,14 +435,7 @@ export const petTemplates: Template[] = [
       { id: 'bd-kicker', type: 'text', content: 'PET BIRTHDAY · 第 3 个春夏', fontFamily: MONO, fontSize: 26, letterSpacing: 3, color: { $t: 'colors.accent' }, textAlign: 'center', x: 90, y: 96, width: 900, height: 40, zIndex: 3, editable: { content: true } },
       { id: 'bd-title', type: 'text', content: '生日快乐', fontFamily: { $t: 'fonts.heading' }, fontSize: 124, fontWeight: 900, color: { $t: 'colors.ink' }, lineHeight: 1.1, textAlign: 'center', x: 90, y: 150, width: 900, height: 170, zIndex: 3, animation: { name: 'fadeInUp', duration: 560 }, editable: { content: true, fontSize: { type: 'range', min: 92, max: 150 } } },
       { id: 'bd-sub', type: 'text', content: '今天它最大，谁也别惹它', fontFamily: HEI, fontSize: 36, color: { $t: 'colors.dim' }, textAlign: 'center', x: 90, y: 330, width: 900, height: 50, zIndex: 3, editable: { content: true } },
-      { id: 'bd-cake1', type: 'shape', shapeKind: 'rect', x: 360, y: 560, width: 360, height: 140, borderRadius: 24, fill: { $t: 'colors.accent' }, zIndex: 2, animation: { name: 'zoomIn', duration: 460 } },
-      { id: 'bd-cake2', type: 'shape', shapeKind: 'rect', x: 420, y: 470, width: 240, height: 120, borderRadius: 22, fill: { $t: 'colors.pop' }, zIndex: 2, animation: { name: 'zoomIn', duration: 460, delay: 120 } },
-      { id: 'bd-cd1', group: 'bd-cd', type: 'shape', shapeKind: 'rect', x: 462, y: 400, width: 14, height: 80, fill: { $t: 'colors.ink' }, zIndex: 3 },
-      { id: 'bd-cd2', group: 'bd-cd', type: 'shape', shapeKind: 'rect', x: 533, y: 400, width: 14, height: 80, fill: { $t: 'colors.ink' }, zIndex: 3 },
-      { id: 'bd-cd3', group: 'bd-cd', type: 'shape', shapeKind: 'rect', x: 604, y: 400, width: 14, height: 80, fill: { $t: 'colors.ink' }, zIndex: 3 },
-      { id: 'bd-fl1', group: 'bd-fl', type: 'shape', shapeKind: 'circle', x: 449, y: 368, width: 40, height: 40, fill: { $t: 'colors.pop' }, zIndex: 3, animation: { name: 'twinkle', duration: 2000, iterationCount: 'infinite' } },
-      { id: 'bd-fl2', group: 'bd-fl', type: 'shape', shapeKind: 'circle', x: 520, y: 368, width: 40, height: 40, fill: { $t: 'colors.pop' }, zIndex: 3, animation: { name: 'twinkle', duration: 2000, delay: 200, iterationCount: 'infinite' } },
-      { id: 'bd-fl3', group: 'bd-fl', type: 'shape', shapeKind: 'circle', x: 591, y: 368, width: 40, height: 40, fill: { $t: 'colors.pop' }, zIndex: 3, animation: { name: 'twinkle', duration: 2000, delay: 400, iterationCount: 'infinite' } },
+      { id: 'bd-scene', type: 'image', src: petBirthdayArt(), x: 300, y: 372, width: 480, height: 420, objectFit: 'fill', zIndex: 2 },
       { id: 'bd-age', type: 'shape', shapeKind: 'circle', x: 430, y: 720, width: 200, height: 200, fill: { $t: 'colors.accent' }, zIndex: 2, animation: { name: 'zoomIn', duration: 480, delay: 220 } },
       { id: 'bd-age-t', type: 'text', content: '3', fontFamily: IMPACT, fontSize: 128, color: { $t: 'colors.bg' }, textAlign: 'center', x: 430, y: 752, width: 200, height: 150, zIndex: 3, editable: { content: true } },
       { id: 'bd-cta', type: 'shape', shapeKind: 'rect', x: 140, y: 950, width: 800, height: 92, borderRadius: 999, fill: { $t: 'colors.accent' }, zIndex: 2, animation: { name: 'heartbeat', duration: 2200, iterationCount: 'infinite', easing: 'ease-in-out' } },
@@ -468,7 +458,7 @@ export const petTemplates: Template[] = [
         card: { label: '卡底', default: 'rgba(43,34,51,0.07)', options: ['rgba(43,34,51,0.07)', 'rgba(31,43,42,0.07)', 'rgba(36,30,51,0.07)', 'rgba(27,43,51,0.07)'] },
         dim: { label: '弱文字', default: '#8A7F8E', options: ['#8A7F8E', '#74867E', '#8A7F9C', '#74868F'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '莓粉派', colors: { bg: '#FFF4EF', ink: '#2B2233', accent: '#FF7A9C', card: 'rgba(43,34,51,0.07)', dim: '#8A7F8E' } },
@@ -482,6 +472,7 @@ export const petTemplates: Template[] = [
       { id: 'cm-kicker', type: 'text', content: '训练口令卡 · 新手必存', fontFamily: HEI, fontSize: 26, fontWeight: 700, letterSpacing: 3, color: { $t: 'colors.accent' }, x: 60, y: 90, width: 560, height: 40, zIndex: 3, editable: { content: true } },
       { id: 'cm-title', type: 'text', content: '5 个基础口令', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: 900, color: { $t: 'colors.ink' }, x: 60, y: 148, width: 760, height: 140, zIndex: 3, animation: { name: 'fadeInUp', duration: 540 }, editable: { content: true, fontSize: { type: 'range', min: 72, max: 116 } } },
       { id: 'cm-sub', type: 'text', content: '每天 5 分钟，它学你也轻松', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, x: 60, y: 300, width: 780, height: 46, zIndex: 3, editable: { content: true } },
+      { id: 'cm-dog', type: 'image', src: petCommandArt(), x: 806, y: 116, width: 230, height: 230, objectFit: 'fill', zIndex: 2 },
       ...boneShapes('cm-bone', 868, 150, 150, 72, 'colors.accent', -12, 0.55, 4, { name: 'float', duration: 5000, iterationCount: 'infinite', easing: 'ease-in-out' }),
       ...pawShapes('cm-paw', 944, 96, 66, 'colors.accent', 16, 0.4, 2, { name: 'twinkle', duration: 3000, iterationCount: 'infinite' }),
       { id: 'cm-c1', group: 'cm-c', type: 'shape', shapeKind: 'rect', x: 60, y: 380, width: 960, height: 160, borderRadius: 24, fill: { $t: 'colors.card' }, zIndex: 2 },
@@ -497,7 +488,7 @@ export const petTemplates: Template[] = [
       { id: 'cm-h2', type: 'text', content: '握手', fontFamily: { $t: 'fonts.heading' }, fontSize: 46, fontWeight: 700, color: { $t: 'colors.ink' }, x: 250, y: 586, width: 480, height: 68, zIndex: 3, animation: { name: 'fadeInUp', duration: 460, delay: 120 }, editable: { content: true } },
       { id: 'cm-d2', type: 'text', content: '抬爪就握住，握完马上夸一句', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 250, y: 658, width: 560, height: 50, zIndex: 3, editable: { content: true } },
       { id: 'cm-r2', group: 'cm-r', type: 'shape', shapeKind: 'rect', x: 770, y: 616, width: 210, height: 60, borderRadius: 999, border: { width: 3, color: { $t: 'colors.accent' } }, zIndex: 3 },
-      { id: 'cm-r2-t', type: 'text', content: '奖励 +1 肉干', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.accent' }, textAlign: 'center', x: 770, y: 630, width: 210, height: 40, zIndex: 4, editable: { content: true } },
+      { id: 'cm-r2-t', type: 'text', content: '奖励 夸一句', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.accent' }, textAlign: 'center', x: 770, y: 630, width: 210, height: 40, zIndex: 4, editable: { content: true } },
       { id: 'cm-c3', group: 'cm-c', type: 'shape', shapeKind: 'rect', x: 60, y: 744, width: 960, height: 160, borderRadius: 24, fill: { $t: 'colors.card' }, zIndex: 2 },
       { id: 'cm-b3', group: 'cm-b', type: 'shape', shapeKind: 'circle', x: 100, y: 778, width: 92, height: 92, fill: { $t: 'colors.accent' }, zIndex: 3, animation: { name: 'zoomIn', duration: 440, delay: 240 } },
       { id: 'cm-b3-t', type: 'text', content: '03', fontFamily: IMPACT, fontSize: 42, color: { $t: 'colors.bg' }, textAlign: 'center', x: 100, y: 800, width: 92, height: 60, zIndex: 4, editable: { content: true } },
@@ -511,14 +502,14 @@ export const petTemplates: Template[] = [
       { id: 'cm-h4', type: 'text', content: '过来', fontFamily: { $t: 'fonts.heading' }, fontSize: 46, fontWeight: 700, color: { $t: 'colors.ink' }, x: 250, y: 950, width: 480, height: 68, zIndex: 3, animation: { name: 'fadeInUp', duration: 460, delay: 360 }, editable: { content: true } },
       { id: 'cm-d4', type: 'text', content: '叫名字张开手，奔向你就奖', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 250, y: 1022, width: 560, height: 50, zIndex: 3, editable: { content: true } },
       { id: 'cm-r4', group: 'cm-r', type: 'shape', shapeKind: 'rect', x: 770, y: 980, width: 210, height: 60, borderRadius: 999, border: { width: 3, color: { $t: 'colors.accent' } }, zIndex: 3 },
-      { id: 'cm-r4-t', type: 'text', content: '奖励 +1 肉干', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.accent' }, textAlign: 'center', x: 770, y: 994, width: 210, height: 40, zIndex: 4, editable: { content: true } },
+      { id: 'cm-r4-t', type: 'text', content: '奖励 摸头', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.accent' }, textAlign: 'center', x: 770, y: 994, width: 210, height: 40, zIndex: 4, editable: { content: true } },
       { id: 'cm-c5', group: 'cm-c', type: 'shape', shapeKind: 'rect', x: 60, y: 1108, width: 960, height: 160, borderRadius: 24, fill: { $t: 'colors.card' }, zIndex: 2 },
       { id: 'cm-b5', group: 'cm-b', type: 'shape', shapeKind: 'circle', x: 100, y: 1142, width: 92, height: 92, fill: { $t: 'colors.accent' }, zIndex: 3, animation: { name: 'zoomIn', duration: 440, delay: 480 } },
       { id: 'cm-b5-t', type: 'text', content: '05', fontFamily: IMPACT, fontSize: 42, color: { $t: 'colors.bg' }, textAlign: 'center', x: 100, y: 1164, width: 92, height: 60, zIndex: 4, editable: { content: true } },
       { id: 'cm-h5', type: 'text', content: '不许', fontFamily: { $t: 'fonts.heading' }, fontSize: 46, fontWeight: 700, color: { $t: 'colors.ink' }, x: 250, y: 1132, width: 480, height: 68, zIndex: 3, animation: { name: 'fadeInUp', duration: 460, delay: 480 }, editable: { content: true } },
       { id: 'cm-d5', type: 'text', content: '要扑时喊停，冷静才给摸', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 250, y: 1204, width: 560, height: 50, zIndex: 3, editable: { content: true } },
       { id: 'cm-r5', group: 'cm-r', type: 'shape', shapeKind: 'rect', x: 770, y: 1162, width: 210, height: 60, borderRadius: 999, border: { width: 3, color: { $t: 'colors.accent' } }, zIndex: 3 },
-      { id: 'cm-r5-t', type: 'text', content: '奖励 摸头×1', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.accent' }, textAlign: 'center', x: 770, y: 1176, width: 210, height: 40, zIndex: 4, editable: { content: true } },
+      { id: 'cm-r5-t', type: 'text', content: '奖励 等一等', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.accent' }, textAlign: 'center', x: 770, y: 1176, width: 210, height: 40, zIndex: 4, editable: { content: true } },
       { id: 'cm-foot', type: 'text', content: '训练口诀：短时多次，错了不骂，对了猛夸', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.accent' }, x: 60, y: 1286, width: 960, height: 42, zIndex: 3, editable: { content: true } }
     ]
   }

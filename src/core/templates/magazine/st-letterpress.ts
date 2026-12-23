@@ -2,7 +2,8 @@
 // ST 署名批 → 杂志风（magazine）｜ 压印字体 Letterpress Deboss（1080×1350 竖版）
 // 审美：暖白纸面上被压凹的深墨字样，offsetY:2/blur:0 的极淡暗边模拟凹凸；哑光、无光泽、无渐变。
 import type { Template } from '@/types/types'
-import { SERIF, SONG, IMPACT, HEI, SANS, MONO, grainSoft } from '../_fx/trend'
+import { SERIF, SONG, IMPACT, HEI, SANS, MONO, grainSoft, fontTok } from '../_fx/trend'
+import { letterpressArt } from '../_fx/artP2'
 
 export const stLetterpressTemplates: Template[] = [
   {
@@ -18,17 +19,13 @@ export const stLetterpressTemplates: Template[] = [
         accent: { label: '印泥', default: '#8C3A2E', options: ['#8C3A2E', '#6E4A2F', '#3E5A50', '#4A4E8C'] },
         deboss: { label: '压凹影', default: 'rgba(38,33,27,0.24)', options: ['rgba(38,33,27,0.24)', 'rgba(31,27,22,0.24)', 'rgba(46,42,34,0.24)', 'rgba(25,23,20,0.24)'] }
       },
-      fonts: {
-        display: { label: '标题衬线', default: SERIF, options: [SERIF, SONG, IMPACT] },
-        cjk: { label: '中文', default: HEI, options: [HEI, SONG, SANS] },
-        label: { label: '小字等宽', default: MONO, options: [MONO, SANS, SERIF] }
-      }
+      fonts: { display: fontTok('标题衬线', SERIF, [SERIF, SONG, IMPACT]), cjk: fontTok('中文', HEI, [HEI, SONG, SANS]), label: fontTok('小字等宽', MONO, [MONO, SANS, SERIF]) }
     },
     presets: [
       { name: '纸白墨黑', colors: { bg: '#F7F2E7', ink: '#26211B', muted: 'rgba(38,33,27,0.66)', rule: 'rgba(38,33,27,0.38)', accent: '#8C3A2E', deboss: 'rgba(38,33,27,0.24)' } },
       { name: '米杏深咖', colors: { bg: '#F3EDDF', ink: '#1F1B16', muted: 'rgba(31,27,22,0.66)', rule: 'rgba(31,27,22,0.38)', accent: '#6E4A2F', deboss: 'rgba(31,27,22,0.24)' } },
       { name: '灰白炭墨', colors: { bg: '#EFEAE0', ink: '#2E2A22', muted: 'rgba(46,42,34,0.66)', rule: 'rgba(46,42,34,0.38)', accent: '#3E5A50', deboss: 'rgba(46,42,34,0.24)' } },
-      { name: '冷青藏蓝', colors: { bg: '#E9E4D6', ink: '#191714', muted: 'rgba(25,23,20,0.66)', rule: 'rgba(25,23,20,0.38)', accent: '#4A4E8C', deboss: 'rgba(25,23,20,0.24)' } }
+      { name: '旧纸深棕', colors: { bg: '#E9E0CE', ink: '#191714', muted: 'rgba(25,23,20,0.66)', rule: 'rgba(25,23,20,0.38)', accent: '#5C4033', deboss: 'rgba(25,23,20,0.24)' } }
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1350, defaultWidth: 1080, defaultHeight: 1350, backgroundColor: { $t: 'colors.bg' } },
     elements: [
@@ -61,6 +58,7 @@ export const stLetterpressTemplates: Template[] = [
       { id: 'st-lp-div1', type: 'shape', shapeKind: 'line', x: 396, y: 572, width: 1, height: 128, fill: { $t: 'colors.rule' }, opacity: 0.35, zIndex: 3, animation: { name: 'fadeIn', duration: 500, delay: 1000 } },
       { id: 'st-lp-div2', type: 'shape', shapeKind: 'line', x: 682, y: 572, width: 1, height: 128, fill: { $t: 'colors.rule' }, opacity: 0.35, zIndex: 3, animation: { name: 'fadeIn', duration: 500, delay: 1080 } },
       // 右下：藏书票印章（双圈 + ST 印泥字）
+      { id: 'st-lp-art', type: 'image', src: letterpressArt('#26211B', '#8C3A2E'), objectFit: 'fill', x: 118, y: 742, width: 620, height: 360, zIndex: 5 },
       { id: 'st-lp-seal-ring', type: 'shape', shapeKind: 'circle', x: 795, y: 865, width: 170, height: 170, fill: 'transparent', border: { width: 1.5, color: { $t: 'colors.rule' } }, opacity: 0.8, zIndex: 6, animation: { name: 'zoomIn', duration: 700, delay: 1300 } },
       { id: 'st-lp-seal-ring2', type: 'shape', shapeKind: 'circle', x: 807, y: 877, width: 146, height: 146, fill: 'transparent', border: { width: 1, color: { $t: 'colors.rule' } }, opacity: 0.5, zIndex: 6, animation: { name: 'zoomIn', duration: 700, delay: 1380 } },
       { id: 'st-lp-seal-st', type: 'text', content: 'ST', fontFamily: { $t: 'fonts.display' }, fontSize: 48, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 2, textAlign: 'center', lineHeight: 1.1, shadow: { offsetX: 0, offsetY: 1, blur: 0, color: { $t: 'colors.deboss' } }, x: 795, y: 908, width: 170, height: 58, zIndex: 6, animation: { name: 'fadeIn', duration: 500, delay: 1500 }, editable: { content: true } },

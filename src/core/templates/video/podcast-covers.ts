@@ -4,7 +4,8 @@
 import type { CanvasElement, Template } from '@/types/types'
 import { HEI, IMPACT, MONO, SERIF } from '../_fx/trend'
 import { dotsBg } from '../knowledge/_decor'
-import { svgUri } from '../_fx/common'
+import { svgUri, fontTok } from '../_fx/common'
+import { studioMicArt, commuteArt } from '../_fx/artP4'
 
 /** 环形排版：一串字沿圆弧逐字铺开（顶弧朝外正读 flip=false，底弧朝内反读 flip=true），每字仍是可编辑 text */
 function arcText(prefix: string, text: string, cx: number, cy: number, r: number, aFrom: number, aTo: number,
@@ -42,7 +43,7 @@ export const podcastCoversTemplates: Template[] = [
         accent: { label: '强调色', default: '#2E6F5E', options: ['#2E6F5E', '#3A5A8C', '#8C3A5A', '#7A5A2E'] },
         dim: { label: '弱文字', default: '#8A857C', options: ['#8A857C', '#7C858A', '#8A7C83', '#7F8A7C'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SERIF] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SERIF]) }
     },
     presets: [
       { name: '素纸松绿', colors: { bg: '#E7E3D9', ink: '#1B1A18', accent: '#2E6F5E', dim: '#8A857C' } },
@@ -59,16 +60,9 @@ export const podcastCoversTemplates: Template[] = [
       ...arcText('ps-arc-t', '通勤路上聊点什么', 540, 545, 330, 155, 25, { size: 44, family: HEI, token: 'colors.ink', z: 4 }),
       ...arcText('ps-arc-b', '双周日晚八点更新', 540, 545, 330, 215, 325, { size: 44, family: HEI, token: 'colors.accent', z: 4, flip: true }),
       // ── mic 拼形（胶囊 + U 形架 + 立柱 + 底座，格栅用底色刻出）
-      { id: 'ps-mic-arc', type: 'shape', shapeKind: 'circle', x: 452, y: 300, width: 176, height: 176, border: { width: 10, color: { $t: 'colors.ink' } }, zIndex: 3 },
-      { id: 'ps-mic-cover', type: 'shape', shapeKind: 'rect', x: 440, y: 278, width: 200, height: 112, fill: { $t: 'colors.bg' }, zIndex: 3 },
-      { id: 'ps-mic-cap', type: 'shape', shapeKind: 'rect', x: 506, y: 288, width: 68, height: 192, borderRadius: 34, fill: { $t: 'colors.accent' }, zIndex: 5, animation: { name: 'float', duration: 4200, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'ps-mic-g1', group: 'ps-mic-g', type: 'shape', shapeKind: 'rect', x: 518, y: 330, width: 44, height: 6, borderRadius: 3, fill: { $t: 'colors.bg' }, zIndex: 6 },
-      { id: 'ps-mic-g2', group: 'ps-mic-g', type: 'shape', shapeKind: 'rect', x: 518, y: 356, width: 44, height: 6, borderRadius: 3, fill: { $t: 'colors.bg' }, zIndex: 6 },
-      { id: 'ps-mic-g3', group: 'ps-mic-g', type: 'shape', shapeKind: 'rect', x: 518, y: 382, width: 44, height: 6, borderRadius: 3, fill: { $t: 'colors.bg' }, zIndex: 6 },
-      { id: 'ps-mic-stand', type: 'shape', shapeKind: 'rect', x: 528, y: 468, width: 24, height: 82, fill: { $t: 'colors.ink' }, zIndex: 4 },
-      { id: 'ps-mic-base', type: 'shape', shapeKind: 'rect', x: 474, y: 546, width: 132, height: 22, borderRadius: 11, fill: { $t: 'colors.ink' }, zIndex: 4 },
+      { id: 'ps-mic-art', type: 'image', src: studioMicArt('#1B1A18', '#2E6F5E', '#E7E3D9'), x: 340, y: 262, width: 400, height: 380, objectFit: 'contain', zIndex: 6 },
       // ── 期数与栏目信息
-      { id: 'ps-ep', type: 'text', content: 'EP.42', fontFamily: IMPACT, fontSize: 130, letterSpacing: 2, color: { $t: 'colors.accent' }, textAlign: 'center', x: 310, y: 650, width: 460, height: 170, zIndex: 5, animation: { name: 'fadeInUp', duration: 520 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 170 } } },
+      { id: 'ps-ep', type: 'text', content: 'EP.42', fontFamily: IMPACT, fontSize: 72, letterSpacing: 2, color: { $t: 'colors.accent' }, textAlign: 'center', x: 310, y: 676, width: 460, height: 96, zIndex: 5, animation: { name: 'fadeInUp', duration: 520 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 170 } } },
       { id: 'ps-kicker', type: 'text', content: 'PODCAST', fontFamily: MONO, fontSize: 22, fontWeight: 700, letterSpacing: 10, color: { $t: 'colors.dim' }, x: 70, y: 70, width: 340, height: 34, zIndex: 5, animation: { name: 'fadeIn', duration: 420, delay: 130 }, editable: { content: true } },
       { id: 'ps-rec-d', type: 'shape', shapeKind: 'circle', x: 930, y: 78, width: 18, height: 18, fill: { $t: 'colors.accent' }, zIndex: 5, animation: { name: 'blink', duration: 1500, iterationCount: 'infinite', easing: 'steps(1)' } },
       { id: 'ps-rec-t', type: 'text', content: 'REC', fontFamily: MONO, fontSize: 22, fontWeight: 700, letterSpacing: 3, color: { $t: 'colors.accent' }, textAlign: 'right', x: 800, y: 70, width: 110, height: 34, zIndex: 5 },
@@ -93,7 +87,7 @@ export const podcastCoversTemplates: Template[] = [
         accent: { label: '强调色', default: '#E9A13B', options: ['#E9A13B', '#7FB2FF', '#F07E93', '#A3B9C6'] },
         dim: { label: '弱文字', default: '#8FAF9F', options: ['#8FAF9F', '#8898B8', '#B8919A', '#9AA4AC'] }
       },
-      fonts: { heading: { label: '标题字体', default: SERIF, options: [SERIF, HEI] } }
+      fonts: { heading: fontTok('标题字体', SERIF, [SERIF, HEI]) }
     },
     presets: [
       { name: '松林琥珀', colors: { bg: '#14332B', ink: '#F2EFE4', accent: '#E9A13B', dim: '#8FAF9F' } },
@@ -105,13 +99,14 @@ export const podcastCoversTemplates: Template[] = [
     elements: [
       { id: 'pe-dots', type: 'image', src: dotsBg(1080, 1350, 44, 'rgba(255,255,255,0.05)'), x: 0, y: 0, width: 1080, height: 1350, objectFit: 'fill', zIndex: 1 },
       { id: 'pe-glow', type: 'overlay', background: 'radial-gradient(60% 34% at 18% 12%, rgba(233,161,59,0.16), transparent 72%)', x: 0, y: 0, width: 1080, height: 1350, zIndex: 2 },
+      { id: 'pe-commute-art', type: 'image', src: commuteArt('#E9A13B', '#F2EFE4', '#8FAF9F'), x: 738, y: 150, width: 320, height: 560, objectFit: 'contain', zIndex: 3 },
       { id: 'pe-kicker', type: 'text', content: 'EP.42 · 通勤电台', fontFamily: MONO, fontSize: 28, fontWeight: 700, letterSpacing: 4, color: { $t: 'colors.accent' }, x: 70, y: 96, width: 700, height: 40, zIndex: 4, animation: { name: 'fadeIn', duration: 420 }, editable: { content: true } },
       { id: 'pe-bigmark-o', type: 'text', content: '「', fontFamily: SERIF, fontSize: 210, color: { $t: 'colors.dim' }, opacity: 0.30, x: 44, y: 150, width: 250, height: 250, zIndex: 2, animation: { name: 'twinkle', duration: 5200, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'pe-quote', type: 'text', content: '注意力，是\n最后一块\n免费领土', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: 900, lineHeight: 1.24, color: { $t: 'colors.ink' }, x: 70, y: 280, width: 780, height: 390, zIndex: 4, animation: { name: 'fadeInUp', duration: 560, delay: 130 }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 120 } } },
       { id: 'pe-bigmark-c', type: 'text', content: '」', fontFamily: SERIF, fontSize: 210, color: { $t: 'colors.dim' }, opacity: 0.24, x: 780, y: 596, width: 250, height: 250, zIndex: 2 },
       { id: 'pe-by', type: 'text', content: '—— 主播老周 · 对谈阿柯', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, x: 70, y: 692, width: 700, height: 40, zIndex: 4, animation: { name: 'fadeIn', duration: 420, delay: 260 }, editable: { content: true } },
       // ── 时间戳章节列表
-      { id: 'pe-ch-h', type: 'text', content: '本集章节 · 挑着听', fontFamily: HEI, fontSize: 44, fontWeight: 900, color: { $t: 'colors.accent' }, x: 70, y: 762, width: 700, height: 62, zIndex: 4, editable: { content: true } },
+      { id: 'pe-ch-h', type: 'text', content: '这一期，挑着听也行', fontFamily: HEI, fontSize: 44, fontWeight: 900, color: { $t: 'colors.accent' }, x: 70, y: 762, width: 700, height: 62, zIndex: 4, editable: { content: true } },
       { id: 'pe-c1-t', type: 'text', content: '02:14', fontFamily: MONO, fontSize: 44, fontWeight: 700, color: { $t: 'colors.accent' }, x: 70, y: 862, width: 200, height: 68, zIndex: 4, animation: { name: 'rise', duration: 460 }, editable: { content: true } },
       { id: 'pe-c1', type: 'text', content: '地铁上想通的事，下车全忘', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.ink' }, x: 250, y: 874, width: 760, height: 52, zIndex: 4, animation: { name: 'rise', duration: 460, delay: 130 }, editable: { content: true } },
       { id: 'pe-l1', group: 'pe-l', type: 'shape', shapeKind: 'rect', x: 70, y: 944, width: 940, height: 2, fill: 'rgba(255,255,255,0.14)', zIndex: 4 },

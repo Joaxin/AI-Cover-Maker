@@ -2,16 +2,8 @@
 // 运动·健身 6 个模板：马拉松号码布 / 健身房课表 / 配速数据卡 / 晨间瑜伽 / 赛事对阵 / 骑行路书
 // 装饰为原创内联 SVG；实拍占位图用 Lorem Picsum（带 seed）
 import type { Template } from '@/types/types'
-import { seededInt } from '../_fx/common'
-
-const seeded = seededInt
-
-const SANS = 'Helvetica, Arial, sans-serif'
-const SONG = 'Songti SC, SimSun, serif'
-const MONO = 'Consolas, Menlo, "Courier New", monospace'
-const IMPACT = 'Impact, "Arial Black", Haettenschweiler, sans-serif'
-const YAHEI = '"Microsoft YaHei", "PingFang SC", sans-serif'
-const SERIF = 'Didot, "Bodoni MT", Georgia, serif'
+import { seededInt as seeded, SANS, SONG, MONO, IMPACT, YAHEI, SERIF, fontTok } from '../_fx/common'
+import { gymStripArt, dumbbellArt, paceChartArt, shoeArt, watchArt, yogaRoomArt, yogaMatArt, courtArt, ballArt } from '../_fx/artP7'
 
 /** 斜向条纹（动感背景），颜色与不透明度独立可控 */
 function stripes(w: number, h: number, band: number, fill: string) {
@@ -82,10 +74,7 @@ export const sportTemplates: Template[] = [
         accent: { label: '赛事红', default: '#DC2626', options: ['#DC2626', '#F59E0B', '#0EA5E9', '#16A34A'] },
         soft: { label: '纸白', default: '#FFFFFF', options: ['#FFFFFF', '#F8FAFC', '#FEF9C3', '#ECFCCB', '#1E293B', '#FFFBEB', '#F7FEF9'] }
       },
-      fonts: {
-        heading: { label: '号码字体', default: IMPACT, options: [IMPACT, SANS, '"Arial Black", sans-serif', '"Microsoft YaHei", sans-serif'] },
-        body: { label: '正文字体', default: SANS, options: [SANS, MONO, YAHEI] }
-      }
+      fonts: { heading: fontTok('号码字体', IMPACT, [IMPACT, SANS, '"Arial Black", sans-serif', '"Microsoft YaHei", sans-serif']), body: fontTok('正文字体', SANS, [SANS, MONO, YAHEI]) }
     },
     presets: [
       { name: '荧光红白', colors: { bg: '#F3F4F6', ink: '#111827', accent: '#DC2626', soft: '#FFFFFF' } },
@@ -129,7 +118,7 @@ export const sportTemplates: Template[] = [
         lime: { label: '能量绿', default: '#A3E635', options: ['#A3E635', '#4ADE80', '#22D3EE', '#FACC15', '#8B5CF6', '#16A34A'] },
         hot: { label: '高强度', default: '#DC2626', options: ['#DC2626', '#F97316', '#EC4899', '#8B5CF6'] }
       },
-      fonts: { heading: { label: '标题字体', default: IMPACT, options: [IMPACT, SANS, YAHEI, SERIF] } }
+      fonts: { heading: fontTok('标题字体', IMPACT, [IMPACT, SANS, YAHEI, SERIF]) }
     },
     presets: [
       { name: '黑场荧光绿', colors: { bg: '#111827', ink: '#F8FAFC', lime: '#A3E635', hot: '#DC2626' } },
@@ -139,11 +128,10 @@ export const sportTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1080, defaultWidth: 1080, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'gt-glow', type: 'overlay', x: -200, y: -260, width: 900, height: 700, background: 'radial-gradient(50% 50% at 50% 50%, rgba(163,230,53,0.22) 0%, rgba(0,0,0,0) 70%)', zIndex: 1 },
-      { id: 'gt-bars', type: 'image', src: bars(1080, 180, '%23A3E635'), x: 0, y: 900, width: 1080, height: 180, objectFit: 'fill', opacity: 0.18, zIndex: 1 },
-      { id: 'gt-kicker', type: 'text', content: 'WEEKLY CLASS SCHEDULE', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.lime' }, letterSpacing: 6, x: 80, y: 62, width: 620, height: 32, zIndex: 3, animation: { name: 'slideInLeft', duration: 700 } },
+      { id: 'gt-bars', type: 'image', src: gymStripArt(), x: 0, y: 900, width: 1080, height: 180, objectFit: 'fill', zIndex: 1 },
+      { id: 'gt-kicker', type: 'text', content: 'WEEKLY CLASS SCHEDULE', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.lime' }, letterSpacing: 6, x: 80, y: 62, width: 620, height: 32, zIndex: 3, animation: { name: 'slideInLeft', duration: 700 } },
       { id: 'gt-title', type: 'text', content: '本周团课表', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: '800', color: { $t: 'colors.ink' }, letterSpacing: 2, x: 80, y: 100, width: 760, height: 122, zIndex: 3, animation: { name: 'fadeInUp', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 66, max: 124 } } },
-      { id: 'gt-dumbbell', type: 'image', src: DUMBBELL, x: 800, y: 96, width: 210, height: 105, zIndex: 3, editable: { position: true, size: { type: 'scale' } } },
+      { id: 'gt-dumbbell', type: 'image', src: dumbbellArt(), x: 800, y: 88, width: 210, height: 105, borderRadius: 14, zIndex: 3, editable: { position: true, size: { type: 'scale' } } },
       { id: 'gt-week', type: 'text', content: '09.21 MON — 09.27 SUN　·　教练：Leo / Mia / 阿哲', fontFamily: { $t: 'fonts.heading' }, fontSize: 24, color: { $t: 'colors.ink' }, opacity: 0.6, x: 80, y: 236, width: 760, height: 34, zIndex: 3, editable: { content: true } },
       { id: 'gt-head-rule', type: 'shape', shapeKind: 'line', x: 80, y: 292, width: 920, height: 3, fill: { $t: 'colors.lime' }, zIndex: 3 },
       { id: 'gt-h1', type: 'text', content: '时间', fontFamily: { $t: 'fonts.heading' }, fontSize: 24, fontWeight: '700', color: { $t: 'colors.lime' }, letterSpacing: 2, x: 80, y: 306, width: 120, height: 32, zIndex: 3 },
@@ -154,12 +142,12 @@ export const sportTemplates: Template[] = [
         { id: `gt-row-${i}`, type: 'shape' as const, shapeKind: 'rect' as const, x: 76, y: 350 + i * 88, width: 928, height: 74, fill: { $t: 'colors.ink' } as any, opacity: i % 2 ? 0.04 : 0.08, borderRadius: 8, zIndex: 2 },
         { id: `gt-t-${i}`, type: 'text' as const, content: r[0], fontFamily: MONO as any, fontSize: 24, color: { $t: 'colors.ink' } as any, opacity: 0.9, x: 96, y: 366 + i * 88, width: 210, height: 34, zIndex: 3, animation: { name: 'fadeIn' as const, duration: 500, delay: 200 + i * 90 } as any, editable: { content: true } as any },
         { id: `gt-c-${i}`, type: 'text' as const, content: r[1], fontFamily: { $t: 'fonts.heading' } as any, fontSize: 30, fontWeight: '700' as any, color: { $t: 'colors.ink' } as any, x: 300, y: 362 + i * 88, width: 320, height: 42, zIndex: 3, editable: { content: true } as any },
-        { id: `gt-l-${i}`, type: 'text' as const, content: r[2], fontFamily: MONO as any, fontSize: 20, fontWeight: '700' as any, color: r[2] === 'HIGH' ? { $t: 'colors.hot' } as any : { $t: 'colors.lime' } as any, x: 640, y: 370 + i * 88, width: 110, height: 30, zIndex: 3 },
+        { id: `gt-l-${i}`, type: 'text' as const, content: r[2], fontFamily: MONO as any, fontSize: 22, fontWeight: '700' as any, color: r[2] === 'HIGH' ? { $t: 'colors.hot' } as any : { $t: 'colors.lime' } as any, x: 640, y: 370 + i * 88, width: 110, height: 30, zIndex: 3 },
         { id: `gt-r-${i}`, type: 'text' as const, content: r[3], fontFamily: MONO as any, fontSize: 24, color: { $t: 'colors.ink' } as any, opacity: 0.75, textAlign: 'right' as any, x: 700, y: 368 + i * 88, width: 290, height: 34, zIndex: 3, editable: { content: true } as any }
       ])).flat() as any,
-      { id: 'gt-foot', type: 'text', content: '团课需提前 2 小时在小程序预约 · 取消不晚于开课前 30 分钟', fontFamily: { $t: 'fonts.heading' }, fontSize: 20, color: { $t: 'colors.ink' }, opacity: 0.55, letterSpacing: 1, x: 80, y: 902, width: 700, height: 30, zIndex: 3, editable: { content: true } },
+      { id: 'gt-foot', type: 'text', content: '提前 2 小时小程序预约 · 开课前 30 分钟可取消', fontFamily: { $t: 'fonts.heading' }, fontSize: 22, color: '#E8EEF4', opacity: 0.55, letterSpacing: 1, x: 80, y: 902, width: 700, height: 30, zIndex: 3, editable: { content: true } },
       { id: 'gt-qr', type: 'image', src: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150">' + Array.from({ length: 100 }, (_, i) => (i * 7 + (i % 10) * 13) % 5 < 2 ? `<rect x='${(i % 10) * 15}' y='${Math.floor(i / 10) * 15}' width='15' height='15' fill='%23F8FAFC'/>` : '').join('') + '</svg>', x: 862, y: 880, width: 140, height: 140, opacity: 0.85, zIndex: 3 },
-      { id: 'gt-qr-t', type: 'text', content: '扫码约课', fontFamily: { $t: 'fonts.heading' }, fontSize: 20, color: { $t: 'colors.ink' }, opacity: 0.6, textAlign: 'center', x: 862, y: 1024, width: 140, height: 26, zIndex: 3 }
+      { id: 'gt-qr-t', type: 'text', content: '扫码约课', fontFamily: { $t: 'fonts.heading' }, fontSize: 22, color: '#E8EEF4', opacity: 0.6, textAlign: 'center', x: 862, y: 1024, width: 140, height: 26, zIndex: 3 }
     ]
   },
 
@@ -175,13 +163,13 @@ export const sportTemplates: Template[] = [
         cyan: { label: '曲线青', default: '#22D3EE', options: ['#22D3EE', '#A3E635', '#F59E0B', '#8B5CF6'] },
         dim: { label: '分隔灰', default: '#334155', options: ['#334155', '#94A3B8', '#CBD5E1', '#1E293B', '#4B5563'] }
       },
-      fonts: { mono: { label: '数据字体', default: MONO, options: [MONO, SANS, '"Courier New", Georgia, monospace'] } }
+      fonts: { mono: fontTok('数据字体', MONO, [MONO, SANS, '"Courier New", Georgia, monospace']) }
     },
     presets: [
-      { name: '午夜青蓝', colors: { bg: '#0B1120', ink: '#F8FAFC', cyan: '#22D3EE', dim: '#334155' } },
-      { name: '碳黑柠绿', colors: { bg: '#111827', ink: '#F9FAFB', cyan: '#A3E635', dim: '#4B5563' } },
-      { name: '落日橙调', colors: { bg: '#0F172A', ink: '#FEF3C7', cyan: '#F59E0B', dim: '#334155' } },
-      { name: '纸面白模', colors: { bg: '#F8FAFC', ink: '#0F172A', cyan: '#8B5CF6', dim: '#CBD5E1' } }
+      { name: '午夜青蓝', colors: { bg: '#0B1120', ink: '#F8FAFC', cyan: '#22D3EE', dim: '#7E93A8' } },
+      { name: '碳黑柠绿', colors: { bg: '#111827', ink: '#F9FAFB', cyan: '#A3E635', dim: '#8A97A5' } },
+      { name: '落日橙调', colors: { bg: '#0F172A', ink: '#FEF3C7', cyan: '#F59E0B', dim: '#A89880' } },
+      { name: '纸面白模', colors: { bg: '#F8FAFC', ink: '#0F172A', cyan: '#8B5CF6', dim: '#64748B' } }
     ],
     canvas: { virtualWidth: 1920, virtualHeight: 1080, defaultWidth: 1920, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
@@ -189,15 +177,15 @@ export const sportTemplates: Template[] = [
       { id: 'rs-kicker', type: 'text', content: 'MORNING RUN · 09.20 SUN', fontFamily: { $t: 'fonts.mono' }, fontSize: 26, color: { $t: 'colors.cyan' }, letterSpacing: 6, x: 100, y: 76, width: 700, height: 36, zIndex: 3, animation: { name: 'fadeIn', duration: 600 } },
       { id: 'rs-title', type: 'text', content: '10.24 KM', fontFamily: { $t: 'fonts.mono' }, fontSize: 160, fontWeight: '700', color: { $t: 'colors.ink' }, letterSpacing: -2, x: 100, y: 116, width: 1000, height: 190, zIndex: 3, animation: { name: 'rise', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 110, max: 210 }, position: true } },
       { id: 'rs-unit', type: 'text', content: '总距离　DISTANCE', fontFamily: { $t: 'fonts.mono' }, fontSize: 24, color: { $t: 'colors.dim' }, letterSpacing: 3, x: 100, y: 316, width: 400, height: 32, zIndex: 3 },
-      { id: 'rs-chart', type: 'image', src: profileLine(1720, 360, '%2322D3EE', 88), x: 100, y: 388, width: 1720, height: 360, objectFit: 'fill', zIndex: 2, animation: { name: 'fadeIn', duration: 900, delay: 200 } },
-      { id: 'rs-chart-axis', type: 'text', content: '配速 PACE（越低越快）', fontFamily: { $t: 'fonts.mono' }, fontSize: 20, color: { $t: 'colors.dim' }, letterSpacing: 2, x: 100, y: 756, width: 400, height: 28, zIndex: 3 },
+      { id: 'rs-chart', type: 'image', src: paceChartArt(), x: 100, y: 388, width: 1720, height: 360, objectFit: 'fill', zIndex: 2, animation: { name: 'fadeIn', duration: 900, delay: 200 } },
+      { id: 'rs-chart-axis', type: 'text', content: '配速 PACE（越低越快）· 黄点为最快一公里', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, color: { $t: 'colors.dim' }, letterSpacing: 2, x: 100, y: 756, width: 400, height: 28, zIndex: 3 },
       ...[['均配 05:12', 'AVG'], ['最快 04:38', 'KM 7'], ['最慢 06:04', 'KM 1'], ['爬升 68 m', 'ELEV'], ['心率 148', 'BPM']].map((r, i) => ([
         { id: `rs-st-${i}`, type: 'text' as const, content: r[0], fontFamily: { $t: 'fonts.mono' } as any, fontSize: 34, fontWeight: '700' as any, color: { $t: 'colors.ink' } as any, x: 100 + i * 350, y: 826, width: 330, height: 46, zIndex: 3, animation: { name: 'fadeInUp' as const, duration: 600, delay: 400 + i * 90 } as any, editable: { content: true } as any },
         { id: `rs-sl-${i}`, type: 'text' as const, content: r[1], fontFamily: { $t: 'fonts.mono' } as any, fontSize: 20, color: { $t: 'colors.cyan' } as any, letterSpacing: 3, opacity: 0.85, x: 102 + i * 350, y: 878, width: 300, height: 28, zIndex: 3 },
         { id: `rs-sb-${i}`, type: 'shape' as const, shapeKind: 'line' as const, x: 100 + i * 350, y: 918, width: 220, height: 2, fill: { $t: 'colors.dim' } as any, zIndex: 3 }
       ])).flat() as any,
-      { id: 'rs-sneaker', type: 'image', src: SNEAKER, x: 1560, y: 96, width: 260, height: 146, opacity: 0.9, zIndex: 3, editable: { position: true, size: { type: 'scale' } } },
-      { id: 'rs-watch', type: 'image', src: STOPWATCH, x: 1640, y: 254, width: 150, height: 162, opacity: 0.5, zIndex: 3 },
+      { id: 'rs-sneaker', type: 'image', src: shoeArt(), x: 1560, y: 88, width: 260, height: 146, borderRadius: 14, zIndex: 3, editable: { position: true, size: { type: 'scale' } } },
+      { id: 'rs-watch', type: 'image', src: watchArt(), x: 1640, y: 248, width: 150, height: 162, borderRadius: 14, zIndex: 3 },
       { id: 'rs-foot', type: 'text', content: 'SHANGHAI · BUND RIVERSIDE　·　18℃ 微风　·　Recorded by WatchPro S3', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, color: { $t: 'colors.dim' }, letterSpacing: 2, x: 100, y: 972, width: 1200, height: 30, zIndex: 3, editable: { content: true } }
     ]
   },
@@ -214,7 +202,7 @@ export const sportTemplates: Template[] = [
         sun: { label: '日出橙', default: '#F59E0B', options: ['#F59E0B', '#FB7185', '#86EFAC', '#93C5FD'] },
         mat: { label: '瑜伽垫', default: '#A3B18A', options: ['#A3B18A', '#D6A2AD', '#94A3B8', '#D9BFA0', '#7C9885'] }
       },
-      fonts: { heading: { label: '标题字体', default: SERIF, options: [SERIF, SONG, SANS, 'Didot, "Bodoni MT", Georgia, serif'] } }
+      fonts: { heading: fontTok('标题字体', SERIF, [SERIF, SONG, SANS, SERIF]) }
     },
     presets: [
       { name: '晨光麦野', colors: { bg: '#FBF3E4', ink: '#2F3A22', sun: '#F59E0B', mat: '#A3B18A' } },
@@ -224,9 +212,8 @@ export const sportTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1920, defaultWidth: 1080, defaultHeight: 1920, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'ym-photo', type: 'image', src: '/images/photo/yoga-morning-window-1080x900.jpg', objectFit: 'cover', x: 0, y: 0, width: 1080, height: 860, zIndex: 1, editable: { src: { type: 'upload' } } },
+      { id: 'ym-photo', type: 'image', src: yogaRoomArt(), objectFit: 'cover', x: 0, y: 0, width: 1080, height: 860, zIndex: 1, editable: { src: { type: 'upload' } } },
       { id: 'ym-scrim', type: 'overlay', x: 0, y: 520, width: 1080, height: 340, background: 'linear-gradient(180deg, rgba(251,243,228,0) 0%, rgba(251,243,228,0.96) 100%)', zIndex: 2 },
-      { id: 'ym-sun', type: 'shape', shapeKind: 'circle', x: 790, y: 118, width: 190, height: 190, fill: { $t: 'colors.sun' }, opacity: 0.85, zIndex: 3, animation: { name: 'glow', duration: 3600, iterationCount: 'infinite' } },
       { id: 'ym-day', type: 'text', content: 'DAY 07 / 21', fontFamily: MONO, fontSize: 26, fontWeight: '700', color: { $t: 'colors.ink' }, letterSpacing: 4, x: 90, y: 726, width: 420, height: 36, zIndex: 4 },
       { id: 'ym-title', type: 'text', content: '晨间\n三十分钟', fontFamily: { $t: 'fonts.heading' }, fontSize: 118, fontWeight: '700', color: { $t: 'colors.ink' }, lineHeight: 1.16, x: 90, y: 780, width: 900, height: 300, zIndex: 4, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 84, max: 150 }, position: true } },
       { id: 'ym-sub', type: 'text', content: '醒身体，而不是醒闹钟。', fontFamily: SONG, fontSize: 36, color: { $t: 'colors.ink' }, opacity: 0.75, letterSpacing: 2, x: 90, y: 1104, width: 700, height: 50, zIndex: 4, editable: { content: true } },
@@ -237,7 +224,7 @@ export const sportTemplates: Template[] = [
       ...[0, 1, 2, 3].map(i => (
         { id: `ym-dot-${i}`, type: 'shape' as const, shapeKind: 'circle' as const, x: 920, y: 1228 + i * 74, width: 26, height: 26, fill: i < 3 ? { $t: 'colors.sun' } as any : 'rgba(0,0,0,0)' as any, border: i < 3 ? undefined as any : { color: { $t: 'colors.ink' } as any, width: 2, style: 'solid' as any } as any, opacity: 0.9, zIndex: 4 }
       )),
-      { id: 'ym-fig', type: 'image', src: YOGA, x: 720, y: 1520, width: 280, height: 243, opacity: 0.9, zIndex: 4, animation: { name: 'float', duration: 5200, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
+      { id: 'ym-fig', type: 'image', src: yogaMatArt(), x: 720, y: 1520, width: 280, height: 243, borderRadius: 16, zIndex: 4, animation: { name: 'float', duration: 5200, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
       { id: 'ym-mat', type: 'shape', shapeKind: 'rect', x: 700, y: 1764, width: 320, height: 14, fill: { $t: 'colors.mat' }, opacity: 0.7, borderRadius: 8, zIndex: 3 },
       { id: 'ym-coach', type: 'text', content: '跟练 · Mia　｜　06:30　｜　客厅地毯即可', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.ink' }, opacity: 0.6, letterSpacing: 1, x: 90, y: 1660, width: 600, height: 34, zIndex: 4, editable: { content: true } },
       { id: 'ym-foot', type: 'text', content: '21 DAYS MORNING YOGA　·　09.20 — 10.10', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.sun' }, letterSpacing: 2, x: 90, y: 1754, width: 608, height: 30, zIndex: 4 }
@@ -256,7 +243,7 @@ export const sportTemplates: Template[] = [
         away: { label: '客队蓝', default: '#1D4ED8', options: ['#1D4ED8', '#0891B2', '#4F46E5', '#166534'] },
         gold: { label: '冠军金', default: '#FACC15', options: ['#FACC15', '#F59E0B', '#F8FAFC', '#F472B6'] }
       },
-      fonts: { heading: { label: '标题字体', default: IMPACT, options: [IMPACT, SANS, '"Arial Black", sans-serif', YAHEI] } }
+      fonts: { heading: fontTok('标题字体', IMPACT, [IMPACT, SANS, '"Arial Black", sans-serif', YAHEI]) }
     },
     presets: [
       { name: '红蓝经典', colors: { bg: '#0F172A', home: '#DC2626', away: '#1D4ED8', gold: '#FACC15' } },
@@ -268,7 +255,7 @@ export const sportTemplates: Template[] = [
     elements: [
       { id: 'mv-home', type: 'shape', shapeKind: 'rect', x: -60, y: 0, width: 520, height: 1350, fill: { $t: 'colors.home' }, rotation: 8, opacity: 0.9, zIndex: 1 },
       { id: 'mv-away', type: 'shape', shapeKind: 'rect', x: 640, y: 0, width: 520, height: 1350, fill: { $t: 'colors.away' }, rotation: 8, opacity: 0.9, zIndex: 1 },
-      { id: 'mv-stripes', type: 'image', src: stripes(1080, 1350, 70, '%23FFFFFF'), x: 0, y: 0, width: 1080, height: 1350, objectFit: 'fill', zIndex: 2 },
+      { id: 'mv-stripes', type: 'image', src: courtArt(), x: 0, y: 0, width: 1080, height: 1350, objectFit: 'fill', zIndex: 2 },
       { id: 'mv-scrim', type: 'overlay', x: 0, y: 0, width: 1080, height: 1350, background: 'linear-gradient(180deg, rgba(15,23,42,0.55) 0%, rgba(15,23,42,0.9) 62%, rgba(15,23,42,0.98) 100%)', zIndex: 3 },
       { id: 'mv-league', type: 'text', content: 'CITY BASKETBALL LEAGUE · 季后赛半决赛', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.gold' }, letterSpacing: 5, textAlign: 'center', x: 90, y: 96, width: 900, height: 42, zIndex: 5, animation: { name: 'fadeIn', duration: 700 } },
       { id: 'mv-round', type: 'text', content: 'GAME 5　·　SEMI-FINAL', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.gold' }, opacity: 0.8, letterSpacing: 4, textAlign: 'center', x: 90, y: 152, width: 900, height: 34, zIndex: 5 },
@@ -276,13 +263,13 @@ export const sportTemplates: Template[] = [
       { id: 'mv-away-name', type: 'text', content: '南海\n潮涌', fontFamily: { $t: 'fonts.heading' }, fontSize: 118, fontWeight: '800', color: '#FFFFFF', lineHeight: 1.12, textAlign: 'right', x: 572, y: 320, width: 420, height: 280, zIndex: 5, animation: { name: 'slideInRight', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 150 }, position: true } },
       { id: 'mv-vs-ring', type: 'shape', shapeKind: 'circle', x: 424, y: 396, width: 232, height: 232, fill: { $t: 'colors.bg' }, opacity: 0.9, zIndex: 5, animation: { name: 'pulse', duration: 2200, iterationCount: 'infinite' } },
       { id: 'mv-vs', type: 'text', content: 'VS', fontFamily: { $t: 'fonts.heading' }, fontSize: 132, fontWeight: '900', color: { $t: 'colors.gold' }, letterSpacing: 2, textAlign: 'center', x: 424, y: 440, width: 232, height: 150, zIndex: 6, animation: { name: 'zoomIn', duration: 700, delay: 300 }, editable: { content: true, fontSize: { type: 'range', min: 90, max: 170 } } },
-      { id: 'mv-ball', type: 'image', src: BALL, x: 872, y: 138, width: 148, height: 148, rotation: -14, zIndex: 6, animation: { name: 'spinSlow', duration: 9000, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
+      { id: 'mv-ball', type: 'image', src: ballArt(), x: 872, y: 138, width: 148, height: 148, rotation: -14, zIndex: 6, animation: { name: 'spinSlow', duration: 9000, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
       { id: 'mv-rec-home', type: 'text', content: '常规赛 24 胜 8 负　·　场均 96.4', fontFamily: MONO, fontSize: 24, color: '#FFFFFF', opacity: 0.8, x: 90, y: 636, width: 420, height: 34, zIndex: 5, editable: { content: true } },
       { id: 'mv-rec-away', type: 'text', content: '常规赛 22 胜 10 负　·　场均 92.1', fontFamily: MONO, fontSize: 24, color: '#FFFFFF', opacity: 0.8, textAlign: 'right', x: 570, y: 636, width: 420, height: 34, zIndex: 5, editable: { content: true } },
       { id: 'mv-divider', type: 'shape', shapeKind: 'line', x: 90, y: 726, width: 900, height: 4, fill: { $t: 'colors.gold' }, opacity: 0.7, zIndex: 5 },
       { id: 'mv-key', type: 'text', content: '看 点', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: '800', color: { $t: 'colors.gold' }, letterSpacing: 8, x: 90, y: 762, width: 300, height: 52, zIndex: 5 },
       ...['闪电后场双人组 vs 潮涌禁区三塔', '主队快攻联盟第 1，客队防守效率第 2', '近 5 次交手 3 : 2，场均分差 3.4 分'].map((s, i) => (
-        { id: `mv-key-${i}`, type: 'text' as const, content: '◆　' + s, fontFamily: YAHEI as any, fontSize: 28, color: '#FFFFFF' as any, opacity: 0.88, x: 92, y: 830 + i * 58, width: 900, height: 42, zIndex: 5, animation: { name: 'fadeInUp' as const, duration: 600, delay: 500 + i * 130 }, editable: { content: true } as any }
+        { id: `mv-key-${i}`, type: 'text' as const, content: '·　' + s, fontFamily: YAHEI as any, fontSize: 28, color: '#FFFFFF' as any, opacity: 0.88, x: 92, y: 830 + i * 58, width: 900, height: 42, zIndex: 5, animation: { name: 'fadeInUp' as const, duration: 600, delay: 500 + i * 130 }, editable: { content: true } as any }
       )),
       { id: 'mv-when-box', type: 'shape', shapeKind: 'rect', x: 90, y: 1032, width: 900, height: 150, fill: 'rgba(0,0,0,0.5)', borderRadius: 12, zIndex: 5 },
       { id: 'mv-when', type: 'text', content: '09.26（周五）19:35　·　江北体育馆', fontFamily: { $t: 'fonts.heading' }, fontSize: 46, fontWeight: '700', color: '#FFFFFF', letterSpacing: 2, textAlign: 'center', x: 110, y: 1062, width: 860, height: 60, zIndex: 6, animation: { name: 'rise', duration: 700, delay: 700 }, editable: { content: true, fontSize: { type: 'range', min: 32, max: 60 }, position: true } },
@@ -304,7 +291,7 @@ export const sportTemplates: Template[] = [
         route: { label: '路线绿', default: '#166534', options: ['#166534', '#0F766E', '#B45309', '#DC2626', '#A3E635'] },
         flag: { label: '终点红', default: '#DC2626', options: ['#DC2626', '#EA580C', '#7C3AED', '#0EA5E9'] }
       },
-      fonts: { heading: { label: '标题字体', default: SANS, options: [SANS, MONO, SERIF, 'Songti SC, SimSun, serif'] } }
+      fonts: { heading: fontTok('标题字体', SANS, [SANS, MONO, SERIF, SONG]) }
     },
     presets: [
       { name: '青山绿道', colors: { bg: '#F0F4EA', ink: '#1F2A24', route: '#166534', flag: '#DC2626' } },

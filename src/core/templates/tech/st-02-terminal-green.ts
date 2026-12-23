@@ -2,7 +2,7 @@
 // 署名系列 st-02 → 归入「科技风」（tech）｜ 终端绿字 Terminal Green（16:9 1920×1080）
 // 隐性署名：右下角等宽小字「ST · BUILD 07」+ 右后方 5% 透明度的大水印 ST
 import type { Template } from '@/types/types'
-import { SANS, HEI, SONG, MONO, SERIF } from '../_fx/trend'
+import { SANS, HEI, SONG, MONO, SERIF, fontTok } from '../_fx/trend'
 
 export const st02TerminalGreenTemplates: Template[] = [
   {
@@ -21,10 +21,7 @@ export const st02TerminalGreenTemplates: Template[] = [
         accent2: { label: '暗装饰色', default: '#3D7A52', options: ['#3D7A52', '#8A5A22', '#2E5F86', '#8A3B7A'] },
         surface: { label: '窗口面板', default: '#111B13', options: ['#111B13', '#1C130A', '#0E1826', '#1D0F1A'] }
       },
-      fonts: {
-        latin: { label: '等宽英文', default: MONO, options: [MONO, SANS, SERIF] },
-        cjk: { label: '中文', default: HEI, options: [HEI, SONG, MONO] }
-      }
+      fonts: { latin: fontTok('等宽英文', MONO, [MONO, SANS, SERIF]), cjk: fontTok('中文', HEI, [HEI, SONG, MONO]) }
     },
     presets: [
       { name: '磷光绿', colors: { bg: '#0A0F0B', ink: '#86EFAC', accent: '#EAFFF0', accent2: '#3D7A52', surface: '#111B13' } },

@@ -2,18 +2,10 @@
 // 教育·课程 6 个模板：直播课预告 / 课程大纲清单 / 讲师介绍名片 / 打卡日签 / 考试倒计时 / 专栏头图
 // 覆盖比例：9:16、4:5、2.35:1（公众号头图）、1:1、2.35:1、16:9
 // 装饰全部为原创内联 SVG；不依赖真实照片，讲师形象用几何抽象头像
+import { SANS, HEI, SONG, KAITI as KAI, SERIF, MONO, IMPACT, fontTok } from '../_fx/common'
+import { classroomArt, workshopArt, galleryWallArt } from '../_fx/artE'
+import { courseSyllabusArt, courseTeacherArt, courseCheckinArt, courseExamArt, courseColumnArt } from '../_fx/artP6'
 import type { Template } from '@/types/types'
-import { seededInt } from '../_fx/common'
-
-const seeded = seededInt
-
-const SANS = 'Helvetica, Arial, sans-serif'
-const HEI = '"PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif'
-const SONG = 'Songti SC, SimSun, serif'
-const KAI = 'STKaiti, KaiTi, "Kaiti SC", serif'
-const SERIF = 'Didot, "Bodoni MT", Georgia, serif'
-const MONO = 'Consolas, Menlo, "Courier New", monospace'
-const IMPACT = 'Impact, "Arial Black", Haettenschweiler, sans-serif'
 
 /** 点阵网格：作业本/坐标纸质感，颜色参数化 */
 function dotGrid(w: number, h: number, step: number, r: number, fill: string) {
@@ -50,46 +42,34 @@ const TARGET = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" 
 export const courseTemplates: Template[] = [
   // 1. 直播课开讲预告（9:16）
   {
-    id: 'course-live-class', name: '直播课开讲预告', version: '1.0.0', category: 'course',
-    tags: ['course', '直播课', '预告', '招生', '9:16'],
-    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="90" height="160" viewBox="0 0 90 160"><rect width="90" height="160" fill="%23F8FAFC"/><rect x="12" y="18" width="66" height="42" rx="5" fill="%230F172A"/><path d="M38 32l16 9-16 9z" fill="%2338BDF8"/><rect x="12" y="72" width="60" height="8" fill="%231D4ED8"/><rect x="12" y="88" width="40" height="8" fill="%231D4ED8" opacity="0.5"/><rect x="12" y="116" width="66" height="20" rx="10" fill="%23EF4444"/></svg>',
+    id: 'course-live-class', name: '直播课开讲预告', version: '2.0.0', category: 'course',
+    tags: ['course', '直播课', '预告', '招生', '9:16', 'svg'],
+    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="90" height="160" viewBox="0 0 90 160"><rect width="90" height="160" fill="%23F8FAFC"/><rect x="10" y="12" width="62" height="11" fill="%230F172A"/><rect x="10" y="28" width="48" height="11" fill="%231D4ED8"/><rect x="8" y="56" width="74" height="52" rx="4" fill="%23274435"/><path d="M45 64 L32 96 h26 Z" fill="none" stroke="%23F4F1E4" stroke-width="3"/><circle cx="45" cy="126" r="13" fill="%231C1917"/><path d="M22 160 q4 -24 23 -24 q19 0 23 24 Z" fill="%231D4ED8"/></svg>',
     tokens: {
       colors: {
-        bg: { label: '纸白底', default: '#F8FAFC', options: ['#F8FAFC', '#FFFFFF', '#EFF6FF', '#F5F5F4', '#FEFCE8'] },
-        primary: { label: '主品牌', default: '#1D4ED8', options: ['#1D4ED8', '#0F766E', '#B91C1C', '#7C3AED', '#0369A1'] },
-        accent: { label: '强调', default: '#38BDF8', options: ['#38BDF8', '#FBBF24', '#34D399', '#F472B6', '#FB923C'] },
-        ink: { label: '深墨', default: '#0F172A', options: ['#0F172A', '#1C1917', '#111827', '#134E4A'] }
+        bg: { label: '纸白底', default: '#F8FAFC', options: ['#F8FAFC', '#FFFFFF', '#EFF6FF', '#FEFCE8'] },
+        primary: { label: '主品牌', default: '#1D4ED8', options: ['#1D4ED8', '#0F766E', '#B91C1C', '#9A3412'] },
+        accent: { label: '强调', default: '#38BDF8', options: ['#38BDF8', '#34D399', '#FBBF24', '#FB923C'] },
+        ink: { label: '深墨', default: '#0F172A', options: ['#0F172A', '#134E4A', '#1C1917', '#292524'] }
       },
-      fonts: {
-        heading: { label: '标题字体', default: HEI, options: [HEI, SONG, SANS] },
-        sub: { label: '正文字体', default: SANS, options: [SANS, HEI, MONO, SERIF] }
-      }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG, SANS]), sub: fontTok('正文字体', SANS, [SANS, HEI, MONO, SERIF]) }
     },
     presets: [
       { name: '课堂蓝白', colors: { bg: '#F8FAFC', primary: '#1D4ED8', accent: '#38BDF8', ink: '#0F172A' } },
       { name: '松林青柠', colors: { bg: '#EFF6FF', primary: '#0F766E', accent: '#34D399', ink: '#134E4A' } },
       { name: '暖橙板书', colors: { bg: '#FEFCE8', primary: '#B91C1C', accent: '#FBBF24', ink: '#1C1917' } },
-      { name: '紫电霓虹', colors: { bg: '#FFFFFF', primary: '#7C3AED', accent: '#F472B6', ink: '#111827' } }
+      { name: '陶土课堂', colors: { bg: '#FFFFFF', primary: '#9A3412', accent: '#FB923C', ink: '#292524' } }
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1920, defaultWidth: 1080, defaultHeight: 1920, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'lc-band', type: 'shape', shapeKind: 'rect', x: 0, y: 0, width: 1080, height: 132, fill: { $t: 'colors.primary' }, zIndex: 1 },
-      { id: 'lc-band-text', type: 'text', content: 'LIVE CLASS　·　本周三 20:00 开播', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, fontWeight: '700', color: '#FFFFFF', letterSpacing: 4, textAlign: 'center', x: 100, y: 46, width: 880, height: 42, zIndex: 3, editable: { content: true } },
-      { id: 'lc-dots', type: 'image', src: dotGrid(1080, 1500, 60, 3, 'rgba(29,78,216,0.13)'), x: 0, y: 200, width: 1080, height: 1500, objectFit: 'fill', zIndex: 2 },
-      { id: 'lc-screen', type: 'image', src: LIVE_SCREEN, x: 330, y: 232, width: 420, height: 320, zIndex: 3, animation: { name: 'float', duration: 6000, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'lc-tag', type: 'shape', shapeKind: 'rect', x: 380, y: 596, width: 320, height: 66, fill: { $t: 'colors.accent' }, borderRadius: 33, zIndex: 3 },
-      { id: 'lc-tag-text', type: 'text', content: '免 费 公 益 课', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.ink' }, letterSpacing: 3, textAlign: 'center', x: 380, y: 612, width: 320, height: 38, zIndex: 4, editable: { content: true } },
-      { id: 'lc-title', type: 'text', content: '3 小时搞懂\n结构化表达', fontFamily: { $t: 'fonts.heading' }, fontSize: 92, fontWeight: '900', color: { $t: 'colors.ink' }, lineHeight: 1.32, textAlign: 'center', x: 90, y: 736, width: 900, height: 250, zIndex: 4, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 64, max: 116 } } },
-      { id: 'lc-underline', type: 'shape', shapeKind: 'rect', x: 250, y: 1004, width: 580, height: 14, fill: { $t: 'colors.accent' }, opacity: 0.55, zIndex: 4 },
-      { id: 'lc-pain', type: 'text', content: '汇报讲不清重点　·　写方案没有骨架　·　临场一紧张就乱', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, color: { $t: 'colors.primary' }, textAlign: 'center', x: 100, y: 1062, width: 880, height: 42, zIndex: 4, editable: { content: true } },
-      { id: 'lc-list-0', type: 'text', content: '01　一个万能骨架：结论先行三层结构', fontFamily: { $t: 'fonts.sub' }, fontSize: 34, color: { $t: 'colors.ink' }, x: 140, y: 1170, width: 840, height: 48, zIndex: 4, animation: { name: 'slideInLeft', duration: 700, delay: 300 }, editable: { content: true } },
-      { id: 'lc-list-1', type: 'text', content: '02　四种场景适配：汇报 / 提案 / 答辩 / 闲聊', fontFamily: { $t: 'fonts.sub' }, fontSize: 34, color: { $t: 'colors.ink' }, x: 140, y: 1242, width: 840, height: 48, zIndex: 4, animation: { name: 'slideInLeft', duration: 700, delay: 460 }, editable: { content: true } },
-      { id: 'lc-list-2', type: 'text', content: '03　一张检查清单：开口前 30 秒自查', fontFamily: { $t: 'fonts.sub' }, fontSize: 34, color: { $t: 'colors.ink' }, x: 140, y: 1314, width: 840, height: 48, zIndex: 4, animation: { name: 'slideInLeft', duration: 700, delay: 620 } },
-      { id: 'lc-bulb', type: 'image', src: BULB, x: 856, y: 1424, width: 150, height: 178, opacity: 0.95, zIndex: 4 },
-      { id: 'lc-teacher', type: 'text', content: '主讲　陈默　·　前 4A 策略总监 / 12 年提案教练', fontFamily: { $t: 'fonts.sub' }, fontSize: 28, color: { $t: 'colors.primary' }, opacity: 0.9, x: 140, y: 1452, width: 700, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'lc-cta', type: 'shape', shapeKind: 'rect', x: 140, y: 1560, width: 800, height: 128, fill: { $t: 'colors.primary' }, borderRadius: 64, zIndex: 5, shadow: { offsetX: 0, offsetY: 12, blur: 26, color: 'rgba(15,23,42,0.25)' }, animation: { name: 'heartbeat', duration: 2600, iterationCount: 'infinite' } },
-      { id: 'lc-cta-text', type: 'text', content: '扫码占座　限 300 人', fontFamily: { $t: 'fonts.heading' }, fontSize: 46, fontWeight: '900', color: '#FFFFFF', letterSpacing: 6, textAlign: 'center', x: 140, y: 1596, width: 800, height: 60, zIndex: 6, editable: { content: true } },
-      { id: 'lc-note', type: 'text', content: '直播回放保留 7 天　·　进群领取课件 PDF', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.6, letterSpacing: 1, textAlign: 'center', x: 140, y: 1736, width: 800, height: 36, zIndex: 6, editable: { content: true } }
+      { id: 'class-art', type: 'image', src: classroomArt('#1D4ED8', '#38BDF8'), objectFit: 'fill', x: 0, y: 0, width: 1080, height: 1920, zIndex: 1, animation: { name: 'fadeIn', duration: 1000 } },
+      { id: 'live-chip', type: 'shape', shapeKind: 'rect', x: 80, y: 76, width: 420, height: 58, fill: { $t: 'colors.primary' }, borderRadius: 29, zIndex: 4 },
+      { id: 'live-chip-t', type: 'text', content: '直播课 · 本周三 20:00', fontFamily: { $t: 'fonts.heading' }, fontSize: 27, fontWeight: '800', color: '#FFFFFF', textAlign: 'center', lineHeight: 2.15, x: 80, y: 76, width: 420, height: 58, zIndex: 5, editable: { content: true } },
+      { id: 'live-title', type: 'text', content: '话到嘴边，\n总是讲不清？', fontFamily: { $t: 'fonts.heading' }, fontSize: 104, fontWeight: '900', color: { $t: 'colors.ink' }, lineHeight: 1.2, x: 76, y: 168, width: 760, height: 270, zIndex: 4, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 122 } } },
+      { id: 'live-hook', type: 'text', content: '结构化表达：先把骨架搭好，再开口', fontFamily: { $t: 'fonts.sub' }, fontSize: 37, fontWeight: '700', color: { $t: 'colors.primary' }, x: 80, y: 452, width: 860, height: 54, zIndex: 4, animation: { name: 'rise', duration: 800, delay: 200 }, editable: { content: true } },
+      { id: 'live-cta', type: 'shape', shapeKind: 'rect', x: 80, y: 522, width: 340, height: 66, fill: { $t: 'colors.ink' }, borderRadius: 33, zIndex: 4 },
+      { id: 'live-cta-t', type: 'text', content: '预约本周三直播', fontFamily: { $t: 'fonts.heading' }, fontSize: 29, fontWeight: '800', color: { $t: 'colors.bg' }, textAlign: 'center', lineHeight: 2.28, x: 80, y: 522, width: 340, height: 66, zIndex: 5, editable: { content: true } },
+      { id: 'live-teacher', type: 'text', content: '主讲 陈默 · 提案教练', fontFamily: { $t: 'fonts.sub' }, fontSize: 27, fontWeight: '600', color: { $t: 'colors.ink' }, opacity: 0.75, x: 452, y: 540, width: 460, height: 40, zIndex: 4, editable: { content: true } }
     ]
   },
 
@@ -105,10 +85,7 @@ export const courseTemplates: Template[] = [
         ink: { label: '正文墨', default: '#1C1917', options: ['#1C1917', '#0F172A', '#292524', '#134E4A'] },
         accent: { label: '勾选色', default: '#0F766E', options: ['#0F766E', '#B45309', '#1D4ED8', '#BE123C'] }
       },
-      fonts: {
-        heading: { label: '标题字体', default: SONG, options: [SONG, HEI, KAI] },
-        sub: { label: '正文字体', default: HEI, options: [HEI, SANS, SERIF, MONO] }
-      }
+      fonts: { heading: fontTok('标题字体', SONG, [SONG, HEI, KAI]), sub: fontTok('正文字体', HEI, [HEI, SANS, SERIF, MONO]) }
     },
     presets: [
       { name: '松墨米纸', colors: { bg: '#134E4A', paper: '#FDF6E3', ink: '#1C1917', accent: '#0F766E' } },
@@ -121,7 +98,7 @@ export const courseTemplates: Template[] = [
       { id: 'sy-card-shadow', type: 'shape', shapeKind: 'rect', x: 116, y: 116, width: 872, height: 1150, fill: 'rgba(0,0,0,0.22)', borderRadius: 10, zIndex: 1 },
       { id: 'sy-card', type: 'shape', shapeKind: 'rect', x: 104, y: 96, width: 872, height: 1150, fill: { $t: 'colors.paper' }, borderRadius: 10, zIndex: 2 },
       { id: 'sy-margin', type: 'shape', shapeKind: 'rect', x: 196, y: 96, width: 2, height: 1150, fill: { $t: 'colors.accent' }, opacity: 0.28, zIndex: 3 },
-      { id: 'sy-books', type: 'image', src: BOOKS, x: 726, y: 138, width: 220, height: 162, zIndex: 4, editable: { position: true, size: { type: 'scale' } } },
+      { id: 'sy-books', type: 'image', src: courseSyllabusArt(), x: 706, y: 124, width: 260, height: 190, objectFit: 'fill', zIndex: 4, editable: { position: true, size: { type: 'scale' } } },
       { id: 'sy-kicker', type: 'text', content: 'SPRING COHORT · 8 周训练营', fontFamily: { $t: 'fonts.sub' }, fontSize: 24, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 4, x: 232, y: 156, width: 480, height: 34, zIndex: 4, editable: { content: true } },
       { id: 'sy-title', type: 'text', content: '产品经理\n入门实战课', fontFamily: { $t: 'fonts.heading' }, fontSize: 84, fontWeight: '900', color: { $t: 'colors.ink' }, lineHeight: 1.26, x: 232, y: 202, width: 560, height: 226, zIndex: 4, animation: { name: 'inkReveal', duration: 1200 }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 104 } } },
       { id: 'sy-rule', type: 'shape', shapeKind: 'rect', x: 232, y: 456, width: 616, height: 2, fill: { $t: 'colors.ink' }, opacity: 0.25, zIndex: 4 },
@@ -133,8 +110,8 @@ export const courseTemplates: Template[] = [
       ])).flat(),
       { id: 'sy-benefit', type: 'text', content: '含 4 次作业点评 · 1 份 PRD 模板包 · 结课作品集辅导', fontFamily: { $t: 'fonts.sub' }, fontSize: 25, color: { $t: 'colors.ink' }, opacity: 0.72, x: 232, y: 1094, width: 660, height: 34, zIndex: 4, editable: { content: true } },
       { id: 'sy-foot', type: 'shape', shapeKind: 'rect', x: 104, y: 1156, width: 872, height: 90, fill: { $t: 'colors.accent' }, opacity: 0.12, zIndex: 3 },
-      { id: 'sy-price', type: 'text', content: '早鸟价 ¥ 1,980　/　原价 ¥ 2,680', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.accent' }, x: 232, y: 1184, width: 500, height: 42, zIndex: 4, editable: { content: true } },
-      { id: 'sy-apply', type: 'text', content: '3 月 8 日开营 · 仅剩 12 席', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.8, textAlign: 'right', x: 728, y: 1188, width: 164, height: 64, zIndex: 4 }
+      { id: 'sy-price', type: 'text', content: '学费 ¥ 1,980 · 可分两期', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.accent' }, x: 232, y: 1184, width: 500, height: 42, zIndex: 4, editable: { content: true } },
+      { id: 'sy-apply', type: 'text', content: '3 月 8 日开营', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.8, textAlign: 'right', x: 640, y: 1188, width: 252, height: 64, zIndex: 4 }
     ]
   },
 
@@ -150,10 +127,7 @@ export const courseTemplates: Template[] = [
         ink: { label: '主文字', default: '#0F172A', options: ['#0F172A', '#1C1917', '#134E4A', '#111827'] },
         accent: { label: '点缀', default: '#FBBF24', options: ['#FBBF24', '#38BDF8', '#34D399', '#F472B6', '#FB923C'] }
       },
-      fonts: {
-        heading: { label: '姓名标题', default: SONG, options: [SONG, HEI, KAI] },
-        sub: { label: '正文字体', default: HEI, options: [HEI, SANS, SERIF, MONO] }
-      }
+      fonts: { heading: fontTok('姓名标题', SONG, [SONG, HEI, KAI]), sub: fontTok('正文字体', HEI, [HEI, SANS, SERIF, MONO]) }
     },
     presets: [
       { name: '靛蓝课堂', colors: { bg: '#EFF6FF', block: '#1D4ED8', ink: '#0F172A', accent: '#FBBF24' } },
@@ -165,16 +139,14 @@ export const courseTemplates: Template[] = [
     elements: [
       { id: 'tc-block', type: 'shape', shapeKind: 'rect', x: 0, y: 0, width: 560, height: 766, fill: { $t: 'colors.block' }, zIndex: 1 },
       { id: 'tc-stripes', type: 'image', src: stripes(560, 766, 46, '%23FFFFFF', 16), x: 0, y: 0, width: 560, height: 766, objectFit: 'fill', zIndex: 2 },
-      { id: 'tc-avatar', type: 'image', src: AVATAR, x: 132, y: 150, width: 296, height: 296, zIndex: 3, animation: { name: 'zoomIn', duration: 800 }, editable: { position: true, size: { type: 'scale' } } },
-      { id: 'tc-ring', type: 'shape', shapeKind: 'circle', x: 118, y: 136, width: 324, height: 324, fill: 'transparent', border: { color: { $t: 'colors.accent' }, width: 3, style: 'solid' }, opacity: 0.8, zIndex: 3 },
+      { id: 'tc-avatar', type: 'image', src: courseTeacherArt(), x: 90, y: 100, width: 380, height: 380, objectFit: 'fill', borderRadius: 18, zIndex: 3, animation: { name: 'zoomIn', duration: 800 }, editable: { position: true, size: { type: 'scale' } } },
       { id: 'tc-badge', type: 'text', content: '主讲讲师', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, fontWeight: '700', color: { $t: 'colors.bg' }, letterSpacing: 6, textAlign: 'center', x: 180, y: 486, width: 200, height: 36, zIndex: 4 },
       { id: 'tc-badge-rule', type: 'shape', shapeKind: 'rect', x: 240, y: 540, width: 80, height: 3, fill: { $t: 'colors.accent' }, zIndex: 4 },
       { id: 'tc-course', type: 'text', content: '结构化表达 · 8 周训练营', fontFamily: { $t: 'fonts.sub' }, fontSize: 22, color: { $t: 'colors.bg' }, opacity: 0.85, letterSpacing: 2, textAlign: 'center', x: 96, y: 578, width: 368, height: 34, zIndex: 4, editable: { content: true } },
       { id: 'tc-name', type: 'text', content: '陈 默', fontFamily: { $t: 'fonts.heading' }, fontSize: 104, fontWeight: '900', color: { $t: 'colors.ink' }, letterSpacing: 6, x: 654, y: 132, width: 600, height: 128, zIndex: 4, animation: { name: 'slideInRight', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 72, max: 140 } } },
-      { id: 'tc-title', type: 'text', content: '前 4A 策略总监　/　12 年提案教练　/　3,000+ 学员', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, color: { $t: 'colors.block' }, letterSpacing: 1, x: 654, y: 286, width: 1000, height: 42, zIndex: 4, editable: { content: true } },
+      { id: 'tc-title', type: 'text', content: '前 4A 策略总监　/　提案教练　/　讲结构化表达', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, color: { $t: 'colors.block' }, letterSpacing: 1, x: 654, y: 286, width: 1000, height: 42, zIndex: 4, editable: { content: true } },
       { id: 'tc-hair', type: 'shape', shapeKind: 'rect', x: 654, y: 356, width: 1000, height: 2, fill: { $t: 'colors.ink' }, opacity: 0.18, zIndex: 4 },
-      { id: 'tc-bio', type: 'text', content: '把「说不清」变成「说得清」。\n12 年间做过 400 场提案，也旁听过 400 次「你到底想说什么」。\n这套方法只解决一件事：让结论在三句话内站住。', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.86, lineHeight: 1.78, x: 654, y: 392, width: 1010, height: 150, zIndex: 4, editable: { content: true } },
-      { id: 'tc-pen', type: 'image', src: PEN, x: 1420, y: 116, width: 300, height: 160, opacity: 0.95, zIndex: 4 },
+      { id: 'tc-bio', type: 'text', content: '把「说不清」变成「说得清」。\n这些年旁听过很多次「你到底想说什么」，才把方法拆成八周。\n这套方法只解决一件事：让结论在三句话内站住。', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.86, lineHeight: 1.78, x: 654, y: 392, width: 1010, height: 150, zIndex: 4, editable: { content: true } },
       ...[['代表作', '《提案的骨架》· 累计印刷 9 次'], ['授课风格', '拆真实案例，不留作业等于白来'], ['适合谁来', '汇报总被打断的产品、市场与咨询同学']].map((r, i) => ([
         { id: `tc-f-${i}`, type: 'text' as const, content: r[0], fontFamily: { $t: 'fonts.sub' } as any, fontSize: 22, fontWeight: '700', color: { $t: 'colors.block' } as any, letterSpacing: 3, x: 654, y: 588 + i * 52, width: 140, height: 34, zIndex: 4 },
         { id: `tc-fv-${i}`, type: 'text' as const, content: r[1] as string, fontFamily: { $t: 'fonts.sub' } as any, fontSize: 26, color: { $t: 'colors.ink' } as any, opacity: 0.78, x: 812, y: 588 + i * 52, width: 880, height: 34, zIndex: 4, editable: { content: true } as any }
@@ -195,11 +167,7 @@ export const courseTemplates: Template[] = [
         accent: { label: '强调', default: '#B45309', options: ['#B45309', '#C2410C', '#15803D', '#1D4ED8', '#BE123C'] },
         faint: { label: '浅痕', default: '#D6BC8A', options: ['#D6BC8A', '#E7D8B9', '#A8A29E', '#BFDBFE'] }
       },
-      fonts: {
-        number: { label: '数字字体', default: IMPACT, options: [IMPACT, SERIF, MONO, SANS] },
-        heading: { label: '标题字体', default: HEI, options: [HEI, SONG, KAI] },
-        sub: { label: '正文字体', default: SANS, options: [SANS, HEI, MONO] }
-      }
+      fonts: { number: fontTok('数字字体', IMPACT, [IMPACT, SERIF, MONO, SANS]), heading: fontTok('标题字体', HEI, [HEI, SONG, KAI]), sub: fontTok('正文字体', SANS, [SANS, HEI, MONO]) }
     },
     presets: [
       { name: '暖杏日签', colors: { bg: '#FEF3C7', ink: '#7C2D12', accent: '#B45309', faint: '#D6BC8A' } },
@@ -217,8 +185,8 @@ export const courseTemplates: Template[] = [
       { id: 'ci-label', type: 'text', content: '第', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, color: { $t: 'colors.ink' }, opacity: 0.75, x: 298, y: 292, width: 60, height: 60, zIndex: 3 },
       { id: 'ci-day', type: 'text', content: '21', fontFamily: { $t: 'fonts.number' }, fontSize: 330, fontWeight: '400', color: { $t: 'colors.accent' }, textAlign: 'center', x: 300, y: 216, width: 480, height: 340, zIndex: 3, animation: { name: 'zoomIn', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 220, max: 420 } } },
       { id: 'ci-label2', type: 'text', content: '天', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: '400', color: { $t: 'colors.ink' }, opacity: 0.75, x: 738, y: 292, width: 60, height: 60, zIndex: 3 },
-      { id: 'ci-target', type: 'image', src: TARGET, x: 796, y: 176, width: 190, height: 190, opacity: 0.95, zIndex: 3, animation: { name: 'wobble', duration: 7000, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'ci-quote', type: 'text', content: '所谓天赋，不过是把同一件事\n重复到别人不愿到达的天数。', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, color: { $t: 'colors.ink' }, lineHeight: 1.72, textAlign: 'center', x: 180, y: 596, width: 720, height: 140, zIndex: 3, animation: { name: 'rise', duration: 900, delay: 400 }, editable: { content: true } },
+      { id: 'ci-target', type: 'image', src: courseCheckinArt(), x: 742, y: 142, width: 260, height: 260, objectFit: 'fill', borderRadius: 16, zIndex: 3, animation: { name: 'wobble', duration: 7000, iterationCount: 'infinite', easing: 'ease-in-out' } },
+      { id: 'ci-quote', type: 'text', content: '第 21 天，闹钟还没响，我先醒了。\n晨读这件事，慢慢就不靠意志力了。', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, color: { $t: 'colors.ink' }, lineHeight: 1.72, textAlign: 'center', x: 180, y: 596, width: 720, height: 140, zIndex: 3, animation: { name: 'rise', duration: 900, delay: 400 }, editable: { content: true } },
       { id: 'ci-today', type: 'text', content: '今日完成　精读 1 篇　·　生词 24 个　·　跟读 15 分钟', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.72, textAlign: 'center', x: 140, y: 768, width: 800, height: 38, zIndex: 3, editable: { content: true } },
       ...Array.from({ length: 21 }, (_, i) => ({ id: `ci-dot-${i}`, type: 'shape' as const, shapeKind: 'circle' as const, x: 306 + (i % 21) * 22, y: 838, width: 12, height: 12, fill: { $t: 'colors.accent' }, opacity: 0.9, group: 'dots', zIndex: 3 })),
       { id: 'ci-progress', type: 'text', content: '21 / 100　·　连续未中断 21 天', fontFamily: { $t: 'fonts.sub' }, fontSize: 22, color: { $t: 'colors.accent' }, letterSpacing: 2, textAlign: 'center', x: 300, y: 872, width: 480, height: 32, zIndex: 3, editable: { content: true } },
@@ -238,11 +206,7 @@ export const courseTemplates: Template[] = [
         alarm: { label: '警示红', default: '#DC2626', options: ['#DC2626', '#B91C1C', '#C2410C', '#BE123C'] },
         deep: { label: '副色', default: '#7C2D12', options: ['#7C2D12', '#134E4A', '#1E3A8A', '#57534E'] }
       },
-      fonts: {
-        number: { label: '数字字体', default: IMPACT, options: [IMPACT, SANS, SERIF, MONO] },
-        heading: { label: '口号字体', default: HEI, options: [HEI, SONG, SANS] },
-        sub: { label: '正文字体', default: SANS, options: [SANS, HEI, MONO] }
-      }
+      fonts: { number: fontTok('数字字体', IMPACT, [IMPACT, SANS, SERIF, MONO]), heading: fontTok('口号字体', HEI, [HEI, SONG, SANS]), sub: fontTok('正文字体', SANS, [SANS, HEI, MONO]) }
     },
     presets: [
       { name: '冲刺暖杏', colors: { bg: '#FEF3C7', ink: '#1C1917', alarm: '#DC2626', deep: '#7C2D12' } },
@@ -254,14 +218,14 @@ export const courseTemplates: Template[] = [
     elements: [
       { id: 'ec-tape-t', type: 'image', src: stripes(1800, 30, 40, '%23DC2626', 18), x: 0, y: 0, width: 1800, height: 30, objectFit: 'fill', zIndex: 1 },
       { id: 'ec-tape-b', type: 'image', src: stripes(1800, 30, 40, '%23DC2626', 18), x: 0, y: 736, width: 1800, height: 30, objectFit: 'fill', zIndex: 1 },
-      { id: 'ec-hourglass', type: 'image', src: HOURGLASS, x: 1490, y: 150, width: 260, height: 332, zIndex: 2, animation: { name: 'wobble', duration: 6000, iterationCount: 'infinite', easing: 'ease-in-out' } },
+      { id: 'ec-hourglass', type: 'image', src: courseExamArt(), x: 1436, y: 118, width: 320, height: 400, objectFit: 'fill', zIndex: 2, animation: { name: 'wobble', duration: 6000, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'ec-kicker', type: 'text', content: 'FINAL SPRINT　·　全国硕士研究生统一招生考试', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, fontWeight: '700', color: { $t: 'colors.alarm' }, letterSpacing: 6, x: 120, y: 96, width: 1100, height: 36, zIndex: 3, editable: { content: true } },
       { id: 'ec-label', type: 'text', content: '距离开考还有', fontFamily: { $t: 'fonts.heading' }, fontSize: 52, fontWeight: '700', color: { $t: 'colors.deep' }, x: 118, y: 156, width: 520, height: 70, zIndex: 3, editable: { content: true } },
       { id: 'ec-days', type: 'text', content: '88', fontFamily: { $t: 'fonts.number' }, fontSize: 380, fontWeight: '400', color: { $t: 'colors.ink' }, letterSpacing: -6, x: 110, y: 216, width: 620, height: 400, zIndex: 3, animation: { name: 'zoomIn', duration: 1000 }, editable: { content: true, fontSize: { type: 'range', min: 260, max: 460 } } },
       { id: 'ec-days-unit', type: 'text', content: '天', fontFamily: { $t: 'fonts.heading' }, fontSize: 84, fontWeight: '900', color: { $t: 'colors.alarm' }, x: 690, y: 470, width: 110, height: 110, zIndex: 3, editable: { content: true } },
       { id: 'ec-rule', type: 'shape', shapeKind: 'rect', x: 830, y: 240, width: 3, height: 340, fill: { $t: 'colors.ink' }, opacity: 0.22, zIndex: 3 },
       { id: 'ec-slogan', type: 'text', content: '把 88 天\n拆成 88 张清单', fontFamily: { $t: 'fonts.heading' }, fontSize: 76, fontWeight: '900', color: { $t: 'colors.deep' }, lineHeight: 1.3, x: 890, y: 244, width: 580, height: 210, zIndex: 3, animation: { name: 'fadeInUp', duration: 900, delay: 400 }, editable: { content: true, fontSize: { type: 'range', min: 52, max: 96 } } },
-      { id: 'ec-plan', type: 'text', content: '今日三件事　①  数学真题 1 套　②  英语外刊 2 篇　③  政治错题回炉 40 题', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.8, x: 890, y: 472, width: 470, height: 96, lineHeight: 1.6, zIndex: 3, editable: { content: true } },
+      { id: 'ec-plan', type: 'text', content: '今日三件事　1. 数学真题 1 套　2. 英语外刊 2 篇　3. 政治错题回炉 40 题', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.8, x: 890, y: 472, width: 470, height: 96, lineHeight: 1.6, zIndex: 3, editable: { content: true } },
       { id: 'ec-date', type: 'text', content: '开考日 12 月 21 日　·　考点 石家庄市第 14 中学', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, color: { $t: 'colors.alarm' }, letterSpacing: 1, x: 120, y: 648, width: 900, height: 38, zIndex: 3, editable: { content: true } },
       { id: 'ec-sign', type: 'text', content: '自律委员会 · 每日打卡群', fontFamily: { $t: 'fonts.sub' }, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.5, letterSpacing: 2, textAlign: 'right', x: 1160, y: 652, width: 520, height: 32, zIndex: 3 }
     ]
@@ -279,10 +243,7 @@ export const courseTemplates: Template[] = [
         ink: { label: '标题墨', default: '#1C1917', options: ['#1C1917', '#0F172A', '#134E4A', '#292524'] },
         accent: { label: '栏目色', default: '#B45309', options: ['#B45309', '#1D4ED8', '#15803D', '#BE123C', '#0891B2'] }
       },
-      fonts: {
-        heading: { label: '标题字体', default: SONG, options: [SONG, HEI, KAI, SERIF] },
-        sub: { label: '正文字体', default: HEI, options: [HEI, SANS, SERIF, MONO] }
-      }
+      fonts: { heading: fontTok('标题字体', SONG, [SONG, HEI, KAI, SERIF]), sub: fontTok('正文字体', HEI, [HEI, SANS, SERIF, MONO]) }
     },
     presets: [
       { name: '松墨纸白', colors: { bg: '#F5F5F4', block: '#134E4A', ink: '#1C1917', accent: '#B45309' } },
@@ -297,11 +258,11 @@ export const courseTemplates: Template[] = [
       { id: 'co-spine-hair', type: 'shape', shapeKind: 'rect', x: 372, y: 120, width: 2, height: 840, fill: { $t: 'colors.bg' }, opacity: 0.35, zIndex: 2 },
       { id: 'co-col', type: 'text', content: '认知\n工具箱', fontFamily: { $t: 'fonts.heading' }, fontSize: 84, fontWeight: '900', color: { $t: 'colors.bg' }, lineHeight: 1.24, letterSpacing: 1, x: 84, y: 168, width: 288, height: 250, zIndex: 3, editable: { content: true, fontSize: { type: 'range', min: 64, max: 96 } } },
       { id: 'co-no', type: 'text', content: 'VOL. 24　·　第 24 篇', fontFamily: { $t: 'fonts.sub' }, fontSize: 28, color: { $t: 'colors.bg' }, opacity: 0.85, letterSpacing: 1, x: 84, y: 470, width: 304, height: 38, zIndex: 3, editable: { content: true } },
-      { id: 'co-badge', type: 'image', src: BADGE, x: 128, y: 620, width: 190, height: 222, zIndex: 3, animation: { name: 'swing', duration: 8000, iterationCount: 'infinite', easing: 'ease-in-out' }, editable: { position: true, size: { type: 'scale' } } },
+      { id: 'co-badge', type: 'image', src: courseColumnArt(), x: 84, y: 596, width: 260, height: 300, objectFit: 'fill', zIndex: 3, animation: { name: 'swing', duration: 8000, iterationCount: 'infinite', easing: 'ease-in-out' }, editable: { position: true, size: { type: 'scale' } } },
       { id: 'co-kicker', type: 'text', content: '为什么你总是「懂了但用不出来」', fontFamily: { $t: 'fonts.sub' }, fontSize: 28, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 2, x: 520, y: 226, width: 1200, height: 40, zIndex: 3, editable: { content: true } },
       { id: 'co-title', type: 'text', content: '知识的幻觉：\n从「看懂」到「会用」的 4 道关口', fontFamily: { $t: 'fonts.heading' }, fontSize: 76, fontWeight: '900', color: { $t: 'colors.ink' }, lineHeight: 1.34, x: 520, y: 292, width: 1300, height: 240, zIndex: 3, animation: { name: 'inkReveal', duration: 1300 }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 96 }, position: true } },
       { id: 'co-rule', type: 'shape', shapeKind: 'rect', x: 520, y: 578, width: 200, height: 4, fill: { $t: 'colors.accent' }, zIndex: 3 },
-      { id: 'co-desc', type: 'text', content: '我们习惯把「识别」当成「掌握」：读的时候顺畅，用的时候空白。\n这一篇拆四道关口——提取、迁移、组合、反馈，并给出每关一个可当天执行的练法。', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, color: { $t: 'colors.ink' }, opacity: 0.78, lineHeight: 1.72, x: 520, y: 622, width: 1220, height: 120, zIndex: 3, animation: { name: 'fadeInUp', duration: 900, delay: 400 }, editable: { content: true } },
+      { id: 'co-desc', type: 'text', content: '读的时候顺畅，用的时候空白——问题不在记性。\n这一篇拆四道关口，每关给一个当天能练的方法。', fontFamily: { $t: 'fonts.sub' }, fontSize: 32, color: { $t: 'colors.ink' }, opacity: 0.78, lineHeight: 1.72, x: 520, y: 622, width: 1220, height: 120, zIndex: 3, animation: { name: 'fadeInUp', duration: 900, delay: 400 }, editable: { content: true } },
       { id: 'co-meta-1', type: 'text', content: '阅读 18 分钟', fontFamily: { $t: 'fonts.sub' }, fontSize: 25, color: { $t: 'colors.ink' }, opacity: 0.62, x: 520, y: 796, width: 220, height: 34, zIndex: 3, editable: { content: true } },
       { id: 'co-meta-sep1', type: 'shape', shapeKind: 'rect', x: 756, y: 806, width: 2, height: 22, fill: { $t: 'colors.ink' }, opacity: 0.35, zIndex: 3 },
       { id: 'co-meta-2', type: 'text', content: '附练习模板 1 份', fontFamily: { $t: 'fonts.sub' }, fontSize: 25, color: { $t: 'colors.ink' }, opacity: 0.62, x: 786, y: 796, width: 260, height: 34, zIndex: 3, editable: { content: true } },
@@ -314,20 +275,17 @@ export const courseTemplates: Template[] = [
 
   // 7. 报名优惠卡（3:4）—— 早鸟倒计时 + 立省价 + 加赠 + CTA
   {
-    id: 'course-enroll-offer', name: '报名优惠卡', version: '1.0.0', category: 'course',
-    tags: ['course', '报名', '优惠', '早鸟', '3:4'],
-    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="108" height="144" viewBox="0 0 108 144"><rect width="108" height="144" fill="%231E3A8A"/><rect x="0" y="0" width="108" height="10" fill="%23F97316"/><rect x="12" y="22" width="60" height="10" rx="2" fill="%23FBF6E7"/><rect x="12" y="38" width="84" height="20" rx="3" fill="%23FBF6E7"/><g fill="%23F97316"><rect x="16" y="66" width="20" height="20" rx="4"/><rect x="16" y="92" width="76" height="5" rx="2"/></g><rect x="12" y="120" width="84" height="14" rx="7" fill="%23FBF6E7" opacity="0.85"/></svg>',
+    id: 'course-enroll-offer', name: '报名优惠卡', version: '2.0.0', category: 'course',
+    tags: ['course', '报名', '优惠', '早鸟', '3:4', 'svg'],
+    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="108" height="144" viewBox="0 0 108 144"><rect width="108" height="144" fill="%231E3A8A"/><rect x="10" y="12" width="64" height="12" fill="%23FBF6E7"/><rect x="10" y="30" width="52" height="12" fill="%23F97316"/><rect x="8" y="54" width="92" height="80" rx="6" fill="%23FBF6E7"/><rect x="34" y="72" width="42" height="30" rx="3" fill="%231C2430"/><rect x="38" y="76" width="34" height="22" fill="%23FFFFFF"/><rect x="16" y="62" width="12" height="12" fill="%23F6CE54"/><rect x="80" y="62" width="12" height="12" fill="%23A8D8B9"/></svg>',
     tokens: {
       colors: {
-        bg: { label: '封面底', default: '#1E3A8A', options: ['#1E3A8A', '#134E4A', '#7C2D12', '#3F3F46', '#0F172A'] },
+        bg: { label: '封面底', default: '#1E3A8A', options: ['#1E3A8A', '#134E4A', '#7C2D12', '#3F3F46'] },
         paper: { label: '纸面', default: '#FBF6E7', options: ['#FBF6E7', '#FDF6E3', '#FFFFFF', '#F5F1E8'] },
         ink: { label: '正文墨', default: '#1C1917', options: ['#1C1917', '#0F172A', '#134E4A', '#292524'] },
         accent: { label: '强调橙', default: '#F97316', options: ['#F97316', '#0F766E', '#B45309', '#BE123C'] }
       },
-      fonts: {
-        heading: { label: '标题字体', default: SONG, options: [SONG, HEI, KAI] },
-        sub: { label: '正文字体', default: HEI, options: [HEI, SANS, SERIF, MONO] }
-      }
+      fonts: { heading: fontTok('标题字体', SONG, [SONG, HEI, KAI]), sub: fontTok('正文字体', HEI, [HEI, SANS, SERIF, MONO]) }
     },
     presets: [
       { name: '学院靛蓝', colors: { bg: '#1E3A8A', paper: '#FBF6E7', ink: '#1C1917', accent: '#F97316' } },
@@ -337,92 +295,43 @@ export const courseTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1440, defaultWidth: 1080, defaultHeight: 1440, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'ce-band', type: 'shape', shapeKind: 'rect', x: 0, y: 0, width: 1080, height: 120, fill: { $t: 'colors.accent' }, zIndex: 1 },
-      { id: 'ce-band-t', type: 'text', content: '早鸟专享 · 3 月 8 日 24:00 截止', fontFamily: { $t: 'fonts.sub' }, fontSize: 32, fontWeight: '700', color: { $t: 'colors.paper' }, letterSpacing: 3, textAlign: 'center', x: 0, y: 44, width: 1080, height: 44, zIndex: 3, editable: { content: true } },
-      { id: 'ce-card', type: 'shape', shapeKind: 'rect', x: 96, y: 160, width: 888, height: 1180, fill: { $t: 'colors.paper' }, borderRadius: 10, shadow: { offsetX: 0, offsetY: 14, blur: 30, color: 'rgba(0,0,0,0.22)' }, zIndex: 2 },
-      { id: 'ce-margin', type: 'shape', shapeKind: 'rect', x: 188, y: 160, width: 2, height: 1180, fill: { $t: 'colors.accent' }, opacity: 0.3, zIndex: 3 },
-      { id: 'ce-books', type: 'image', src: BOOKS, x: 712, y: 188, width: 200, height: 148, zIndex: 4, editable: { position: true, size: { type: 'scale' } } },
-      { id: 'ce-kicker', type: 'text', content: 'SPRING COHORT · 春季训练营', fontFamily: { $t: 'fonts.sub' }, fontSize: 24, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 4, x: 224, y: 200, width: 480, height: 34, zIndex: 4, editable: { content: true } },
-      { id: 'ce-title', type: 'text', content: '报名立省\n¥700', fontFamily: { $t: 'fonts.heading' }, fontSize: 104, fontWeight: '900', color: { $t: 'colors.ink' }, lineHeight: 1.18, x: 224, y: 248, width: 560, height: 300, zIndex: 4, animation: { name: 'inkReveal', duration: 1200 }, editable: { content: true, fontSize: { type: 'range', min: 64, max: 120 } } },
-      { id: 'ce-rule', type: 'shape', shapeKind: 'rect', x: 224, y: 520, width: 616, height: 2, fill: { $t: 'colors.ink' }, opacity: 0.22, zIndex: 4 },
-      { id: 'ce-pl', type: 'text', content: '原价', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, color: { $t: 'colors.ink' }, opacity: 0.7, x: 224, y: 560, width: 160, height: 42, zIndex: 4, editable: { content: true } },
-      { id: 'ce-pv', type: 'text', content: '¥2,680', fontFamily: MONO, fontSize: 44, fontWeight: '700', color: { $t: 'colors.ink' }, x: 360, y: 552, width: 300, height: 56, zIndex: 4, editable: { content: true } },
-      { id: 'ce-pv-s', type: 'shape', shapeKind: 'rect', x: 362, y: 580, width: 176, height: 5, fill: { $t: 'colors.accent' }, zIndex: 5 },
-      { id: 'ce-al', type: 'text', content: '早鸟价', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.accent' }, x: 224, y: 636, width: 160, height: 42, zIndex: 4, editable: { content: true } },
-      { id: 'ce-av', type: 'text', content: '¥1,980', fontFamily: MONO, fontSize: 64, fontWeight: '700', color: { $t: 'colors.accent' }, x: 360, y: 622, width: 420, height: 84, zIndex: 4, animation: { name: 'zoomIn', duration: 460, delay: 160 }, editable: { content: true } },
-      { id: 'ce-gift', type: 'shape', shapeKind: 'rect', x: 224, y: 740, width: 648, height: 96, borderRadius: 16, fill: 'rgba(0,0,0,0.05)', zIndex: 3 },
-      { id: 'ce-gift-t', type: 'text', content: '加赠：4 次作业 1 对 1 点评 + 结课作品集辅导', fontFamily: { $t: 'fonts.sub' }, fontSize: 28, color: { $t: 'colors.ink' }, x: 252, y: 764, width: 600, height: 48, zIndex: 4, editable: { content: true } },
-      { id: 'ce-b1', group: 'ce-b', type: 'shape', shapeKind: 'circle', x: 224, y: 880, width: 40, height: 40, fill: { $t: 'colors.accent' }, zIndex: 4 },
-      { id: 'ce-b1-t', type: 'text', content: '✓', fontFamily: SANS, fontSize: 28, fontWeight: '700', color: { $t: 'colors.paper' }, textAlign: 'center', x: 224, y: 884, width: 40, height: 34, zIndex: 5 },
-      { id: 'ce-r1', type: 'text', content: '社群答疑持续到结营当天', fontFamily: HEI, fontSize: 32, color: { $t: 'colors.ink' }, x: 288, y: 874, width: 580, height: 52, zIndex: 4, editable: { content: true } },
-      { id: 'ce-b2', group: 'ce-b', type: 'shape', shapeKind: 'circle', x: 224, y: 948, width: 40, height: 40, fill: { $t: 'colors.accent' }, zIndex: 4 },
-      { id: 'ce-b2-t', type: 'text', content: '✓', fontFamily: SANS, fontSize: 28, fontWeight: '700', color: { $t: 'colors.paper' }, textAlign: 'center', x: 224, y: 952, width: 40, height: 34, zIndex: 5 },
-      { id: 'ce-r2', type: 'text', content: '不满意 7 天内全额退', fontFamily: HEI, fontSize: 32, color: { $t: 'colors.ink' }, x: 288, y: 942, width: 580, height: 52, zIndex: 4, editable: { content: true } },
-      { id: 'ce-b3', group: 'ce-b', type: 'shape', shapeKind: 'circle', x: 224, y: 1016, width: 40, height: 40, fill: { $t: 'colors.accent' }, zIndex: 4 },
-      { id: 'ce-b3-t', type: 'text', content: '✓', fontFamily: SANS, fontSize: 28, fontWeight: '700', color: { $t: 'colors.paper' }, textAlign: 'center', x: 224, y: 1020, width: 40, height: 34, zIndex: 5 },
-      { id: 'ce-r3', type: 'text', content: '开营后名额即锁定，不补位', fontFamily: HEI, fontSize: 32, color: { $t: 'colors.ink' }, x: 288, y: 1010, width: 580, height: 52, zIndex: 4, editable: { content: true } },
-      { id: 'ce-cta', type: 'shape', shapeKind: 'rect', x: 224, y: 1112, width: 648, height: 120, fill: { $t: 'colors.accent' }, borderRadius: 60, zIndex: 4, shadow: { offsetX: 0, offsetY: 12, blur: 26, color: 'rgba(15,23,42,0.25)' }, animation: { name: 'heartbeat', duration: 2600, iterationCount: 'infinite' } },
-      { id: 'ce-cta-t', type: 'text', content: '扫码锁定早鸟名额', fontFamily: { $t: 'fonts.heading' }, fontSize: 42, fontWeight: '900', color: { $t: 'colors.paper' }, letterSpacing: 4, textAlign: 'center', x: 224, y: 1144, width: 648, height: 60, zIndex: 5, editable: { content: true } },
-      { id: 'ce-foot', type: 'text', content: '价格与权益以报名页为准 · 早鸟不可叠加其他优惠', fontFamily: { $t: 'fonts.sub' }, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.55, textAlign: 'center', x: 224, y: 1252, width: 648, height: 34, zIndex: 4, editable: { content: true } }
+      { id: 'workshop-art', type: 'image', src: workshopArt('#F97316'), objectFit: 'fill', x: 0, y: 0, width: 1080, height: 1440, zIndex: 1, animation: { name: 'fadeIn', duration: 1000 } },
+      { id: 'enroll-kicker', type: 'text', content: 'SPRING COHORT · 春季训练营', fontFamily: { $t: 'fonts.sub' }, fontSize: 25, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 4, x: 80, y: 70, width: 760, height: 38, zIndex: 4 },
+      { id: 'enroll-title', type: 'text', content: '产品经理\n入门实战课', fontFamily: { $t: 'fonts.heading' }, fontSize: 100, fontWeight: '900', color: { $t: 'colors.paper' }, lineHeight: 1.2, x: 76, y: 126, width: 720, height: 260, zIndex: 4, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 78, max: 118 } } },
+      { id: 'enroll-hook', type: 'text', content: '八周时间，做完一个能拿出手的作品', fontFamily: { $t: 'fonts.sub' }, fontSize: 35, fontWeight: '700', color: { $t: 'colors.paper' }, opacity: 0.92, x: 80, y: 408, width: 880, height: 52, zIndex: 4, animation: { name: 'rise', duration: 800, delay: 200 }, editable: { content: true } },
+      { id: 'enroll-price', type: 'shape', shapeKind: 'rect', x: 80, y: 1272, width: 452, height: 72, fill: { $t: 'colors.paper' }, borderRadius: 36, zIndex: 5 },
+      { id: 'enroll-price-t', type: 'text', content: '早鸟价 ¥1,980 · 原价 ¥2,680', fontFamily: { $t: 'fonts.sub' }, fontSize: 29, fontWeight: '800', color: { $t: 'colors.ink' }, textAlign: 'center', lineHeight: 2.48, x: 80, y: 1272, width: 452, height: 72, zIndex: 6, editable: { content: true } },
+      { id: 'enroll-cta', type: 'shape', shapeKind: 'rect', x: 660, y: 1272, width: 340, height: 72, fill: { $t: 'colors.accent' }, borderRadius: 36, zIndex: 5 },
+      { id: 'enroll-cta-t', type: 'text', content: '查看课程大纲', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, fontWeight: '800', color: '#FFFFFF', textAlign: 'center', lineHeight: 2.4, x: 660, y: 1272, width: 340, height: 72, zIndex: 6, editable: { content: true } }
     ]
   },
 
   // 8. 学员成果墙（16:9）—— 三张头像虚位 + 数据条
   {
-    id: 'course-result-wall', name: '学员成果墙', version: '1.0.0', category: 'course',
-    tags: ['course', '成果', '学员', '口碑', '16:9'],
-    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="90" viewBox="0 0 160 90"><rect width="160" height="90" fill="%23FEF3C7"/><rect x="12" y="14" width="70" height="9" rx="2" fill="%231C1917"/><g fill="none" stroke="%23B45309" stroke-width="2"><circle cx="34" cy="50" r="14"/><circle cx="80" cy="50" r="14"/><circle cx="126" cy="50" r="14"/></g><rect x="48" y="78" width="64" height="6" rx="3" fill="%23B45309"/></svg>',
+    id: 'course-result-wall', name: '学员成果墙', version: '2.0.0', category: 'course',
+    tags: ['course', '成果', '学员', '口碑', '16:9', 'svg'],
+    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="90" viewBox="0 0 160 90"><rect width="160" height="90" fill="%23F3EAD2"/><rect x="10" y="10" width="76" height="10" fill="%237C2D12"/><rect x="12" y="30" width="34" height="42" fill="%235A3A26"/><rect x="17" y="35" width="24" height="32" fill="%23F6D9A8"/><rect x="56" y="30" width="34" height="42" fill="%235A3A26"/><rect x="61" y="35" width="24" height="32" fill="%23EEF2F7"/><rect x="100" y="30" width="34" height="42" fill="%235A3A26"/><rect x="105" y="35" width="24" height="32" fill="%23DCE8C8"/><rect x="58" y="78" width="44" height="6" fill="%238A5A34"/></svg>',
     tokens: {
       colors: {
-        bg: { label: '纸色', default: '#FEF3C7', options: ['#FEF3C7', '#FDF6E3', '#ECFCCB', '#EFF6FF', '#F5F5F4'] },
+        bg: { label: '纸色', default: '#F3EAD2', options: ['#F3EAD2', '#FDF6E3', '#ECFCCB', '#EFF6FF'] },
         ink: { label: '印墨', default: '#7C2D12', options: ['#7C2D12', '#1C1917', '#134E4A', '#0F172A'] },
-        accent: { label: '强调', default: '#B45309', options: ['#B45309', '#C2410C', '#15803D', '#1D4ED8', '#BE123C'] },
-        faint: { label: '浅痕', default: '#D6BC8A', options: ['#D6BC8A', '#E7D8B9', '#A8A29E', '#BFDBFE'] }
+        accent: { label: '强调', default: '#B45309', options: ['#B45309', '#C2410C', '#15803D', '#1D4ED8'] },
+        faint: { label: '浅痕', default: '#D6BC8A', options: ['#D6BC8A', '#E7D8B9', '#A8C8A0', '#BFDBFE'] }
       },
-      fonts: {
-        heading: { label: '标题字体', default: HEI, options: [HEI, SONG, KAI] },
-        sub: { label: '正文字体', default: SANS, options: [SANS, HEI, MONO] }
-      }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG, KAI]), sub: fontTok('正文字体', SANS, [SANS, HEI, MONO]) }
     },
     presets: [
-      { name: '暖杏日签', colors: { bg: '#FEF3C7', ink: '#7C2D12', accent: '#B45309', faint: '#D6BC8A' } },
-      { name: '松间新绿', colors: { bg: '#ECFCCB', ink: '#134E4A', accent: '#15803D', faint: '#A8A29E' } },
-      { name: '湖蓝自习', colors: { bg: '#EFF6FF', ink: '#0F172A', accent: '#1D4ED8', faint: '#BFDBFE' } },
-      { name: '石墨硬抄', colors: { bg: '#F5F5F4', ink: '#1C1917', accent: '#BE123C', faint: '#E7D8B9' } }
+      { name: '暖杏画廊', colors: { bg: '#F3EAD2', ink: '#7C2D12', accent: '#B45309', faint: '#D6BC8A' } },
+      { name: '米纸陶土', colors: { bg: '#FDF6E3', ink: '#1C1917', accent: '#C2410C', faint: '#E7D8B9' } },
+      { name: '松间新绿', colors: { bg: '#ECFCCB', ink: '#134E4A', accent: '#15803D', faint: '#A8C8A0' } },
+      { name: '湖蓝自习', colors: { bg: '#EFF6FF', ink: '#0F172A', accent: '#1D4ED8', faint: '#BFDBFE' } }
     ],
     canvas: { virtualWidth: 1920, virtualHeight: 1080, defaultWidth: 1920, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'rw-frame', type: 'shape', shapeKind: 'rect', x: 60, y: 60, width: 1800, height: 960, fill: 'transparent', border: { color: { $t: 'colors.ink' }, width: 2, style: 'solid' }, opacity: 0.85, zIndex: 1 },
-      { id: 'rw-inner', type: 'shape', shapeKind: 'rect', x: 76, y: 76, width: 1768, height: 928, fill: 'transparent', border: { color: { $t: 'colors.faint' }, width: 1, style: 'dashed' }, zIndex: 1 },
-      { id: 'rw-dots', type: 'image', src: dotGrid(1768, 928, 52, 2, 'rgba(124,45,18,0.12)'), x: 76, y: 76, width: 1768, height: 928, objectFit: 'fill', zIndex: 2 },
-      { id: 'rw-kicker', type: 'text', content: 'ALUMNI TRACK · 结营 3 个月跟踪', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 6, x: 180, y: 130, width: 880, height: 38, zIndex: 4, editable: { content: true } },
-      { id: 'rw-title', type: 'text', content: '结营之后，他们去哪了', fontFamily: { $t: 'fonts.heading' }, fontSize: 92, fontWeight: '900', color: { $t: 'colors.ink' }, x: 180, y: 178, width: 1240, height: 130, zIndex: 4, animation: { name: 'fadeInUp', duration: 600 }, editable: { content: true, fontSize: { type: 'range', min: 64, max: 112 } } },
-      { id: 'rw-sub', type: 'text', content: '（以下为学员自愿分享，不等同于承诺收益）', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.6, x: 180, y: 300, width: 900, height: 38, zIndex: 4, editable: { content: true } },
-      { id: 'rw-c1', group: 'rw-c', type: 'shape', shapeKind: 'rect', x: 180, y: 360, width: 440, height: 520, borderRadius: 16, fill: 'rgba(0,0,0,0.05)', zIndex: 3 },
-      { id: 'rw-ph1', group: 'rw-ph', type: 'shape', shapeKind: 'circle', x: 340, y: 408, width: 120, height: 120, border: { width: 4, style: 'dashed', color: { $t: 'colors.accent' } }, zIndex: 4 },
-      { id: 'rw-ph1-t', type: 'text', content: '拖图', fontFamily: { $t: 'fonts.sub' }, fontSize: 24, color: { $t: 'colors.ink' }, opacity: 0.6, textAlign: 'center', x: 340, y: 456, width: 120, height: 34, zIndex: 5, editable: { content: true } },
-      { id: 'rw-n1', type: 'text', content: '小林', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: '800', color: { $t: 'colors.ink' }, textAlign: 'center', x: 180, y: 548, width: 440, height: 56, zIndex: 4, editable: { content: true } },
-      { id: 'rw-r1', type: 'text', content: '转岗产品经理\n薪资 +38%', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, color: { $t: 'colors.accent' }, textAlign: 'center', lineHeight: 1.4, x: 180, y: 612, width: 440, height: 90, zIndex: 4, editable: { content: true } },
-      { id: 'rw-o1', type: 'text', content: '“作业被点评那次，改了三版”', fontFamily: { $t: 'fonts.sub' }, fontSize: 24, color: { $t: 'colors.ink' }, opacity: 0.72, textAlign: 'center', lineHeight: 1.4, x: 210, y: 740, width: 380, height: 90, zIndex: 4, editable: { content: true } },
-      { id: 'rw-c2', group: 'rw-c', type: 'shape', shapeKind: 'rect', x: 740, y: 360, width: 440, height: 520, borderRadius: 16, fill: 'rgba(0,0,0,0.05)', zIndex: 3 },
-      { id: 'rw-ph2', group: 'rw-ph', type: 'shape', shapeKind: 'circle', x: 900, y: 408, width: 120, height: 120, border: { width: 4, style: 'dashed', color: { $t: 'colors.accent' } }, zIndex: 4 },
-      { id: 'rw-ph2-t', type: 'text', content: '拖图', fontFamily: { $t: 'fonts.sub' }, fontSize: 24, color: { $t: 'colors.ink' }, opacity: 0.6, textAlign: 'center', x: 900, y: 456, width: 120, height: 34, zIndex: 5, editable: { content: true } },
-      { id: 'rw-n2', type: 'text', content: '阿May', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: '800', color: { $t: 'colors.ink' }, textAlign: 'center', x: 740, y: 548, width: 440, height: 56, zIndex: 4, editable: { content: true } },
-      { id: 'rw-r2', type: 'text', content: '独立带项目\n半年后升职', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, color: { $t: 'colors.accent' }, textAlign: 'center', lineHeight: 1.4, x: 740, y: 612, width: 440, height: 90, zIndex: 4, editable: { content: true } },
-      { id: 'rw-o2', type: 'text', content: '“框架课听完，汇报不慌了”', fontFamily: { $t: 'fonts.sub' }, fontSize: 24, color: { $t: 'colors.ink' }, opacity: 0.72, textAlign: 'center', lineHeight: 1.4, x: 770, y: 740, width: 380, height: 90, zIndex: 4, editable: { content: true } },
-      { id: 'rw-c3', group: 'rw-c', type: 'shape', shapeKind: 'rect', x: 1300, y: 360, width: 440, height: 520, borderRadius: 16, fill: 'rgba(0,0,0,0.05)', zIndex: 3 },
-      { id: 'rw-ph3', group: 'rw-ph', type: 'shape', shapeKind: 'circle', x: 1460, y: 408, width: 120, height: 120, border: { width: 4, style: 'dashed', color: { $t: 'colors.accent' } }, zIndex: 4 },
-      { id: 'rw-ph3-t', type: 'text', content: '拖图', fontFamily: { $t: 'fonts.sub' }, fontSize: 24, color: { $t: 'colors.ink' }, opacity: 0.6, textAlign: 'center', x: 1460, y: 456, width: 120, height: 34, zIndex: 5, editable: { content: true } },
-      { id: 'rw-n3', type: 'text', content: '老王', fontFamily: { $t: 'fonts.heading' }, fontSize: 40, fontWeight: '800', color: { $t: 'colors.ink' }, textAlign: 'center', x: 1300, y: 548, width: 440, height: 56, zIndex: 4, editable: { content: true } },
-      { id: 'rw-r3', type: 'text', content: '副业接单\n月入 +5000', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, color: { $t: 'colors.accent' }, textAlign: 'center', lineHeight: 1.4, x: 1300, y: 612, width: 440, height: 90, zIndex: 4, editable: { content: true } },
-      { id: 'rw-o3', type: 'text', content: '“模板包直接拿来改，省两天”', fontFamily: { $t: 'fonts.sub' }, fontSize: 24, color: { $t: 'colors.ink' }, opacity: 0.72, textAlign: 'center', lineHeight: 1.4, x: 1330, y: 740, width: 380, height: 90, zIndex: 4, editable: { content: true } },
-      { id: 'rw-s1', type: 'text', content: '结营就业率', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.7, x: 180, y: 904, width: 300, height: 38, zIndex: 4, editable: { content: true } },
-      { id: 'rw-s1-v', type: 'text', content: '92%', fontFamily: IMPACT, fontSize: 64, color: { $t: 'colors.accent' }, x: 180, y: 932, width: 300, height: 80, zIndex: 4, editable: { content: true } },
-      { id: 'rw-s2', type: 'text', content: '平均涨薪', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.7, x: 760, y: 904, width: 300, height: 38, zIndex: 4, editable: { content: true } },
-      { id: 'rw-s2-v', type: 'text', content: '+35%', fontFamily: IMPACT, fontSize: 64, color: { $t: 'colors.accent' }, x: 760, y: 932, width: 300, height: 80, zIndex: 4, editable: { content: true } },
-      { id: 'rw-s3', type: 'text', content: '学员好评', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.7, x: 1340, y: 904, width: 300, height: 38, zIndex: 4, editable: { content: true } },
-      { id: 'rw-s3-v', type: 'text', content: '4.9 / 5', fontFamily: IMPACT, fontSize: 64, color: { $t: 'colors.accent' }, x: 1340, y: 932, width: 340, height: 80, zIndex: 4, editable: { content: true } },
-      { id: 'rw-foot', type: 'text', content: '样本为自愿参与调研的学员 · 个体结果可能有差异', fontFamily: { $t: 'fonts.sub' }, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.5, textAlign: 'center', x: 360, y: 1028, width: 1200, height: 32, zIndex: 4, editable: { content: true } }
+      { id: 'gallery-art', type: 'image', src: galleryWallArt('#7C2D12', '#B45309'), objectFit: 'fill', x: 0, y: 0, width: 1920, height: 1080, zIndex: 1, animation: { name: 'fadeIn', duration: 1000 } },
+      { id: 'wall-kicker', type: 'text', content: 'STUDENT WORKS · 学员作品墙', fontFamily: { $t: 'fonts.sub' }, fontSize: 25, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 5, x: 110, y: 128, width: 720, height: 38, zIndex: 4 },
+      { id: 'wall-title', type: 'text', content: '墙上多了这些作品', fontFamily: { $t: 'fonts.heading' }, fontSize: 84, fontWeight: '900', color: { $t: 'colors.ink' }, x: 104, y: 178, width: 820, height: 112, zIndex: 4, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 64, max: 100 } } },
+      { id: 'wall-hook', type: 'text', content: '每一幅，都是学员自己做完的', fontFamily: { $t: 'fonts.sub' }, fontSize: 34, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'right', x: 1180, y: 216, width: 630, height: 52, zIndex: 4, animation: { name: 'rise', duration: 800, delay: 200 }, editable: { content: true } }
     ]
   }
 ]

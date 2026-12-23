@@ -2,7 +2,7 @@
 // 当红趋势批 → 归入「商务风」（business） ｜ 2. 新粗野主义硬边卡（1:1）
 // 迁移自 src/core/templates/trend/：模板内容、素材函数与外观保持不变，只改分类归属。
 import type { Template } from '@/types/types'
-import { SANS, HEI, SONG, MONO, IMPACT, halftone, star } from '../_fx/trend'
+import { SANS, HEI, SONG, MONO, IMPACT, halftone, star, fontTok } from '../_fx/trend'
 
 export const trendNeoBrutalistTemplates: Template[] = [
   {
@@ -16,7 +16,7 @@ export const trendNeoBrutalistTemplates: Template[] = [
         card: { label: '卡片', default: '#FFD400', options: ['#FFD400', '#A7F3D0', '#FBCFE8', '#BFDBFE', '#FFFFFF'] },
         accent: { label: '强调块', default: '#FF5A36', options: ['#FF5A36', '#111111', '#4F46E5', '#059669'] }
       },
-      fonts: { latin: { label: '标题体', default: IMPACT, options: [IMPACT, SANS, MONO] }, cjk: { label: '中文体', default: HEI, options: [HEI, SONG, MONO] } }
+      fonts: { latin: fontTok('标题体', IMPACT, [IMPACT, SANS, MONO]), cjk: fontTok('中文体', HEI, [HEI, SONG, MONO]) }
     },
     presets: [
       { name: '柠檬便利贴', colors: { bg: '#FDF6E3', ink: '#111111', card: '#FFD400', accent: '#FF5A36' } },

@@ -1,44 +1,43 @@
 // src/core/templates/business/hy-foil-emboss.ts —— 烫金压凹 Foil Emboss（4:5）
-// 高级名片 / 请柬质感：深色纸底 + 烫金字（亮层+暗层叠出金属高光，id 含 ghost 豁免 CLASH）
-// + 双线凹凸细框 + 居中对称排版 + 大量留白。HY 标记：id / 导出名 / tags 带 hy，脚注嵌入「HY 工坊」。
+// 描金花瓶牡丹纹样主体（见 _fx/artF.ts foilEmbossArt）+ 烫金字（亮层+暗层叠出金属高光）。
+// HY 标记：id / 导出名 / tags 带 hy。
 import type { Template } from '@/types/types'
-import { HEI, MONO, SANS, SERIF, SONG, grain } from '../_fx/trend'
+import { HEI, MONO, SANS, SERIF, SONG, grain, fontTok } from '../_fx/trend'
+import { foilEmbossArt } from '../_fx/artF'
 
 export const hyFoilEmbossTemplates: Template[] = [
   {
     id: 'hy-foil-emboss', name: '烫金压凹', version: '1.0.0', category: 'business',
     tags: ['hy', 'business', 'foil', 'emboss', 'luxury', 'serif', '4:5'],
-    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="108" height="135" viewBox="0 0 108 135"><rect width="108" height="135" fill="%23181410"/><rect x="12" y="14" width="84" height="107" rx="4" fill="none" stroke="%23C8A24B" stroke-width="1.4" stroke-opacity="0.8"/><text x="54" y="74" font-family="Georgia" font-size="18" font-weight="700" fill="%23E6C878" text-anchor="middle">GILD</text><text x="54" y="74" font-family="Georgia" font-size="18" font-weight="700" fill="%23000" fill-opacity="0.4" text-anchor="middle">GILD</text></svg>',
+    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="108" height="135" viewBox="0 0 108 135"><rect width="108" height="135" fill="%23181410"/><path d="M28 92 L28 44 Q28 16 54 16 Q80 16 80 44 L80 92" fill="none" stroke="%23E6C878" stroke-width="1.6"/><circle cx="54" cy="42" r="13" fill="none" stroke="%23E6C878" stroke-width="1.6"/><path d="M42 92 c-4 -12 2 -20 12 -20 c10 0 16 8 12 20 c-3 8 -21 8 -24 0 Z" fill="none" stroke="%23E6C878" stroke-width="1.6"/><rect x="30" y="112" width="48" height="5" fill="%23E6C878"/></svg>',
     tokens: {
       colors: {
-        bg: { label: '纸底', default: '#181410', options: ['#181410', '#14201C', '#1A1410', '#101418'] },
-        foil: { label: '烫金', default: '#E6C878', options: ['#E6C878', '#CFE0C2', '#E8C9A0', '#C9B6E8'] },
-        foilDeep: { label: '金暗', default: '#8A6A2E', options: ['#8A6A2E', '#5E6E54', '#8A6A48', '#6A5E8A'] },
-        ink: { label: '文字', default: '#EDE4D2', options: ['#EDE4D2', '#DCE6D6', '#EDE0CE', '#DEE2EC'] }
+        bg: { label: '纸底', default: '#181410', options: ['#181410', '#1C1610', '#141210', '#1A1410'] },
+        foil: { label: '烫金', default: '#E6C878', options: ['#E6C878', '#E0BE6E', '#ECCF8A', '#DDB868'] },
+        foilDeep: { label: '金暗', default: '#8A6A2E', options: ['#8A6A2E', '#7E622A', '#967434', '#84642C'] },
+        ink: { label: '文字', default: '#EDE4D2', options: ['#EDE4D2', '#EADFC8', '#F0E8D8', '#E6DAC2'] }
       },
-      fonts: { heading: { label: '标题', default: SERIF, options: [SERIF, SONG, HEI] }, mono: { label: '小字', default: MONO, options: [MONO, SANS] } }
+      fonts: { heading: fontTok('标题', SERIF, [SERIF, SONG, HEI]), mono: fontTok('小字', MONO, [MONO, SANS]) }
     },
     presets: [
       { name: '哑光金', colors: { bg: '#181410', foil: '#E6C878', foilDeep: '#8A6A2E', ink: '#EDE4D2' } },
-      { name: '苔绿金', colors: { bg: '#14201C', foil: '#CFE0C2', foilDeep: '#5E6E54', ink: '#DCE6D6' } },
-      { name: '可可金', colors: { bg: '#1A1410', foil: '#E8C9A0', foilDeep: '#8A6A48', ink: '#EDE0CE' } },
-      { name: '暗紫金', colors: { bg: '#101418', foil: '#C9B6E8', foilDeep: '#6A5E8A', ink: '#DEE2EC' } }
+      { name: '深棕金', colors: { bg: '#1C1610', foil: '#E0BE6E', foilDeep: '#7E622A', ink: '#EADFC8' } },
+      { name: '炭黑金', colors: { bg: '#141210', foil: '#ECCF8A', foilDeep: '#967434', ink: '#F0E8D8' } },
+      { name: '可可金', colors: { bg: '#1A1410', foil: '#DDB868', foilDeep: '#84642C', ink: '#E6DAC2' } }
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1350, defaultWidth: 1080, defaultHeight: 1350, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'fe-vignette', type: 'overlay', x: 0, y: 0, width: 1080, height: 1350, background: 'radial-gradient(circle at 50% 42%, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0.4) 100%)', zIndex: 2 },
+      { id: 'fe-vignette', type: 'overlay', x: 0, y: 0, width: 1080, height: 1350, background: 'radial-gradient(circle at 50% 42%, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0.4) 100%)', zIndex: 1 },
       // —— 双线凹凸细框 ——
-      { id: 'fe-frame-out', type: 'shape', shapeKind: 'rect', x: 96, y: 96, width: 888, height: 1158, fill: 'transparent', borderRadius: 8, border: { width: 2, color: { $t: 'colors.foil' } }, opacity: 0.55, zIndex: 4 },
-      { id: 'fe-frame-in', type: 'shape', shapeKind: 'rect', x: 112, y: 112, width: 856, height: 1126, fill: 'transparent', borderRadius: 6, border: { width: 1, color: { $t: 'colors.foilDeep' } }, opacity: 0.5, zIndex: 4 },
+      { id: 'fe-frame-out', type: 'shape', shapeKind: 'rect', x: 64, y: 56, width: 952, height: 1238, fill: 'transparent', borderRadius: 8, border: { width: 2, color: { $t: 'colors.foil' } }, opacity: 0.5, zIndex: 3 },
+      { id: 'fe-frame-in', type: 'shape', shapeKind: 'rect', x: 78, y: 70, width: 924, height: 1210, fill: 'transparent', borderRadius: 6, border: { width: 1, color: { $t: 'colors.foilDeep' } }, opacity: 0.5, zIndex: 3 },
+      // —— 烫金器物纹样：描金花瓶牡丹（等比缩放）——
+      { id: 'fe-art', type: 'image', src: foilEmbossArt(), x: 110, y: 64, width: 860, height: 1075, objectFit: 'fill', zIndex: 2, editable: { position: true, size: { type: 'scale' } } },
+      { id: 'fe-kicker', type: 'text', content: '烫金压凹 · 请柬', fontFamily: { $t: 'fonts.mono' }, fontSize: 23, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.75, letterSpacing: 10, textAlign: 'center', x: 140, y: 96, width: 800, height: 34, zIndex: 8, animation: { name: 'fadeIn', duration: 800 } },
       // —— 烫金主标（暗层 + 亮层，ghost 豁免 CLASH）——
-      { id: 'fe-title-ghost', type: 'text', content: '鎏金\n一刻', fontFamily: { $t: 'fonts.heading' }, fontSize: 132, fontWeight: '700', color: { $t: 'colors.foilDeep' }, lineHeight: 1.08, letterSpacing: 6, x: 96, y: 470, width: 888, height: 320, textAlign: 'center', zIndex: 6, animation: { name: 'fadeInUp', duration: 900 } },
-      { id: 'fe-title', type: 'text', content: '鎏金\n一刻', fontFamily: { $t: 'fonts.heading' }, fontSize: 132, fontWeight: '700', color: { $t: 'colors.foil' }, lineHeight: 1.08, letterSpacing: 6, x: 96, y: 462, width: 888, height: 320, textAlign: 'center', zIndex: 7, animation: { name: 'fadeInUp', duration: 900, delay: 80 }, editable: { content: true, fontSize: { type: 'range', min: 104, max: 148 } } },
-      // —— 分隔细线 ——
-      { id: 'fe-rule', type: 'shape', shapeKind: 'line', x: 440, y: 830, width: 200, height: 2, fill: { $t: 'colors.foil' }, opacity: 0.6, zIndex: 6 },
-      // —— 文字 ——
-      { id: 'fe-kicker', type: 'text', content: '典雅呈现', fontFamily: { $t: 'fonts.mono' }, fontSize: 24, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.8, letterSpacing: 10, textAlign: 'center', x: 96, y: 380, width: 888, height: 34, zIndex: 8, animation: { name: 'fadeIn', duration: 800 } },
-      { id: 'fe-sub', type: 'text', content: '把时间，压成一片可触摸的光泽。', fontFamily: { $t: 'fonts.heading' }, fontSize: 34, color: { $t: 'colors.ink' }, opacity: 0.86, letterSpacing: 3, lineHeight: 1.4, textAlign: 'center', x: 140, y: 880, width: 800, height: 50, zIndex: 8, animation: { name: 'rise', duration: 800, delay: 280 }, editable: { content: true } },
-      { id: 'fe-foot', type: 'text', content: 'HY 工坊 / 2026 春', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.55, letterSpacing: 6, textAlign: 'center', x: 96, y: 1180, width: 888, height: 32, zIndex: 8 },
+      { id: 'fe-title-ghost', type: 'text', content: '鎏金一刻', fontFamily: { $t: 'fonts.heading' }, fontSize: 88, fontWeight: '700', color: { $t: 'colors.foilDeep' }, letterSpacing: 16, x: 90, y: 1148, width: 900, height: 120, textAlign: 'center', zIndex: 6, animation: { name: 'fadeInUp', duration: 900 } },
+      { id: 'fe-title', type: 'text', content: '鎏金一刻', fontFamily: { $t: 'fonts.heading' }, fontSize: 88, fontWeight: '700', color: { $t: 'colors.foil' }, letterSpacing: 16, x: 90, y: 1142, width: 900, height: 120, textAlign: 'center', zIndex: 7, animation: { name: 'fadeInUp', duration: 900, delay: 80 }, editable: { content: true, fontSize: { type: 'range', min: 68, max: 104 } } },
+      { id: 'fe-sub', type: 'text', content: '把时间，压成一片可触摸的光泽。', fontFamily: { $t: 'fonts.heading' }, fontSize: 29, color: { $t: 'colors.ink' }, opacity: 0.84, letterSpacing: 3, textAlign: 'center', x: 140, y: 1252, width: 800, height: 44, zIndex: 8, animation: { name: 'rise', duration: 800, delay: 280 }, editable: { content: true } },
       { id: 'fe-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1350, background: `url("${grain(300, 19, 0.55)}")`, opacity: 0.06, mixBlendMode: 'overlay', zIndex: 20 }
     ]
   }

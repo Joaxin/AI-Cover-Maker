@@ -1,14 +1,9 @@
 // src/core/templates/knowledge/knowledge-dataviz.ts —— 数据·说明图批（知识风 3 个，高信息密度）
-// 口径：图表一律用 rect/circle 拼（跟随 token 换色），不画进 SVG 死色；原创线稿 SVG 只用中性墨白；竖线用细长 rect；seeded 本地归一化。
+// 口径：图表一律用 rect/circle 拼（跟随 token 换色），不画进 SVG 死色；原创线稿 SVG 只用中性墨白；竖线用细长 rect。
 import type { Template } from '@/types/types'
 import {MONO, SANS, SERIF, HEI, grain} from '../_fx/trend'
-import { seeded01, svgUri } from '../_fx/common'
-
-const seeded = seeded01
-
-const KAITI = 'STKaiti, KaiTi, "Kaiti SC", serif'
-
-/** 归一化伪随机：返回 0..1（trend 里的 seeded 是原始整数，别混用） */
+import { svgUri, KAITI, fontTok } from '../_fx/common'
+import { kettleExplodeArt } from '../_fx/artP2'
 
 /** 手冲壶线稿（解剖图主体）：白墨中性色，任何预设下都读得出 */
 const KETTLE_URI = svgUri(`
@@ -58,7 +53,7 @@ export const knowledgeDatavizTemplates: Template[] = [
         card: { label: '卡片纸', default: '#FFFDF8', options: ['#FFFDF8', '#F8FAFC', '#FFFFFF', '#F7F7F2'] },
         grid: { label: '网格线', default: '#D8D2C4', options: ['#D8D2C4', '#CBD5E1', '#E3DAD2', '#CDD6C6'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SERIF, SANS, KAITI] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SERIF, SANS, KAITI]) }
     },
     presets: [
       { name: '陶土橙', colors: { bg: '#F6F3EC', ink: '#22201E', accent: '#C2410C', accent2: '#0F766E', accent3: '#A16207', card: '#FFFDF8', grid: '#D8D2C4' } },
@@ -150,7 +145,7 @@ export const knowledgeDatavizTemplates: Template[] = [
         accent3: { label: '三级标注色', default: '#A16207', options: ['#A16207', '#0369A1', '#BE123C', '#4D7C0F'] },
         line: { label: '引线灰', default: '#8C857A', options: ['#8C857A', '#7A8896', '#9A8C7C', '#7C8A7C'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SERIF, SANS, KAITI] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SERIF, SANS, KAITI]) }
     },
     presets: [
       { name: '工程橙', colors: { bg: '#F4F2ED', card: '#FFFDF7', ink: '#2A2724', accent: '#C2410C', accent2: '#0F766E', accent3: '#A16207', line: '#8C857A' } },
@@ -169,7 +164,7 @@ export const knowledgeDatavizTemplates: Template[] = [
       // 图板与爆炸线稿
       { id: 'da-panel', type: 'shape', shapeKind: 'rect', x: 120, y: 304, width: 520, height: 780, fill: { $t: 'colors.card' }, borderRadius: 6, zIndex: 2, shadow: { color: 'rgba(0,0,0,0.07)', blur: 16, offsetX: 0, offsetY: 6 } },
       { id: 'da-panel-top', type: 'shape', shapeKind: 'rect', x: 120, y: 304, width: 520, height: 6, fill: { $t: 'colors.accent' }, opacity: 0.85, borderRadius: 3, zIndex: 3 },
-      { id: 'da-art', type: 'image', src: EXPLODED_URI, objectFit: 'contain', x: 128, y: 316, width: 504, height: 703, zIndex: 3, opacity: 0.95, animation: { name: 'fadeIn', duration: 1000 }, editable: { position: true, size: { type: 'scale' } } },
+      { id: 'da-art', type: 'image', src: kettleExplodeArt('#2A2724', '#C2410C', '#0F766E', '#A16207'), objectFit: 'fill', x: 128, y: 316, width: 504, height: 703, zIndex: 3, opacity: 0.95, animation: { name: 'fadeIn', duration: 1000 }, editable: { position: true, size: { type: 'scale' } } },
       // 左侧总高尺寸标注
       { id: 'da-dim', type: 'shape', shapeKind: 'rect', x: 88, y: 316, width: 2, height: 703, fill: { $t: 'colors.line' }, opacity: 0.75, zIndex: 4 },
       { id: 'da-dim-t1', type: 'shape', shapeKind: 'rect', x: 76, y: 316, width: 26, height: 2, fill: { $t: 'colors.line' }, opacity: 0.75, zIndex: 4 },
@@ -217,7 +212,7 @@ export const knowledgeDatavizTemplates: Template[] = [
         accent2: { label: '二期色', default: '#0F766E', options: ['#0F766E', '#7C3AED', '#B45309', '#15803D'] },
         accent3: { label: '三期色', default: '#A16207', options: ['#A16207', '#0369A1', '#BE123C', '#4D7C0F'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SERIF, KAITI, SANS] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SERIF, KAITI, SANS]) }
     },
     presets: [
       { name: '旧纸赭', colors: { bg: '#F3F1EA', card: '#FFFDF8', ink: '#262421', line: '#9A9287', accent: '#C2410C', accent2: '#0F766E', accent3: '#A16207' } },

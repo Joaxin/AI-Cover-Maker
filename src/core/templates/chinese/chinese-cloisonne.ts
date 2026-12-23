@@ -1,4 +1,6 @@
 // src/core/templates/chinese/chinese-cloisonne.ts —— 景泰蓝掐丝
+import { STSONG, KAITI, fontTok, SERIF } from '../_fx/common'
+import { cloisonneP3 } from '../_fx/artP3'
 import type { Template } from '@/types/types'
 
 // 掐丝缠枝莲纹盘心
@@ -22,7 +24,7 @@ export const chineseCloisonneTemplate: Template = {
       accent: { label: '宝蓝', default: '#1D4ED8', options: ['#1D4ED8', '#2563EB', '#1E40AF', '#0891B2', '#7C3AED'] },
       extra: { label: '釉红', default: '#BE123C', options: ['#BE123C', '#E11D48', '#9F1239', '#F97316', '#DB2777'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'STSong, Songti SC, SimSun, serif', options: ['STSong, Songti SC, SimSun, serif', 'STKaiti, KaiTi, "Kaiti SC", serif', 'SimHei, sans-serif'] } }
+    fonts: { heading: fontTok('标题字体', STSONG, [STSONG, KAITI, 'SimHei, sans-serif']) }
   },
   presets: [
     { name: '景泰鎏金', colors: { bg: '#0C4A6E', primary: '#D97706', accent: '#1D4ED8', extra: '#BE123C' } },
@@ -39,7 +41,8 @@ export const chineseCloisonneTemplate: Template = {
     { id: 'ring-outer', type: 'shape', shapeKind: 'circle', x: 290, y: 170, width: 420, height: 420, border: { color: { $t: 'colors.primary' }, width: 6, style: 'solid' }, zIndex: 2 },
     { id: 'ring-mid', type: 'shape', shapeKind: 'circle', x: 340, y: 220, width: 320, height: 320, border: { color: { $t: 'colors.accent' }, width: 22, style: 'solid' }, zIndex: 2 },
     { id: 'medallion', type: 'image', src: MEDALLION_SVG, objectFit: 'contain', x: 415, y: 295, width: 170, height: 170, zIndex: 3, animation: { name: 'shimmer', duration: 4600, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
-    { id: 'core-char', type: 'text', content: '蓝', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: '900', color: { $t: 'colors.extra' }, textAlign: 'center', x: 415, y: 325, width: 170, height: 120, zIndex: 4, animation: { name: 'glow', duration: 1600, iterationCount: 'infinite' }, editable: { content: true } },
+    { id: 'p3-cloisonne-vase', type: 'image', src: cloisonneP3(), objectFit: 'fill', x: 300, y: 118, width: 400, height: 520, zIndex: 3 },
+    { id: 'core-char', type: 'text', content: '蓝', fontFamily: { $t: 'fonts.heading' }, fontSize: 72, fontWeight: '900', color: '#FDE047', textAlign: 'center', x: 415, y: 238, width: 170, height: 120, zIndex: 4, animation: { name: 'glow', duration: 1600, iterationCount: 'infinite' }, editable: { content: true } },
     { id: 'petal-l', type: 'shape', shapeKind: 'circle', x: 200, y: 360, width: 44, height: 44, fill: { $t: 'colors.accent' }, border: { color: { $t: 'colors.primary' }, width: 3 }, zIndex: 2, animation: { name: 'float', duration: 6000, iterationCount: 'infinite' } },
     { id: 'petal-r', type: 'shape', shapeKind: 'circle', x: 756, y: 360, width: 44, height: 44, fill: { $t: 'colors.accent' }, border: { color: { $t: 'colors.primary' }, width: 3 }, zIndex: 2, animation: { name: 'float', duration: 6000, delay: 900, iterationCount: 'infinite' } },
     { id: 'corner-1', group: 'corner-', type: 'image', src: CLOUD_CORNER_SVG, objectFit: 'contain', x: 44, y: 44, width: 150, height: 150, opacity: 0.85, zIndex: 2 },
@@ -47,6 +50,6 @@ export const chineseCloisonneTemplate: Template = {
     { id: 'corner-3', group: 'corner-', type: 'image', src: CLOUD_CORNER_SVG, objectFit: 'contain', x: 806, y: 806, width: 150, height: 150, rotation: 180, opacity: 0.85, zIndex: 2 },
     { id: 'corner-4', group: 'corner-', type: 'image', src: CLOUD_CORNER_SVG, objectFit: 'contain', x: 44, y: 806, width: 150, height: 150, rotation: 270, opacity: 0.85, zIndex: 2 },
     { id: 'title-main', type: 'text', content: '景泰蓝 · 掐丝珐琅', fontFamily: { $t: 'fonts.heading' }, fontSize: 64, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 12, textAlign: 'center', x: 150, y: 660, width: 700, height: 100, zIndex: 5, shadow: { color: 'rgba(0,0,0,0.55)', blur: 16, offsetX: 0, offsetY: 6 }, animation: { name: 'inkReveal', duration: 1500 }, editable: { content: true, fontSize: { type: 'range', min: 44, max: 84 }, position: true } },
-    { id: 'title-en', type: 'text', content: 'CLOISONNÉ ENAMEL OF THE MING COURT', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 17, fontWeight: '400', color: '#7DD3FC', letterSpacing: 5, textAlign: 'center', x: 220, y: 790, width: 560, height: 30, zIndex: 5, animation: { name: 'fadeIn', duration: 1000, delay: 900 }, editable: { content: true } }
+    { id: 'title-en', type: 'text', content: 'CLOISONNÉ ENAMEL OF THE MING COURT', fontFamily: SERIF, fontSize: 17, fontWeight: '400', color: '#7DD3FC', letterSpacing: 5, textAlign: 'center', x: 220, y: 790, width: 560, height: 30, zIndex: 5, animation: { name: 'fadeIn', duration: 1000, delay: 900 }, editable: { content: true } }
   ]
 }

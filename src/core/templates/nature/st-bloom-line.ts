@@ -2,7 +2,8 @@
 // ST 系列 · 植物线描（4:5 竖版）｜ botanical line art：极细线条勾勒花枝、叶片与花形，
 // 暖白纸底上偏置构图 + 优雅衬线标题，旧植物图鉴内页般的克制书卷气。
 import type { Template } from '@/types/types'
-import { SERIF, SONG, MONO, SANS, HEI, grainSoft } from '../_fx/trend'
+import { SERIF, SONG, MONO, SANS, HEI, grainSoft, fontTok } from '../_fx/trend'
+import { bloomBranchArt } from '../_fx/artP5'
 
 export const stBloomLineTemplates: Template[] = [
   {
@@ -18,22 +19,19 @@ export const stBloomLineTemplates: Template[] = [
         accent: { label: '花心', default: '#A98A4B', options: ['#A98A4B', '#96773C', '#B89B5E', '#C9A85E'] },
         muted: { label: '淡影', default: '#C9BFA8', options: ['#C9BFA8', '#BDB39E', '#D2C6AC', '#6E6858'] }
       },
-      fonts: {
-        display: { label: '英文', default: SERIF, options: [SERIF, SANS, MONO] },
-        cjk: { label: '中文', default: SONG, options: [SONG, HEI, SERIF] },
-        mono: { label: '等宽', default: MONO, options: [MONO, SERIF, SONG] }
-      }
+      fonts: { display: fontTok('英文', SERIF, [SERIF, SANS, MONO]), cjk: fontTok('中文', SONG, [SONG, HEI, SERIF]), mono: fontTok('等宽', MONO, [MONO, SERIF, SONG]) }
     },
     presets: [
       { name: '纸本草木', colors: { bg: '#F4EFE5', ink: '#3B372F', leaf: '#5C6B4A', petal: '#B4634A', accent: '#A98A4B', muted: '#C9BFA8' } },
       { name: '苔庭晨雾', colors: { bg: '#EFE9DC', ink: '#33302A', leaf: '#4E5D3E', petal: '#A85B43', accent: '#96773C', muted: '#BDB39E' } },
       { name: '赭石花房', colors: { bg: '#F6F1E6', ink: '#4A3B2F', leaf: '#6B7A55', petal: '#C07A5C', accent: '#B89B5E', muted: '#D2C6AC' } },
-      { name: '夜色图鉴', colors: { bg: '#23231F', ink: '#EDE6D8', leaf: '#8A9A72', petal: '#C98A6E', accent: '#C9A85E', muted: '#6E6858' } }
+      { name: '素纸图鉴', colors: { bg: '#F8F4EA', ink: '#3B372F', leaf: '#5C6B4A', petal: '#B4634A', accent: '#A98A4B', muted: '#C9BFA8' } }
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1350, defaultWidth: 1080, defaultHeight: 1350, backgroundColor: { $t: 'colors.bg' } },
     elements: [
       // ===== 主花枝（中上部偏右）：一茎 + 两分枝 + 一朵五瓣花 + 一枚花苞 =====
       // 主茎（近竖直微倾）
+      { id: 'st-bl-art', type: 'image', src: bloomBranchArt(), x: 0, y: 0, width: 1080, height: 1350, objectFit: 'fill', opacity: 0.94, zIndex: 0 },
       { id: 'st-bl-stem', type: 'shape', shapeKind: 'line', x: 795, y: 250, width: 2, height: 500, rotation: 1.5, fill: { $t: 'colors.ink' }, opacity: 0.65, zIndex: 1 },
       // 左上分枝
       { id: 'st-bl-br1', type: 'shape', shapeKind: 'line', x: 747, y: 309, width: 1.5, height: 132, rotation: -43, fill: { $t: 'colors.ink' }, opacity: 0.55, zIndex: 1 },
@@ -67,14 +65,14 @@ export const stBloomLineTemplates: Template[] = [
       { id: 'st-bl-sprig-l2', group: 'st-bl-sprig-l', type: 'shape', shapeKind: 'circle', x: 194, y: 898, width: 76, height: 15, rotation: 38, fill: 'transparent', border: { width: 1, color: { $t: 'colors.leaf' } }, opacity: 0.7, zIndex: 2 },
       { id: 'st-bl-sprig-l3', group: 'st-bl-sprig-l', type: 'shape', shapeKind: 'circle', x: 184, y: 764, width: 64, height: 13, rotation: -18, fill: 'transparent', border: { width: 1, color: { $t: 'colors.leaf' } }, opacity: 0.7, zIndex: 2 },
       // ===== 文字组（统一左对齐 x=90）=====
-      { id: 'st-bl-kicker', type: 'text', content: 'BOTANICAL STUDIES', fontFamily: { $t: 'fonts.display' }, fontSize: 20, fontWeight: '400', color: { $t: 'colors.ink' }, opacity: 0.55, letterSpacing: 8, x: 90, y: 150, width: 500, height: 36, zIndex: 6, animation: { name: 'fadeIn', duration: 700, easing: 'ease-out' }, editable: { content: true } },
+      { id: 'st-bl-kicker', type: 'text', content: 'BOTANICAL STUDIES', fontFamily: { $t: 'fonts.display' }, fontSize: 24, fontWeight: '400', color: { $t: 'colors.ink' }, opacity: 0.8, letterSpacing: 8, x: 90, y: 150, width: 500, height: 36, zIndex: 6, animation: { name: 'fadeIn', duration: 700, easing: 'ease-out' }, editable: { content: true } },
       { id: 'st-bl-title', type: 'text', content: '草木本纪', fontFamily: { $t: 'fonts.cjk' }, fontSize: 96, fontWeight: '400', color: { $t: 'colors.ink' }, letterSpacing: 14, lineHeight: 1.2, x: 90, y: 196, width: 620, height: 120, zIndex: 6, animation: { name: 'inkReveal', duration: 1200, easing: 'ease-out' }, editable: { content: true, fontSize: { type: 'range', min: 72, max: 112 } } },
       { id: 'st-bl-en', type: 'text', content: 'Line Studies of\nBlossom & Leaf', fontFamily: { $t: 'fonts.display' }, fontSize: 34, fontWeight: '400', color: { $t: 'colors.ink' }, opacity: 0.75, letterSpacing: 2, lineHeight: 1.35, x: 90, y: 320, width: 700, height: 100, zIndex: 6, animation: { name: 'rise', duration: 900, delay: 200, easing: 'ease-out' }, editable: { content: true } },
-      { id: 'st-bl-zh', type: 'text', content: '以极细线条，摹写一枝花的开合。', fontFamily: { $t: 'fonts.cjk' }, fontSize: 24, fontWeight: '400', color: { $t: 'colors.ink' }, opacity: 0.75, letterSpacing: 2, lineHeight: 1.2, x: 90, y: 460, width: 620, height: 40, zIndex: 6, animation: { name: 'fadeIn', duration: 800, delay: 300, easing: 'ease-out' }, editable: { content: true } },
+      { id: 'st-bl-zh', type: 'text', content: '以极细线条，摹写一枝花。', fontFamily: { $t: 'fonts.cjk' }, fontSize: 24, fontWeight: '400', color: { $t: 'colors.ink' }, opacity: 0.75, letterSpacing: 2, lineHeight: 1.2, x: 90, y: 460, width: 620, height: 40, zIndex: 6, animation: { name: 'fadeIn', duration: 800, delay: 300, easing: 'ease-out' }, editable: { content: true } },
       // ===== 底部：细分隔线 + ST 隐性标记 + 图鉴编号 =====
       { id: 'st-bl-rule', type: 'shape', shapeKind: 'line', x: 90, y: 1140, width: 120, height: 1, fill: { $t: 'colors.ink' }, opacity: 0.35, zIndex: 8, animation: { name: 'fadeIn', duration: 700, delay: 400, easing: 'ease-out' } },
-      { id: 'st-bl-mark', type: 'text', content: 'ST BOTANICAL 04', fontFamily: { $t: 'fonts.mono' }, fontSize: 18, fontWeight: '400', color: { $t: 'colors.ink' }, opacity: 0.42, letterSpacing: 3, lineHeight: 1.2, x: 90, y: 1160, width: 400, height: 30, zIndex: 9, animation: { name: 'fadeIn', duration: 600, delay: 420, easing: 'ease-out' }, editable: { content: true } },
-      { id: 'st-bl-plate', type: 'text', content: 'PL. XXIV', fontFamily: { $t: 'fonts.mono' }, fontSize: 20, fontWeight: '400', color: { $t: 'colors.ink' }, opacity: 0.42, letterSpacing: 4, textAlign: 'right', lineHeight: 1.2, x: 800, y: 1160, width: 190, height: 30, zIndex: 9, animation: { name: 'fadeIn', duration: 600, delay: 420, easing: 'ease-out' }, editable: { content: true } },
+      { id: 'st-bl-mark', type: 'text', content: 'ST BOTANICAL 04', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, fontWeight: '400', color: { $t: 'colors.ink' }, opacity: 0.75, letterSpacing: 3, lineHeight: 1.2, x: 90, y: 1160, width: 400, height: 30, zIndex: 9, animation: { name: 'fadeIn', duration: 600, delay: 420, easing: 'ease-out' }, editable: { content: true } },
+      { id: 'st-bl-plate', type: 'text', content: 'PL. XXIV', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, fontWeight: '400', color: { $t: 'colors.ink' }, opacity: 0.75, letterSpacing: 4, textAlign: 'right', lineHeight: 1.2, x: 800, y: 1160, width: 190, height: 30, zIndex: 9, animation: { name: 'fadeIn', duration: 600, delay: 420, easing: 'ease-out' }, editable: { content: true } },
       // ===== 纸纤维（极淡）=====
       { id: 'st-bl-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1350, background: `url("${grainSoft(340, 11, 0.5)}")`, opacity: 0.05, mixBlendMode: 'multiply', zIndex: 12 }
     ]

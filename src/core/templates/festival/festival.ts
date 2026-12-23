@@ -3,17 +3,8 @@
 // 覆盖比例：9:16、1:1、3:4、2.35:1（公众号头图）、4:5、2.35:1
 // 装饰全部为原创内联 SVG（不含中文路径，中文一律走 text 元素以便换字换色）
 import type { Template } from '@/types/types'
-import { seededInt } from '../_fx/common'
-
-const seeded = seededInt
-
-const SANS = 'Helvetica, Arial, sans-serif'
-const HEI = '"PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif'
-const SONG = 'Songti SC, SimSun, serif'
-const KAI = 'STKaiti, KaiTi, "Kaiti SC", serif'
-const SERIF = 'Didot, "Bodoni MT", Georgia, serif'
-const MONO = 'Consolas, Menlo, "Courier New", monospace'
-const IMPACT = 'Impact, "Arial Black", Haettenschweiler, sans-serif'
+import { seededInt as seeded, SANS, HEI, SONG, KAITI as KAI, SERIF, MONO, IMPACT, fontTok } from '../_fx/common'
+import { festSpringArt, festMoonArt, festXmasArt, festBirthdayArt, festCountdownArt } from '../_fx/artP6'
 
 /** 散金点：低透明度碎点，给红底/夜底加质感，不铺底所以不抢换色 */
 function confetti(w: number, h: number, n = 60, seed = 41, fill = 'rgba(247,208,116,0.5)') {
@@ -76,10 +67,7 @@ export const festivalTemplates: Template[] = [
         paper: { label: '宣白', default: '#FBF3E7', options: ['#FBF3E7', '#FFFFFF', '#FDF6E3', '#F5E6C8'] },
         ink: { label: '浓墨', default: '#2B1A10', options: ['#2B1A10', '#1C1917', '#431407', '#0F172A'] }
       },
-      fonts: {
-        heading: { label: '标题字体', default: SONG, options: [SONG, KAI, HEI] },
-        sub: { label: '正文字体', default: HEI, options: [HEI, SANS, SERIF, MONO] }
-      }
+      fonts: { heading: fontTok('标题字体', SONG, [SONG, KAI, HEI]), sub: fontTok('正文字体', HEI, [HEI, SANS, SERIF, MONO]) }
     },
     presets: [
       { name: '宫墙红金', colors: { bg: '#9E1B1B', gold: '#F3C969', paper: '#FBF3E7', ink: '#2B1A10' } },
@@ -97,6 +85,7 @@ export const festivalTemplates: Template[] = [
       { id: 'so-lantern-l', type: 'image', src: LANTERN, x: 96, y: 168, width: 170, height: 255, zIndex: 4, animation: { name: 'swing', duration: 6200, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'so-lantern-r', type: 'image', src: LANTERN, x: 814, y: 232, width: 140, height: 210, rotation: 5, zIndex: 4, animation: { name: 'swing', duration: 7400, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'so-knot', type: 'image', src: KNOT, x: 872, y: 560, width: 130, height: 166, opacity: 0.9, zIndex: 4 },
+      { id: 'so-shop', type: 'image', src: festSpringArt(), x: 120, y: 1252, width: 840, height: 220, objectFit: 'fill', zIndex: 4 },
       { id: 'so-year', type: 'text', content: '丙 午 年 · 新 春', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, fontWeight: '500', color: { $t: 'colors.gold' }, letterSpacing: 6, textAlign: 'center', x: 240, y: 566, width: 600, height: 42, zIndex: 5, animation: { name: 'fadeIn', duration: 700, delay: 200 }, editable: { content: true } },
       { id: 'so-rule-t', type: 'shape', shapeKind: 'rect', x: 300, y: 636, width: 480, height: 2, fill: { $t: 'colors.gold' }, opacity: 0.7, zIndex: 5 },
       { id: 'so-title', type: 'text', content: '开 门 红', fontFamily: { $t: 'fonts.heading' }, fontSize: 168, fontWeight: '900', color: { $t: 'colors.paper' }, letterSpacing: 12, textAlign: 'center', x: 120, y: 700, width: 840, height: 200, zIndex: 5, animation: { name: 'inkReveal', duration: 1400 }, editable: { content: true, fontSize: { type: 'range', min: 110, max: 210 }, position: true } },
@@ -122,10 +111,7 @@ export const festivalTemplates: Template[] = [
         ink: { label: '主文字', default: '#F3EEE3', options: ['#F3EEE3', '#FBF6E7', '#E7D8B9', '#FFFFFF'] },
         accent: { label: '桂金', default: '#E7B10A', options: ['#E7B10A', '#D4A24C', '#C2410C', '#F3C969'] }
       },
-      fonts: {
-        heading: { label: '标题字体', default: KAI, options: [KAI, SONG, HEI] },
-        sub: { label: '正文字体', default: SANS, options: [SANS, HEI, SERIF, MONO] }
-      }
+      fonts: { heading: fontTok('标题字体', KAI, [KAI, SONG, HEI]), sub: fontTok('正文字体', SANS, [SANS, HEI, SERIF, MONO]) }
     },
     presets: [
       { name: '夜阑月白', colors: { bg: '#101B33', moon: '#FBF6E7', ink: '#F3EEE3', accent: '#E7B10A' } },
@@ -140,11 +126,11 @@ export const festivalTemplates: Template[] = [
       { id: 'mg-halo', type: 'shape', shapeKind: 'circle', x: 592, y: 70, width: 424, height: 424, fill: 'transparent', border: { color: { $t: 'colors.moon' }, width: 1, style: 'solid' }, opacity: 0.3, zIndex: 2 },
       { id: 'mg-osmanthus', type: 'image', src: OSMANTHUS, x: 40, y: 60, width: 320, height: 200, opacity: 0.95, zIndex: 3 },
       { id: 'mg-osmanthus-b', type: 'image', src: OSMANTHUS, x: 720, y: 864, width: 300, height: 188, rotation: 168, opacity: 0.8, zIndex: 3 },
-      { id: 'mg-rabbit', type: 'image', src: RABBIT, x: 640, y: 470, width: 280, height: 215, zIndex: 3, animation: { name: 'float', duration: 5200, iterationCount: 'infinite', easing: 'ease-in-out' } },
+      { id: 'mg-scene', type: 'image', src: festMoonArt(), x: 596, y: 452, width: 420, height: 480, objectFit: 'fill', zIndex: 3 },
       { id: 'mg-title', type: 'text', content: '月 圆', fontFamily: { $t: 'fonts.heading' }, fontSize: 158, fontWeight: '700', color: { $t: 'colors.ink' }, letterSpacing: 16, x: 98, y: 348, width: 560, height: 180, zIndex: 4, animation: { name: 'inkReveal', duration: 1500 }, editable: { content: true, fontSize: { type: 'range', min: 100, max: 200 }, position: true } },
       { id: 'mg-title-sub', type: 'text', content: 'MID-AUTUMN FESTIVAL', fontFamily: { $t: 'fonts.sub' }, fontSize: 22, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 8, x: 98, y: 552, width: 520, height: 32, zIndex: 4, editable: { content: true } },
       { id: 'mg-rule', type: 'shape', shapeKind: 'rect', x: 98, y: 606, width: 300, height: 2, fill: { $t: 'colors.accent' }, opacity: 0.75, zIndex: 4 },
-      { id: 'mg-desc', type: 'text', content: '桂香浮盏，玉盘当空。\n把想念装进盒里，寄给同看一轮月的人。', fontFamily: { $t: 'fonts.heading' }, fontSize: 34, color: { $t: 'colors.ink' }, opacity: 0.88, lineHeight: 1.75, x: 98, y: 648, width: 560, height: 150, zIndex: 4, animation: { name: 'rise', duration: 900, delay: 500 }, editable: { content: true } },
+      { id: 'mg-desc', type: 'text', content: '桂香浮盏，玉盘当空。\n把想念装进盒里，寄给同看一轮月的人', fontFamily: { $t: 'fonts.heading' }, fontSize: 34, color: { $t: 'colors.ink' }, opacity: 0.88, lineHeight: 1.75, x: 98, y: 648, width: 620, height: 150, zIndex: 4, animation: { name: 'rise', duration: 900, delay: 500 }, editable: { content: true } },
       { id: 'mg-box', type: 'shape', shapeKind: 'rect', x: 98, y: 848, width: 530, height: 118, fill: 'transparent', border: { color: { $t: 'colors.accent' }, width: 2, style: 'dashed' }, borderRadius: 8, zIndex: 4 },
       { id: 'mg-box-l', type: 'text', content: '礼盒预售价　¥ 368　/　双黄白莲 8 件', fontFamily: { $t: 'fonts.sub' }, fontSize: 28, color: { $t: 'colors.accent' }, textAlign: 'center', x: 118, y: 884, width: 490, height: 44, zIndex: 5, editable: { content: true } },
       { id: 'mg-date', type: 'text', content: '农历八月十五　·　09 月 25 日　·　限量 500 盒', fontFamily: { $t: 'fonts.sub' }, fontSize: 24, color: { $t: 'colors.ink' }, opacity: 0.66, x: 98, y: 998, width: 620, height: 34, zIndex: 5, editable: { content: true } },
@@ -164,10 +150,7 @@ export const festivalTemplates: Template[] = [
         accent: { label: '秋朱', default: '#C2410C', options: ['#C2410C', '#B91C1C', '#7C2D12', '#A3752C'] },
         faint: { label: '淡赭', default: '#8A7B63', options: ['#8A7B63', '#A8A29E', '#78716C', '#57534E'] }
       },
-      fonts: {
-        heading: { label: '节气字体', default: SONG, options: [SONG, KAI, HEI] },
-        sub: { label: '正文字体', default: HEI, options: [HEI, SANS, SERIF, MONO] }
-      }
+      fonts: { heading: fontTok('节气字体', SONG, [SONG, KAI, HEI]), sub: fontTok('正文字体', HEI, [HEI, SANS, SERIF, MONO]) }
     },
     presets: [
       { name: '米纸赭秋', colors: { bg: '#F3EEE3', ink: '#2B2B2B', accent: '#C2410C', faint: '#8A7B63' } },
@@ -211,10 +194,7 @@ export const festivalTemplates: Template[] = [
         red: { label: '圣诞红', default: '#B91C1C', options: ['#B91C1C', '#DC2626', '#C2410C', '#991B1B'] },
         gold: { label: '烛金', default: '#E7B10A', options: ['#E7B10A', '#F3C969', '#D4A24C', '#FDE68A'] }
       },
-      fonts: {
-        heading: { label: '标题字体', default: HEI, options: [HEI, SONG, KAI, SERIF] },
-        sub: { label: '正文字体', default: SANS, options: [SANS, HEI, SERIF, MONO] }
-      }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG, KAI, SERIF]), sub: fontTok('正文字体', SANS, [SANS, HEI, SERIF, MONO]) }
     },
     presets: [
       { name: '松夜红金', colors: { bg: '#0E2A22', cream: '#FBF6E7', red: '#B91C1C', gold: '#E7B10A' } },
@@ -228,7 +208,7 @@ export const festivalTemplates: Template[] = [
       { id: 'xm-snow', type: 'image', src: confetti(1740, 706, 96, 57, 'rgba(251,246,231,0.6)'), x: 30, y: 30, width: 1740, height: 706, objectFit: 'fill', zIndex: 2 },
       { id: 'xm-pine-tl', type: 'image', src: PINE, x: 60, y: 34, width: 340, height: 170, zIndex: 3 },
       { id: 'xm-pine-br', type: 'image', src: PINE, x: 1400, y: 562, width: 340, height: 170, rotation: 180, zIndex: 3 },
-      { id: 'xm-gift', type: 'image', src: GIFT, x: 1330, y: 232, width: 300, height: 260, zIndex: 3, animation: { name: 'float', duration: 5400, iterationCount: 'infinite', easing: 'ease-in-out' }, editable: { position: true, size: { type: 'scale' } } },
+      { id: 'xm-market', type: 'image', src: festXmasArt(), x: 1150, y: 168, width: 560, height: 340, objectFit: 'fill', zIndex: 3 },
       { id: 'xm-kicker', type: 'text', content: 'MERRY CHRISTMAS · VOL.05', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, fontWeight: '700', color: { $t: 'colors.gold' }, letterSpacing: 12, x: 132, y: 186, width: 800, height: 36, zIndex: 4, editable: { content: true } },
       { id: 'xm-title', type: 'text', content: '圣诞手作市集', fontFamily: { $t: 'fonts.heading' }, fontSize: 112, fontWeight: '900', color: { $t: 'colors.cream' }, letterSpacing: 4, x: 128, y: 236, width: 1080, height: 132, zIndex: 4, animation: { name: 'slideInLeft', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 76, max: 140 }, position: true } },
       { id: 'xm-desc', type: 'text', content: '松枝、热红酒与 42 个手作摊位，在钟楼广场点亮冬夜。', fontFamily: { $t: 'fonts.sub' }, fontSize: 32, color: { $t: 'colors.cream' }, opacity: 0.85, x: 134, y: 392, width: 1060, height: 46, zIndex: 4, editable: { content: true } },
@@ -252,10 +232,7 @@ export const festivalTemplates: Template[] = [
         accent: { label: '糖霜', default: '#FBCFE8', options: ['#FBCFE8', '#FDE68A', '#D9F99D', '#BAE6FD', '#DDD6FE'] },
         ink: { label: '字色', default: '#3F3F46', options: ['#3F3F46', '#1C1917', '#78350F', '#0F172A'] }
       },
-      fonts: {
-        heading: { label: '标题字体', default: HEI, options: [HEI, SONG, SANS, IMPACT] },
-        sub: { label: '正文字体', default: SANS, options: [SANS, HEI, SERIF, KAI] }
-      }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG, SANS, IMPACT]), sub: fontTok('正文字体', SANS, [SANS, HEI, SERIF, KAI]) }
     },
     presets: [
       { name: '蜜桃粉糖', colors: { bg: '#FDF2F8', primary: '#DB2777', accent: '#FBCFE8', ink: '#3F3F46' } },
@@ -270,7 +247,7 @@ export const festivalTemplates: Template[] = [
       { id: 'bc-kicker', type: 'text', content: 'HAPPY BIRTHDAY TO YOU', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, fontWeight: '700', color: { $t: 'colors.primary' }, letterSpacing: 10, textAlign: 'center', x: 180, y: 214, width: 720, height: 36, zIndex: 3, editable: { content: true } },
       { id: 'bc-age', type: 'text', content: '3', fontFamily: { $t: 'fonts.heading' }, fontSize: 300, fontWeight: '900', color: { $t: 'colors.ink' }, textAlign: 'center', x: 300, y: 240, width: 480, height: 320, zIndex: 3, animation: { name: 'zoomIn', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 180, max: 380 } } },
       { id: 'bc-age-unit', type: 'text', content: '岁', fontFamily: { $t: 'fonts.heading' }, fontSize: 56, fontWeight: '700', color: { $t: 'colors.primary' }, x: 700, y: 430, width: 90, height: 74, zIndex: 4, editable: { content: true } },
-      { id: 'bc-cake', type: 'image', src: CAKE, x: 370, y: 560, width: 340, height: 300, zIndex: 4, animation: { name: 'float', duration: 5600, iterationCount: 'infinite', easing: 'ease-in-out' }, editable: { position: true, size: { type: 'scale' } } },
+      { id: 'bc-scene', type: 'image', src: festBirthdayArt(), x: 320, y: 520, width: 440, height: 360, objectFit: 'fill', zIndex: 3 },
       { id: 'bc-name', type: 'text', content: '小 满', fontFamily: { $t: 'fonts.heading' }, fontSize: 92, fontWeight: '900', color: { $t: 'colors.ink' }, letterSpacing: 8, textAlign: 'center', x: 200, y: 902, width: 680, height: 110, zIndex: 4, editable: { content: true, fontSize: { type: 'range', min: 60, max: 120 } } },
       { id: 'bc-rule-l', type: 'shape', shapeKind: 'rect', x: 240, y: 1052, width: 240, height: 2, fill: { $t: 'colors.primary' }, opacity: 0.5, zIndex: 4 },
       { id: 'bc-rule-r', type: 'shape', shapeKind: 'rect', x: 600, y: 1052, width: 240, height: 2, fill: { $t: 'colors.primary' }, opacity: 0.5, zIndex: 4 },
@@ -292,11 +269,7 @@ export const festivalTemplates: Template[] = [
         gold: { label: '烟花金', default: '#FDE68A', options: ['#FDE68A', '#E7B10A', '#F3C969', '#FB923C'] },
         neon: { label: '霓虹', default: '#F472B6', options: ['#F472B6', '#22D3EE', '#A3E635', '#FB7185'] }
       },
-      fonts: {
-        number: { label: '数字字体', default: IMPACT, options: [IMPACT, SERIF, MONO, SANS] },
-        heading: { label: '标题字体', default: HEI, options: [HEI, SONG, KAI] },
-        sub: { label: '正文字体', default: SANS, options: [SANS, HEI, MONO] }
-      }
+      fonts: { number: fontTok('数字字体', IMPACT, [IMPACT, SERIF, MONO, SANS]), heading: fontTok('标题字体', HEI, [HEI, SONG, KAI]), sub: fontTok('正文字体', SANS, [SANS, HEI, MONO]) }
     },
     presets: [
       { name: '午夜金霓', colors: { bg: '#080B1A', ink: '#F8FAFC', gold: '#FDE68A', neon: '#F472B6' } },
@@ -310,13 +283,14 @@ export const festivalTemplates: Template[] = [
       { id: 'ny-fw-r', type: 'image', src: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520">${burst(260, 260, 250, 22, '%23F472B6', 29)}</svg>`, x: 1300, y: 120, width: 460, height: 460, zIndex: 1, opacity: 0.8, animation: { name: 'sparkle', duration: 4100, iterationCount: 'infinite' } },
       { id: 'ny-fw-s', type: 'image', src: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">${burst(150, 150, 140, 16, '%23F8FAFC', 53)}</svg>`, x: 640, y: 40, width: 260, height: 260, zIndex: 1, opacity: 0.5, animation: { name: 'twinkle', duration: 2600, iterationCount: 'infinite', delay: 700 } },
       { id: 'ny-sparkle', type: 'image', src: confetti(1740, 706, 70, 91, 'rgba(253,230,138,0.55)'), x: 30, y: 30, width: 1740, height: 706, objectFit: 'fill', zIndex: 2 },
+      { id: 'ny-city', type: 'image', src: festCountdownArt(), x: 0, y: 560, width: 1800, height: 206, objectFit: 'fill', zIndex: 2 },
       { id: 'ny-year', type: 'text', content: '2026', fontFamily: { $t: 'fonts.number' }, fontSize: 300, fontWeight: '400', color: { $t: 'colors.ink' }, letterSpacing: 10, textAlign: 'center', x: 300, y: 176, width: 1200, height: 320, zIndex: 3, animation: { name: 'zoomIn', duration: 1100 }, editable: { content: true, fontSize: { type: 'range', min: 200, max: 380 } } },
       { id: 'ny-hair-l', type: 'shape', shapeKind: 'rect', x: 320, y: 536, width: 420, height: 2, fill: { $t: 'colors.gold' }, opacity: 0.75, zIndex: 3 },
       { id: 'ny-hair-r', type: 'shape', shapeKind: 'rect', x: 1060, y: 536, width: 420, height: 2, fill: { $t: 'colors.gold' }, opacity: 0.75, zIndex: 3 },
       { id: 'ny-dot-l', type: 'shape', shapeKind: 'circle', x: 758, y: 528, width: 16, height: 16, fill: { $t: 'colors.neon' }, zIndex: 3 },
       { id: 'ny-dot-r', type: 'shape', shapeKind: 'circle', x: 1026, y: 528, width: 16, height: 16, fill: { $t: 'colors.neon' }, zIndex: 3 },
       { id: 'ny-title', type: 'text', content: '新 年 快 乐', fontFamily: { $t: 'fonts.heading' }, fontSize: 68, fontWeight: '900', color: { $t: 'colors.gold' }, letterSpacing: 16, textAlign: 'center', x: 400, y: 572, width: 1000, height: 86, zIndex: 3, animation: { name: 'fadeInUp', duration: 800, delay: 600 }, editable: { content: true, fontSize: { type: 'range', min: 48, max: 92 } } },
-      { id: 'ny-sub', type: 'text', content: '所有旧故事都在此清算，所有新冒险从零点开始。', fontFamily: { $t: 'fonts.sub' }, fontSize: 28, color: { $t: 'colors.ink' }, opacity: 0.78, textAlign: 'center', x: 400, y: 670, width: 1000, height: 40, zIndex: 3, editable: { content: true } },
+      { id: 'ny-sub', type: 'text', content: '把去年没说完的话，留到零点慢慢说。', fontFamily: { $t: 'fonts.sub' }, fontSize: 28, color: { $t: 'colors.ink' }, opacity: 0.78, textAlign: 'center', x: 400, y: 670, width: 1000, height: 40, zIndex: 3, editable: { content: true } },
       { id: 'ny-count', type: 'text', content: 'COUNTDOWN · 23 : 59 : 59', fontFamily: { $t: 'fonts.sub' }, fontSize: 24, fontWeight: '700', color: { $t: 'colors.neon' }, letterSpacing: 6, x: 60, y: 686, width: 520, height: 34, zIndex: 3, editable: { content: true } },
       { id: 'ny-brand', type: 'text', content: 'NIGHT WATCH 03　·　城市天台观测站', fontFamily: { $t: 'fonts.sub' }, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.5, letterSpacing: 2, textAlign: 'right', x: 1220, y: 688, width: 520, height: 34, zIndex: 3 }
     ]

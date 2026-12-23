@@ -1,4 +1,6 @@
 // src/core/templates/emotional/emotional-neon.ts —— 都市霓虹孤独
+import { IMPACT_SANS, fontTok } from '../_fx/common'
+import { neonCityArt } from '../_fx/artP2'
 import type { Template } from '@/types/types'
 
 // 霓虹灯管招牌框
@@ -16,17 +18,17 @@ export const emotionalNeonTemplate: Template = {
   tokens: {
     colors: {
       bg: { label: '夜幕', default: '#0A0A12', options: ['#0A0A12', '#0F0F1A', '#05050A', '#0C1220', '#020617'] },
-      primary: { label: '霓虹粉', default: '#F0ABFC', options: ['#F0ABFC', '#E879F9', '#F5D0FE', '#22D3EE', '#A5F3FC'] },
+      primary: { label: '霓虹粉', default: '#FF6B9D', options: ['#F0ABFC', '#E879F9', '#F5D0FE', '#22D3EE', '#A5F3FC'] },
       accent: { label: '路灯黄', default: '#FDE047', options: ['#FDE047', '#FACC15', '#FEF08A', '#FB923C', '#818CF8'] },
       extra: { label: '橱窗青', default: '#67E8F9', options: ['#67E8F9', '#22D3EE', '#A5F3FC', '#F472B6', '#F0ABFC'] }
     },
-    fonts: { heading: { label: '标题字体', default: "'Microsoft YaHei', 'PingFang SC', sans-serif", options: ["'Microsoft YaHei', 'PingFang SC', sans-serif", "'Courier New', monospace", 'Impact, sans-serif'] } }
+    fonts: { heading: fontTok('标题字体', "'Microsoft YaHei', 'PingFang SC', sans-serif", ["'Microsoft YaHei', 'PingFang SC', sans-serif", "'Courier New', monospace", IMPACT_SANS]) }
   },
   presets: [
-    { name: '霓虹粉紫', colors: { bg: '#0A0A12', primary: '#F0ABFC', accent: '#FDE047', extra: '#67E8F9' } },
+    { name: '霓虹粉黄', colors: { bg: '#0A0A12', primary: '#FF6B9D', accent: '#FDE047', extra: '#67E8F9' } },
     { name: '青橙夜行', colors: { bg: '#0C1220', primary: '#22D3EE', accent: '#FB923C', extra: '#F472B6' } },
-    { name: '冰蓝寂夜', colors: { bg: '#020617', primary: '#A5F3FC', accent: '#818CF8', extra: '#F0ABFC' } },
-    { name: '粉金夜窗', colors: { bg: '#0F0F1A', primary: '#E879F9', accent: '#FACC15', extra: '#A5F3FC' } }
+    { name: '冰蓝寂夜', colors: { bg: '#020617', primary: '#A5F3FC', accent: '#F2B33D', extra: '#FF8FAB' } },
+    { name: '粉金夜窗', colors: { bg: '#0F0F1A', primary: '#FF7A9E', accent: '#FACC15', extra: '#A5F3FC' } }
   ],
   canvas: {
     virtualWidth: 1000, virtualHeight: 1000, defaultWidth: 1000, defaultHeight: 1000, backgroundColor: { $t: 'colors.bg' },
@@ -35,6 +37,7 @@ export const emotionalNeonTemplate: Template = {
   elements: [
     { id: 'rain-layer', type: 'image', src: RAIN_SVG, objectFit: 'contain', x: 0, y: 0, width: 1000, height: 1000, zIndex: 0, animation: { name: 'drift', duration: 18000, iterationCount: 'infinite' } },
     { id: 'moon', type: 'image', src: MOON_SLIVER_SVG, objectFit: 'contain', x: 810, y: 60, width: 120, height: 120, opacity: 0.85, zIndex: 1, animation: { name: 'float', duration: 9000, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
+    { id: 'neon-city', type: 'image', src: neonCityArt('#FF6B9D', '#FDE047', '#67E8F9'), objectFit: 'fill', x: 0, y: 0, width: 1000, height: 1000, zIndex: 1 },
     { id: 'wire', type: 'image', src: WIRE_SVG, objectFit: 'contain', x: 50, y: 470, width: 900, height: 90, zIndex: 2, animation: { name: 'fadeIn', duration: 1200, delay: 500 } },
     { id: 'win-1', group: 'win-', type: 'shape', shapeKind: 'rect', x: 265, y: 515, width: 10, height: 10, fill: { $t: 'colors.accent' }, zIndex: 2, animation: { name: 'pulse', duration: 2100, iterationCount: 'infinite' } },
     { id: 'win-2', group: 'win-', type: 'shape', shapeKind: 'rect', x: 625, y: 475, width: 10, height: 10, fill: { $t: 'colors.accent' }, zIndex: 2, animation: { name: 'pulse', duration: 1700, delay: 600, iterationCount: 'infinite' } },
@@ -42,8 +45,8 @@ export const emotionalNeonTemplate: Template = {
     { id: 'win-4', group: 'win-', type: 'shape', shapeKind: 'rect', x: 95, y: 605, width: 10, height: 10, fill: { $t: 'colors.extra' }, zIndex: 2, animation: { name: 'pulse', duration: 1900, delay: 350, iterationCount: 'infinite' } },
     { id: 'neon-frame', type: 'image', src: NEON_FRAME_SVG, objectFit: 'contain', x: 120, y: 70, width: 760, height: 320, zIndex: 2, animation: { name: 'shimmer', duration: 3400, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
     { id: 'neon-line', type: 'shape', shapeKind: 'line', x: 150, y: 250, width: 700, height: 3, border: { color: { $t: 'colors.primary' }, width: 3 }, opacity: 0.5, zIndex: 2 },
-    { id: 'title-main', type: 'text', content: '人潮汹涌\n我独自亮着', fontFamily: { $t: 'fonts.heading' }, fontSize: 84, fontWeight: '900', color: { $t: 'colors.primary' }, lineHeight: 1.5, letterSpacing: 8, textAlign: 'center', x: 150, y: 100, width: 700, height: 260, zIndex: 3, shadow: { color: 'rgba(240,171,252,0.55)', blur: 32, offsetX: 0, offsetY: 0 }, animation: { name: 'glow', duration: 2000, iterationCount: 'infinite' }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 108 }, position: true } },
+    { id: 'title-main', type: 'text', content: '人潮汹涌\n我独自亮着', fontFamily: { $t: 'fonts.heading' }, fontSize: 84, fontWeight: '900', color: { $t: 'colors.primary' }, lineHeight: 1.5, letterSpacing: 8, textAlign: 'center', x: 150, y: 100, width: 700, height: 260, zIndex: 3, shadow: { color: 'rgba(255,107,157,0.55)', blur: 32, offsetX: 0, offsetY: 0 }, animation: { name: 'glow', duration: 2000, iterationCount: 'infinite' }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 108 }, position: true } },
     { id: 'title-sub', type: 'text', content: '孤独不是没人陪，是心里有盏灯没人看见', fontFamily: { $t: 'fonts.heading' }, fontSize: 27, fontWeight: '400', color: { $t: 'colors.accent' }, letterSpacing: 3, textAlign: 'center', x: 170, y: 380, width: 660, height: 45, zIndex: 3, animation: { name: 'inkReveal', duration: 1500, delay: 400 }, editable: { content: true } },
-    { id: 'ticker', type: 'text', content: 'LAST TRAIN 23:47 · CITY LIGHTS · ALONE TOGETHER', fontFamily: "'Courier New', monospace", fontSize: 16, fontWeight: '600', color: { $t: 'colors.extra' }, letterSpacing: 4, textAlign: 'center', x: 200, y: 440, width: 600, height: 30, zIndex: 3, animation: { name: 'pulse', duration: 3000, iterationCount: 'infinite' }, editable: { content: true } }
+    { id: 'ticker', type: 'text', content: 'LAST TRAIN 23:47 · CITY LIGHTS · ALONE TOGETHER', fontFamily: "'Courier New', monospace", fontSize: 18, fontWeight: '600', color: { $t: 'colors.extra' }, letterSpacing: 4, textAlign: 'center', x: 200, y: 440, width: 600, height: 30, zIndex: 3, animation: { name: 'pulse', duration: 3000, iterationCount: 'infinite' }, editable: { content: true } }
   ]
 }

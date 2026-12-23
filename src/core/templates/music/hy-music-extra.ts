@@ -5,14 +5,16 @@
 import type { Template } from '@/types/types'
 import { HEI, SONG, MONO, IMPACT, SANS } from '../_fx/trend'
 import { dotsBg } from '../knowledge/_decor'
-import { svgUri } from '../_fx/common'
+import { svgUri, fontTok } from '../_fx/common'
+import { festivalStageArt, podStudioArt, battleVinylArt, yearlistRecordsArt, lyricMoonArt } from '../_fx/artP5'
 
 export const hyMusicExtraTemplates: Template[] = [
   // 1. 播客片头封面 —— 竖版声波：麦克风虚位 + 5 根脉冲声波条 + 主播信息
   {
-    id: 'hy-music-pod-intro', name: '播客片头封面', version: '1.0.0', category: 'music',
+    // 电容麦 + 防喷罩 + 悬臂耳机，标题压半透明面板
+    id: 'hy-music-pod-intro', name: '播客片头封面', version: '2.0.0', category: 'music',
     tags: ['hy', 'music', 'podcast', '播客', '1:1'],
-    thumbnail: svgUri('<rect width="100" height="100" fill="%231A1420"/><rect x="10" y="12" width="26" height="4" rx="2" fill="%23D96C4F"/><rect x="10" y="21" width="34" height="11" rx="1" fill="%23F6EFE3"/><rect x="10" y="37" width="28" height="11" rx="1" fill="%23F6EFE3" opacity="0.75"/><circle cx="42" cy="58" r="20" fill="none" stroke="%23A29394" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="14" y="82" width="5" height="12" rx="2" fill="%23E8B04B"/><rect x="22" y="76" width="5" height="18" rx="2" fill="%23E8B04B" opacity="0.85"/><rect x="30" y="70" width="5" height="24" rx="2" fill="%23D96C4F"/><rect x="38" y="78" width="5" height="16" rx="2" fill="%23E8B04B" opacity="0.7"/><rect x="46" y="84" width="5" height="10" rx="2" fill="%23A29394" opacity="0.6"/>', 100, 100),
+    thumbnail: svgUri('<rect width="100" height="100" fill="%231A1420"/><rect x="56" y="34" width="20" height="46" rx="10" fill="%238A7280"/><circle cx="66" cy="57" r="24" fill="none" stroke="%23D96C4F" stroke-width="3"/><circle cx="36" cy="58" r="14" fill="none" stroke="%23F6EFE3" stroke-width="3" opacity="0.7"/><rect x="8" y="10" width="44" height="10" rx="2" fill="%23F6EFE3"/><rect x="8" y="24" width="38" height="10" rx="2" fill="%23E8B04B"/>', 100, 100),
     tokens: {
       colors: {
         bg: { label: '底色', default: '#1A1420', options: ['#1A1420', '#141C1A', '#201419', '#131A26'] },
@@ -21,38 +23,26 @@ export const hyMusicExtraTemplates: Template[] = [
         accent2: { label: '陶土红', default: '#D96C4F', options: ['#D96C4F', '#3F9E7E', '#C65C7E', '#4A7BC9'] },
         dim: { label: '弱文字', default: '#A29394', options: ['#A29394', '#7E988C', '#A88F94', '#8493AC'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '暖金夜话', colors: { bg: '#1A1420', ink: '#F6EFE3', accent: '#E8B04B', accent2: '#D96C4F', dim: '#A29394' } },
-      { name: '苔绿清晨', colors: { bg: '#141C1A', ink: '#EAF2EA', accent: '#57B98A', accent2: '#3F9E7E', dim: '#7E988C' } },
-      { name: '玫瑰夜听', colors: { bg: '#201419', ink: '#F6EAEE', accent: '#E8748C', accent2: '#C65C7E', dim: '#A88F94' } },
-      { name: '蓝调电台', colors: { bg: '#131A26', ink: '#E9F0FA', accent: '#5B9BEB', accent2: '#4A7BC9', dim: '#8493AC' } }
+      { name: '琥珀深夜', colors: { bg: '#1E1712', ink: '#F6EFE3', accent: '#E8A03D', accent2: '#C8552F', dim: '#A89888' } },
+      { name: '陶土黄昏', colors: { bg: '#201419', ink: '#F6EFE3', accent: '#D98A4B', accent2: '#B4503A', dim: '#A88F84' } },
+      { name: '暖棕电台', colors: { bg: '#17120E', ink: '#F2E8D8', accent: '#D9A441', accent2: '#A85B43', dim: '#9A8A76' } }
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1080, defaultWidth: 1080, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'mp-glow', type: 'overlay', background: 'radial-gradient(60% 58% at 50% 38%, rgba(232,176,75,0.24) 0%, rgba(232,176,75,0) 70%)', mixBlendMode: 'screen', opacity: 0.9, x: 0, y: 0, width: 1080, height: 1080, zIndex: 1 },
-      { id: 'mp-dots', type: 'image', src: dotsBg(1080, 1080, 44, 'rgba(255,255,255,0.05)'), x: 0, y: 0, width: 1080, height: 1080, objectFit: 'fill', zIndex: 1 },
-      { id: 'mp-no', type: 'text', content: 'EP.042', fontFamily: MONO, fontSize: 24, fontWeight: 700, letterSpacing: 8, color: { $t: 'colors.accent2' }, x: 88, y: 80, width: 400, height: 34, zIndex: 4 },
-      { id: 'mp-kicker', type: 'text', content: 'PODCAST INTRO · 深夜漫谈', fontFamily: MONO, fontSize: 30, fontWeight: 700, letterSpacing: 5, color: { $t: 'colors.accent' }, x: 88, y: 170, width: 820, height: 44, zIndex: 4, animation: { name: 'fadeIn', duration: 420 }, editable: { content: true } },
-      { id: 'mp-title', type: 'text', content: '睡前听一耳\n最近听的歌', fontFamily: { $t: 'fonts.heading' }, fontSize: 128, fontWeight: 900, lineHeight: 1.16, color: { $t: 'colors.ink' }, x: 88, y: 280, width: 880, height: 350, zIndex: 5, animation: { name: 'fadeInUp', duration: 520, delay: 130 }, editable: { content: true, fontSize: { type: 'range', min: 96, max: 140 } } },
-      { id: 'mp-ring', type: 'shape', shapeKind: 'circle', x: 340, y: 550, width: 400, height: 400, border: { width: 1, color: { $t: 'colors.dim' } }, opacity: 0.4, zIndex: 2 },
-      { id: 'mp-mic', type: 'shape', shapeKind: 'circle', x: 390, y: 600, width: 300, height: 300, border: { width: 4, style: 'dashed', color: { $t: 'colors.dim' } }, zIndex: 3 },
-      { id: 'mp-mic-t', type: 'text', content: 'MIC SLOT', fontFamily: MONO, fontSize: 24, letterSpacing: 6, color: { $t: 'colors.dim' }, textAlign: 'center', x: 390, y: 880, width: 300, height: 34, zIndex: 4, editable: { content: true } },
-      { id: 'mp-w1', group: 'mp-w', type: 'shape', shapeKind: 'rect', x: 200, y: 960, width: 28, height: 60, borderRadius: 14, fill: { $t: 'colors.accent' }, zIndex: 4, animation: { name: 'pulse', duration: 900, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'mp-w2', group: 'mp-w', type: 'shape', shapeKind: 'rect', x: 250, y: 940, width: 28, height: 100, borderRadius: 14, fill: { $t: 'colors.accent' }, opacity: 0.85, zIndex: 4, animation: { name: 'pulse', duration: 900, delay: 150, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'mp-w3', group: 'mp-w', type: 'shape', shapeKind: 'rect', x: 300, y: 920, width: 28, height: 140, borderRadius: 14, fill: { $t: 'colors.accent2' }, zIndex: 4, animation: { name: 'pulse', duration: 900, delay: 300, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'mp-w4', group: 'mp-w', type: 'shape', shapeKind: 'rect', x: 350, y: 945, width: 28, height: 90, borderRadius: 14, fill: { $t: 'colors.accent' }, opacity: 0.7, zIndex: 4, animation: { name: 'pulse', duration: 900, delay: 450, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'mp-w5', group: 'mp-w', type: 'shape', shapeKind: 'rect', x: 400, y: 970, width: 28, height: 40, borderRadius: 14, fill: { $t: 'colors.dim' }, opacity: 0.6, zIndex: 4, animation: { name: 'pulse', duration: 900, delay: 600, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'mp-host', type: 'text', content: '主播 · 阿禾 & 小满', fontFamily: HEI, fontSize: 36, color: { $t: 'colors.dim' }, x: 560, y: 630, width: 440, height: 48, zIndex: 4, editable: { content: true } },
-      { id: 'mp-len', type: 'text', content: '时长 47:20 · 每周三更新', fontFamily: HEI, fontSize: 24, color: { $t: 'colors.dim' }, x: 560, y: 726, width: 440, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'mp-p1', type: 'shape', shapeKind: 'rect', x: 760, y: 80, width: 232, height: 56, borderRadius: 28, border: { width: 2, color: { $t: 'colors.accent' } }, zIndex: 4 },
-      { id: 'mp-p1-t', type: 'text', content: '音乐', fontFamily: HEI, fontSize: 24, color: { $t: 'colors.accent' }, textAlign: 'center', x: 760, y: 96, width: 232, height: 36, zIndex: 5, editable: { content: true } },
-      { id: 'mp-p2', type: 'shape', shapeKind: 'rect', x: 760, y: 156, width: 232, height: 56, borderRadius: 28, border: { width: 2, color: { $t: 'colors.accent2' } }, zIndex: 4 },
-      { id: 'mp-p2-t', type: 'text', content: '闲聊', fontFamily: HEI, fontSize: 24, color: { $t: 'colors.accent2' }, textAlign: 'center', x: 760, y: 172, width: 232, height: 36, zIndex: 5, editable: { content: true } },
-      { id: 'mp-date', type: 'text', content: '2026 · 第 42 期', fontFamily: MONO, fontSize: 24, letterSpacing: 4, color: { $t: 'colors.dim' }, x: 88, y: 1020, width: 400, height: 32, zIndex: 4 },
-      { id: 'mp-note-t', type: 'text', content: '♪', fontFamily: SANS, fontSize: 60, color: { $t: 'colors.accent' }, x: 960, y: 870, width: 80, height: 80, zIndex: 4, animation: { name: 'float', duration: 3800, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'mp-note', type: 'text', content: 'HY · POD NOTE', fontFamily: MONO, fontSize: 20, letterSpacing: 4, color: { $t: 'colors.accent2' }, opacity: 0.6, x: 760, y: 1020, width: 300, height: 30, zIndex: 4 }
+      { id: 'mp-art', type: 'image', src: podStudioArt(), x: 0, y: 0, width: 1080, height: 1080, objectFit: 'fill', zIndex: 1, animation: { name: 'fadeIn', duration: 700 } },
+      { id: 'mp-panel', type: 'shape', shapeKind: 'rect', x: 52, y: 52, width: 560, height: 356, borderRadius: 30, fill: { $t: 'colors.bg' }, opacity: 0.82, zIndex: 4 },
+      { id: 'mp-kicker', type: 'text', content: 'PODCAST · 深夜漫谈', fontFamily: HEI, fontSize: 27, fontWeight: 700, letterSpacing: 5, color: { $t: 'colors.accent' }, x: 92, y: 92, width: 540, height: 38, zIndex: 5, editable: { content: true } },
+      { id: 'mp-title', type: 'text', content: '睡前听一耳\n最近听的歌', fontFamily: { $t: 'fonts.heading' }, fontSize: 92, fontWeight: 900, lineHeight: 1.18, color: { $t: 'colors.ink' }, x: 88, y: 150, width: 560, height: 230, zIndex: 6, animation: { name: 'fadeInUp', duration: 700 }, editable: { content: true, fontSize: { type: 'range', min: 68, max: 112 } } },
+      { id: 'mp-host', type: 'text', content: '主播 · 阿禾 & 小满', fontFamily: HEI, fontSize: 32, color: { $t: 'colors.dim' }, x: 92, y: 366, width: 480, height: 44, zIndex: 6, editable: { content: true } },
+      { id: 'mp-p1', type: 'shape', shapeKind: 'rect', x: 292, y: 884, width: 158, height: 62, borderRadius: 999, border: { width: 3, color: { $t: 'colors.accent' } }, zIndex: 6 },
+      { id: 'mp-p1-t', type: 'text', content: '音乐', fontFamily: HEI, fontSize: 30, fontWeight: 700, color: { $t: 'colors.accent' }, textAlign: 'center', x: 292, y: 897, width: 158, height: 40, zIndex: 7, editable: { content: true } },
+      { id: 'mp-p2', type: 'shape', shapeKind: 'rect', x: 470, y: 884, width: 158, height: 62, borderRadius: 999, border: { width: 3, color: { $t: 'colors.accent2' } }, zIndex: 6 },
+      { id: 'mp-p2-t', type: 'text', content: '闲聊', fontFamily: HEI, fontSize: 30, fontWeight: 700, color: { $t: 'colors.accent2' }, textAlign: 'center', x: 470, y: 897, width: 158, height: 40, zIndex: 7, editable: { content: true } },
+      { id: 'mp-foot', type: 'text', content: '每周三晚更新 · 戴耳机听', fontFamily: HEI, fontSize: 28, color: { $t: 'colors.dim' }, textAlign: 'right', x: 560, y: 978, width: 456, height: 38, zIndex: 6, editable: { content: true } }
     ]
   },
 
@@ -69,7 +59,7 @@ export const hyMusicExtraTemplates: Template[] = [
         accent2: { label: '湖蓝', default: '#4FA3E8', options: ['#4FA3E8', '#3F9E7E', '#C65C9A', '#5A86D6'] },
         dim: { label: '弱文字', default: '#8E8E9C', options: ['#8E8E9C', '#7E988C', '#9A8E96', '#8493AC'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '玫红对湖蓝', colors: { bg: '#14141C', ink: '#F2F0EA', accent: '#E0526B', accent2: '#4FA3E8', dim: '#8E8E9C' } },
@@ -81,11 +71,11 @@ export const hyMusicExtraTemplates: Template[] = [
     elements: [
       { id: 'cb-glow-l', type: 'overlay', background: 'linear-gradient(90deg, rgba(224,82,107,0.26) 0%, rgba(224,82,107,0) 55%)', mixBlendMode: 'screen', opacity: 0.9, x: 0, y: 0, width: 1920, height: 1080, zIndex: 1 },
       { id: 'cb-glow-r', type: 'overlay', background: 'linear-gradient(270deg, rgba(79,163,232,0.26) 0%, rgba(79,163,232,0) 55%)', mixBlendMode: 'screen', opacity: 0.9, x: 0, y: 0, width: 1920, height: 1080, zIndex: 1 },
-      { id: 'cb-dots', type: 'image', src: dotsBg(1920, 1080, 56, 'rgba(255,255,255,0.04)'), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1 },
+      { id: 'cb-art', type: 'image', src: battleVinylArt(), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 2, opacity: 0.92 },
       { id: 'cb-kicker-l', type: 'text', content: 'ORIGINAL · 原唱', fontFamily: MONO, fontSize: 30, fontWeight: 700, letterSpacing: 6, color: { $t: 'colors.accent' }, x: 120, y: 90, width: 700, height: 44, zIndex: 4, animation: { name: 'fadeIn', duration: 420 }, editable: { content: true } },
       { id: 'cb-kicker-r', type: 'text', content: 'COVER · 翻唱', fontFamily: MONO, fontSize: 30, fontWeight: 700, letterSpacing: 6, color: { $t: 'colors.accent2' }, x: 1100, y: 90, width: 700, height: 44, zIndex: 4, animation: { name: 'fadeIn', duration: 420 }, editable: { content: true } },
-      { id: 'cb-title-l', type: 'text', content: '原版编曲', fontFamily: { $t: 'fonts.heading' }, fontSize: 110, fontWeight: 900, color: { $t: 'colors.ink' }, x: 120, y: 160, width: 760, height: 150, zIndex: 5, animation: { name: 'fadeInUp', duration: 520, delay: 130 }, editable: { content: true } },
-      { id: 'cb-title-r', type: 'text', content: '这版更戳我', fontFamily: { $t: 'fonts.heading' }, fontSize: 110, fontWeight: 900, color: { $t: 'colors.accent2' }, x: 1100, y: 160, width: 700, height: 150, zIndex: 5, animation: { name: 'fadeInUp', duration: 520, delay: 200 }, editable: { content: true } },
+      { id: 'cb-title-l', type: 'text', content: '原版钢琴版', fontFamily: { $t: 'fonts.heading' }, fontSize: 110, fontWeight: 900, color: { $t: 'colors.ink' }, x: 120, y: 160, width: 760, height: 150, zIndex: 5, animation: { name: 'fadeInUp', duration: 520, delay: 130 }, editable: { content: true } },
+      { id: 'cb-title-r', type: 'text', content: '翻唱弦乐版', fontFamily: { $t: 'fonts.heading' }, fontSize: 110, fontWeight: 900, color: { $t: 'colors.accent2' }, x: 1100, y: 160, width: 700, height: 150, zIndex: 5, animation: { name: 'fadeInUp', duration: 520, delay: 200 }, editable: { content: true } },
       { id: 'cb-sub-l', type: 'text', content: '钢琴主导 · 克制留白', fontFamily: HEI, fontSize: 36, color: { $t: 'colors.dim' }, x: 120, y: 440, width: 700, height: 50, zIndex: 4, editable: { content: true } },
       { id: 'cb-sub-r', type: 'text', content: '弦乐铺满 · 泪点加倍', fontFamily: HEI, fontSize: 36, color: { $t: 'colors.dim' }, x: 1100, y: 440, width: 700, height: 50, zIndex: 4, editable: { content: true } },
       { id: 'cb-vs', type: 'shape', shapeKind: 'circle', x: 880, y: 430, width: 160, height: 160, fill: { $t: 'colors.accent' }, zIndex: 6 },
@@ -107,8 +97,8 @@ export const hyMusicExtraTemplates: Template[] = [
       { id: 'cb-t2-t', type: 'text', content: '#单曲收藏', fontFamily: HEI, fontSize: 24, color: { $t: 'colors.accent2' }, textAlign: 'center', x: 360, y: 977, width: 220, height: 36, zIndex: 5, editable: { content: true } },
       { id: 'cb-t3', group: 'cb-t', type: 'shape', shapeKind: 'rect', x: 600, y: 960, width: 220, height: 60, borderRadius: 30, border: { width: 2, color: { $t: 'colors.dim' } }, zIndex: 4 },
       { id: 'cb-t3-t', type: 'text', content: '#耳机食用', fontFamily: HEI, fontSize: 24, color: { $t: 'colors.dim' }, textAlign: 'center', x: 600, y: 977, width: 220, height: 36, zIndex: 5, editable: { content: true } },
-      { id: 'cb-star', type: 'text', content: '★', fontFamily: SANS, fontSize: 44, color: { $t: 'colors.accent' }, x: 840, y: 960, width: 60, height: 60, zIndex: 4, animation: { name: 'pulse', duration: 2000, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'cb-note', type: 'text', content: 'HY · MUSIC LAB', fontFamily: MONO, fontSize: 20, letterSpacing: 4, color: { $t: 'colors.dim' }, opacity: 0.6, x: 1500, y: 1010, width: 320, height: 30, zIndex: 4 }
+      { id: 'cb-star', type: 'text', content: '本期胜出：翻唱版', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.accent2' }, x: 840, y: 972, width: 340, height: 40, zIndex: 4, editable: { content: true } },
+      { id: 'cb-note', type: 'text', content: 'HY · MUSIC LAB', fontFamily: MONO, fontSize: 24, letterSpacing: 4, color: { $t: 'colors.dim' }, opacity: 0.6, x: 1500, y: 1010, width: 320, height: 30, zIndex: 4 }
     ]
   },
 
@@ -125,7 +115,7 @@ export const hyMusicExtraTemplates: Template[] = [
         accent2: { label: '莓红', default: '#E0607E', options: ['#E0607E', '#6FB58A', '#6B9BE0', '#E07A9B'] },
         dim: { label: '弱文字', default: '#A89098', options: ['#A89098', '#90A898', '#8E96AC', '#B08E98'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '金莓夜', colors: { bg: '#1F1420', ink: '#F6ECEF', accent: '#E8B04B', accent2: '#E0607E', dim: '#A89098' } },
@@ -136,7 +126,7 @@ export const hyMusicExtraTemplates: Template[] = [
     canvas: { virtualWidth: 1080, virtualHeight: 1350, defaultWidth: 1080, defaultHeight: 1350, backgroundColor: { $t: 'colors.bg' } },
     elements: [
       { id: 'yl-glow', type: 'overlay', background: 'radial-gradient(60% 50% at 70% 20%, rgba(224,96,126,0.24) 0%, rgba(224,96,126,0) 70%)', mixBlendMode: 'screen', opacity: 0.9, x: 0, y: 0, width: 1080, height: 1350, zIndex: 1 },
-      { id: 'yl-dots', type: 'image', src: dotsBg(1080, 1350, 40, 'rgba(255,255,255,0.05)'), x: 0, y: 0, width: 1080, height: 1350, objectFit: 'fill', zIndex: 1 },
+      { id: 'yl-art', type: 'image', src: yearlistRecordsArt(), x: 0, y: 0, width: 1080, height: 1350, objectFit: 'fill', zIndex: 2 },
       { id: 'yl-disc1', group: 'yl-disc', type: 'shape', shapeKind: 'circle', x: 680, y: 90, width: 380, height: 380, border: { width: 2, color: { $t: 'colors.dim' } }, opacity: 0.5, zIndex: 2, animation: { name: 'spinSlow', duration: 30000, iterationCount: 'infinite', easing: 'linear' } },
       { id: 'yl-disc2', group: 'yl-disc', type: 'shape', shapeKind: 'circle', x: 790, y: 200, width: 160, height: 160, border: { width: 2, color: { $t: 'colors.accent' } }, opacity: 0.7, zIndex: 2, animation: { name: 'spinSlow', duration: 20000, iterationCount: 'infinite', easing: 'linear' } },
       { id: 'yl-disc3', group: 'yl-disc', type: 'shape', shapeKind: 'circle', x: 845, y: 255, width: 50, height: 50, fill: { $t: 'colors.accent' }, zIndex: 2 },
@@ -162,7 +152,7 @@ export const hyMusicExtraTemplates: Template[] = [
       { id: 'yl-foot', type: 'text', content: '全年共 1,286 次播放 · 你的耳朵很挑', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.dim' }, x: 88, y: 1180, width: 880, height: 40, zIndex: 4, editable: { content: true } },
       { id: 'yl-pill', type: 'shape', shapeKind: 'rect', x: 88, y: 1270, width: 240, height: 60, borderRadius: 30, border: { width: 2, color: { $t: 'colors.accent' } }, zIndex: 4 },
       { id: 'yl-pill-t', type: 'text', content: '歌单链接在简介', fontFamily: HEI, fontSize: 24, color: { $t: 'colors.accent' }, textAlign: 'center', x: 88, y: 1287, width: 240, height: 36, zIndex: 5, editable: { content: true } },
-      { id: 'yl-note', type: 'text', content: 'HY · YEAR LIST', fontFamily: MONO, fontSize: 20, letterSpacing: 4, color: { $t: 'colors.accent2' }, opacity: 0.6, x: 740, y: 1290, width: 300, height: 30, zIndex: 4 }
+      { id: 'yl-note', type: 'text', content: 'HY · YEAR LIST', fontFamily: MONO, fontSize: 24, letterSpacing: 4, color: { $t: 'colors.accent2' }, opacity: 0.6, x: 740, y: 1290, width: 300, height: 30, zIndex: 4 }
     ]
   },
   // 3. 歌词卡 —— 9:16 单曲安利：标题组 + 高亮 hook + 三行歌词 + 演唱 / 播放量
@@ -178,20 +168,20 @@ export const hyMusicExtraTemplates: Template[] = [
         accent2: { label: '陶土红', default: '#D96C4F', options: ['#D96C4F', '#3F9E7E', '#C65C7E', '#4A7BC9'] },
         dim: { label: '弱文字', default: '#A29394', options: ['#A29394', '#7E988C', '#A88F94', '#8493AC'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '暖金夜话', colors: { bg: '#1A1420', ink: '#F6EFE3', accent: '#E8B04B', accent2: '#D96C4F', dim: '#A29394' } },
-      { name: '苔绿清晨', colors: { bg: '#141C1A', ink: '#EAF2EA', accent: '#57B98A', accent2: '#3F9E7E', dim: '#7E988C' } },
+      { name: '琥珀清晨', colors: { bg: '#1C1712', ink: '#F6EFE3', accent: '#E0A458', accent2: '#C97B4A', dim: '#A08B78' } },
       { name: '玫瑰夜听', colors: { bg: '#201419', ink: '#F6EAEE', accent: '#E8748C', accent2: '#C65C7E', dim: '#A88F94' } },
-      { name: '蓝调电台', colors: { bg: '#131A26', ink: '#E9F0FA', accent: '#5B9BEB', accent2: '#4A7BC9', dim: '#8493AC' } }
+      { name: '暖棕电台', colors: { bg: '#1E1610', ink: '#F3E9DC', accent: '#D9A441', accent2: '#B4634A', dim: '#9C8874' } }
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1920, defaultWidth: 1080, defaultHeight: 1920, backgroundColor: { $t: 'colors.bg' } },
     elements: [
       { id: 'mly-glow', type: 'overlay', background: 'radial-gradient(62% 48% at 28% 16%, rgba(232,176,75,0.24) 0%, rgba(232,176,75,0) 70%)', mixBlendMode: 'screen', opacity: 0.9, x: 0, y: 0, width: 1080, height: 1920, zIndex: 1 },
-      { id: 'mly-dots', type: 'image', src: dotsBg(1080, 1920, 40, 'rgba(255,255,255,0.05)'), x: 0, y: 0, width: 1080, height: 1920, objectFit: 'fill', zIndex: 1 },
+      { id: 'mly-art-bg', type: 'image', src: lyricMoonArt(), x: 0, y: 0, width: 1080, height: 1920, objectFit: 'fill', zIndex: 2 },
       { id: 'mly-no', type: 'text', content: 'LYRIC 09', fontFamily: MONO, fontSize: 26, fontWeight: 700, letterSpacing: 6, color: { $t: 'colors.accent2' }, x: 88, y: 100, width: 500, height: 36, zIndex: 4 },
-      { id: 'mly-note', type: 'text', content: 'HY · LYRIC', fontFamily: MONO, fontSize: 20, letterSpacing: 4, color: { $t: 'colors.dim' }, opacity: 0.6, x: 720, y: 104, width: 300, height: 30, zIndex: 4 },
+      { id: 'mly-note', type: 'text', content: 'HY · LYRIC', fontFamily: MONO, fontSize: 24, letterSpacing: 4, color: { $t: 'colors.dim' }, opacity: 0.6, x: 720, y: 104, width: 300, height: 30, zIndex: 4 },
       { id: 'mly-kicker', type: 'text', content: 'LYRIC CARD · 单曲循环', fontFamily: MONO, fontSize: 30, fontWeight: 700, letterSpacing: 5, color: { $t: 'colors.accent' }, x: 88, y: 190, width: 820, height: 44, zIndex: 4, animation: { name: 'fadeIn', duration: 420 }, editable: { content: true } },
       { id: 'mly-title', type: 'text', content: '把整座城市\n唱成副歌', fontFamily: { $t: 'fonts.heading' }, fontSize: 150, fontWeight: 900, lineHeight: 1.16, color: { $t: 'colors.ink' }, x: 88, y: 300, width: 900, height: 400, zIndex: 5, animation: { name: 'fadeInUp', duration: 520, delay: 130 }, editable: { content: true, fontSize: { type: 'range', min: 110, max: 170 } } },
       { id: 'mly-rule', type: 'shape', shapeKind: 'rect', x: 88, y: 660, width: 420, height: 10, borderRadius: 5, fill: { $t: 'colors.accent' }, zIndex: 4, animation: { name: 'slideInLeft', duration: 520, delay: 260 } },
@@ -201,14 +191,15 @@ export const hyMusicExtraTemplates: Template[] = [
       { id: 'mly-l2', type: 'text', content: '副歌第二遍，灯一盏盏亮起来', fontFamily: HEI, fontSize: 32, color: { $t: 'colors.dim' }, x: 88, y: 1070, width: 880, height: 46, zIndex: 4, editable: { content: true } },
       { id: 'mly-l3', type: 'text', content: '这是属于我们那年的 BGM', fontFamily: HEI, fontSize: 32, color: { $t: 'colors.dim' }, x: 88, y: 1140, width: 880, height: 46, zIndex: 4, editable: { content: true } },
       { id: 'mly-art', type: 'text', content: '演唱  林晚  ·  本月循环 3,214 次', fontFamily: MONO, fontSize: 30, color: { $t: 'colors.dim' }, x: 88, y: 1260, width: 900, height: 44, zIndex: 4, editable: { content: true } },
-      { id: 'mly-play', type: 'text', content: '▶', fontFamily: SANS, fontSize: 64, color: { $t: 'colors.accent' }, x: 88, y: 1420, width: 90, height: 90, zIndex: 4, animation: { name: 'pulse', duration: 2400, iterationCount: 'infinite', easing: 'ease-in-out' } }
+      { id: 'mly-play', type: 'text', content: '点开听副歌', fontFamily: HEI, fontSize: 30, fontWeight: 700, color: { $t: 'colors.accent' }, x: 228, y: 1472, width: 300, height: 42, zIndex: 4, editable: { content: true } }
     ]
   },
   // 4. 音乐节阵容海报 —— 4:5 双舞台 lineup：标题组 + 主舞台 headliner + 4 支持阵容
   {
-    id: 'hy-music-festival', name: '音乐节阵容', version: '1.0.0', category: 'music',
+    // 主舞台 LED 落日屏 + 灯光束 + 人群举手，阵容压底部面板
+    id: 'hy-music-festival', name: '音乐节阵容', version: '2.0.0', category: 'music',
     tags: ['hy', 'music', 'festival', '音乐节', '阵容', '4:5'],
-    thumbnail: svgUri('<rect width="100" height="125" fill="%231C1226"/><rect x="10" y="12" width="26" height="4" rx="2" fill="%23B06CFF"/><rect x="10" y="20" width="42" height="12" rx="1" fill="%23F6EFF7"/><rect x="10" y="38" width="34" height="12" rx="1" fill="%23F6EFF7" opacity="0.75"/><circle cx="20" cy="70" r="5" fill="%23B06CFF"/><rect x="32" y="67" width="40" height="4" fill="%23A293B0"/><circle cx="20" cy="86" r="5" fill="%23FF6B9A"/><rect x="32" y="83" width="40" height="4" fill="%23A293B0"/><circle cx="20" cy="102" r="5" fill="%23B06CFF"/><rect x="32" y="99" width="40" height="4" fill="%23A293B0"/>', 100, 125),
+    thumbnail: svgUri('<rect width="100" height="125" fill="%231C1226"/><circle cx="82" cy="28" r="17" fill="none" stroke="%230E0818" stroke-width="4"/><rect x="18" y="58" width="64" height="30" rx="3" fill="%23C026D3"/><circle cx="50" cy="76" r="10" fill="%23FDE68A"/><path d="M18 88l18-12 14 8 14-10 18 12v2H18Z" fill="%232A1745"/><rect x="22" y="12" width="52" height="12" rx="2" fill="%23F6EFF7"/><rect x="30" y="29" width="36" height="6" rx="3" fill="%23FF6B9A"/><path d="M0 125v-16a10 10 0 0 1 20 0 10 10 0 0 1 20 0 10 10 0 0 1 20 0 10 10 0 0 1 20 0 10 10 0 0 1 20 0v16Z" fill="%230B0614"/>', 100, 125),
     tokens: {
       colors: {
         bg: { label: '底色', default: '#1C1226', options: ['#1C1226', '#1A1420', '#10211C', '#141C2A'] },
@@ -217,30 +208,24 @@ export const hyMusicExtraTemplates: Template[] = [
         accent2: { label: '霓虹粉', default: '#FF6B9A', options: ['#FF6B9A', '#3F9E7E', '#8B6BFF', '#C85C8A'] },
         dim: { label: '弱文字', default: '#A293B0', options: ['#A293B0', '#A29394', '#7FA094', '#8493AC'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
-      { name: '霓虹紫粉', colors: { bg: '#1C1226', ink: '#F6EFF7', accent: '#B06CFF', accent2: '#FF6B9A', dim: '#A293B0' } },
-      { name: '落日橙', colors: { bg: '#1A1420', ink: '#F6EFE3', accent: '#FF8A3D', accent2: '#8B6BFF', dim: '#A29394' } },
-      { name: '深海青', colors: { bg: '#10211C', ink: '#E9F4F0', accent: '#3FD9A4', accent2: '#5B9BFF', dim: '#7FA094' } },
-      { name: '晴空蓝', colors: { bg: '#141C2A', ink: '#EAF1FB', accent: '#5B9BFF', accent2: '#4A7BC9', dim: '#8493AC' } }
+      { name: '落日紫粉', colors: { bg: '#1C1226', ink: '#F6EFF7', accent: '#FF8A3D', accent2: '#FF6B9A', dim: '#C4A8B8' } },
+      { name: '晚霞橙', colors: { bg: '#1E1218', ink: '#F6EFE3', accent: '#FF8A3D', accent2: '#E86A8C', dim: '#B8A094' } },
+      { name: '暮色莓', colors: { bg: '#20101E', ink: '#F6EAF0', accent: '#F08A4B', accent2: '#D95C7E', dim: '#B0909E' } },
+      { name: '夜幕金', colors: { bg: '#181026', ink: '#F2ECF7', accent: '#E8B04B', accent2: '#E8748C', dim: '#A89AB4' } }
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1350, defaultWidth: 1080, defaultHeight: 1350, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'mfe-glow', type: 'overlay', background: 'radial-gradient(64% 50% at 50% 16%, rgba(176,108,255,0.26) 0%, rgba(176,108,255,0) 70%)', mixBlendMode: 'screen', opacity: 0.9, x: 0, y: 0, width: 1080, height: 1350, zIndex: 1 },
-      { id: 'mfe-dots', type: 'image', src: dotsBg(1080, 1350, 46, 'rgba(255,255,255,0.05)'), x: 0, y: 0, width: 1080, height: 1350, objectFit: 'fill', zIndex: 1 },
-      { id: 'mfe-no', type: 'text', content: 'LIVE 09', fontFamily: MONO, fontSize: 26, fontWeight: 700, letterSpacing: 8, color: { $t: 'colors.accent2' }, x: 88, y: 80, width: 400, height: 40, zIndex: 4 },
-      { id: 'mfe-note', type: 'text', content: 'HY · FEST', fontFamily: MONO, fontSize: 20, letterSpacing: 4, color: { $t: 'colors.dim' }, opacity: 0.6, x: 720, y: 84, width: 300, height: 30, zIndex: 4 },
-      { id: 'mfe-kicker', type: 'text', content: 'MUSIC FESTIVAL · 阵容', fontFamily: MONO, fontSize: 30, fontWeight: 700, letterSpacing: 5, color: { $t: 'colors.accent' }, x: 88, y: 170, width: 820, height: 44, zIndex: 4, animation: { name: 'fadeIn', duration: 420 }, editable: { content: true } },
-      { id: 'mfe-title', type: 'text', content: '盛夏\n音乐节', fontFamily: { $t: 'fonts.heading' }, fontSize: 130, fontWeight: 900, lineHeight: 1.16, color: { $t: 'colors.ink' }, x: 88, y: 280, width: 880, height: 360, zIndex: 5, animation: { name: 'fadeInUp', duration: 520, delay: 130 }, editable: { content: true, fontSize: { type: 'range', min: 100, max: 150 } } },
-      { id: 'mfe-rule', type: 'shape', shapeKind: 'rect', x: 88, y: 608, width: 380, height: 10, borderRadius: 5, fill: { $t: 'colors.accent' }, zIndex: 4, animation: { name: 'slideInLeft', duration: 520, delay: 260 } },
-      { id: 'mfe-sub', type: 'text', content: '8.16–8.17 · 滨海公园 · 双舞台', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.dim' }, x: 88, y: 652, width: 900, height: 50, zIndex: 4, editable: { content: true } },
-      { id: 'mfe-head', type: 'text', content: '主舞台 HEADLINER', fontFamily: MONO, fontSize: 24, letterSpacing: 4, color: { $t: 'colors.dim' }, x: 88, y: 730, width: 900, height: 34, zIndex: 4 },
-      { id: 'mfe-h', type: 'text', content: '万能青年旅店', fontFamily: HEI, fontSize: 56, fontWeight: 900, color: { $t: 'colors.accent' }, x: 88, y: 768, width: 900, height: 70, zIndex: 5, editable: { content: true } },
-      { id: 'mfe-s1', type: 'text', content: '草东没有派对', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.ink' }, x: 120, y: 860, width: 840, height: 42, zIndex: 4, editable: { content: true } },
-      { id: 'mfe-s2', type: 'text', content: '落日飞车', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.ink' }, x: 120, y: 918, width: 840, height: 42, zIndex: 4, editable: { content: true } },
-      { id: 'mfe-s3', type: 'text', content: '椅子乐团', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.ink' }, x: 120, y: 976, width: 840, height: 42, zIndex: 4, editable: { content: true } },
-      { id: 'mfe-s4', type: 'text', content: '海朋森', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.ink' }, x: 120, y: 1034, width: 840, height: 42, zIndex: 4, editable: { content: true } }
+      { id: 'mf-art', type: 'image', src: festivalStageArt(), x: 0, y: 0, width: 1080, height: 1350, objectFit: 'fill', zIndex: 1, animation: { name: 'fadeIn', duration: 700 } },
+      { id: 'mf-kicker', type: 'text', content: 'MUSIC FESTIVAL · 阵容', fontFamily: HEI, fontSize: 29, fontWeight: 700, letterSpacing: 7, color: { $t: 'colors.accent2' }, textAlign: 'center', x: 140, y: 76, width: 800, height: 40, zIndex: 5, editable: { content: true } },
+      { id: 'mf-title', type: 'text', content: '盛夏音乐节', fontFamily: { $t: 'fonts.heading' }, fontSize: 118, fontWeight: 900, letterSpacing: 4, color: { $t: 'colors.ink' }, textAlign: 'center', x: 90, y: 126, width: 900, height: 142, zIndex: 6, animation: { name: 'fadeInUp', duration: 720 }, editable: { content: true, fontSize: { type: 'range', min: 92, max: 140 } } },
+      { id: 'mf-date', type: 'text', content: '夏末 · 滨海公园 · 双舞台', fontFamily: HEI, fontSize: 36, fontWeight: 700, letterSpacing: 3, color: { $t: 'colors.accent2' }, textAlign: 'center', x: 190, y: 284, width: 700, height: 48, zIndex: 6, editable: { content: true } },
+      { id: 'mf-panel', type: 'shape', shapeKind: 'rect', x: 390, y: 1146, width: 300, height: 4, borderRadius: 2, fill: { $t: 'colors.accent2' }, opacity: 0.9, zIndex: 6 },
+      { id: 'mf-head', type: 'text', content: '主舞台 HEADLINER', fontFamily: HEI, fontSize: 27, fontWeight: 700, letterSpacing: 6, color: { $t: 'colors.accent' }, textAlign: 'center', x: 240, y: 1162, width: 600, height: 38, zIndex: 7, editable: { content: true } },
+      { id: 'mf-line1', type: 'text', content: '万能青年旅店 · 草东没有派对', fontFamily: HEI, fontSize: 44, fontWeight: 900, color: { $t: 'colors.ink' }, textAlign: 'center', x: 90, y: 1206, width: 900, height: 54, zIndex: 7, animation: { name: 'fadeInUp', duration: 640, delay: 180 }, editable: { content: true } },
+      { id: 'mf-line2', type: 'text', content: '落日飞车 · 椅子乐团 · 海朋森', fontFamily: HEI, fontSize: 38, fontWeight: 700, color: { $t: 'colors.dim' }, textAlign: 'center', x: 90, y: 1270, width: 900, height: 50, zIndex: 7, editable: { content: true } }
     ]
   }
 ]

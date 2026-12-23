@@ -1,62 +1,59 @@
 <template>
-  <div class="fixed inset-0 z-[10000] flex items-center justify-center bg-black/60 backdrop-blur-sm" @click.self="$emit('close')">
-    <div class="bg-gray-900 border border-gray-700 rounded-xl shadow-2xl w-[980px] max-w-[94vw] max-h-[88vh] flex flex-col">
-      <div class="flex justify-between items-center p-4 border-b border-gray-800">
-        <h3 class="text-lg font-bold text-white">✏️ SVG 源码 <span class="text-xs font-normal text-gray-500 ml-2">{{ elId }}{{ sizeText ? ' · ' + sizeText : '' }} · {{ source.length.toLocaleString() }} 字符</span></h3>
-        <button @click="$emit('close')" class="text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
-      </div>
-
-      <div class="p-4 flex-1 overflow-y-auto grid grid-cols-2 gap-4 min-h-0">
+  <ModalShell size="l" flush title="SVG 源码" @close="$emit('close')">
+      <template #title><Icon name="pencil" :size="18" /> SVG 源码 <span class="text-xs font-normal text-gray-500 ml-2">{{ elId }}{{ sizeText ? ' · ' + sizeText : '' }} · {{ source.length.toLocaleString() }} 字符</span></template>
+      <div class="px-5 pb-4 flex-1 overflow-y-auto grid grid-cols-2 gap-4 min-h-0">
         <!-- 左：实时预览 -->
         <div class="flex flex-col gap-2 min-h-0">
           <span class="text-xs text-gray-400">实时预览</span>
           <div class="flex-1 min-h-[220px] rounded-lg overflow-auto flex items-center justify-center p-2"
                :class="previewDark ? 'bg-gray-950' : 'bg-gray-100'">
             <img v-if="!previewBroken" :src="previewUri" class="max-h-[46vh] max-w-full" alt="SVG 预览" @error="previewBroken = true" />
-            <div v-else class="text-red-400 text-sm p-6 text-center leading-relaxed">⚠ 当前源码渲染失败（不会应用）<br />多为标签不成对或属性引号断裂</div>
+            <div v-else class="placeholder-box placeholder-box--broken"><Icon name="alert-triangle" :size="16" /> 当前源码渲染失败（不会应用）<span class="text-xs">多为标签不成对或属性引号断裂</span></div>
           </div>
-          <div class="flex items-center gap-2 text-[10px] text-gray-500">
-            <button @click="previewDark = !previewDark" class="px-2 py-1 bg-gray-800 hover:bg-gray-700 rounded text-xs">{{ previewDark ? '☀ 白底' : '🌙 黑底' }}</button>
+          <div class="flex items-center gap-2 text-[11px] text-gray-500">
+            <button @click="previewDark = !previewDark" class="px-2 py-1 bg-gray-800 hover:bg-gray-700 rounded text-xs"><Icon :name="previewDark ? 'sun' : 'moon'" :size="14" /> {{ previewDark ? '白底' : '黑底' }}</button>
             <span>线稿多为中性墨/白，两种底色各查一次</span>
           </div>
         </div>
 
         <!-- 右：源码 + AI 改图 -->
         <div class="flex flex-col gap-2 min-h-0">
-          <span class="text-xs text-gray-400">源码（data URI 已解码；保存前会转义回 # → %23）</span>
+          <span class="text-xs text-gray-400">源码（data URI 已解码；保存前会转义回 # <Icon name="arrow-right" :size="14" /> %23）</span>
           <textarea v-model="source" spellcheck="false" @keydown.tab.prevent="insertTab"
-                    class="flex-1 min-h-[220px] bg-gray-950 border border-gray-700 rounded p-3 text-xs font-mono text-gray-200 focus:outline-none focus:border-blue-500 resize-none whitespace-pre"></textarea>
+                    class="input flex-1 min-h-[220px] bg-gray-950 border border-gray-700 rounded p-3 text-xs font-mono text-gray-200 focus:border-amber-500 resize-none whitespace-pre"></textarea>
           <div v-if="errors.length" class="text-red-400 text-xs space-y-0.5">
-            <div v-for="e in errors" :key="e">❌ {{ e }}</div>
+            <div v-for="e in errors" :key="e"><Icon name="x-circle" :size="14" /> {{ e }}</div>
           </div>
           <div class="border-t border-gray-800 pt-2 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-xs text-gray-400">🤖 让 AI 改这张图</span>
-              <button @click="copySvgPrompt" :disabled="!!errors.length" class="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 disabled:opacity-40 rounded text-xs text-white">📋 复制提示词</button>
+              <span class="text-xs text-gray-400"><Icon name="bot" :size="14" /> 让 AI 改这张图</span>
+              <button @click="copySvgPrompt" :disabled="!!errors.length" class="btn btn-primary btn-sm"><Icon name="copy" :size="14" /> 复制提示词</button>
             </div>
             <input v-model="svgIntent" placeholder="怎么改？如：线条加粗到 4、壶盖往上挪 20px、去掉虚线轴"
-                   class="w-full bg-gray-800 border border-gray-700 rounded px-2 py-1.5 text-xs text-gray-300 focus:outline-none focus:border-blue-500" />
-            <p class="text-[10px] text-gray-600 leading-relaxed">粘回：把 AI 输出的 SVG 整段贴进上方源码框 → 预览无误 → 保存应用{{ copied ? ' · ✅ 已复制' : '' }}</p>
+                   class="input w-full bg-gray-800 border border-gray-700 rounded px-2 py-1.5 text-xs text-gray-300 focus:border-amber-500" />
+            <p class="text-[11px] text-gray-500 leading-relaxed">粘回：把 AI 输出的 SVG 整段贴进上方源码框 <Icon name="arrow-right" :size="14" /> 预览无误 <Icon name="arrow-right" :size="14" /> 保存应用<span v-if="copied"> · <Icon name="check-circle" :size="14" /> 已复制</span></p>
           </div>
         </div>
       </div>
 
-      <div class="flex justify-end gap-2 p-4 border-t border-gray-800">
-        <button @click="$emit('close')" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded text-sm text-gray-200">取消</button>
+      <template #footer>
+        <button @click="$emit('close')" class="btn btn-secondary">取消</button>
         <button @click="$emit('apply', previewUri)" :disabled="!!errors.length"
-                class="px-4 py-2 bg-green-600 hover:bg-green-500 disabled:opacity-40 disabled:cursor-not-allowed rounded text-sm font-bold text-white">💾 保存应用</button>
-      </div>
-    </div>
-  </div>
+                class="btn btn-primary"><Icon name="save" :size="14" /> 保存应用</button>
+      </template>
+  </ModalShell>
 </template>
 
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
+import Icon from './Icon.vue'
+import ModalShell from './ModalShell.vue'
+import { copyText, flashCopied } from '../utils/clipboard'
 
 const props = defineProps<{ elId: string; src: string }>()
 const emit = defineEmits<{ (e: 'close'): void; (e: 'apply', src: string): void }>()
 
-/** data URI → 可编辑源码（utf8 与 base64 两种都认）
+/** data URI 转可编辑源码（utf8 与 base64 两种都认）
  *  utf8 payload 常含裸 %（如 stop offset="0%"），decodeURIComponent 会整串抛错，
  *  故只解有效的 %XX 序列（连续成组解，保住 CJK 多字节），其余原样 */
 function svgFromUri(uri: string): string {
@@ -67,7 +64,7 @@ function svgFromUri(uri: string): string {
   }
   return payload.replace(/(?:%[0-9A-Fa-f]{2})+/g, (g: string) => { try { return decodeURIComponent(g) } catch { return g } })
 }
-/** 源码 → data URI：% 与 # 必须转义（# 不转义会被当 fragment 截断，正是红斜纹来源之一）；
+/** 源码转 data URI：% 与 # 必须转义（# 不转义会被当 fragment 截断，正是红斜纹来源之一）；
  *  非 ASCII 按 UTF-8 转义，与模板库现有 payload 写法字节级一致 */
 function uriFromSvg(svg: string): string {
   const payload = svg.replace(/%/g, '%25').replace(/#/g, '%23').replace(/[^\x00-\x7F]/g, c => encodeURIComponent(c))
@@ -135,12 +132,6 @@ async function copySvgPrompt() {
     'SVG 源码：',
     source.value,
   ].join('\n')
-  try {
-    await navigator.clipboard.writeText(text)
-    copied.value = true
-    setTimeout(() => { copied.value = false }, 2000)
-  } catch (err) {
-    console.error('复制失败', err)
-  }
+  if (await copyText(text)) flashCopied(copied)
 }
 </script>

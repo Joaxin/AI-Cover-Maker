@@ -1,5 +1,7 @@
 // src/core/templates/cyberpunk/cyberpunk-extra.ts —— 赛博朋克扩展（5 个）
+import { COURIER as CE_MONO, SONG_ST as CE_SONG, SONG_ST, KAITI, SANS, fontTok, SONG, INTER, COURIER } from '../_fx/common'
 import type { Template } from '@/types/types'
+import { vaporPalmArt, glitchTearArt, streetAlleyArt, cyborgArmArt } from '../_fx/artP5'
 
 // 合成波落日（带切片缝隙的太阳）
 const SUN_SVG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="%23ffe600"/><stop offset="55%" stop-color="%23ff7b54"/><stop offset="100%" stop-color="%23ff007f"/></linearGradient></defs><circle cx="150" cy="150" r="140" fill="url(%23s)"/><g fill="%2318002f"><rect x="10" y="168" width="280" height="8"/><rect x="10" y="192" width="280" height="11"/><rect x="10" y="222" width="280" height="15"/><rect x="10" y="256" width="280" height="20"/></g></svg>'
@@ -14,8 +16,6 @@ const TAPE_SVG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg
 const BARCODE_SVG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 70"><g fill="%23e8e8e8"><rect x="0" width="4" height="60"/><rect x="8" width="2" height="60"/><rect x="14" width="6" height="60"/><rect x="24" width="2" height="60"/><rect x="30" width="4" height="60"/><rect x="38" width="8" height="60"/><rect x="50" width="2" height="60"/><rect x="56" width="6" height="60"/><rect x="66" width="3" height="60"/><rect x="73" width="5" height="60"/><rect x="84" width="2" height="60"/><rect x="90" width="7" height="60"/><rect x="102" width="3" height="60"/><rect x="109" width="2" height="60"/><rect x="115" width="6" height="60"/><rect x="126" width="4" height="60"/><rect x="134" width="2" height="60"/><rect x="140" width="8" height="60"/><rect x="153" width="3" height="60"/><rect x="160" width="2" height="60"/><rect x="166" width="5" height="60"/><rect x="176" width="3" height="60"/><rect x="183" width="6" height="60"/><rect x="194" width="2" height="60"/><rect x="200" width="4" height="60"/><rect x="208" width="7" height="60"/><rect x="220" width="3" height="60"/><rect x="228" width="5" height="60"/><rect x="237" width="3" height="60"/></g><text x="0" y="70" font-family="Courier New, monospace" font-size="12" fill="%23e8e8e8" letter-spacing="6">CP77-2077-KX</text></svg>'
 
 // ── 本文件专用小工具（前缀 ce*，只做两件事：把两点折成一枚旋转细条、把 token 引用压成对象）
-const CE_MONO = 'Courier New, monospace'
-const CE_SONG = 'Songti SC, STSong, SimSun, serif'
 const ceTok = (k: string) => ({ $t: k })
 
 /** 两点 → 一枚旋转细长 rect：引线 / 电线 / 刀光 / 雨丝 / 雷达辐条全靠它，颜色一律走 token */
@@ -61,18 +61,18 @@ export const cyberpunkExtraTemplates: Template[] = [
         primary: { label: '品红', default: '#FF007F', options: ['#FF007F', '#FF7B54', '#E11D48', '#F472B6'] },
         accent: { label: '霓虹青', default: '#00F0FF', options: ['#00F0FF', '#22D3EE', '#7DF9FF', '#A855F7'] }
       },
-      fonts: { heading: { label: '标题', default: 'Impact, Helvetica, sans-serif', options: ['Impact, Helvetica, sans-serif', 'Arial Black, sans-serif'] } }
+      fonts: { heading: fontTok('标题', 'Impact, Helvetica, sans-serif', ['Impact, Helvetica, sans-serif', 'Arial Black, sans-serif']) }
     },
     presets: [
       { name: '迈阿密落日', colors: { bg: '#18002F', primary: '#FF007F', accent: '#00F0FF' } },
-      { name: '紫雾电台', colors: { bg: '#240046', primary: '#F472B6', accent: '#A855F7' } },
+      { name: '紫雾电台', colors: { bg: '#240046', primary: '#F472B6', accent: '#22D3EE' } },
       { name: '午夜湾区', colors: { bg: '#001233', primary: '#FF7B54', accent: '#7DF9FF' } },
       { name: '赤雾港区', colors: { bg: '#0B001A', primary: '#E11D48', accent: '#22D3EE' } }
     ],
     canvas: { virtualWidth: 1000, virtualHeight: 1000, defaultWidth: 1000, defaultHeight: 1000, backgroundColor: { $t: 'colors.bg' } },
     elements: [
       // ── 天空与落日
-      { id: 'sky-glow', type: 'overlay', background: 'radial-gradient(circle at 50% 42%, rgba(255,0,127,0.35), transparent 58%)', x: 0, y: 0, width: 1000, height: 1000, zIndex: 1, animation: { name: 'gradientPan', duration: 10000, iterationCount: 'infinite', easing: 'ease-in-out' } },
+      { id: 'sky-glow', type: 'overlay', background: 'radial-gradient(circle at 50% 42%, rgba(255,0,127,0.18), transparent 58%)', x: 0, y: 0, width: 1000, height: 1000, zIndex: 1, animation: { name: 'gradientPan', duration: 10000, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'sun-halo', type: 'shape', shapeKind: 'circle', x: 298, y: 108, width: 404, height: 404, border: { width: 1.5, style: 'dashed', color: { $t: 'colors.accent' } }, opacity: 0.4, zIndex: 1, animation: { name: 'spinSlow', duration: 42000, iterationCount: 'infinite', easing: 'linear' } },
       { id: 'sun', type: 'image', src: SUN_SVG, x: 320, y: 130, width: 360, height: 360, objectFit: 'contain', zIndex: 2, animation: { name: 'float', duration: 7000, iterationCount: 'infinite', easing: 'ease-in-out' }, editable: { position: true, size: { type: 'scale' } } },
       // ── 落日切条：与夜空同色的横带，整幅啃掉太阳与余晖（循环生成）
@@ -92,16 +92,17 @@ export const cyberpunkExtraTemplates: Template[] = [
       { id: 'grid-rung-2', group: 'grid-rung-', type: 'shape', shapeKind: 'rect', x: 0, y: 726, width: 1000, height: 2.6, fill: { $t: 'colors.primary' }, opacity: 0.66, zIndex: 2 },
       { id: 'grid-rung-3', group: 'grid-rung-', type: 'shape', shapeKind: 'rect', x: 0, y: 788, width: 1000, height: 3.4, fill: { $t: 'colors.primary' }, opacity: 0.72, zIndex: 2 },
       { id: 'grid-rung-4', group: 'grid-rung-', type: 'shape', shapeKind: 'rect', x: 0, y: 880, width: 1000, height: 4.6, fill: { $t: 'colors.primary' }, opacity: 0.78, zIndex: 2 },
-      { id: 'horizon', type: 'shape', shapeKind: 'line', x: 0, y: 652, width: 1000, height: 4, fill: { $t: 'colors.accent' }, zIndex: 3, shadow: { offsetX: 0, offsetY: 0, blur: 22, color: 'rgba(0,240,255,0.8)' }, animation: { name: 'shimmer', duration: 3400, iterationCount: 'infinite' } },
+      { id: 'horizon', type: 'shape', shapeKind: 'line', x: 0, y: 652, width: 1000, height: 4, fill: { $t: 'colors.accent' }, zIndex: 3, shadow: { offsetX: 0, offsetY: 0, blur: 14, color: 'rgba(0,240,255,0.8)' }, animation: { name: 'shimmer', duration: 3400, iterationCount: 'infinite' } },
       // ── 悬浮小字：罗马数字 + 片假名，合成波唱片的封套味
-      { id: 'roman-float', type: 'text', content: 'MMXXVII', fontFamily: { $t: 'fonts.heading' }, fontSize: 34, fontWeight: '900', color: { $t: 'colors.primary' }, opacity: 0.6, letterSpacing: 8, textAlign: 'right', x: 632, y: 148, width: 272, height: 42, zIndex: 4, animation: { name: 'float', duration: 8600, iterationCount: 'infinite', easing: 'ease-in-out' }, editable: { content: true } },
-      { id: 'kana-l', type: 'text', content: '夜間飛行', fontFamily: CE_SONG, fontSize: 30, color: { $t: 'colors.accent' }, opacity: 0.75, letterSpacing: 10, x: 44, y: 584, width: 210, height: 38, zIndex: 4, animation: { name: 'fadeInUp', duration: 900, delay: 700 }, editable: { content: true } },
-      { id: 'kana-r', type: 'text', content: 'ネオン・グロウ', fontFamily: CE_SONG, fontSize: 24, color: { $t: 'colors.primary' }, opacity: 0.72, letterSpacing: 5, textAlign: 'right', x: 726, y: 590, width: 230, height: 32, zIndex: 4, animation: { name: 'fadeInUp', duration: 900, delay: 860 }, editable: { content: true } },
+      { id: 'roman-float', type: 'text', content: 'MCMLXXXIV', fontFamily: { $t: 'fonts.heading' }, fontSize: 34, fontWeight: '900', color: { $t: 'colors.primary' }, opacity: 0.6, letterSpacing: 4, textAlign: 'right', x: 632, y: 148, width: 272, height: 42, zIndex: 4, animation: { name: 'float', duration: 8600, iterationCount: 'infinite', easing: 'ease-in-out' }, editable: { content: true } },
+      { id: 'kana-l', type: 'text', content: '海边电台', fontFamily: CE_SONG, fontSize: 30, color: { $t: 'colors.accent' }, opacity: 0.75, letterSpacing: 10, x: 44, y: 584, width: 210, height: 38, zIndex: 4, animation: { name: 'fadeInUp', duration: 900, delay: 700 }, editable: { content: true } },
+      { id: 'kana-r', type: 'text', content: '落日大道', fontFamily: CE_SONG, fontSize: 24, color: { $t: 'colors.primary' }, opacity: 0.72, letterSpacing: 5, textAlign: 'right', x: 726, y: 590, width: 230, height: 32, zIndex: 4, animation: { name: 'fadeInUp', duration: 900, delay: 860 }, editable: { content: true } },
       // ── 主标题
       { id: 'title-main', type: 'text', content: 'NEON DREAMS ’84', fontFamily: { $t: 'fonts.heading' }, fontSize: 84, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 2, textAlign: 'center', x: 40, y: 330, width: 920, height: 120, zIndex: 5, shadow: { offsetX: 6, offsetY: 6, blur: 0, color: '#00F0FF' }, animation: { name: 'zoomIn', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 120 }, position: true } },
       { id: 'title-cn', type: 'text', content: '回 到 未 来 的 过 去', fontFamily: CE_SONG, fontSize: 30, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 12, textAlign: 'center', x: 200, y: 476, width: 600, height: 44, zIndex: 5, animation: { name: 'fadeInUp', duration: 800, delay: 500 }, editable: { content: true } },
-      { id: 'band-tag', type: 'text', content: 'SIDE A // RETRON-FM 107.9', fontFamily: CE_MONO, fontSize: 18, color: '#FFE600', letterSpacing: 3, x: 92, y: 84, width: 420, height: 26, zIndex: 4, editable: { content: true } },
-      { id: 'band-tag-r', type: 'text', content: 'TRACK 03', fontFamily: CE_MONO, fontSize: 18, color: '#FFE600', letterSpacing: 3, textAlign: 'right', x: 620, y: 84, width: 288, height: 26, zIndex: 4, editable: { content: true } },
+      { id: 'band-tag', type: 'text', content: 'SIDE A // RETRON-FM 107.9', fontFamily: CE_MONO, fontSize: 22, color: '#FFE600', letterSpacing: 3, x: 92, y: 84, width: 420, height: 26, zIndex: 4, editable: { content: true } },
+      { id: 'band-tag-r', type: 'text', content: 'TRACK 03', fontFamily: CE_MONO, fontSize: 22, color: '#FFE600', letterSpacing: 3, textAlign: 'right', x: 620, y: 84, width: 288, height: 26, zIndex: 4, editable: { content: true } },
+      { id: 'vapor-palms', type: 'image', src: vaporPalmArt(), x: 0, y: 0, width: 1000, height: 1000, objectFit: 'fill', zIndex: 3 },
       { id: 'crt-scan', type: 'overlay', background: CE_CRT, x: 0, y: 0, width: 1000, height: 1000, opacity: 0.55, zIndex: 6 }
     ]
   },
@@ -116,7 +117,7 @@ export const cyberpunkExtraTemplates: Template[] = [
         cyan: { label: '错位青', default: '#00FFF7', options: ['#00FFF7', '#00F0FF', '#22D3EE', '#34D399'] },
         white: { label: '主体白', default: '#FFFFFF', options: ['#FFFFFF', '#F5F5F5', '#E0F2FE', '#FEFCE8'] }
       },
-      fonts: { heading: { label: '标题', default: 'Arial Black, Impact, sans-serif', options: ['Arial Black, Impact, sans-serif', 'Inter, sans-serif'] } }
+      fonts: { heading: fontTok('标题', 'Arial Black, Impact, sans-serif', ['Arial Black, Impact, sans-serif', INTER]) }
     },
     presets: [
       { name: '经典红青', colors: { bg: '#050505', red: '#FF004D', cyan: '#00FFF7', white: '#FFFFFF' } },
@@ -136,7 +137,7 @@ export const cyberpunkExtraTemplates: Template[] = [
       // ── 底部第二组色散副本（NO SIGNAL 三层错位）
       { id: 'sig-red', type: 'text', content: 'NO SIGNAL', fontFamily: { $t: 'fonts.heading' }, fontSize: 92, fontWeight: '900', color: { $t: 'colors.red' }, opacity: 0.8, letterSpacing: 4, x: 84, y: 796, width: 720, height: 104, zIndex: 2, animation: { name: 'wobble', duration: 1900, delay: 90, iterationCount: 'infinite', easing: 'steps(2)' } },
       { id: 'sig-cyan', type: 'text', content: 'NO SIGNAL', fontFamily: { $t: 'fonts.heading' }, fontSize: 92, fontWeight: '900', color: { $t: 'colors.cyan' }, opacity: 0.75, letterSpacing: 4, x: 110, y: 784, width: 720, height: 104, zIndex: 3, animation: { name: 'wobble', duration: 1900, delay: 240, iterationCount: 'infinite', easing: 'steps(2)' } },
-      { id: 'sig-white', type: 'text', content: 'NO SIGNAL', fontFamily: { $t: 'fonts.heading' }, fontSize: 92, fontWeight: '900', color: { $t: 'colors.white' }, opacity: 0.95, letterSpacing: 4, x: 97, y: 790, width: 720, height: 104, zIndex: 4, shadow: { offsetX: 0, offsetY: 0, blur: 18, color: 'rgba(0,255,247,0.5)' }, animation: { name: 'glow', duration: 2600, iterationCount: 'infinite', easing: 'ease-in-out' }, editable: { content: true } },
+      { id: 'sig-white', type: 'text', content: 'NO SIGNAL', fontFamily: { $t: 'fonts.heading' }, fontSize: 92, fontWeight: '900', color: { $t: 'colors.white' }, opacity: 0.95, letterSpacing: 4, x: 97, y: 790, width: 720, height: 104, zIndex: 4, shadow: { offsetX: 0, offsetY: 0, blur: 14, color: 'rgba(0,255,247,0.5)' }, animation: { name: 'glow', duration: 2600, iterationCount: 'infinite', easing: 'ease-in-out' }, editable: { content: true } },
       // ── 撕裂横条：宽度 / 起点 / 相位全不一样，steps 抖动模拟丢帧
       { id: 'slice-1', type: 'shape', shapeKind: 'rect', x: 60, y: 300, width: 880, height: 16, fill: { $t: 'colors.red' }, opacity: 0.55, zIndex: 5, animation: { name: 'drift', duration: 1700, iterationCount: 'infinite', easing: 'steps(3)' } },
       { id: 'slice-2', type: 'shape', shapeKind: 'rect', x: 60, y: 428, width: 880, height: 12, fill: { $t: 'colors.cyan' }, opacity: 0.5, zIndex: 5, animation: { name: 'drift', duration: 2100, delay: 400, iterationCount: 'infinite', easing: 'steps(3)' } },
@@ -152,18 +153,19 @@ export const cyberpunkExtraTemplates: Template[] = [
       { id: 'bit-2', group: 'bit-', type: 'shape', shapeKind: 'rect', x: 56, y: 566, width: 8, height: 30, fill: { $t: 'colors.white' }, opacity: 0.26, zIndex: 5 },
       { id: 'bit-3', group: 'bit-', type: 'shape', shapeKind: 'rect', x: 760, y: 150, width: 26, height: 8, fill: { $t: 'colors.cyan' }, opacity: 0.45, zIndex: 5, animation: { name: 'twinkle', duration: 1400, delay: 700, iterationCount: 'infinite', easing: 'steps(1)' } },
       { id: 'bit-4', group: 'bit-', type: 'shape', shapeKind: 'rect', x: 620, y: 662, width: 34, height: 8, fill: { $t: 'colors.white' }, opacity: 0.2, zIndex: 5 },
+      { id: 'glitch-tear-art', type: 'image', src: glitchTearArt(), x: 0, y: 0, width: 1000, height: 1000, objectFit: 'fill', zIndex: 1, opacity: 0.8 },
       { id: 'noise-block', type: 'shape', shapeKind: 'rect', x: 820, y: 120, width: 90, height: 740, fill: 'rgba(255,255,255,0.04)', zIndex: 1 },
       { id: 'crt-scan', type: 'overlay', background: CE_CRT, x: 0, y: 0, width: 1000, height: 1000, opacity: 0.6, zIndex: 6 },
       // ── 故障小字：日志 / 日文报障 / 十六进制残骸
-      { id: 'head-tag', type: 'text', content: 'FATAL EXCEPTION 0x7F3A // SCREEN CORRUPTED', fontFamily: CE_MONO, fontSize: 20, fontWeight: '700', color: { $t: 'colors.cyan' }, letterSpacing: 2, x: 96, y: 118, width: 810, height: 30, zIndex: 4, animation: { name: 'blink', duration: 1700, iterationCount: 'infinite' }, editable: { content: true } },
-      { id: 'data-lost', type: 'text', content: 'DATA LOST ▒▒ SECTOR 0x0B4', fontFamily: CE_MONO, fontSize: 19, color: { $t: 'colors.cyan' }, opacity: 0.85, letterSpacing: 2, x: 96, y: 220, width: 440, height: 26, zIndex: 4, animation: { name: 'wobble', duration: 2600, iterationCount: 'infinite', easing: 'steps(2)' }, editable: { content: true } },
+      { id: 'head-tag', type: 'text', content: 'FATAL EXCEPTION 0x7F3A // SCREEN CORRUPTED', fontFamily: CE_MONO, fontSize: 22, fontWeight: '700', color: { $t: 'colors.cyan' }, letterSpacing: 2, x: 96, y: 118, width: 810, height: 30, zIndex: 4, animation: { name: 'blink', duration: 1700, iterationCount: 'infinite' }, editable: { content: true } },
+      { id: 'data-lost', type: 'text', content: 'DATA LOST // SECTOR 0x0B4', fontFamily: CE_MONO, fontSize: 22, color: { $t: 'colors.cyan' }, opacity: 0.85, letterSpacing: 2, x: 96, y: 220, width: 440, height: 26, zIndex: 4, animation: { name: 'wobble', duration: 2600, iterationCount: 'infinite', easing: 'steps(2)' }, editable: { content: true } },
       { id: 'record-cn', type: 'text', content: '記録破損 · 復旧不能', fontFamily: CE_SONG, fontSize: 26, color: { $t: 'colors.red' }, letterSpacing: 6, textAlign: 'right', x: 580, y: 214, width: 320, height: 34, zIndex: 4, editable: { content: true } },
-      { id: 'chksum', type: 'text', content: 'CHECKSUM FAIL // CRC IN CHUNK 04', fontFamily: CE_MONO, fontSize: 17, color: { $t: 'colors.white' }, opacity: 0.5, letterSpacing: 2, x: 96, y: 592, width: 420, height: 22, zIndex: 4, editable: { content: true } },
-      { id: 'hexdump', type: 'text', content: 'DE AD BE EF 00 FF 3A 7F C0', fontFamily: CE_MONO, fontSize: 16, color: { $t: 'colors.cyan' }, opacity: 0.5, letterSpacing: 4, x: 96, y: 924, width: 420, height: 22, zIndex: 4, animation: { name: 'blink', duration: 900, iterationCount: 'infinite', easing: 'steps(1)' } },
+      { id: 'chksum', type: 'text', content: 'CHECKSUM FAIL // CRC IN CHUNK 04', fontFamily: CE_MONO, fontSize: 21, color: { $t: 'colors.white' }, opacity: 0.5, letterSpacing: 2, x: 96, y: 592, width: 520, height: 22, zIndex: 4, editable: { content: true } },
+      { id: 'hexdump', type: 'text', content: 'DE AD BE EF 00 FF 3A 7F C0', fontFamily: CE_MONO, fontSize: 21, color: { $t: 'colors.cyan' }, opacity: 0.5, letterSpacing: 4, x: 96, y: 924, width: 420, height: 22, zIndex: 4, animation: { name: 'blink', duration: 900, iterationCount: 'infinite', easing: 'steps(1)' } },
       { id: 'sub-cn', type: 'text', content: '信 号 丢 失 · 记 忆 溃 散 · 重 组 中 断', fontFamily: CE_MONO, fontSize: 26, color: { $t: 'colors.white' }, opacity: 0.85, letterSpacing: 8, textAlign: 'center', x: 150, y: 620, width: 700, height: 40, zIndex: 4, animation: { name: 'slideUpFade', duration: 700, delay: 600 }, editable: { content: true } },
       { id: 'recovery-bar', type: 'shape', shapeKind: 'rect', x: 250, y: 700, width: 500, height: 14, border: { color: { $t: 'colors.white' }, width: 1.5, style: 'solid' }, zIndex: 4 },
       { id: 'recovery-fill', type: 'shape', shapeKind: 'rect', x: 252, y: 702, width: 340, height: 10, fill: { $t: 'colors.cyan' }, zIndex: 5, animation: { name: 'slideInLeft', duration: 2400, delay: 800 } },
-      { id: 'foot-log', type: 'text', content: 'RECOVERING... 68% — DO NOT POWER OFF', fontFamily: CE_MONO, fontSize: 17, color: { $t: 'colors.red' }, letterSpacing: 2, textAlign: 'center', x: 250, y: 734, width: 500, height: 26, zIndex: 4, editable: { content: true } }
+      { id: 'foot-log', type: 'text', content: 'RECOVERING... 68% — DO NOT POWER OFF', fontFamily: CE_MONO, fontSize: 21, color: { $t: 'colors.red' }, letterSpacing: 2, textAlign: 'center', x: 250, y: 734, width: 500, height: 26, zIndex: 4, editable: { content: true } }
     ]
   },
   {
@@ -177,7 +179,7 @@ export const cyberpunkExtraTemplates: Template[] = [
         accent: { label: '警诫黄', default: '#FFD60A', options: ['#FFD60A', '#FACC15', '#FDE68A', '#22D3EE', '#F59E0B'] },
         paper: { label: '字白', default: '#F5F5F5', options: ['#F5F5F5', '#FFFFFF', '#E7E5E4', '#FEF9C3'] }
       },
-      fonts: { heading: { label: '标题', default: 'Impact, Arial Black, sans-serif', options: ['Impact, Arial Black, sans-serif', 'Songti SC, SimSun, serif'] } }
+      fonts: { heading: fontTok('标题', 'Impact, Arial Black, sans-serif', ['Impact, Arial Black, sans-serif', SONG]) }
     },
     presets: [
       { name: '刀锋红黄', colors: { bg: '#101010', primary: '#FF0055', accent: '#FFD60A', paper: '#F5F5F5' } },
@@ -195,26 +197,27 @@ export const cyberpunkExtraTemplates: Template[] = [
         ceLine(`wire-${i}`, w[0], w[1], w[2], w[3], w[4], 'colors.paper', 0.26, 2)
       ) as any,
       // ── 雨夜灯箱：框 + 竖排字成对出现
-      { id: 'sign-ramen', type: 'shape', shapeKind: 'rect', x: 744, y: 152, width: 84, height: 168, border: { width: 3, color: { $t: 'colors.primary' } }, zIndex: 2, shadow: { offsetX: 0, offsetY: 0, blur: 22, color: 'rgba(255,0,85,0.45)' }, animation: { name: 'glow', duration: 2400, iterationCount: 'infinite', easing: 'ease-in-out' } },
+      { id: 'sign-ramen', type: 'shape', shapeKind: 'rect', x: 744, y: 152, width: 84, height: 168, border: { width: 3, color: { $t: 'colors.primary' } }, zIndex: 2, shadow: { offsetX: 0, offsetY: 0, blur: 14, color: 'rgba(255,0,85,0.45)' }, animation: { name: 'glow', duration: 2400, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'sign-ramen-t', type: 'text', content: 'ラ\nー\nメ\nン', fontFamily: CE_SONG, fontSize: 32, fontWeight: '700', color: { $t: 'colors.primary' }, textAlign: 'center', lineHeight: 1.12, x: 750, y: 164, width: 72, height: 146, zIndex: 3, shadow: { offsetX: 0, offsetY: 0, blur: 12, color: 'rgba(255,0,85,0.9)' }, editable: { content: true } },
-      { id: 'sign-diner', type: 'shape', shapeKind: 'rect', x: 848, y: 152, width: 96, height: 236, border: { width: 2.5, color: { $t: 'colors.accent' } }, zIndex: 2, shadow: { offsetX: 0, offsetY: 0, blur: 20, color: 'rgba(255,214,10,0.4)' }, animation: { name: 'glow', duration: 3100, iterationCount: 'infinite', easing: 'ease-in-out' } },
+      { id: 'sign-diner', type: 'shape', shapeKind: 'rect', x: 848, y: 152, width: 96, height: 236, border: { width: 2.5, color: { $t: 'colors.accent' } }, zIndex: 2, shadow: { offsetX: 0, offsetY: 0, blur: 14, color: 'rgba(255,214,10,0.4)' }, animation: { name: 'glow', duration: 3100, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'sign-diner-t', type: 'text', content: '定\n食\n屋', fontFamily: CE_SONG, fontSize: 54, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', lineHeight: 1.14, x: 856, y: 170, width: 80, height: 200, zIndex: 3, shadow: { offsetX: 0, offsetY: 0, blur: 14, color: 'rgba(255,214,10,0.85)' }, editable: { content: true } },
       { id: 'sign-smoke', type: 'shape', shapeKind: 'rect', x: 60, y: 704, width: 100, height: 140, border: { width: 2, color: { $t: 'colors.accent' } }, opacity: 0.9, zIndex: 2, shadow: { offsetX: 0, offsetY: 0, blur: 14, color: 'rgba(255,214,10,0.35)' } },
       { id: 'sign-smoke-t', type: 'text', content: '喫\n烟\n室', fontFamily: CE_SONG, fontSize: 32, color: { $t: 'colors.paper' }, textAlign: 'center', lineHeight: 1.16, x: 66, y: 714, width: 88, height: 120, zIndex: 3, animation: { name: 'blink', duration: 6200, iterationCount: 'infinite', easing: 'steps(1)' }, editable: { content: true } },
       // ── 主视觉：竖排汉字柱 + 刀锋标题
       { id: 'kanji-column', type: 'text', content: '電\n脳\n空\n間', fontFamily: CE_SONG, fontSize: 92, fontWeight: '900', color: { $t: 'colors.accent' }, lineHeight: 1.12, x: 76, y: 170, width: 130, height: 520, zIndex: 2, animation: { name: 'fadeInDown', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 110 }, position: true } },
       { id: 'title-blade', type: 'text', content: 'STREET\nBLADE', fontFamily: { $t: 'fonts.heading' }, fontSize: 112, fontWeight: '900', color: { $t: 'colors.paper' }, lineHeight: 0.98, letterSpacing: 1, x: 240, y: 200, width: 500, height: 300, zIndex: 3, animation: { name: 'zoomIn', duration: 650 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 124 }, position: true } },
-      { id: 'red-strike', type: 'shape', shapeKind: 'rect', x: 240, y: 356, width: 620, height: 26, fill: { $t: 'colors.primary' }, zIndex: 4, animation: { name: 'slideInLeft', duration: 600, delay: 500 } },
-      { id: 'strike-text', type: 'text', content: '赛 博 街 头 · 无 人 机 巡 逻 中', fontFamily: CE_MONO, fontSize: 22, fontWeight: '700', color: { $t: 'colors.bg' }, letterSpacing: 6, x: 252, y: 358, width: 600, height: 24, zIndex: 5, editable: { content: true } },
-      { id: 'desc-block', type: 'text', content: 'SECTOR 9 // NIGHT MARKET OPEN 24H\n义体保修三千米内有效 · 现钞概不退换', fontFamily: CE_MONO, fontSize: 22, color: { $t: 'colors.paper' }, opacity: 0.85, lineHeight: 1.7, x: 240, y: 540, width: 660, height: 90, zIndex: 3, animation: { name: 'rise', duration: 700, delay: 600 }, editable: { content: true } },
-      { id: 'addr-line', type: 'text', content: '電脳街 NO.9-27 ／ 三更半夜营业中', fontFamily: CE_SONG, fontSize: 20, color: { $t: 'colors.accent' }, letterSpacing: 2, x: 240, y: 646, width: 500, height: 26, zIndex: 3, animation: { name: 'fadeIn', duration: 700, delay: 900 }, editable: { content: true } },
-      { id: 'caution-line', type: 'text', content: '立入禁止 · 高圧線下有 ⚡', fontFamily: CE_MONO, fontSize: 17, fontWeight: '700', color: { $t: 'colors.primary' }, letterSpacing: 4, x: 240, y: 680, width: 420, height: 24, zIndex: 3, animation: { name: 'blink', duration: 2100, iterationCount: 'infinite', easing: 'steps(1)' }, editable: { content: true } },
+      { id: 'red-strike', type: 'shape', shapeKind: 'rect', x: 240, y: 504, width: 620, height: 36, fill: { $t: 'colors.primary' }, zIndex: 4, animation: { name: 'slideInLeft', duration: 600, delay: 500 } },
+      { id: 'strike-text', type: 'text', content: '赛 博 街 头 · 无 人 机 巡 逻 中', fontFamily: CE_MONO, fontSize: 24, fontWeight: '700', color: { $t: 'colors.bg' }, letterSpacing: 6, x: 252, y: 510, width: 600, height: 28, zIndex: 5, editable: { content: true } },
+      { id: 'desc-block', type: 'text', content: 'SECTOR 9 // NIGHT MARKET OPEN 24H\n义体保修三千米内有效 · 现钞概不退换', fontFamily: CE_MONO, fontSize: 22, color: { $t: 'colors.paper' }, opacity: 0.85, lineHeight: 1.7, x: 240, y: 562, width: 660, height: 84, zIndex: 3, animation: { name: 'rise', duration: 700, delay: 600 }, editable: { content: true } },
+      { id: 'addr-line', type: 'text', content: '電脳街 NO.9-27 ／ 三更半夜营业中', fontFamily: CE_SONG, fontSize: 22, color: { $t: 'colors.accent' }, letterSpacing: 2, x: 240, y: 660, width: 500, height: 26, zIndex: 3, animation: { name: 'fadeIn', duration: 700, delay: 900 }, editable: { content: true } },
+      { id: 'caution-line', type: 'text', content: '立入禁止 · 高压线下', fontFamily: CE_MONO, fontSize: 21, fontWeight: '700', color: { $t: 'colors.primary' }, letterSpacing: 4, x: 240, y: 694, width: 420, height: 26, zIndex: 3, animation: { name: 'blink', duration: 2100, iterationCount: 'infinite', easing: 'steps(1)' }, editable: { content: true } },
       { id: 'sticker', type: 'shape', shapeKind: 'rect', x: 760, y: 600, width: 150, height: 150, fill: { $t: 'colors.primary' }, rotation: -8, zIndex: 4, animation: { name: 'swing', duration: 4200, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'sticker-text', type: 'text', content: 'NEO\nKTOWN', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, fontWeight: '900', color: { $t: 'colors.paper' }, rotation: -8, textAlign: 'center', lineHeight: 1.1, x: 769, y: 638, width: 132, height: 80, zIndex: 5, editable: { content: true } },
-      { id: 'barcode', type: 'image', src: BARCODE_SVG, x: 240, y: 720, width: 240, height: 70, objectFit: 'contain', zIndex: 3, animation: { name: 'fadeIn', duration: 600, delay: 900 } },
+      { id: 'street-alley-art', type: 'image', src: streetAlleyArt(), x: 0, y: 0, width: 1000, height: 1000, objectFit: 'fill', zIndex: 2, opacity: 0.9 },
+      { id: 'barcode', type: 'image', src: BARCODE_SVG, x: 240, y: 732, width: 240, height: 70, objectFit: 'contain', zIndex: 3, animation: { name: 'fadeIn', duration: 600, delay: 900 } },
       // ── 刀光：三道不同粗细的斜切亮带，直接划过胶带
       ...([[60, 884, 940, 824, 9, 'colors.primary', 0.9], [60, 896, 940, 836, 2.5, 'colors.paper', 0.75], [60, 904, 940, 844, 1.5, 'colors.accent', 0.6]] as any[]).map((s: any, i: number) =>
-        ceLine(`blade-${i}`, s[0], s[1], s[2], s[3], s[4], s[5], s[6], 6, i === 0 ? { shadow: { offsetX: 0, offsetY: 0, blur: 18, color: 'rgba(255,0,85,0.65)' } } : {})
+        ceLine(`blade-${i}`, s[0], s[1], s[2], s[3], s[4], s[5], s[6], 6, i === 0 ? { shadow: { offsetX: 0, offsetY: 0, blur: 14, color: 'rgba(255,0,85,0.65)' } } : {})
       ) as any,
       // ── 湿反射：灯箱在积水里的竖条倒影
       { id: 'wet-refl-0', group: 'wet-refl-', type: 'shape', shapeKind: 'rect', x: 848, y: 922, width: 96, height: 46, fill: { $t: 'colors.accent' }, opacity: 0.13, zIndex: 2, animation: { name: 'shimmer', duration: 4200, iterationCount: 'infinite' } },
@@ -239,7 +242,7 @@ export const cyberpunkExtraTemplates: Template[] = [
         accent: { label: '义体青', default: '#22D3EE', options: ['#22D3EE', '#06B6D4', '#A3E635', '#FB7185'] },
         warn: { label: '警示橙', default: '#FB923C', options: ['#FB923C', '#F59E0B', '#EF4444', '#F43F5E'] }
       },
-      fonts: { heading: { label: '标题', default: 'Inter, Helvetica, Arial, sans-serif', options: ['Inter, Helvetica, Arial, sans-serif', 'Helvetica, Arial, sans-serif'] } }
+      fonts: { heading: fontTok('标题', 'Inter, Helvetica, Arial, sans-serif', ['Inter, Helvetica, Arial, sans-serif', SANS]) }
     },
     presets: [
       { name: '钛青车间', colors: { bg: '#0C1116', primary: '#E2E8F0', accent: '#22D3EE', warn: '#FB923C' } },
@@ -259,7 +262,7 @@ export const cyberpunkExtraTemplates: Template[] = [
       { id: 'warn-mark-0', type: 'shape', shapeKind: 'rect', x: 880, y: 78, width: 22, height: 22, rotation: 45, border: { width: 2, color: { $t: 'colors.warn' } }, zIndex: 5, animation: { name: 'pulse', duration: 2100, iterationCount: 'infinite' } },
       { id: 'warn-mark-1', type: 'shape', shapeKind: 'rect', x: 66, y: 900, width: 15, height: 15, rotation: 45, fill: { $t: 'colors.warn' }, opacity: 0.9, zIndex: 5 },
       // ── 被改造的那条胳膊
-      { id: 'arm-wire', type: 'image', src: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><g fill="none" stroke="%2322d3ee" stroke-width="2.5"><circle cx="200" cy="120" r="58"/><circle cx="200" cy="120" r="26"/><path d="M200 178 L200 268"/><rect x="156" y="268" width="88" height="72" rx="10"/><path d="M156 292 L112 292 M244 292 L288 292 M112 292 L112 340 M288 292 L288 340"/><path d="M176 340 L176 372 M200 340 L200 378 M224 340 L224 372"/></g><g fill="%2322d3ee"><circle cx="200" cy="120" r="8"/><circle cx="200" cy="268" r="6"/><circle cx="112" cy="292" r="5"/><circle cx="288" cy="292" r="5"/></g></svg>', x: 520, y: 180, width: 400, height: 400, objectFit: 'contain', zIndex: 2, animation: { name: 'fadeIn', duration: 900 }, editable: { position: true, size: { type: 'scale' } } },
+      { id: 'arm-wire', type: 'image', src: cyborgArmArt(), x: 500, y: 160, width: 440, height: 440, objectFit: 'contain', zIndex: 2, animation: { name: 'fadeIn', duration: 900 }, editable: { position: true, size: { type: 'scale' } } },
       // ── 头部标定环：十字 + 虚线环，围着肩关节读数
       ...([[606, 300, 834, 300], [720, 186, 720, 414]] as number[][]).map((s, i) =>
         ceLine(`reticle-ax-${i}`, s[0], s[1], s[2], s[3], 1.5, 'colors.accent', 0.42, 3)
@@ -270,26 +273,26 @@ export const cyberpunkExtraTemplates: Template[] = [
         ceLine(`lead-${i}`, c[0][0], c[0][1], c[0][2], c[0][3], 1.5, 'colors.accent', 0.7, 5, { animation: { name: 'fadeIn', duration: 600, delay: 700 + i * 160 } })
       ) as any,
       ...([['腕作动筒\n12.4 kN·m', 536], ['肘回转\n±140°／0.8s', 676], ['单分子刃\n0.003 mm', 812]] as [string, number][]).map((c, i) => (
-        { id: `lead-txt-${i}`, type: 'text', content: c[0], fontFamily: CE_MONO, fontSize: 16, color: { $t: 'colors.primary' }, opacity: 0.85, lineHeight: 1.4, x: c[1], y: 600, width: 136, height: 46, zIndex: 5, animation: { name: 'fadeInUp', duration: 600, delay: 780 + i * 160 }, editable: { content: true } }
+        { id: `lead-txt-${i}`, type: 'text', content: c[0], fontFamily: CE_MONO, fontSize: 19, color: { $t: 'colors.primary' }, opacity: 0.9, lineHeight: 1.35, x: c[1], y: 600, width: 136, height: 46, zIndex: 5, animation: { name: 'fadeInUp', duration: 600, delay: 780 + i * 160 }, editable: { content: true } }
       )) as any,
       // ── 参数条列表：标签 + 百分比 + 槽 + 进度
       ...([['神经同步率', 92, '92%', 'colors.accent'], ['刃口过热余量', 41, '41%', 'colors.warn']] as [string, number, string, string][]).map((r, i) => {
         const y = 664 + i * 58
         return [
-          { id: `bar-lab-${i}`, type: 'text', content: r[0], fontFamily: CE_MONO, fontSize: 17, color: { $t: 'colors.primary' }, opacity: 0.7, letterSpacing: 2, x: 536, y, width: 260, height: 22, zIndex: 5, editable: { content: true } },
-          { id: `bar-pct-${i}`, type: 'text', content: r[2], fontFamily: CE_MONO, fontSize: 19, fontWeight: '700', color: { $t: r[3] }, textAlign: 'right', x: 840, y: y - 2, width: 90, height: 24, zIndex: 5, editable: { content: true } },
+          { id: `bar-lab-${i}`, type: 'text', content: r[0], fontFamily: CE_MONO, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.85, letterSpacing: 2, x: 536, y, width: 260, height: 22, zIndex: 5, editable: { content: true } },
+          { id: `bar-pct-${i}`, type: 'text', content: r[2], fontFamily: CE_MONO, fontSize: 22, fontWeight: '700', color: { $t: r[3] }, textAlign: 'right', x: 840, y: y - 2, width: 90, height: 24, zIndex: 5, editable: { content: true } },
           { id: `bar-trk-${i}`, type: 'shape', shapeKind: 'rect', x: 536, y: y + 28, width: 394, height: 7, fill: { $t: 'colors.primary' }, opacity: 0.16, borderRadius: 3, zIndex: 4 },
           { id: `bar-fil-${i}`, type: 'shape', shapeKind: 'rect', x: 536, y: y + 28, width: 394 * r[1] / 100, height: 7, fill: { $t: r[3] }, borderRadius: 3, zIndex: 5, animation: { name: 'slideInLeft', duration: 900, delay: 500 + i * 200 } }
         ]
       }).flat() as any,
       // ── 单据正文
-      { id: 'doc-no', type: 'text', content: 'DOC #AR-77-2077 / CLASSIFIED-B / LOT 07', fontFamily: CE_MONO, fontSize: 16, color: { $t: 'colors.primary' }, opacity: 0.55, letterSpacing: 2, x: 96, y: 92, width: 560, height: 26, zIndex: 5, editable: { content: true } },
-      { id: 'geo-stamp', type: 'text', content: '装机坐标 35.41°N 139.69°E · 夜之域', fontFamily: CE_MONO, fontSize: 15, color: { $t: 'colors.accent' }, opacity: 0.6, letterSpacing: 1, x: 96, y: 744, width: 400, height: 22, zIndex: 3, editable: { content: true } },
+      { id: 'doc-no', type: 'text', content: 'DOC #AR-77-2077 / CLASSIFIED-B / LOT 07', fontFamily: CE_MONO, fontSize: 19, color: { $t: 'colors.primary' }, opacity: 0.75, letterSpacing: 2, x: 96, y: 92, width: 560, height: 26, zIndex: 5, editable: { content: true } },
+      { id: 'geo-stamp', type: 'text', content: '装机坐标 35.41°N 139.69°E · 夜之域', fontFamily: CE_MONO, fontSize: 19, color: { $t: 'colors.accent' }, opacity: 0.85, letterSpacing: 1, x: 96, y: 744, width: 400, height: 22, zIndex: 3, editable: { content: true } },
       { id: 'title-model', type: 'text', content: 'MANTIS\nEDGE X-9', fontFamily: { $t: 'fonts.heading' }, fontSize: 88, fontWeight: '900', color: { $t: 'colors.primary' }, lineHeight: 1.04, letterSpacing: 0, x: 96, y: 170, width: 460, height: 220, zIndex: 3, animation: { name: 'slideInLeft', duration: 700 }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 104 }, position: true } },
       { id: 'title-cn', type: 'text', content: '螳 螂 义 体 · 改 造 规 格', fontFamily: CE_MONO, fontSize: 24, color: { $t: 'colors.accent' }, letterSpacing: 6, x: 96, y: 408, width: 440, height: 36, zIndex: 3, animation: { name: 'fadeInUp', duration: 700, delay: 400 }, editable: { content: true } },
-      { id: 'spec-rows', type: 'text', content: '输出扭矩 ....... 12.4 kN·m\n刃面涂层 ....... 单分子碳晶\n响应延迟 ....... 3 ms\n接口协议 ....... KX-BUS 5.2\n保修条款 ....... 概不保修', fontFamily: CE_MONO, fontSize: 20, color: { $t: 'colors.primary' }, lineHeight: 2, x: 96, y: 480, width: 440, height: 250, zIndex: 3, animation: { name: 'rise', duration: 800, delay: 600 }, editable: { content: true } },
+      { id: 'spec-rows', type: 'text', content: '输出扭矩 ....... 12.4 kN·m\n刃面涂层 ....... 单分子碳晶\n响应延迟 ....... 3 ms\n接口协议 ....... KX-BUS 5.2\n保修条款 ....... 概不保修', fontFamily: CE_MONO, fontSize: 22, color: { $t: 'colors.primary' }, lineHeight: 1.95, x: 96, y: 480, width: 440, height: 250, zIndex: 3, animation: { name: 'rise', duration: 800, delay: 600 }, editable: { content: true } },
       { id: 'warn-chip', type: 'shape', shapeKind: 'rect', x: 96, y: 812, width: 300, height: 44, fill: { $t: 'colors.warn' }, opacity: 0.9, zIndex: 5, animation: { name: 'zoomIn', duration: 500, delay: 1000 } },
-      { id: 'warn-text', type: 'text', content: '⚠ 非专业改装致命', fontFamily: CE_MONO, fontSize: 20, fontWeight: '700', color: { $t: 'colors.bg' }, x: 112, y: 820, width: 272, height: 28, zIndex: 6, editable: { content: true } },
+      { id: 'warn-text', type: 'text', content: '非专业改装致命', fontFamily: CE_MONO, fontSize: 20, fontWeight: '700', color: { $t: 'colors.bg' }, x: 112, y: 820, width: 272, height: 28, zIndex: 6, editable: { content: true } },
       { id: 'barcode', type: 'image', src: BARCODE_SVG, x: 700, y: 790, width: 210, height: 62, objectFit: 'contain', zIndex: 5 }
     ]
   },
@@ -304,7 +307,7 @@ export const cyberpunkExtraTemplates: Template[] = [
         accent: { label: '霓虹青', default: '#00F0FF', options: ['#00F0FF', '#22D3EE', '#7DD3FC', '#BEF264'] },
         mist: { label: '雨雾', default: '#94A3B8', options: ['#94A3B8', '#64748B', '#A5B4FC', '#CBD5E1'] }
       },
-      fonts: { heading: { label: '标题', default: 'Songti SC, STSong, SimSun, serif', options: ['Songti SC, STSong, SimSun, serif', 'STKaiti, KaiTi, "Kaiti SC", serif', 'Helvetica, Arial, sans-serif'] } }
+      fonts: { heading: fontTok('标题', SONG_ST, [SONG_ST, KAITI, SANS]) }
     },
     presets: [
       { name: '粉霓虹夜雨', colors: { bg: '#080B14', primary: '#FF2F87', accent: '#00F0FF', mist: '#94A3B8' } },
@@ -330,12 +333,12 @@ export const cyberpunkExtraTemplates: Template[] = [
       ceLine('rain-5', 952, 560, 936, 640, 1.8, 'colors.mist', 0.16, 1),
       { id: 'sign-outer', type: 'shape', shapeKind: 'rect', x: 200, y: 170, width: 600, height: 200, borderRadius: 24, border: { color: { $t: 'colors.primary' }, width: 4, style: 'solid' }, zIndex: 2, shadow: { offsetX: 0, offsetY: 0, blur: 30, color: 'rgba(255,47,135,0.55)' }, animation: { name: 'glow', duration: 2600, iterationCount: 'infinite' } },
       { id: 'sign-title', type: 'text', content: '夜 雨 招 牌 屋', fontFamily: { $t: 'fonts.heading' }, fontSize: 76, fontWeight: '700', color: { $t: 'colors.primary' }, letterSpacing: 8, textAlign: 'center', x: 180, y: 216, width: 640, height: 110, zIndex: 3, shadow: { offsetX: 0, offsetY: 0, blur: 24, color: 'rgba(255,47,135,0.9)' }, animation: { name: 'fadeIn', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 48, max: 92 }, position: true } },
-      { id: 'sign-sub', type: 'text', content: 'OPEN ALL NIGHT', fontFamily: 'Courier New, monospace', fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.8, letterSpacing: 8, textAlign: 'center', x: 300, y: 322, width: 400, height: 28, zIndex: 3, editable: { content: true } },
+      { id: 'sign-sub', type: 'text', content: 'OPEN ALL NIGHT', fontFamily: COURIER, fontSize: 20, color: { $t: 'colors.primary' }, opacity: 0.8, letterSpacing: 8, textAlign: 'center', x: 300, y: 322, width: 400, height: 28, zIndex: 3, editable: { content: true } },
       { id: 'sign-2', type: 'shape', shapeKind: 'rect', x: 130, y: 440, width: 340, height: 120, borderRadius: 14, border: { color: { $t: 'colors.accent' }, width: 2.5, style: 'solid' }, zIndex: 2, shadow: { offsetX: 0, offsetY: 0, blur: 20, color: 'rgba(0,240,255,0.5)' }, animation: { name: 'glow', duration: 1300, iterationCount: 'infinite' } },
       { id: 'sign-2-text', type: 'text', content: '酒 屋', fontFamily: { $t: 'fonts.heading' }, fontSize: 54, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 12, textAlign: 'center', x: 140, y: 468, width: 320, height: 68, zIndex: 3, shadow: { offsetX: 0, offsetY: 0, blur: 18, color: 'rgba(0,240,255,0.9)' }, editable: { content: true } },
       { id: 'sign-3', type: 'shape', shapeKind: 'circle', x: 560, y: 420, width: 160, height: 160, border: { color: { $t: 'colors.accent' }, width: 2, style: 'dashed' }, zIndex: 2, animation: { name: 'spinSlow', duration: 18000, iterationCount: 'infinite', easing: 'linear' } },
       { id: 'sign-3-text', type: 'text', content: '24H', fontFamily: 'Impact, Arial Black, sans-serif', fontSize: 52, fontWeight: '900', color: { $t: 'colors.accent' }, textAlign: 'center', x: 560, y: 468, width: 160, height: 64, zIndex: 3, shadow: { offsetX: 0, offsetY: 0, blur: 16, color: 'rgba(0,240,255,0.9)' }, editable: { content: true } },
-      { id: 'flicker-sign', type: 'text', content: 'SALE · 七折', fontFamily: 'Courier New, monospace', fontSize: 26, fontWeight: '700', color: { $t: 'colors.mist' }, letterSpacing: 4, x: 748, y: 486, width: 200, height: 34, zIndex: 3, animation: { name: 'blink', duration: 3100, iterationCount: 'infinite' }, editable: { content: true } },
+      { id: 'flicker-sign', type: 'text', content: 'SALE · 七折', fontFamily: COURIER, fontSize: 26, fontWeight: '700', color: { $t: 'colors.mist' }, letterSpacing: 4, x: 748, y: 486, width: 200, height: 34, zIndex: 3, animation: { name: 'blink', duration: 3100, iterationCount: 'infinite' }, editable: { content: true } },
       // 竖排霓虹灯管：外框 3px + 内框 1.5px 双描边，灯管里三粒假名
       { id: 'tube-sign', type: 'shape', shapeKind: 'rect', x: 826, y: 120, width: 130, height: 210, borderRadius: 12, border: { color: { $t: 'colors.accent' }, width: 3, style: 'solid' }, zIndex: 2, shadow: { offsetX: 0, offsetY: 0, blur: 22, color: 'rgba(0,240,255,0.5)' }, animation: { name: 'glow', duration: 1900, iterationCount: 'infinite' } },
       { id: 'tube-sign-in', type: 'shape', shapeKind: 'rect', x: 836, y: 130, width: 110, height: 190, borderRadius: 8, border: { color: { $t: 'colors.accent' }, width: 1.5, style: 'solid' }, opacity: 0.75, zIndex: 2 },
@@ -350,7 +353,7 @@ export const cyberpunkExtraTemplates: Template[] = [
       { id: 'puddle-glow-2', group: 'puddle-glow-', type: 'shape', shapeKind: 'circle', x: 720, y: 788, width: 180, height: 28, fill: { $t: 'colors.mist' }, opacity: 0.1, zIndex: 2 },
       { id: 'puddle-reflect', type: 'text', content: '雨 从 霓 虹 上 流 下 来', fontFamily: { $t: 'fonts.heading' }, fontSize: 34, color: { $t: 'colors.mist' }, letterSpacing: 10, textAlign: 'center', x: 250, y: 736, width: 500, height: 50, zIndex: 2, animation: { name: 'fadeInUp', duration: 1000, delay: 500 }, editable: { content: true } },
       { id: 'open-late', type: 'text', content: '深夜 02:14 ／ 雨宿り無料', fontFamily: CE_SONG, fontSize: 20, color: { $t: 'colors.mist' }, opacity: 0.55, letterSpacing: 2, textAlign: 'right', x: 640, y: 838, width: 320, height: 28, zIndex: 3, editable: { content: true } },
-      { id: 'foot-line', type: 'text', content: 'RAIN DIST. 9021 // SIGN LICENSE N-C-0447', fontFamily: 'Courier New, monospace', fontSize: 15, color: { $t: 'colors.mist' }, opacity: 0.5, letterSpacing: 3, textAlign: 'center', x: 250, y: 880, width: 500, height: 24, zIndex: 2, editable: { content: true } }
+      { id: 'foot-line', type: 'text', content: 'RAIN DIST. 9021 // SIGN LICENSE N-C-0447', fontFamily: COURIER, fontSize: 15, color: { $t: 'colors.mist' }, opacity: 0.5, letterSpacing: 3, textAlign: 'center', x: 250, y: 880, width: 500, height: 24, zIndex: 2, editable: { content: true } }
     ]
   }
 ]

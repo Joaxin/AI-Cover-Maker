@@ -2,11 +2,7 @@
 // 口径：表格/柱状/环形/路线全用 rect+circle 拼，颜色走 token；中性线稿才允许写死墨白；竖线用细长 rect；seeded 本地归一化。
 import type { Template } from '@/types/types'
 import {MONO, SANS, SERIF, HEI, grain} from '../_fx/trend'
-import { seeded01, svgUri } from '../_fx/common'
-
-const seeded = seeded01
-
-const KAITI = 'STKaiti, KaiTi, "Kaiti SC", serif'
+import { seeded01 as seeded, svgUri, KAITI, fontTok } from '../_fx/common'
 
 /** 归一化伪随机：返回 0..1（trend 里的 seeded 是原始整数，别混用） */
 
@@ -38,7 +34,7 @@ export const businessDatavizTemplates: Template[] = [
         accent: { label: '胜出列', default: '#1F3A5F', options: ['#1F3A5F', '#0F766E', '#7C2D12', '#4338CA'] },
         accent2: { label: '点缀色', default: '#B45309', options: ['#B45309', '#BE123C', '#1D4ED8', '#4D7C0F'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SANS, SERIF, MONO] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SANS, SERIF, MONO]) }
     },
     presets: [
       { name: '藏蓝测评', colors: { bg: '#F4F5F7', card: '#FFFFFF', ink: '#1F2937', muted: '#6B7280', line: '#D5D9DF', accent: '#1F3A5F', accent2: '#B45309' } },
@@ -50,15 +46,15 @@ export const businessDatavizTemplates: Template[] = [
     elements: [
       // 表头
       { id: 'sc-bar', type: 'shape', shapeKind: 'rect', x: 64, y: 56, width: 952, height: 4, fill: { $t: 'colors.accent' }, zIndex: 3, animation: { name: 'slideInLeft', duration: 700 } },
-      { id: 'sc-kicker', type: 'text', content: 'SPEC COMPARISON · 三台入门机型横评', fontFamily: MONO, fontSize: 18, color: { $t: 'colors.accent' }, letterSpacing: 5, x: 64, y: 76, width: 700, height: 26, zIndex: 4, editable: { content: true } },
-      { id: 'sc-title', type: 'text', content: '哪一台值得放进清单', fontFamily: { $t: 'fonts.heading' }, fontSize: 54, fontWeight: '900', color: { $t: 'colors.ink' }, letterSpacing: 1, x: 62, y: 106, width: 956, height: 68, zIndex: 4, animation: { name: 'inkReveal', duration: 1000 }, editable: { content: true, fontSize: { type: 'range', min: 34, max: 72 }, position: true } },
+      { id: 'sc-kicker', type: 'text', content: 'SPEC COMPARISON · 三台入门机型横评', fontFamily: MONO, fontSize: 21, color: { $t: 'colors.accent' }, letterSpacing: 5, x: 64, y: 76, width: 700, height: 26, zIndex: 4, editable: { content: true } },
+      { id: 'sc-title', type: 'text', content: '哪一台值得放进清单', fontFamily: { $t: 'fonts.heading' }, fontSize: 64, fontWeight: '900', color: { $t: 'colors.ink' }, letterSpacing: 1, x: 62, y: 106, width: 956, height: 68, zIndex: 4, animation: { name: 'inkReveal', duration: 1000 }, editable: { content: true, fontSize: { type: 'range', min: 34, max: 72 }, position: true } },
       { id: 'sc-sub', type: 'text', content: '同一间办公室、同一套测试脚本，连续两周记录。', fontFamily: HEI, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.6, x: 64, y: 184, width: 620, height: 32, zIndex: 4, animation: { name: 'fadeIn', duration: 700, delay: 420 }, editable: { content: true, fontSize: { type: 'range', min: 16, max: 30 } } },
-      { id: 'sc-legend', type: 'text', content: '✓ 具备　— 没有　▲ 明显占优', fontFamily: MONO, fontSize: 18, color: { $t: 'colors.muted' }, textAlign: 'right', x: 700, y: 188, width: 316, height: 26, zIndex: 4 },
+      { id: 'sc-legend', type: 'text', content: '有 具备　无 没有　优 明显占优', fontFamily: MONO, fontSize: 21, color: { $t: 'colors.muted' }, textAlign: 'right', x: 700, y: 188, width: 316, height: 26, zIndex: 4 },
       // 胜出列底纹（贯穿整张表）
       { id: 'sc-hl', type: 'shape', shapeKind: 'rect', x: 536, y: 232, width: 240, height: 668, fill: { $t: 'colors.accent' }, opacity: 0.07, borderRadius: 8, zIndex: 2, animation: { name: 'fadeIn', duration: 800, delay: 260 } },
       { id: 'sc-hl-bar', type: 'shape', shapeKind: 'rect', x: 536, y: 232, width: 240, height: 5, fill: { $t: 'colors.accent' }, borderRadius: 2, zIndex: 3, animation: { name: 'zoomIn', duration: 600, delay: 320 } },
       // 三列表头：实物图 + 名称 + 价格
-      ...[['/images/photo/spec-laptop-a-400x240.jpg', '轻work 13', '￥4 299'], ['/images/photo/spec-laptop-b-400x240.jpg', '折光 14 Pro', '￥5 199'], ['/images/photo/spec-laptop-c-400x240.jpg', '小钢炮 S', '￥3 699']].map((c, i) => {
+      ...[['/images/photo/spec-laptop-a-400x240.v2.webp', '轻work 13', '￥4 299'], ['/images/photo/spec-laptop-b-400x240.v2.webp', '折光 14 Pro', '￥5 199'], ['/images/photo/spec-laptop-c-400x240.v2.webp', '小钢炮 S', '￥3 699']].map((c, i) => {
         const x = 296 + i * 240
         return [
           { id: `sc-photo-${i}`, type: 'image', src: c[0], objectFit: 'cover', x: x + 20, y: 248, width: 200, height: 120, borderRadius: 6, zIndex: 4, animation: { name: 'fadeInUp', duration: 700, delay: 120 + i * 130 }, editable: { src: { type: 'upload' }, position: true } },
@@ -68,7 +64,7 @@ export const businessDatavizTemplates: Template[] = [
       }).flat() as any,
       { id: 'sc-div', type: 'shape', shapeKind: 'rect', x: 64, y: 460, width: 952, height: 2, fill: { $t: 'colors.ink' }, opacity: 0.24, zIndex: 4 },
       // 六行规格（斑马格 + 分栏线 + 类目名 + 三格取值）
-      ...[['续航（实测）', '11 小时', '18 小时 ▲', '9 小时'], ['快充功率', '30 W', '65 W ▲', '20 W'], ['整机重量', '1.24 kg', '1.11 kg', '0.98 kg ▲'], ['接口数量', 'USB-C ×2', 'USB-C ×3 ▲', 'USB-C ×1'], ['屏幕色域', 'sRGB', 'P3 ▲', 'sRGB'], ['背光键盘', '—', '✓', '✓']].map((r, i) => {
+      ...[['续航（实测）', '11 小时', '18 小时 优', '9 小时'], ['快充功率', '30 W', '65 W 优', '20 W'], ['整机重量', '1.24 kg', '1.11 kg', '0.98 kg 优'], ['接口数量', 'USB-C ×2', 'USB-C ×3 优', 'USB-C ×1'], ['屏幕色域', 'sRGB', 'P3 优', 'sRGB'], ['背光键盘', '无', '有', '有']].map((r, i) => {
         const y = 476 + i * 68
         return [
           i % 2 === 0 ? { id: `sc-zebra-${i}`, type: 'shape', shapeKind: 'rect', x: 64, y, width: 952, height: 68, fill: { $t: 'colors.card' }, opacity: 0.85, zIndex: 2 } : null,
@@ -83,9 +79,9 @@ export const businessDatavizTemplates: Template[] = [
       { id: 'sc-end', type: 'shape', shapeKind: 'rect', x: 64, y: 906, width: 952, height: 86, fill: { $t: 'colors.ink' }, opacity: 0.06, borderRadius: 8, zIndex: 2, animation: { name: 'slideUpFade', duration: 700, delay: 1200 } },
       { id: 'sc-end-tag', type: 'text', content: '结论', fontFamily: KAITI, fontSize: 22, fontWeight: '700', color: { $t: 'colors.accent2' }, letterSpacing: 3, x: 88, y: 936, width: 84, height: 28, zIndex: 4 },
       { id: 'sc-end-t', type: 'text', content: '多花 900 元买续航和色域，其余两项可用外设补齐。', fontFamily: { $t: 'fonts.heading' }, fontSize: 28, fontWeight: '700', color: { $t: 'colors.ink' }, x: 184, y: 920, width: 812, height: 36, zIndex: 4, animation: { name: 'fadeInUp', duration: 700, delay: 1320 }, editable: { content: true, fontSize: { type: 'range', min: 20, max: 38 } } },
-      { id: 'sc-end-b', type: 'text', content: '测试环境 25 ℃ / 屏幕 50% 亮度 / Wi-Fi 常连；样本各 2 台。', fontFamily: MONO, fontSize: 18, color: { $t: 'colors.muted' }, x: 184, y: 958, width: 812, height: 26, zIndex: 4, editable: { content: true } },
-      { id: 'sc-foot-l', type: 'text', content: '测评 / 采购清单 Vol.12　·　2026 年 3 月', fontFamily: MONO, fontSize: 18, color: { $t: 'colors.muted' }, opacity: 0.8, x: 64, y: 1016, width: 620, height: 26, zIndex: 4 },
-      { id: 'sc-foot-r', type: 'text', content: '03 MODELS', fontFamily: MONO, fontSize: 18, color: { $t: 'colors.accent' }, letterSpacing: 3, textAlign: 'right', x: 700, y: 1016, width: 316, height: 26, zIndex: 4 },
+      { id: 'sc-end-b', type: 'text', content: '示例机型与示例数据 · 测试环境 25 ℃ / 屏幕 50% 亮度 / Wi-Fi 常连。', fontFamily: MONO, fontSize: 21, color: { $t: 'colors.muted' }, x: 184, y: 958, width: 812, height: 26, zIndex: 4, editable: { content: true } },
+      { id: 'sc-foot-l', type: 'text', content: '测评 / 采购清单 Vol.12　·　2026 年 3 月', fontFamily: MONO, fontSize: 21, color: { $t: 'colors.muted' }, opacity: 0.8, x: 64, y: 1016, width: 620, height: 26, zIndex: 4 },
+      { id: 'sc-foot-r', type: 'text', content: '03 MODELS', fontFamily: MONO, fontSize: 21, color: { $t: 'colors.accent' }, letterSpacing: 3, textAlign: 'right', x: 700, y: 1016, width: 316, height: 26, zIndex: 4 },
       { id: 'sc-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1080, background: `url("${grain(300, 23, 0.85)}")`, opacity: 0.08, mixBlendMode: 'multiply', zIndex: 8 }
     ]
   },
@@ -105,22 +101,22 @@ export const businessDatavizTemplates: Template[] = [
         accent2: { label: '对比色', default: '#F59E0B', options: ['#F59E0B', '#F472B6', '#FBBF24', '#FB7185'] },
         accent3: { label: '峰值色', default: '#34D399', options: ['#34D399', '#2DD4BF', '#C084FC', '#F97316'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SANS, MONO, SERIF] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SANS, MONO, SERIF]) }
     },
     presets: [
       { name: '青蓝指挥', colors: { bg: '#0C1622', panel: '#16283B', edge: '#28425E', ink: '#E8F1F8', muted: '#8AA3BC', accent: '#22D3EE', accent2: '#F59E0B', accent3: '#34D399' } },
       { name: '靛夜数据', colors: { bg: '#0A0F1C', panel: '#131C2E', edge: '#243449', ink: '#EAF0FF', muted: '#8595B0', accent: '#60A5FA', accent2: '#F472B6', accent3: '#2DD4BF' } },
       { name: '松绿机房', colors: { bg: '#101913', panel: '#182720', edge: '#2C4A3A', ink: '#E9F5EC', muted: '#8FAF9C', accent: '#34D399', accent2: '#FBBF24', accent3: '#C084FC' } },
-      { name: '紫外弹幕', colors: { bg: '#1A1024', panel: '#241834', edge: '#3D2C55', ink: '#F1E8FA', muted: '#A996C4', accent: '#A78BFA', accent2: '#FB7185', accent3: '#F97316' } }
+      { name: '深海弹幕', colors: { bg: '#0A1622', panel: '#122636', edge: '#21455E', ink: '#EAF4FA', muted: '#93B4C9', accent: '#38BDF8', accent2: '#FB7185', accent3: '#F97316' } }
     ],
     canvas: { virtualWidth: 1920, virtualHeight: 1080, defaultWidth: 1920, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
       // 顶栏
       { id: 'bd-topbar', type: 'shape', shapeKind: 'rect', x: 40, y: 40, width: 1840, height: 3, fill: { $t: 'colors.accent' }, zIndex: 3, animation: { name: 'slideInLeft', duration: 800 } },
-      { id: 'bd-kicker', type: 'text', content: 'ANNUAL DATA SCREEN · 上半年经营看板', fontFamily: MONO, fontSize: 18, color: { $t: 'colors.muted' }, letterSpacing: 6, x: 40, y: 56, width: 900, height: 28, zIndex: 4 },
+      { id: 'bd-kicker', type: 'text', content: 'ANNUAL DATA SCREEN · 上半年经营看板', fontFamily: MONO, fontSize: 21, color: { $t: 'colors.muted' }, letterSpacing: 6, x: 40, y: 56, width: 900, height: 28, zIndex: 4 },
       { id: 'bd-title', type: 'text', content: '2026 上半年 · 十二家门店一屏读完', fontFamily: { $t: 'fonts.heading' }, fontSize: 64, fontWeight: '900', color: { $t: 'colors.ink' }, letterSpacing: 1, x: 40, y: 82, width: 1200, height: 80, zIndex: 4, animation: { name: 'fadeInUp', duration: 800, delay: 120 }, editable: { content: true, fontSize: { type: 'range', min: 40, max: 84 }, position: true } },
       { id: 'bd-live-bg', type: 'shape', shapeKind: 'rect', x: 1560, y: 62, width: 320, height: 56, fill: { $t: 'colors.panel' }, borderRadius: 8, border: { color: { $t: 'colors.edge' }, width: 1, style: 'solid' }, zIndex: 3 },
-      { id: 'bd-live-t', type: 'text', content: '● LIVE 06-30 12:00', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.accent2' }, textAlign: 'center', x: 1560, y: 76, width: 320, height: 30, zIndex: 4, animation: { name: 'pulse', duration: 1600, iterationCount: 'infinite' } },
+      { id: 'bd-live-t', type: 'text', content: 'LIVE 06-30 12:00', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.accent2' }, textAlign: 'center', x: 1560, y: 76, width: 320, height: 30, zIndex: 4, animation: { name: 'pulse', duration: 1600, iterationCount: 'infinite' } },
       // A. 核心指标（左上）
       { id: 'bd-pa', type: 'shape', shapeKind: 'rect', x: 40, y: 176, width: 588, height: 392, fill: { $t: 'colors.panel' }, borderRadius: 10, border: { color: { $t: 'colors.edge' }, width: 1, style: 'solid' }, zIndex: 2, animation: { name: 'fadeIn', duration: 600, delay: 200 } },
       { id: 'bd-pa-t', type: 'text', content: '核心指标', fontFamily: { $t: 'fonts.heading' }, fontSize: 28, fontWeight: '800', color: { $t: 'colors.ink' }, x: 72, y: 202, width: 300, height: 36, zIndex: 4, editable: { content: true } },
@@ -154,11 +150,11 @@ export const businessDatavizTemplates: Template[] = [
       // C. 月度柱（中）
       { id: 'bd-pb', type: 'shape', shapeKind: 'rect', x: 660, y: 176, width: 632, height: 824, fill: { $t: 'colors.panel' }, borderRadius: 10, border: { color: { $t: 'colors.edge' }, width: 1, style: 'solid' }, zIndex: 2, animation: { name: 'fadeIn', duration: 600, delay: 300 } },
       { id: 'bd-pb-t', type: 'text', content: '月度营收', fontFamily: { $t: 'fonts.heading' }, fontSize: 28, fontWeight: '800', color: { $t: 'colors.ink' }, x: 692, y: 202, width: 300, height: 36, zIndex: 4, editable: { content: true } },
-      { id: 'bd-pb-u', type: 'text', content: '单位 / 万元', fontFamily: MONO, fontSize: 18, color: { $t: 'colors.muted' }, textAlign: 'right', x: 1092, y: 208, width: 160, height: 26, zIndex: 4 },
+      { id: 'bd-pb-u', type: 'text', content: '单位 / 万元', fontFamily: MONO, fontSize: 21, color: { $t: 'colors.muted' }, textAlign: 'right', x: 1092, y: 208, width: 160, height: 26, zIndex: 4 },
       ...[[270, '300'], [480, '200'], [690, '100']].map((g, i) => (
         [
           { id: `bd-grid-${i}`, type: 'shape', shapeKind: 'rect', x: 692, y: g[0], width: 560, height: 1, fill: { $t: 'colors.ink' }, opacity: 0.12, zIndex: 3 },
-          { id: `bd-grid-t-${i}`, type: 'text', content: g[1] as string, fontFamily: MONO, fontSize: 18, color: { $t: 'colors.muted' }, opacity: 0.9, textAlign: 'right', x: 1200, y: (g[0] as number) - 30, width: 52, height: 24, zIndex: 4 }
+          { id: `bd-grid-t-${i}`, type: 'text', content: g[1] as string, fontFamily: MONO, fontSize: 21, color: { $t: 'colors.muted' }, opacity: 0.9, textAlign: 'right', x: 1200, y: (g[0] as number) - 30, width: 52, height: 24, zIndex: 4 }
         ]
       )).flat() as any,
       { id: 'bd-base', type: 'shape', shapeKind: 'rect', x: 692, y: 900, width: 560, height: 2, fill: { $t: 'colors.ink' }, opacity: 0.3, zIndex: 3 },
@@ -167,7 +163,7 @@ export const businessDatavizTemplates: Template[] = [
         return { id: `bd-bar-${i}`, type: 'shape', shapeKind: 'rect', x: 704 + i * 66, y: 900 - h, width: 40, height: h, fill: { $t: i === 7 ? 'colors.accent3' : (i % 2 ? 'colors.accent2' : 'colors.accent') } as any, opacity: 0.9, borderRadius: 4, zIndex: 4, animation: { name: 'slideUpFade', duration: 720, delay: 420 + i * 90 } }
       }) as any,
       ...[0, 2, 4, 7].map((k, i) => (
-        { id: `bd-bar-l-${i}`, type: 'text', content: `${k + 1} 月`, fontFamily: MONO, fontSize: 18, color: { $t: 'colors.muted' }, textAlign: 'center', x: 684 + k * 66, y: 918, width: 80, height: 26, zIndex: 4 }
+        { id: `bd-bar-l-${i}`, type: 'text', content: `${k + 1} 月`, fontFamily: MONO, fontSize: 21, color: { $t: 'colors.muted' }, textAlign: 'center', x: 684 + k * 66, y: 918, width: 80, height: 26, zIndex: 4 }
       )) as any,
       { id: 'bd-peak', type: 'text', content: '峰值 301 / 六月店庆', fontFamily: HEI, fontSize: 22, color: { $t: 'colors.accent3' }, x: 692, y: 952, width: 400, height: 30, zIndex: 4, animation: { name: 'fadeIn', duration: 700, delay: 1400 }, editable: { content: true } },
       // D. 门店排行（右上）
@@ -186,11 +182,11 @@ export const businessDatavizTemplates: Template[] = [
       // E. 口径说明（右下）
       { id: 'bd-pe', type: 'shape', shapeKind: 'rect', x: 1324, y: 804, width: 556, height: 196, fill: { $t: 'colors.panel' }, borderRadius: 10, border: { color: { $t: 'colors.edge' }, width: 1, style: 'solid' }, zIndex: 2 },
       { id: 'bd-pe-t', type: 'text', content: '口径说明', fontFamily: { $t: 'fonts.heading' }, fontSize: 28, fontWeight: '800', color: { $t: 'colors.ink' }, x: 1356, y: 830, width: 300, height: 36, zIndex: 4, editable: { content: true } },
-      { id: 'bd-pe-1', type: 'text', content: '营收含外卖流水，不含平台补贴；门店数取期末值。', fontFamily: HEI, fontSize: 18, color: { $t: 'colors.muted' }, x: 1356, y: 878, width: 492, height: 26, zIndex: 4, editable: { content: true } },
-      { id: 'bd-pe-2', type: 'text', content: '环比按自然月对齐，春节跨月已回补至所属门店。', fontFamily: HEI, fontSize: 18, color: { $t: 'colors.muted' }, x: 1356, y: 912, width: 492, height: 26, zIndex: 4, editable: { content: true } },
-      { id: 'bd-pe-3', type: 'text', content: '数据源 / POS 导出 + 小程序订单，每日 02:00 回算。', fontFamily: MONO, fontSize: 18, color: { $t: 'colors.muted' }, x: 1356, y: 946, width: 492, height: 26, zIndex: 4, editable: { content: true } },
-      { id: 'bd-foot-l', type: 'text', content: '经营分析 / 数据组 Vol.06　·　更新于 06-30 12:00', fontFamily: MONO, fontSize: 18, color: { $t: 'colors.muted' }, opacity: 0.85, x: 40, y: 1020, width: 900, height: 26, zIndex: 4 },
-      { id: 'bd-foot-r', type: 'text', content: '06 PERIODS', fontFamily: MONO, fontSize: 18, color: { $t: 'colors.accent' }, letterSpacing: 3, textAlign: 'right', x: 1380, y: 1020, width: 500, height: 26, zIndex: 4 },
+      { id: 'bd-pe-1', type: 'text', content: '营收含外卖流水，不含平台补贴；门店数取期末值。', fontFamily: HEI, fontSize: 21, color: { $t: 'colors.muted' }, x: 1356, y: 878, width: 492, height: 26, zIndex: 4, editable: { content: true } },
+      { id: 'bd-pe-2', type: 'text', content: '环比按自然月对齐，春节跨月已回补至所属门店。', fontFamily: HEI, fontSize: 21, color: { $t: 'colors.muted' }, x: 1356, y: 912, width: 492, height: 26, zIndex: 4, editable: { content: true } },
+      { id: 'bd-pe-3', type: 'text', content: '数据源 / POS 导出 + 小程序订单，每日 02:00 回算。', fontFamily: MONO, fontSize: 21, color: { $t: 'colors.muted' }, x: 1356, y: 946, width: 492, height: 26, zIndex: 4, editable: { content: true } },
+      { id: 'bd-foot-l', type: 'text', content: '经营分析 / 数据组 Vol.06　·　示例数据，更新于 06-30 12:00', fontFamily: MONO, fontSize: 21, color: { $t: 'colors.muted' }, opacity: 0.85, x: 40, y: 1020, width: 900, height: 26, zIndex: 4 },
+      { id: 'bd-foot-r', type: 'text', content: '06 PERIODS', fontFamily: MONO, fontSize: 21, color: { $t: 'colors.accent' }, letterSpacing: 3, textAlign: 'right', x: 1380, y: 1020, width: 500, height: 26, zIndex: 4 },
       { id: 'bd-vig', type: 'overlay', x: 0, y: 0, width: 1920, height: 1080, background: `url("${grain(320, 11, 0.5)}")`, opacity: 0.16, mixBlendMode: 'screen', zIndex: 8 }
     ]
   },
@@ -209,7 +205,7 @@ export const businessDatavizTemplates: Template[] = [
         accent: { label: '路线色', default: '#E4572E', options: ['#E4572E', '#0F766E', '#1D4ED8', '#B45309'] },
         accent2: { label: '高程色', default: '#2A7F62', options: ['#2A7F62', '#15803D', '#0369A1', '#7C3AED'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SANS, SERIF, KAITI] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SANS, SERIF, KAITI]) }
     },
     presets: [
       { name: '夕照山脊', colors: { bg: '#EEF1EC', card: '#FFFDF8', ink: '#1D2B27', muted: '#5E7168', line: '#C7D1C6', accent: '#E4572E', accent2: '#2A7F62' } },
@@ -220,7 +216,7 @@ export const businessDatavizTemplates: Template[] = [
     canvas: { virtualWidth: 1080, virtualHeight: 1350, defaultWidth: 1080, defaultHeight: 1350, backgroundColor: { $t: 'colors.bg' } },
     elements: [
       // 卡头
-      { id: 'rm-kicker', type: 'text', content: 'ROUTE CARD · 羊蹄山西南环线', fontFamily: MONO, fontSize: 18, color: { $t: 'colors.accent' }, letterSpacing: 5, x: 64, y: 56, width: 700, height: 26, zIndex: 4, editable: { content: true } },
+      { id: 'rm-kicker', type: 'text', content: 'ROUTE CARD · 羊蹄山西南环线', fontFamily: MONO, fontSize: 21, color: { $t: 'colors.accent' }, letterSpacing: 5, x: 64, y: 56, width: 700, height: 26, zIndex: 4, editable: { content: true } },
       { id: 'rm-title', type: 'text', content: '四日 · 从溪口到顶峰', fontFamily: { $t: 'fonts.heading' }, fontSize: 62, fontWeight: '900', color: { $t: 'colors.ink' }, letterSpacing: 1, x: 62, y: 84, width: 954, height: 78, zIndex: 4, animation: { name: 'inkReveal', duration: 1000 }, editable: { content: true, fontSize: { type: 'range', min: 38, max: 80 }, position: true } },
       ...[['18.6', 'km 总里程'], ['1 240', 'm 累计爬升'], ['2', '座 营地'], ['4', '日 建议时长']].map((s, i) => {
         const x = 64 + i * 240
@@ -232,7 +228,7 @@ export const businessDatavizTemplates: Template[] = [
       }).flat() as any,
       // 地图框
       { id: 'rm-map', type: 'shape', shapeKind: 'rect', x: 64, y: 280, width: 952, height: 560, fill: { $t: 'colors.ink' }, borderRadius: 14, zIndex: 2, animation: { name: 'fadeIn', duration: 700, delay: 260 } },
-      { id: 'rm-photo', type: 'image', src: '/images/photo/ridge-aerial-alpine-1200x700.jpg', objectFit: 'cover', x: 64, y: 280, width: 952, height: 560, borderRadius: 14, zIndex: 3, editable: { src: { type: 'upload' }, position: true } },
+      { id: 'rm-photo', type: 'image', src: '/images/photo/ridge-aerial-alpine-1200x700.v2.webp', objectFit: 'cover', x: 64, y: 280, width: 952, height: 560, borderRadius: 14, zIndex: 3, editable: { src: { type: 'upload' }, position: true } },
       { id: 'rm-scrim', type: 'shape', shapeKind: 'rect', x: 64, y: 280, width: 952, height: 560, fill: 'rgba(8,18,24,0.46)', borderRadius: 14, zIndex: 4 },
       { id: 'rm-contour', type: 'image', src: CONTOUR_URI, objectFit: 'cover', x: 64, y: 280, width: 952, height: 560, opacity: 0.62, zIndex: 5 },
       // 植被散点（伪随机布点，只用亮面色，跟随预设）
@@ -253,32 +249,32 @@ export const businessDatavizTemplates: Template[] = [
       // 指北针
       { id: 'rm-rose', type: 'shape', shapeKind: 'circle', x: 96, y: 312, width: 64, height: 64, fill: 'rgba(255,255,255,0.16)', border: { color: { $t: 'colors.card' }, width: 1.5, style: 'solid' }, zIndex: 6 },
       { id: 'rm-rose-n', type: 'shape', shapeKind: 'rect', x: 126, y: 322, width: 5, height: 30, fill: { $t: 'colors.accent' }, borderRadius: 2, zIndex: 7, animation: { name: 'swing', duration: 2600, iterationCount: 'infinite' } },
-      { id: 'rm-rose-t', type: 'text', content: 'N', fontFamily: MONO, fontSize: 18, fontWeight: '700', color: { $t: 'colors.card' }, textAlign: 'center', x: 118, y: 288, width: 20, height: 22, zIndex: 7 },
-      { id: 'rm-tag-start', type: 'text', content: '起点 · 溪口 1 240 m', fontFamily: MONO, fontSize: 18, color: { $t: 'colors.card' }, opacity: 0.92, x: 88, y: 800, width: 300, height: 26, zIndex: 7, editable: { content: true } },
-      { id: 'rm-tag-end', type: 'text', content: '顶峰 2 040 m', fontFamily: MONO, fontSize: 18, color: { $t: 'colors.accent' }, textAlign: 'right', x: 692, y: 298, width: 300, height: 26, zIndex: 7, editable: { content: true } },
-      { id: 'rm-cap', type: 'text', content: '等高距 40 m · 线稿仅为示意', fontFamily: MONO, fontSize: 18, color: { $t: 'colors.card' }, opacity: 0.7, textAlign: 'right', x: 640, y: 806, width: 352, height: 26, zIndex: 7 },
+      { id: 'rm-rose-t', type: 'text', content: 'N', fontFamily: MONO, fontSize: 21, fontWeight: '700', color: { $t: 'colors.card' }, textAlign: 'center', x: 118, y: 288, width: 20, height: 22, zIndex: 7 },
+      { id: 'rm-tag-start', type: 'text', content: '起点 · 溪口 1 240 m', fontFamily: MONO, fontSize: 21, color: { $t: 'colors.card' }, opacity: 0.92, x: 88, y: 800, width: 300, height: 26, zIndex: 7, editable: { content: true } },
+      { id: 'rm-tag-end', type: 'text', content: '顶峰 2 040 m', fontFamily: MONO, fontSize: 21, color: { $t: 'colors.accent' }, textAlign: 'right', x: 692, y: 298, width: 300, height: 26, zIndex: 7, editable: { content: true } },
+      { id: 'rm-cap', type: 'text', content: '底图为谷底溪流 · 等高线仅为示意', fontFamily: MONO, fontSize: 21, color: { $t: 'colors.card' }, opacity: 0.7, textAlign: 'right', x: 640, y: 806, width: 352, height: 26, zIndex: 7 },
       // 海拔剖面
       { id: 'rm-el', type: 'shape', shapeKind: 'rect', x: 64, y: 858, width: 952, height: 128, fill: { $t: 'colors.card' }, borderRadius: 10, zIndex: 2 },
       { id: 'rm-el-t', type: 'text', content: '海拔剖面', fontFamily: { $t: 'fonts.heading' }, fontSize: 22, fontWeight: '700', color: { $t: 'colors.ink' }, x: 88, y: 874, width: 200, height: 28, zIndex: 4, editable: { content: true } },
-      { id: 'rm-el-v', type: 'text', content: '最高点 2 040 m · 坡度中位 14%', fontFamily: MONO, fontSize: 18, color: { $t: 'colors.muted' }, textAlign: 'right', x: 640, y: 872, width: 352, height: 24, zIndex: 4, editable: { content: true } },
+      { id: 'rm-el-v', type: 'text', content: '最高点 2 040 m · 坡度中位 14%', fontFamily: MONO, fontSize: 21, color: { $t: 'colors.muted' }, textAlign: 'right', x: 640, y: 872, width: 352, height: 24, zIndex: 4, editable: { content: true } },
       { id: 'rm-el-base', type: 'shape', shapeKind: 'rect', x: 88, y: 962, width: 872, height: 1.5, fill: { $t: 'colors.line' }, zIndex: 3 },
       ...[14, 20, 28, 36, 44, 60, 46, 34, 24, 14].map((h, i) => (
         { id: `rm-el-b-${i}`, type: 'shape', shapeKind: 'rect', x: 96 + i * 88, y: 962 - h, width: 62, height: h, fill: { $t: i === 5 ? 'colors.accent' : 'colors.accent2' } as any, opacity: i === 5 ? 1 : 0.72, borderRadius: 4, zIndex: 4, animation: { name: 'slideUpFade', duration: 620, delay: 900 + i * 70 } }
       )) as any,
       // 四日行程
-      ...[['D1', '溪口 → 云杉坪', '碎石缓坡，溪声伴行，午后易起雾。', '6.2 km · +420 m'], ['D2', '云杉坪 → 黑湖', '穿过冷杉带，碎石坡上升最陡的一段。', '4.4 km · +560 m'], ['D3', '黑湖 → 鞍部营地', '林线以上视野打开，风大，注意保温。', '2.8 km · +180 m'], ['D4', '鞍部 → 顶峰 → 撤', '凌晨三点出发，正午前必须下撤。', '5.2 km · ±80 m']].map((r, i) => {
+      ...[['D1', '溪口 至 云杉坪', '碎石缓坡，溪声伴行，午后易起雾。', '6.2 km · +420 m'], ['D2', '云杉坪 至 黑湖', '穿过冷杉带，碎石坡上升最陡的一段。', '4.4 km · +560 m'], ['D3', '黑湖 至 鞍部营地', '林线以上视野打开，风大，注意保温。', '2.8 km · +180 m'], ['D4', '鞍部 至 顶峰 至 撤', '凌晨三点出发，正午前必须下撤。', '5.2 km · ±80 m']].map((r, i) => {
         const y = 1010 + i * 62
         return [
           { id: `rm-day-${i}`, type: 'shape', shapeKind: 'circle', x: 64, y, width: 38, height: 38, fill: { $t: i === 3 ? 'colors.accent' : 'colors.accent2' } as any, zIndex: 4, animation: { name: 'zoomIn', duration: 420, delay: 1150 + i * 120 } },
-          { id: `rm-day-t-${i}`, type: 'text', content: r[0], fontFamily: MONO, fontSize: 18, fontWeight: '700', color: '#FFFFFF', textAlign: 'center', x: 63, y: y + 7, width: 40, height: 24, zIndex: 5 },
+          { id: `rm-day-t-${i}`, type: 'text', content: r[0], fontFamily: MONO, fontSize: 21, fontWeight: '700', color: '#FFFFFF', textAlign: 'center', x: 63, y: y + 7, width: 40, height: 24, zIndex: 5 },
           { id: `rm-pn-${i}`, type: 'text', content: r[1], fontFamily: { $t: 'fonts.heading' } as any, fontSize: 28, fontWeight: '700', color: { $t: 'colors.ink' } as any, x: 116, y, width: 420, height: 34, zIndex: 4, animation: { name: 'fadeInUp', duration: 520, delay: 1180 + i * 120 }, editable: { content: true } },
           { id: `rm-pd-${i}`, type: 'text', content: r[2], fontFamily: HEI, fontSize: 22, color: { $t: 'colors.muted' } as any, x: 116, y: y + 32, width: 560, height: 28, zIndex: 4, editable: { content: true } },
           { id: `rm-pm-${i}`, type: 'text', content: r[3], fontFamily: MONO, fontSize: 22, color: { $t: 'colors.ink' } as any, opacity: 0.8, textAlign: 'right', x: 700, y: y + 6, width: 316, height: 28, zIndex: 4 },
           i < 3 ? { id: `rm-psep-${i}`, type: 'shape', shapeKind: 'rect', x: 64, y: y + 54, width: 952, height: 1, fill: { $t: 'colors.line' }, zIndex: 3 } : null
         ].filter(Boolean)
       }).flat() as any,
-      { id: 'rm-foot-l', type: 'text', content: '路线 / 山野部 · 羊蹄山西南　·　2026 年 6 月踏查', fontFamily: MONO, fontSize: 18, color: { $t: 'colors.muted' }, x: 64, y: 1276, width: 620, height: 26, zIndex: 4 },
-      { id: 'rm-foot-r', type: 'text', content: '1:25 000', fontFamily: MONO, fontSize: 18, color: { $t: 'colors.accent' }, letterSpacing: 2, textAlign: 'right', x: 700, y: 1276, width: 316, height: 26, zIndex: 4 },
+      { id: 'rm-foot-l', type: 'text', content: '路线 / 山野部 · 羊蹄山西南　·　2026 年 6 月踏查', fontFamily: MONO, fontSize: 21, color: { $t: 'colors.muted' }, x: 64, y: 1276, width: 620, height: 26, zIndex: 4 },
+      { id: 'rm-foot-r', type: 'text', content: '1:25 000', fontFamily: MONO, fontSize: 21, color: { $t: 'colors.accent' }, letterSpacing: 2, textAlign: 'right', x: 700, y: 1276, width: 316, height: 26, zIndex: 4 },
       { id: 'rm-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1350, background: `url("${grain(300, 47, 0.85)}")`, opacity: 0.09, mixBlendMode: 'multiply', zIndex: 9 }
     ]
   }

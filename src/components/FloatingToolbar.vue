@@ -1,30 +1,24 @@
 <template>
+  <!-- 分工（中期档去重）：浮条只管文本排版——字号 / 文本对齐 / 还原此元素，就近贴着元素；
+       位置微调、对齐画布、图层、复制删除归顶部操作条（那里有步长选择与多选语义），
+       此前两处都有的方向微调垫已撤，功能不丢（操作条 + 方向键）。 -->
   <div v-if="selectedId && showToolbar" class="floating-toolbar" :style="toolbarStyle" @mousedown.stop @click.stop>
-    <!-- 位置微调（锁定元素几何不可动，整块隐藏）；步长与顶部操作条「微调:」共用同一个设置 -->
-    <div v-if="!selectedLocked" class="grid grid-cols-3 gap-1 bg-gray-800 rounded p-1">
-      <div></div>
-      <button @click="nudge(0, -stepN)" class="text-xs text-gray-300 hover:text-white font-bold" :title="`上移 ${stepN}px`">↑</button>
-      <div></div>
-      <button @click="nudge(-stepN, 0)" class="text-xs text-gray-300 hover:text-white font-bold" :title="`左移 ${stepN}px`">←</button>
-      <button @click="nudge(0, stepN)" class="text-xs text-gray-300 hover:text-white font-bold" :title="`下移 ${stepN}px`">↓</button>
-      <button @click="nudge(stepN, 0)" class="text-xs text-gray-300 hover:text-white font-bold" :title="`右移 ${stepN}px`">→</button>
+    <div v-if="hasPolicy('fontSize')" class="toolbar-group" title="字号">
+      <button @click="adjustFontSize(-2)" class="toolbar-btn" title="减小字号">A-</button>
+      <span class="text-xs text-gray-400 w-7 text-center tabular-nums">{{ localFontSize }}</span>
+      <button @click="adjustFontSize(2)" class="toolbar-btn" title="增大字号">A+</button>
     </div>
 
-    <div v-if="hasPolicy('fontSize')" class="flex items-center gap-1 bg-gray-800 rounded px-2 py-1">
-      <button @click="adjustFontSize(-2)" class="text-xs text-gray-300 hover:text-white font-bold">A-</button>
-      <span class="text-xs text-gray-400 w-6 text-center tabular-nums">{{ localFontSize }}</span>
-      <button @click="adjustFontSize(2)" class="text-xs text-gray-300 hover:text-white font-bold">A+</button>
-    </div>
-    
-    <div v-if="hasPolicy('textAlign')" class="flex gap-1">
-      <button v-for="align in ['left', 'center', 'right']" :key="align" @click="setAlign(align)" 
-        class="px-2 py-1 bg-gray-800 rounded text-xs text-gray-300 hover:text-white" 
-        :class="{'bg-blue-600 text-white': localAlign === align}">
-        {{ align === 'left' ? '⬅' : align === 'center' ? '↔' : '➡' }}
+    <div v-if="hasPolicy('textAlign')" class="toolbar-group" title="文本对齐（区别于操作条的对齐画布）">
+      <button v-for="align in ['left', 'center', 'right']" :key="align" @click="setAlign(align)"
+        class="toolbar-btn" :class="{ 'is-active': localAlign === align }"
+        :title="align === 'left' ? '文本左对齐' : align === 'center' ? '文本居中' : '文本右对齐'">
+        <Icon :name="align === 'left' ? 'align-left' : align === 'center' ? 'align-center' : 'align-right'" :size="14" />
       </button>
     </div>
 
-    <button @click="reset" class="text-xs text-red-400 hover:text-red-300 px-2 py-1" title="重置元素">↺</button>
+    <div class="toolbar-sep"></div>
+    <button @click="reset" class="toolbar-btn" title="还原此元素到模板原样（只清这一个元素的改动；整张重置在画布底部）"><Icon name="rotate-ccw" :size="14" /> 还原</button>
   </div>
 </template>
 
@@ -32,6 +26,7 @@
 import { ref, computed, watch, nextTick, onUnmounted } from 'vue'
 import type { ResolvedTemplate, UserOverrides } from '@/types/types'
 import { getPolicy } from '../utils/editPolicy'
+import Icon from './Icon.vue'
 
 const props = defineProps<{
   selectedId: string | null
@@ -41,16 +36,13 @@ const props = defineProps<{
   nudgeStep?: number
 }>()
 
-// 微调步长与顶部操作条共用（未传时保持从前固定 5px）
-const stepN = computed(() => Math.max(1, Math.round(props.nudgeStep ?? 5)))
-
+// nudgeStep 已由顶部操作条独占（浮条不再做位置微调）；prop 保留兼容父级传参
 const emit = defineEmits<{ (e: 'update:overrides', val: UserOverrides): void }>()
 
 const toolbarStyle = ref<Record<string, string>>({})
 const showToolbar = ref(false)
 const localFontSize = ref(16)
 const localAlign = ref('left')
-const selectedLocked = ref(false)
 
 function hasPolicy(key: string) {
   if (!props.selectedId) return false
@@ -86,7 +78,6 @@ watch(() => [props.selectedId, props.canvasScale, props.overrides], () => {
   const el = props.template.elements.find(e => e.id === props.selectedId)
   if (!el || el.type !== 'text') { showToolbar.value = false; return }
 
-  selectedLocked.value = !!(el as any).locked
   showToolbar.value = true
   const currentOverrides = props.overrides.elements?.[props.selectedId] || {}
   localFontSize.value = currentOverrides.fontSize || (el as any).fontSize || 16
@@ -112,25 +103,6 @@ function adjustFontSize(delta: number) {
 
 function setAlign(align: string) { localAlign.value = align; commit() }
 
-function nudge(dx: number, dy: number) {
-  if (!props.selectedId) return
-  const el = props.template.elements.find(e => e.id === props.selectedId)
-  if (!el || (el as any).locked) return
-  
-  const currentOverrides = props.overrides.elements?.[props.selectedId] || {}
-  const newX = (currentOverrides.x || el.x) + dx
-  const newY = (currentOverrides.y || el.y) + dy
-  
-  const newOverrides = { ...props.overrides }
-  if (!newOverrides.elements) newOverrides.elements = {}
-  newOverrides.elements[props.selectedId] = {
-    ...newOverrides.elements[props.selectedId],
-    x: newX,
-    y: newY
-  }
-  emit('update:overrides', newOverrides)
-}
-
 function reset() {
   const newOverrides = { ...props.overrides }
   if (newOverrides.elements) delete newOverrides.elements[props.selectedId!]
@@ -151,19 +123,3 @@ watch(() => props.selectedId, (id) => {
 onUnmounted(() => resizeObserver?.disconnect())
 </script>
 
-<style scoped>
-.floating-toolbar {
-  position: fixed; z-index: 9999; background: #1f2937; border: 1px solid #374151;
-  border-radius: 8px; padding: 6px; display: flex; gap: 8px; align-items: center;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.5); pointer-events: auto;
-  animation: toolbarIn .3s cubic-bezier(.34, 1.56, .64, 1);
-}
-/* keyframes 必须带上定位用的 translate(-50%,-100%)，否则入场动画会把工具栏弹离元素 */
-@keyframes toolbarIn {
-  from { opacity: 0; transform: translate(-50%, -100%) scale(.9); }
-  to   { opacity: 1; transform: translate(-50%, -100%) scale(1); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .floating-toolbar { animation: none; }
-}
-</style>

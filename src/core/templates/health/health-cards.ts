@@ -3,7 +3,8 @@
 // 文案统一走「参考 / 聊聊」口吻，不给疗效承诺；颜色全走 token，每个恰好 4 套预设。
 import type { Template } from '@/types/types'
 import {HEI, SONG, MONO, SANS, SERIF, IMPACT, grain} from '../_fx/trend'
-import { svgUri } from '../_fx/common'
+import { svgUri, fontTok } from '../_fx/common'
+import { healthWellnessArt, healthSleepArt, healthSleepMarksArt, healthSolarArt, healthCheckupArt, healthBreakfastArt, healthWaterArt, neckArtP6 } from '../_fx/artP6'
 
 /** 内联 SVG → data URI：inner 不含 <svg>，inner 里的 # 一律写成 %23 */
 
@@ -57,10 +58,7 @@ export const healthTemplates: Template[] = [
         herb: { label: '枸杞橘', default: '#E07A3F', options: ['#E07A3F', '#D9773B', '#E05A5A', '#C99A3F'] },
         paper: { label: '蛋白白', default: '#FFF7EC', options: ['#FFF7EC', '#FFFBF3', '#FDF3E3', '#FFF3E0'] }
       },
-      fonts: {
-        heading: { label: '标题字体', default: HEI, options: [HEI, SONG, SERIF] },
-        sub: { label: '正文字体', default: HEI, options: [HEI, SANS, MONO] }
-      }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG, SERIF]), sub: fontTok('正文字体', HEI, [HEI, SANS, MONO]) }
     },
     presets: [
       { name: '茶叶蛋暖棕', colors: { bg: '#EAC9A0', ink: '#3A2418', accent: '#B4472C', herb: '#E07A3F', paper: '#FFF7EC' } },
@@ -72,10 +70,7 @@ export const healthTemplates: Template[] = [
     elements: [
       { id: 'hs-marble', type: 'image', src: svgUri(veins(1080, 1350, 'rgba(0,0,0,0.09)') + specks(1080, 1350, 90, 37, 'rgba(0,0,0,0.10)'), 1080, 1350), x: 0, y: 0, width: 1080, height: 1350, objectFit: 'fill', zIndex: 1 },
       { id: 'hs-warm', type: 'overlay', x: 0, y: 0, width: 1080, height: 1350, background: 'radial-gradient(120% 62% at 84% 8%, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0) 62%)', zIndex: 2 },
-      { id: 'hs-cup', type: 'image', src: TEACUP, x: 806, y: 140, width: 198, height: 165, objectFit: 'contain', zIndex: 3, animation: { name: 'zoomIn', duration: 520, delay: 120 } },
-      { id: 'hs-steam', type: 'image', src: STEAM, x: 848, y: 92, width: 96, height: 64, objectFit: 'contain', zIndex: 3, animation: { name: 'float', duration: 3600, iterationCount: 'infinite' } },
-      { id: 'hs-dot-a', type: 'shape', shapeKind: 'circle', x: 986, y: 320, width: 16, height: 16, fill: { $t: 'colors.accent' }, opacity: 0.7, zIndex: 3, animation: { name: 'twinkle', duration: 2600, iterationCount: 'infinite' } },
-      { id: 'hs-dot-b', type: 'shape', shapeKind: 'circle', x: 762, y: 250, width: 10, height: 10, fill: { $t: 'colors.herb' }, opacity: 0.75, zIndex: 3, animation: { name: 'pulse', duration: 2200, iterationCount: 'infinite' } },
+      { id: 'hs-scene', type: 'image', src: healthWellnessArt(), x: 706, y: 52, width: 320, height: 280, objectFit: 'fill', zIndex: 3 },
       { id: 'hs-kicker', type: 'text', content: '养胃系列 · 第 8 期 · 亲测可做', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, fontWeight: 700, color: { $t: 'colors.accent' }, letterSpacing: 2, x: 76, y: 78, width: 680, height: 44, zIndex: 4, editable: { content: true } },
       { id: 'hs-title', type: 'text', content: '三条护胃小贴士', fontFamily: { $t: 'fonts.heading' }, fontSize: 92, fontWeight: 900, color: { $t: 'colors.ink' }, letterSpacing: 2, x: 76, y: 126, width: 860, height: 132, zIndex: 4, animation: { name: 'fadeInUp', duration: 520 }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 110 } } },
       { id: 'hs-sub', type: 'text', content: '老规矩：都是日常做得到的，不谈偏方', fontFamily: { $t: 'fonts.sub' }, fontSize: 38, color: { $t: 'colors.ink' }, opacity: 0.82, x: 76, y: 276, width: 900, height: 56, zIndex: 4, editable: { content: true } },
@@ -117,10 +112,7 @@ export const healthTemplates: Template[] = [
         lav: { label: '薰衣草', default: '#8E7CC3', options: ['#8E7CC3', '#7FA6C9', '#B98CC9', '#6FBFA5'] },
         dim: { label: '弱文字', default: '#A9A3BF', options: ['#A9A3BF', '#A3B8A6', '#BCA3B4', '#9DB2BE'] }
       },
-      fonts: {
-        heading: { label: '标题字体', default: HEI, options: [HEI, SONG, SERIF] },
-        mono: { label: '数字字体', default: MONO, options: [MONO, SANS, IMPACT] }
-      }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG, SERIF]), mono: fontTok('数字字体', MONO, [MONO, SANS, IMPACT]) }
     },
     presets: [
       { name: '夜航蓝紫', colors: { bg: '#232041', ink: '#F3EEE6', lamp: '#F0B860', lav: '#8E7CC3', dim: '#A9A3BF' } },
@@ -144,48 +136,42 @@ export const healthTemplates: Template[] = [
       { id: 'sl-h3', type: 'text', content: '起床', fontFamily: { $t: 'fonts.heading' }, fontSize: 26, color: { $t: 'colors.dim' }, x: 512, y: 396, width: 140, height: 38, zIndex: 4 },
       { id: 'sl-h4', type: 'text', content: '打卡', fontFamily: { $t: 'fonts.heading' }, fontSize: 26, color: { $t: 'colors.dim' }, x: 884, y: 396, width: 112, height: 38, zIndex: 4 },
       { id: 'sl-hrule', type: 'shape', shapeKind: 'rect', x: 84, y: 444, width: 912, height: 2, fill: { $t: 'colors.ink' }, opacity: 0.22, zIndex: 4 },
+      { id: 'sl-marks', type: 'image', src: healthSleepMarksArt(), x: 884, y: 470, width: 112, height: 700, objectFit: 'fill', zIndex: 4 },
       { id: 'sl-c1', group: 'sl-c', type: 'shape', shapeKind: 'rect', x: 84, y: 464, width: 912, height: 84, borderRadius: 16, fill: 'rgba(255,255,255,0.055)', zIndex: 3 },
       { id: 'sl-d1', type: 'text', content: '周一', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: 700, color: { $t: 'colors.ink' }, x: 84, y: 478, width: 120, height: 64, zIndex: 4, animation: { name: 'slideInRight', duration: 420 }, editable: { content: true } },
       { id: 'sl-b1', type: 'text', content: '23:10', fontFamily: { $t: 'fonts.mono' }, fontSize: 40, color: { $t: 'colors.dim' }, x: 248, y: 482, width: 230, height: 56, zIndex: 4, editable: { content: true } },
       { id: 'sl-w1', type: 'text', content: '06:40', fontFamily: { $t: 'fonts.mono' }, fontSize: 40, color: { $t: 'colors.dim' }, x: 512, y: 482, width: 230, height: 56, zIndex: 4, editable: { content: true } },
-      { id: 'sl-t1', type: 'text', content: '✓', fontFamily: SANS, fontSize: 40, fontWeight: 700, color: { $t: 'colors.lamp' }, x: 884, y: 482, width: 112, height: 56, zIndex: 4 },
       { id: 'sl-c2', group: 'sl-c', type: 'shape', shapeKind: 'rect', x: 84, y: 560, width: 912, height: 84, borderRadius: 16, fill: 'rgba(255,255,255,0.09)', zIndex: 3 },
       { id: 'sl-flag2', group: 'sl-flag', type: 'shape', shapeKind: 'rect', x: 84, y: 574, width: 6, height: 56, borderRadius: 3, fill: { $t: 'colors.lav' }, zIndex: 4 },
       { id: 'sl-d2', type: 'text', content: '周二', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: 700, color: { $t: 'colors.ink' }, x: 84, y: 574, width: 120, height: 64, zIndex: 4, animation: { name: 'slideInRight', duration: 420, delay: 70 }, editable: { content: true } },
       { id: 'sl-b2', type: 'text', content: '23:35', fontFamily: { $t: 'fonts.mono' }, fontSize: 40, color: { $t: 'colors.dim' }, x: 248, y: 578, width: 230, height: 56, zIndex: 4, editable: { content: true } },
       { id: 'sl-w2', type: 'text', content: '06:30', fontFamily: { $t: 'fonts.mono' }, fontSize: 40, color: { $t: 'colors.dim' }, x: 512, y: 578, width: 230, height: 56, zIndex: 4, editable: { content: true } },
-      { id: 'sl-t2', type: 'text', content: '✓', fontFamily: SANS, fontSize: 40, fontWeight: 700, color: { $t: 'colors.lamp' }, x: 884, y: 578, width: 112, height: 56, zIndex: 4 },
       { id: 'sl-c3', group: 'sl-c', type: 'shape', shapeKind: 'rect', x: 84, y: 656, width: 912, height: 84, borderRadius: 16, fill: 'rgba(255,255,255,0.055)', zIndex: 3 },
       { id: 'sl-flag3', group: 'sl-flag', type: 'shape', shapeKind: 'rect', x: 84, y: 670, width: 6, height: 56, borderRadius: 3, fill: { $t: 'colors.lav' }, zIndex: 4 },
       { id: 'sl-d3', type: 'text', content: '周三', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: 700, color: { $t: 'colors.ink' }, x: 84, y: 670, width: 120, height: 64, zIndex: 4, animation: { name: 'slideInRight', duration: 420, delay: 140 }, editable: { content: true } },
       { id: 'sl-b3', type: 'text', content: '01:20', fontFamily: { $t: 'fonts.mono' }, fontSize: 40, color: { $t: 'colors.lav' }, x: 248, y: 674, width: 230, height: 56, zIndex: 4, editable: { content: true } },
       { id: 'sl-w3', type: 'text', content: '07:05', fontFamily: { $t: 'fonts.mono' }, fontSize: 40, color: { $t: 'colors.lav' }, x: 512, y: 674, width: 230, height: 56, zIndex: 4, editable: { content: true } },
-      { id: 'sl-t3', type: 'text', content: '✗', fontFamily: SANS, fontSize: 40, fontWeight: 700, color: { $t: 'colors.lav' }, x: 884, y: 674, width: 112, height: 56, zIndex: 4 },
       { id: 'sl-c4', group: 'sl-c', type: 'shape', shapeKind: 'rect', x: 84, y: 752, width: 912, height: 84, borderRadius: 16, fill: 'rgba(255,255,255,0.09)', zIndex: 3 },
       { id: 'sl-d4', type: 'text', content: '周四', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: 700, color: { $t: 'colors.ink' }, x: 84, y: 766, width: 120, height: 64, zIndex: 4, animation: { name: 'slideInRight', duration: 420, delay: 210 }, editable: { content: true } },
       { id: 'sl-b4', type: 'text', content: '23:05', fontFamily: { $t: 'fonts.mono' }, fontSize: 40, color: { $t: 'colors.dim' }, x: 248, y: 770, width: 230, height: 56, zIndex: 4, editable: { content: true } },
       { id: 'sl-w4', type: 'text', content: '06:20', fontFamily: { $t: 'fonts.mono' }, fontSize: 40, color: { $t: 'colors.dim' }, x: 512, y: 770, width: 230, height: 56, zIndex: 4, editable: { content: true } },
-      { id: 'sl-t4', type: 'text', content: '✓', fontFamily: SANS, fontSize: 40, fontWeight: 700, color: { $t: 'colors.lamp' }, x: 884, y: 770, width: 112, height: 56, zIndex: 4 },
       { id: 'sl-c5', group: 'sl-c', type: 'shape', shapeKind: 'rect', x: 84, y: 848, width: 912, height: 84, borderRadius: 16, fill: 'rgba(255,255,255,0.055)', zIndex: 3 },
       { id: 'sl-d5', type: 'text', content: '周五', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: 700, color: { $t: 'colors.ink' }, x: 84, y: 862, width: 120, height: 64, zIndex: 4, animation: { name: 'slideInRight', duration: 420, delay: 280 }, editable: { content: true } },
       { id: 'sl-b5', type: 'text', content: '23:50', fontFamily: { $t: 'fonts.mono' }, fontSize: 40, color: { $t: 'colors.dim' }, x: 248, y: 866, width: 230, height: 56, zIndex: 4, editable: { content: true } },
       { id: 'sl-w5', type: 'text', content: '06:50', fontFamily: { $t: 'fonts.mono' }, fontSize: 40, color: { $t: 'colors.dim' }, x: 512, y: 866, width: 230, height: 56, zIndex: 4, editable: { content: true } },
-      { id: 'sl-t5', type: 'text', content: '✓', fontFamily: SANS, fontSize: 40, fontWeight: 700, color: { $t: 'colors.lamp' }, x: 884, y: 866, width: 112, height: 56, zIndex: 4 },
       { id: 'sl-c6', group: 'sl-c', type: 'shape', shapeKind: 'rect', x: 84, y: 944, width: 912, height: 84, borderRadius: 16, fill: 'rgba(255,255,255,0.09)', zIndex: 3 },
       { id: 'sl-flag6', group: 'sl-flag', type: 'shape', shapeKind: 'rect', x: 84, y: 958, width: 6, height: 56, borderRadius: 3, fill: { $t: 'colors.lav' }, zIndex: 4 },
       { id: 'sl-d6', type: 'text', content: '周六', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: 700, color: { $t: 'colors.ink' }, x: 84, y: 958, width: 120, height: 64, zIndex: 4, animation: { name: 'slideInRight', duration: 420, delay: 350 }, editable: { content: true } },
       { id: 'sl-b6', type: 'text', content: '00:40', fontFamily: { $t: 'fonts.mono' }, fontSize: 40, color: { $t: 'colors.lav' }, x: 248, y: 962, width: 230, height: 56, zIndex: 4, editable: { content: true } },
       { id: 'sl-w6', type: 'text', content: '09:10', fontFamily: { $t: 'fonts.mono' }, fontSize: 40, color: { $t: 'colors.lav' }, x: 512, y: 962, width: 230, height: 56, zIndex: 4, editable: { content: true } },
-      { id: 'sl-t6', type: 'text', content: '✓', fontFamily: SANS, fontSize: 40, fontWeight: 700, color: { $t: 'colors.lamp' }, x: 884, y: 962, width: 112, height: 56, zIndex: 4 },
       { id: 'sl-c7', group: 'sl-c', type: 'shape', shapeKind: 'rect', x: 84, y: 1040, width: 912, height: 84, borderRadius: 16, fill: 'rgba(255,255,255,0.055)', zIndex: 3 },
       { id: 'sl-d7', type: 'text', content: '周日', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: 700, color: { $t: 'colors.ink' }, x: 84, y: 1054, width: 120, height: 64, zIndex: 4, animation: { name: 'slideInRight', duration: 420, delay: 420 }, editable: { content: true } },
       { id: 'sl-b7', type: 'text', content: '23:20', fontFamily: { $t: 'fonts.mono' }, fontSize: 40, color: { $t: 'colors.dim' }, x: 248, y: 1058, width: 230, height: 56, zIndex: 4, editable: { content: true } },
       { id: 'sl-w7', type: 'text', content: '07:00', fontFamily: { $t: 'fonts.mono' }, fontSize: 40, color: { $t: 'colors.dim' }, x: 512, y: 1058, width: 230, height: 56, zIndex: 4, editable: { content: true } },
-      { id: 'sl-t7', type: 'text', content: '✓', fontFamily: SANS, fontSize: 40, fontWeight: 700, color: { $t: 'colors.lamp' }, x: 884, y: 1058, width: 112, height: 56, zIndex: 4 },
       { id: 'sl-sh', type: 'text', content: '本周自评', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: 800, color: { $t: 'colors.ink' }, x: 84, y: 1180, width: 280, height: 60, zIndex: 4, editable: { content: true } },
       { id: 'sl-score', type: 'text', content: '4.2', fontFamily: { $t: 'fonts.mono' }, fontSize: 126, fontWeight: 700, color: { $t: 'colors.lamp' }, x: 84, y: 1252, width: 300, height: 180, zIndex: 4, animation: { name: 'zoomIn', duration: 480 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 160 } } },
       { id: 'sl-unit', type: 'text', content: '/ 5 分', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, color: { $t: 'colors.dim' }, x: 396, y: 1352, width: 200, height: 58, zIndex: 4, editable: { content: true } },
-      { id: 'sl-pillow', type: 'image', src: PILLOW, x: 740, y: 1330, width: 184, height: 118, objectFit: 'contain', zIndex: 4, animation: { name: 'swing', duration: 4600, iterationCount: 'infinite' } },
+      { id: 'sl-scene', type: 'image', src: healthSleepArt(), x: 616, y: 1176, width: 380, height: 260, objectFit: 'fill', zIndex: 3, borderRadius: 16 },
       { id: 'sl-track', type: 'shape', shapeKind: 'rect', x: 84, y: 1464, width: 912, height: 22, borderRadius: 11, fill: 'rgba(255,255,255,0.13)', zIndex: 4 },
       { id: 'sl-fill', type: 'shape', shapeKind: 'rect', x: 84, y: 1464, width: 766, height: 22, borderRadius: 11, fill: { $t: 'colors.lamp' }, zIndex: 5, animation: { name: 'shimmer', duration: 3200, iterationCount: 'infinite' } },
       { id: 'sl-k0', group: 'sl-k', type: 'shape', shapeKind: 'rect', x: 84, y: 1500, width: 3, height: 30, fill: { $t: 'colors.ink' }, opacity: 0.4, zIndex: 5 },
@@ -215,10 +201,7 @@ export const healthTemplates: Template[] = [
         herb: { label: '艾草绿', default: '#6E8B5B', options: ['#6E8B5B', '#7C8F52', '#5E8B72', '#8A9A5B'] },
         faint: { label: '淡褐', default: '#9A8C73', options: ['#9A8C73', '#A98F84', '#8B9A84', '#A2917A'] }
       },
-      fonts: {
-        heading: { label: '标题字体', default: SONG, options: [SONG, HEI, SERIF] },
-        sub: { label: '正文字体', default: HEI, options: [HEI, SONG, SANS] }
-      }
+      fonts: { heading: fontTok('标题字体', SONG, [SONG, HEI, SERIF]), sub: fontTok('正文字体', HEI, [HEI, SONG, SANS]) }
     },
     presets: [
       { name: '姜黄米纸', colors: { bg: '#FBF1DE', ink: '#33302A', accent: '#C2452E', herb: '#6E8B5B', faint: '#9A8C73' } },
@@ -231,9 +214,7 @@ export const healthTemplates: Template[] = [
       { id: 'jq-paper', type: 'image', src: svgUri(specks(1080, 1080, 110, 29, 'rgba(0,0,0,0.13)') + '<path d="M0 320 Q340 292 700 322 T1080 306" fill="none" stroke="rgba(0,0,0,0.06)" stroke-width="2"/><path d="M0 780 Q420 812 1080 764" fill="none" stroke="rgba(0,0,0,0.05)" stroke-width="2"/>', 1080, 1080), x: 0, y: 0, width: 1080, height: 1080, objectFit: 'fill', zIndex: 1 },
       { id: 'jq-sun', type: 'shape', shapeKind: 'circle', x: 700, y: 170, width: 250, height: 250, fill: { $t: 'colors.accent' }, opacity: 0.13, zIndex: 2, animation: { name: 'pulse', duration: 4400, iterationCount: 'infinite' } },
       { id: 'jq-ring', type: 'shape', shapeKind: 'circle', x: 660, y: 130, width: 330, height: 330, border: { width: 2, style: 'dashed', color: { $t: 'colors.faint' } }, opacity: 0.7, zIndex: 2 },
-      { id: 'jq-persimmon', type: 'image', src: PERSIMMON, x: 716, y: 196, width: 214, height: 224, objectFit: 'contain', zIndex: 3, animation: { name: 'swing', duration: 5200, iterationCount: 'infinite' }, editable: { src: true } },
-      { id: 'jq-decor1', type: 'shape', shapeKind: 'circle', x: 632, y: 236, width: 12, height: 12, fill: { $t: 'colors.herb' }, opacity: 0.7, zIndex: 3, animation: { name: 'twinkle', duration: 2800, iterationCount: 'infinite' } },
-      { id: 'jq-decor2', type: 'shape', shapeKind: 'circle', x: 1000, y: 512, width: 10, height: 10, fill: { $t: 'colors.accent' }, opacity: 0.65, zIndex: 3, animation: { name: 'twinkle', duration: 3400, delay: 400, iterationCount: 'infinite' } },
+      { id: 'jq-scene', type: 'image', src: healthSolarArt(), x: 626, y: 138, width: 360, height: 320, objectFit: 'fill', zIndex: 3 },
       { id: 'jq-kicker', type: 'text', content: '节气养生 · 霜降', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, fontWeight: 700, letterSpacing: 6, color: { $t: 'colors.faint' }, x: 72, y: 88, width: 520, height: 38, zIndex: 4, editable: { content: true } },
       { id: 'jq-no', type: 'text', content: 'NO. 15 / 24', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, letterSpacing: 2, color: { $t: 'colors.faint' }, textAlign: 'right', x: 700, y: 88, width: 308, height: 38, zIndex: 4, editable: { content: true } },
       { id: 'jq-toprule', type: 'shape', shapeKind: 'rect', x: 72, y: 142, width: 936, height: 2, fill: { $t: 'colors.ink' }, opacity: 0.24, zIndex: 4 },
@@ -271,10 +252,7 @@ export const healthTemplates: Template[] = [
         ok: { label: '合格绿', default: '#4E8C6A', options: ['#4E8C6A', '#3E8C8C', '#6E8B5B', '#4C7FA8'] },
         faint: { label: '表格灰', default: '#8C9AA6', options: ['#8C9AA6', '#9AA6B0', '#A0937F', '#8FA296'] }
       },
-      fonts: {
-        heading: { label: '标题字体', default: HEI, options: [HEI, SONG, SANS] },
-        mono: { label: '数值字体', default: MONO, options: [MONO, SANS, IMPACT] }
-      }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG, SANS]), mono: fontTok('数值字体', MONO, [MONO, SANS, IMPACT]) }
     },
     presets: [
       { name: '米纸诊室', colors: { bg: '#F7F5EF', ink: '#22384A', mark: '#C9593D', ok: '#4E8C6A', faint: '#8C9AA6' } },
@@ -285,7 +263,7 @@ export const healthTemplates: Template[] = [
     canvas: { virtualWidth: 1080, virtualHeight: 1440, defaultWidth: 1080, defaultHeight: 1440, backgroundColor: { $t: 'colors.bg' } },
     elements: [
       { id: 'tj-paper', type: 'image', src: svgUri(rules(1080, 1440, 72, 'rgba(0,0,0,0.045)') + '<line x1="340" y1="0" x2="340" y2="1440" stroke="rgba(0,0,0,0.04)" stroke-width="1"/><line x1="1008" y1="0" x2="1008" y2="1440" stroke="rgba(0,0,0,0.05)" stroke-width="1"/>', 1080, 1440), x: 0, y: 0, width: 1080, height: 1440, objectFit: 'fill', zIndex: 1 },
-      { id: 'tj-ghost', type: 'text', content: '↑', fontFamily: { $t: 'fonts.mono' }, fontSize: 420, color: { $t: 'colors.ink' }, opacity: 0.07, textAlign: 'center', x: 680, y: 560, width: 340, height: 520, zIndex: 2, animation: { name: 'drift', duration: 7000, iterationCount: 'infinite' } },
+      { id: 'tj-scene', type: 'image', src: healthCheckupArt(), x: 786, y: 104, width: 260, height: 300, objectFit: 'fill', zIndex: 2 },
       { id: 'tj-kicker', type: 'text', content: '体检报告怎么读 · 第 3 篇', fontFamily: { $t: 'fonts.heading' }, fontSize: 26, fontWeight: 700, letterSpacing: 4, color: { $t: 'colors.mark' }, x: 76, y: 76, width: 620, height: 38, zIndex: 4, editable: { content: true } },
       { id: 'tj-title', type: 'text', content: '看懂报告\n上的六个箭头', fontFamily: { $t: 'fonts.heading' }, fontSize: 84, fontWeight: 900, lineHeight: 1.18, color: { $t: 'colors.ink' }, x: 76, y: 140, width: 928, height: 224, zIndex: 4, animation: { name: 'fadeInUp', duration: 520 }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 104 } } },
       { id: 'tj-sub', type: 'text', content: '箭头朝上不等于出事，先把参考区间找出来', fontFamily: { $t: 'fonts.heading' }, fontSize: 34, color: { $t: 'colors.faint' }, x: 76, y: 382, width: 928, height: 52, zIndex: 4, editable: { content: true } },
@@ -300,38 +278,38 @@ export const healthTemplates: Template[] = [
       { id: 'tj-u1', type: 'text', content: 'mmol/L', fontFamily: { $t: 'fonts.mono' }, fontSize: 26, color: { $t: 'colors.faint' }, x: 100, y: 610, width: 230, height: 34, zIndex: 5 },
       { id: 'tj-v1', type: 'text', content: '3.42', fontFamily: { $t: 'fonts.mono' }, fontSize: 44, fontWeight: 700, color: { $t: 'colors.ink' }, x: 350, y: 572, width: 170, height: 62, zIndex: 5, editable: { content: true } },
       { id: 'tj-r1', type: 'text', content: '0 ~ 3.4', fontFamily: { $t: 'fonts.mono' }, fontSize: 30, color: { $t: 'colors.faint' }, x: 544, y: 578, width: 200, height: 48, zIndex: 5, editable: { content: true } },
-      { id: 'tj-a1', type: 'text', content: '↑ 偏高', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: 800, color: { $t: 'colors.mark' }, x: 844, y: 572, width: 160, height: 62, zIndex: 5, animation: { name: 'wobble', duration: 2600, iterationCount: 'infinite' }, editable: { content: true } },
+      { id: 'tj-a1', type: 'text', content: '偏高', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: 800, color: { $t: 'colors.mark' }, x: 844, y: 572, width: 160, height: 62, zIndex: 5, animation: { name: 'wobble', duration: 2600, iterationCount: 'infinite' }, editable: { content: true } },
       { id: 'tj-c2', group: 'tj-c', type: 'shape', shapeKind: 'rect', x: 76, y: 672, width: 928, height: 108, borderRadius: 14, fill: 'rgba(0,0,0,0.02)', zIndex: 3 },
       { id: 'tj-n2', type: 'text', content: '空腹血糖', fontFamily: { $t: 'fonts.heading' }, fontSize: 38, fontWeight: 700, color: { $t: 'colors.ink' }, x: 100, y: 686, width: 230, height: 50, zIndex: 5, animation: { name: 'slideInLeft', duration: 440, delay: 90 }, editable: { content: true } },
       { id: 'tj-u2', type: 'text', content: 'mmol/L', fontFamily: { $t: 'fonts.mono' }, fontSize: 26, color: { $t: 'colors.faint' }, x: 100, y: 734, width: 230, height: 34, zIndex: 5 },
       { id: 'tj-v2', type: 'text', content: '5.6', fontFamily: { $t: 'fonts.mono' }, fontSize: 44, fontWeight: 700, color: { $t: 'colors.ink' }, x: 350, y: 696, width: 170, height: 62, zIndex: 5, editable: { content: true } },
       { id: 'tj-r2', type: 'text', content: '3.9 ~ 6.1', fontFamily: { $t: 'fonts.mono' }, fontSize: 30, color: { $t: 'colors.faint' }, x: 544, y: 702, width: 200, height: 48, zIndex: 5, editable: { content: true } },
-      { id: 'tj-a2', type: 'text', content: '→ 合适', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: 800, color: { $t: 'colors.ok' }, x: 844, y: 696, width: 160, height: 62, zIndex: 5, editable: { content: true } },
+      { id: 'tj-a2', type: 'text', content: '合适', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: 800, color: { $t: 'colors.ok' }, x: 844, y: 696, width: 160, height: 62, zIndex: 5, editable: { content: true } },
       { id: 'tj-c3', group: 'tj-c', type: 'shape', shapeKind: 'rect', x: 76, y: 796, width: 928, height: 108, borderRadius: 14, fill: 'rgba(0,0,0,0.04)', zIndex: 3 },
       { id: 'tj-n3', type: 'text', content: '谷丙转氨酶', fontFamily: { $t: 'fonts.heading' }, fontSize: 38, fontWeight: 700, color: { $t: 'colors.ink' }, x: 100, y: 810, width: 230, height: 50, zIndex: 5, animation: { name: 'slideInLeft', duration: 440, delay: 180 }, editable: { content: true } },
       { id: 'tj-u3', type: 'text', content: 'U/L', fontFamily: { $t: 'fonts.mono' }, fontSize: 26, color: { $t: 'colors.faint' }, x: 100, y: 858, width: 230, height: 34, zIndex: 5 },
       { id: 'tj-v3', type: 'text', content: '22', fontFamily: { $t: 'fonts.mono' }, fontSize: 44, fontWeight: 700, color: { $t: 'colors.ink' }, x: 350, y: 820, width: 170, height: 62, zIndex: 5, editable: { content: true } },
       { id: 'tj-r3', type: 'text', content: '9 ~ 50', fontFamily: { $t: 'fonts.mono' }, fontSize: 30, color: { $t: 'colors.faint' }, x: 544, y: 826, width: 200, height: 48, zIndex: 5, editable: { content: true } },
-      { id: 'tj-a3', type: 'text', content: '→ 合适', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: 800, color: { $t: 'colors.ok' }, x: 844, y: 820, width: 160, height: 62, zIndex: 5, editable: { content: true } },
+      { id: 'tj-a3', type: 'text', content: '合适', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: 800, color: { $t: 'colors.ok' }, x: 844, y: 820, width: 160, height: 62, zIndex: 5, editable: { content: true } },
       { id: 'tj-c4', group: 'tj-c', type: 'shape', shapeKind: 'rect', x: 76, y: 920, width: 928, height: 108, borderRadius: 14, fill: 'rgba(0,0,0,0.02)', zIndex: 3 },
       { id: 'tj-n4', type: 'text', content: '血红蛋白', fontFamily: { $t: 'fonts.heading' }, fontSize: 38, fontWeight: 700, color: { $t: 'colors.ink' }, x: 100, y: 934, width: 230, height: 50, zIndex: 5, animation: { name: 'slideInLeft', duration: 440, delay: 270 }, editable: { content: true } },
       { id: 'tj-u4', type: 'text', content: 'g/L', fontFamily: { $t: 'fonts.mono' }, fontSize: 26, color: { $t: 'colors.faint' }, x: 100, y: 982, width: 230, height: 34, zIndex: 5 },
       { id: 'tj-v4', type: 'text', content: '148', fontFamily: { $t: 'fonts.mono' }, fontSize: 44, fontWeight: 700, color: { $t: 'colors.ink' }, x: 350, y: 944, width: 170, height: 62, zIndex: 5, editable: { content: true } },
       { id: 'tj-r4', type: 'text', content: '130 ~ 175', fontFamily: { $t: 'fonts.mono' }, fontSize: 30, color: { $t: 'colors.faint' }, x: 544, y: 950, width: 200, height: 48, zIndex: 5, editable: { content: true } },
-      { id: 'tj-a4', type: 'text', content: '→ 合适', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: 800, color: { $t: 'colors.ok' }, x: 844, y: 944, width: 160, height: 62, zIndex: 5, editable: { content: true } },
+      { id: 'tj-a4', type: 'text', content: '合适', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: 800, color: { $t: 'colors.ok' }, x: 844, y: 944, width: 160, height: 62, zIndex: 5, editable: { content: true } },
       { id: 'tj-c5', group: 'tj-c', type: 'shape', shapeKind: 'rect', x: 76, y: 1044, width: 928, height: 108, borderRadius: 14, fill: 'rgba(0,0,0,0.04)', zIndex: 3 },
       { id: 'tj-flag5', type: 'shape', shapeKind: 'rect', x: 76, y: 1060, width: 6, height: 76, borderRadius: 3, fill: { $t: 'colors.mark' }, zIndex: 4 },
       { id: 'tj-n5', type: 'text', content: '尿酸', fontFamily: { $t: 'fonts.heading' }, fontSize: 38, fontWeight: 700, color: { $t: 'colors.ink' }, x: 100, y: 1058, width: 230, height: 50, zIndex: 5, animation: { name: 'slideInLeft', duration: 440, delay: 360 }, editable: { content: true } },
       { id: 'tj-u5', type: 'text', content: 'μmol/L', fontFamily: { $t: 'fonts.mono' }, fontSize: 26, color: { $t: 'colors.faint' }, x: 100, y: 1106, width: 230, height: 34, zIndex: 5 },
       { id: 'tj-v5', type: 'text', content: '452', fontFamily: { $t: 'fonts.mono' }, fontSize: 44, fontWeight: 700, color: { $t: 'colors.ink' }, x: 350, y: 1068, width: 170, height: 62, zIndex: 5, editable: { content: true } },
       { id: 'tj-r5', type: 'text', content: '208 ~ 428', fontFamily: { $t: 'fonts.mono' }, fontSize: 30, color: { $t: 'colors.faint' }, x: 544, y: 1074, width: 200, height: 48, zIndex: 5, editable: { content: true } },
-      { id: 'tj-a5', type: 'text', content: '↑ 留意', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: 800, color: { $t: 'colors.mark' }, x: 844, y: 1068, width: 160, height: 62, zIndex: 5, animation: { name: 'wobble', duration: 2600, delay: 600, iterationCount: 'infinite' }, editable: { content: true } },
+      { id: 'tj-a5', type: 'text', content: '留意', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: 800, color: { $t: 'colors.mark' }, x: 844, y: 1068, width: 160, height: 62, zIndex: 5, animation: { name: 'wobble', duration: 2600, delay: 600, iterationCount: 'infinite' }, editable: { content: true } },
       { id: 'tj-c6', group: 'tj-c', type: 'shape', shapeKind: 'rect', x: 76, y: 1168, width: 928, height: 108, borderRadius: 14, fill: 'rgba(0,0,0,0.02)', zIndex: 3 },
       { id: 'tj-n6', type: 'text', content: '腰围', fontFamily: { $t: 'fonts.heading' }, fontSize: 38, fontWeight: 700, color: { $t: 'colors.ink' }, x: 100, y: 1182, width: 230, height: 50, zIndex: 5, animation: { name: 'slideInLeft', duration: 440, delay: 450 }, editable: { content: true } },
       { id: 'tj-u6', type: 'text', content: 'cm', fontFamily: { $t: 'fonts.mono' }, fontSize: 26, color: { $t: 'colors.faint' }, x: 100, y: 1230, width: 230, height: 34, zIndex: 5 },
       { id: 'tj-v6', type: 'text', content: '88', fontFamily: { $t: 'fonts.mono' }, fontSize: 44, fontWeight: 700, color: { $t: 'colors.ink' }, x: 350, y: 1192, width: 170, height: 62, zIndex: 5, editable: { content: true } },
       { id: 'tj-r6', type: 'text', content: '男 < 90', fontFamily: { $t: 'fonts.mono' }, fontSize: 30, color: { $t: 'colors.faint' }, x: 544, y: 1198, width: 200, height: 48, zIndex: 5, editable: { content: true } },
-      { id: 'tj-a6', type: 'text', content: '→ 合适', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: 800, color: { $t: 'colors.ok' }, x: 844, y: 1192, width: 160, height: 62, zIndex: 5, editable: { content: true } },
+      { id: 'tj-a6', type: 'text', content: '合适', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: 800, color: { $t: 'colors.ok' }, x: 844, y: 1192, width: 160, height: 62, zIndex: 5, editable: { content: true } },
       { id: 'tj-note', type: 'text', content: '数值为示意 · 请以实验室参考区间和医生意见为准', fontFamily: { $t: 'fonts.heading' }, fontSize: 20, color: { $t: 'colors.faint' }, x: 76, y: 1320, width: 760, height: 32, zIndex: 5, editable: { content: true } },
       { id: 'tj-ep', type: 'text', content: 'EP.03', fontFamily: { $t: 'fonts.mono' }, fontSize: 20, letterSpacing: 2, color: { $t: 'colors.mark' }, textAlign: 'right', x: 844, y: 1320, width: 160, height: 32, zIndex: 5, editable: { content: true } }
     ]
@@ -349,10 +327,7 @@ export const healthTemplates: Template[] = [
         berry: { label: '莓果红', default: '#B5495B', options: ['#B5495B', '#A63B4A', '#8C5A6B', '#B04A5A'] },
         herb: { label: '燕麦绿', default: '#7A9A5E', options: ['#7A9A5E', '#6E8B5B', '#8A9A5B', '#5E8B72'] }
       },
-      fonts: {
-        heading: { label: '标题字体', default: HEI, options: [HEI, SONG, SERIF] },
-        sub: { label: '正文字体', default: HEI, options: [HEI, SANS, MONO] }
-      }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG, SERIF]), sub: fontTok('正文字体', HEI, [HEI, SANS, MONO]) }
     },
     presets: [
       { name: '牛乳麦片', colors: { bg: '#FDF3E3', ink: '#4A3721', accent: '#E08A3C', berry: '#B5495B', herb: '#7A9A5E' } },
@@ -364,10 +339,7 @@ export const healthTemplates: Template[] = [
     elements: [
       { id: 'bk-grain', type: 'image', src: svgUri(specks(1080, 1350, 120, 43, 'rgba(0,0,0,0.10)') + '<path d="M0 240 Q360 212 720 244 T1080 226" fill="none" stroke="rgba(0,0,0,0.05)" stroke-width="2"/><path d="M0 1010 Q420 1042 1080 996" fill="none" stroke="rgba(0,0,0,0.05)" stroke-width="2"/>', 1080, 1350), x: 0, y: 0, width: 1080, height: 1350, objectFit: 'fill', zIndex: 1 },
       { id: 'bk-light', type: 'overlay', x: 0, y: 0, width: 1080, height: 1350, background: 'radial-gradient(96% 44% at 82% 6%, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 66%)', zIndex: 2 },
-      { id: 'bk-skillet', type: 'image', src: SKILLET, x: 770, y: 92, width: 170, height: 119, objectFit: 'contain', zIndex: 3, animation: { name: 'zoomIn', duration: 520, delay: 120 } },
-      { id: 'bk-steam', type: 'image', src: STEAM, x: 800, y: 44, width: 88, height: 59, objectFit: 'contain', zIndex: 3, animation: { name: 'float', duration: 3800, iterationCount: 'infinite' } },
-      { id: 'bk-fork', type: 'image', src: FORK, x: 942, y: 118, width: 66, height: 57, objectFit: 'contain', rotation: 14, zIndex: 3, animation: { name: 'swing', duration: 4800, iterationCount: 'infinite' } },
-      { id: 'bk-spark', type: 'shape', shapeKind: 'circle', x: 980, y: 300, width: 16, height: 16, fill: { $t: 'colors.accent' }, opacity: 0.6, zIndex: 3, animation: { name: 'twinkle', duration: 3000, iterationCount: 'infinite' } },
+      { id: 'bk-scene', type: 'image', src: healthBreakfastArt(), x: 712, y: 36, width: 320, height: 260, objectFit: 'fill', zIndex: 3 },
       { id: 'bk-kicker', type: 'text', content: '一周早餐 · 都在十分钟内', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, fontWeight: 700, letterSpacing: 3, color: { $t: 'colors.accent' }, x: 72, y: 80, width: 620, height: 38, zIndex: 4, editable: { content: true } },
       { id: 'bk-title', type: 'text', content: '一周早餐清单', fontFamily: { $t: 'fonts.heading' }, fontSize: 88, fontWeight: 900, color: { $t: 'colors.ink' }, x: 72, y: 128, width: 760, height: 128, zIndex: 4, animation: { name: 'fadeInUp', duration: 520 }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 104 } } },
       { id: 'bk-sub', type: 'text', content: '十分钟以内能搞定的那种，不追求精致', fontFamily: { $t: 'fonts.sub' }, fontSize: 34, color: { $t: 'colors.ink' }, opacity: 0.72, x: 72, y: 272, width: 900, height: 48, zIndex: 4, editable: { content: true } },
@@ -426,10 +398,7 @@ export const healthTemplates: Template[] = [
         ok: { label: '真相绿', default: '#2E7D6F', options: ['#2E7D6F', '#3E7E8C', '#4B8C6B', '#3B6FA0'] },
         faint: { label: '灰褐', default: '#8A8272', options: ['#8A8272', '#8C8779', '#7F8A7E', '#83836F'] }
       },
-      fonts: {
-        heading: { label: '标题字体', default: HEI, options: [HEI, SONG, IMPACT] },
-        sub: { label: '正文字体', default: HEI, options: [HEI, SANS, MONO] }
-      }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG, IMPACT]), sub: fontTok('正文字体', HEI, [HEI, SANS, MONO]) }
     },
     presets: [
       { name: '奶茶纸墨', colors: { bg: '#F2E9DA', ink: '#2A2620', mark: '#C8322B', ok: '#2E7D6F', faint: '#8A8272' } },
@@ -476,7 +445,7 @@ export const healthTemplates: Template[] = [
 
   // 7. 护颈拉伸卡（9:16）—— 低头族 4 个晨起拉伸 + 时长
   {
-    id: 'health-neck-stretch', name: '护颈拉伸卡', version: '1.0.0', category: 'health',
+    id: 'health-neck-stretch', name: '护颈拉伸卡', version: '2.0.0', category: 'health',
     tags: ['health', 'neck', 'stretch', 'office', '9:16'],
     thumbnail: svgUri('<rect width="108" height="192" fill="%23EAC9A0"/><g stroke="%233A2418" stroke-width="1.2" fill="none" opacity="0.16"><path d="M0 30 Q27 24 54 30 T108 30"/><path d="M0 96 Q27 102 54 96 T108 96"/><path d="M0 150 Q27 144 54 150 T108 150"/></g><rect x="10" y="14" width="50" height="8" rx="2" fill="%23B4472C"/><rect x="10" y="28" width="66" height="14" rx="3" fill="%233A2418"/><g fill="%23B4472C"><circle cx="18" cy="64" r="6"/><circle cx="76" cy="64" r="6"/></g><g fill="%23E07A3F"><rect x="14" y="62" width="2.4" height="9"/><rect x="72" y="62" width="2.4" height="9"/></g><g fill="%233A2418" opacity="0.55"><rect x="12" y="92" width="84" height="5" rx="2"/><rect x="12" y="104" width="70" height="5" rx="2"/><rect x="12" y="116" width="78" height="5" rx="2"/><rect x="12" y="140" width="80" height="5" rx="2"/><rect x="12" y="152" width="64" height="5" rx="2"/><rect x="12" y="164" width="74" height="5" rx="2"/></g><rect x="10" y="180" width="50" height="6" rx="2" fill="%233A2418" opacity="0.3"/>', 108, 192),
     tokens: {
@@ -487,10 +456,7 @@ export const healthTemplates: Template[] = [
         herb: { label: '枸杞橘', default: '#E07A3F', options: ['#E07A3F', '#D9773B', '#E05A5A', '#C99A3F'] },
         paper: { label: '蛋白白', default: '#FFF7EC', options: ['#FFF7EC', '#FFFBF3', '#FDF3E3', '#FFF3E0'] }
       },
-      fonts: {
-        heading: { label: '标题字体', default: HEI, options: [HEI, SONG, SERIF] },
-        sub: { label: '正文字体', default: HEI, options: [HEI, SANS, MONO] }
-      }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG, SERIF]), sub: fontTok('正文字体', HEI, [HEI, SANS, MONO]) }
     },
     presets: [
       { name: '茶叶蛋暖棕', colors: { bg: '#EAC9A0', ink: '#3A2418', accent: '#B4472C', herb: '#E07A3F', paper: '#FFF7EC' } },
@@ -500,40 +466,19 @@ export const healthTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1920, defaultWidth: 1080, defaultHeight: 1920, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'ns-marble', type: 'image', src: svgUri(veins(1080, 1920, 'rgba(0,0,0,0.09)') + specks(1080, 1920, 140, 41, 'rgba(0,0,0,0.10)'), 1080, 1920), x: 0, y: 0, width: 1080, height: 1920, objectFit: 'fill', zIndex: 1 },
-      { id: 'ns-warm', type: 'overlay', x: 0, y: 0, width: 1080, height: 1920, background: 'radial-gradient(120% 60% at 84% 8%, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0) 62%)', zIndex: 2 },
-      { id: 'ns-kicker', type: 'text', content: '低头族自救 · 第 5 期', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 2, x: 76, y: 80, width: 680, height: 44, zIndex: 4, editable: { content: true } },
-      { id: 'ns-title', type: 'text', content: '护颈 4 个拉伸', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: '900', color: { $t: 'colors.ink' }, letterSpacing: 2, x: 76, y: 130, width: 900, height: 130, zIndex: 4, animation: { name: 'fadeInUp', duration: 520 }, editable: { content: true, fontSize: { type: 'range', min: 64, max: 112 } } },
-      { id: 'ns-sub', type: 'text', content: '晨起每个动作量力而行，疼就停', fontFamily: { $t: 'fonts.sub' }, fontSize: 38, color: { $t: 'colors.ink' }, opacity: 0.82, x: 76, y: 290, width: 900, height: 56, zIndex: 4, editable: { content: true } },
-      { id: 'ns-c1', group: 'ns-c', type: 'shape', shapeKind: 'rect', x: 76, y: 360, width: 928, height: 300, borderRadius: 20, fill: 'rgba(0,0,0,0.06)', zIndex: 3 },
-      { id: 'ns-n1', group: 'ns-n', type: 'shape', shapeKind: 'circle', x: 104, y: 400, width: 72, height: 72, fill: { $t: 'colors.accent' }, zIndex: 4, animation: { name: 'zoomIn', duration: 440 } },
-      { id: 'ns-n1-t', type: 'text', content: '01', fontFamily: IMPACT, fontSize: 40, color: { $t: 'colors.paper' }, textAlign: 'center', x: 104, y: 420, width: 72, height: 56, zIndex: 5 },
-      { id: 'ns-t1', type: 'text', content: '抬头望天', fontFamily: { $t: 'fonts.heading' }, fontSize: 46, fontWeight: '800', color: { $t: 'colors.ink' }, x: 210, y: 404, width: 760, height: 64, zIndex: 4, animation: { name: 'slideInLeft', duration: 460 }, editable: { content: true } },
-      { id: 'ns-d1', type: 'text', content: '下巴微收，双眼盯天花板，颈后慢慢拉长', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, color: { $t: 'colors.ink' }, opacity: 0.72, lineHeight: 1.5, x: 210, y: 488, width: 760, height: 90, zIndex: 4, editable: { content: true } },
-      { id: 'ns-p1', group: 'ns-p', type: 'shape', shapeKind: 'rect', x: 210, y: 584, width: 240, height: 56, borderRadius: 999, fill: { $t: 'colors.herb' }, opacity: 0.2, zIndex: 4 },
-      { id: 'ns-p1-t', type: 'text', content: '保持 10 秒 ×3', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, fontWeight: '700', color: { $t: 'colors.herb' }, x: 210, y: 596, width: 240, height: 38, zIndex: 5, editable: { content: true } },
-      { id: 'ns-c2', group: 'ns-c', type: 'shape', shapeKind: 'rect', x: 76, y: 700, width: 928, height: 300, borderRadius: 20, fill: 'rgba(0,0,0,0.06)', zIndex: 3 },
-      { id: 'ns-n2', group: 'ns-n', type: 'shape', shapeKind: 'circle', x: 104, y: 740, width: 72, height: 72, fill: { $t: 'colors.accent' }, zIndex: 4, animation: { name: 'zoomIn', duration: 440, delay: 100 } },
-      { id: 'ns-n2-t', type: 'text', content: '02', fontFamily: IMPACT, fontSize: 40, color: { $t: 'colors.paper' }, textAlign: 'center', x: 104, y: 760, width: 72, height: 56, zIndex: 5 },
-      { id: 'ns-t2', type: 'text', content: '侧颈拉伸', fontFamily: { $t: 'fonts.heading' }, fontSize: 46, fontWeight: '800', color: { $t: 'colors.ink' }, x: 210, y: 744, width: 760, height: 64, zIndex: 4, animation: { name: 'slideInLeft', duration: 460, delay: 100 }, editable: { content: true } },
-      { id: 'ns-d2', type: 'text', content: '右耳慢慢靠右肩，左臂自然下垂不耸肩', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, color: { $t: 'colors.ink' }, opacity: 0.72, lineHeight: 1.5, x: 210, y: 828, width: 760, height: 90, zIndex: 4, editable: { content: true } },
-      { id: 'ns-p2', group: 'ns-p', type: 'shape', shapeKind: 'rect', x: 210, y: 924, width: 240, height: 56, borderRadius: 999, fill: { $t: 'colors.herb' }, opacity: 0.2, zIndex: 4 },
-      { id: 'ns-p2-t', type: 'text', content: '每侧 20 秒', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, fontWeight: '700', color: { $t: 'colors.herb' }, x: 210, y: 936, width: 240, height: 38, zIndex: 5, editable: { content: true } },
-      { id: 'ns-c3', group: 'ns-c', type: 'shape', shapeKind: 'rect', x: 76, y: 1040, width: 928, height: 300, borderRadius: 20, fill: 'rgba(0,0,0,0.06)', zIndex: 3 },
-      { id: 'ns-n3', group: 'ns-n', type: 'shape', shapeKind: 'circle', x: 104, y: 1080, width: 72, height: 72, fill: { $t: 'colors.accent' }, zIndex: 4, animation: { name: 'zoomIn', duration: 440, delay: 200 } },
-      { id: 'ns-n3-t', type: 'text', content: '03', fontFamily: IMPACT, fontSize: 40, color: { $t: 'colors.paper' }, textAlign: 'center', x: 104, y: 1100, width: 72, height: 56, zIndex: 5 },
-      { id: 'ns-t3', type: 'text', content: '转肩绕环', fontFamily: { $t: 'fonts.heading' }, fontSize: 46, fontWeight: '800', color: { $t: 'colors.ink' }, x: 210, y: 1084, width: 760, height: 64, zIndex: 4, animation: { name: 'slideInLeft', duration: 460, delay: 200 }, editable: { content: true } },
-      { id: 'ns-d3', type: 'text', content: '双肩由前向上、向后画大圈，别耸肩', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, color: { $t: 'colors.ink' }, opacity: 0.72, lineHeight: 1.5, x: 210, y: 1168, width: 760, height: 90, zIndex: 4, editable: { content: true } },
-      { id: 'ns-p3', group: 'ns-p', type: 'shape', shapeKind: 'rect', x: 210, y: 1264, width: 240, height: 56, borderRadius: 999, fill: { $t: 'colors.herb' }, opacity: 0.2, zIndex: 4 },
-      { id: 'ns-p3-t', type: 'text', content: '10 圈 ×2 组', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, fontWeight: '700', color: { $t: 'colors.herb' }, x: 210, y: 1276, width: 240, height: 38, zIndex: 5, editable: { content: true } },
-      { id: 'ns-c4', group: 'ns-c', type: 'shape', shapeKind: 'rect', x: 76, y: 1380, width: 928, height: 300, borderRadius: 20, fill: 'rgba(0,0,0,0.06)', zIndex: 3 },
-      { id: 'ns-n4', group: 'ns-n', type: 'shape', shapeKind: 'circle', x: 104, y: 1420, width: 72, height: 72, fill: { $t: 'colors.accent' }, zIndex: 4, animation: { name: 'zoomIn', duration: 440, delay: 300 } },
-      { id: 'ns-n4-t', type: 'text', content: '04', fontFamily: IMPACT, fontSize: 40, color: { $t: 'colors.paper' }, textAlign: 'center', x: 104, y: 1440, width: 72, height: 56, zIndex: 5 },
-      { id: 'ns-t4', type: 'text', content: '收下巴训练', fontFamily: { $t: 'fonts.heading' }, fontSize: 46, fontWeight: '800', color: { $t: 'colors.ink' }, x: 210, y: 1424, width: 760, height: 64, zIndex: 4, animation: { name: 'slideInLeft', duration: 460, delay: 300 }, editable: { content: true } },
-      { id: 'ns-d4', type: 'text', content: '食指抵住下巴，水平向后轻推，别仰头', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, color: { $t: 'colors.ink' }, opacity: 0.72, lineHeight: 1.5, x: 210, y: 1508, width: 760, height: 90, zIndex: 4, editable: { content: true } },
-      { id: 'ns-p4', group: 'ns-p', type: 'shape', shapeKind: 'rect', x: 210, y: 1604, width: 240, height: 56, borderRadius: 999, fill: { $t: 'colors.herb' }, opacity: 0.2, zIndex: 4 },
-      { id: 'ns-p4-t', type: 'text', content: '10 次 ×3 组', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, fontWeight: '700', color: { $t: 'colors.herb' }, x: 210, y: 1616, width: 240, height: 38, zIndex: 5, editable: { content: true } },
-      { id: 'ns-foot', type: 'text', content: '动作轻柔，疼就停 · 不能替代医生诊断', fontFamily: { $t: 'fonts.sub' }, fontSize: 24, color: { $t: 'colors.ink' }, opacity: 0.62, letterSpacing: 1, x: 76, y: 1740, width: 900, height: 38, zIndex: 4, editable: { content: true } }
+      { id: 'ns-art', type: 'image', src: neckArtP6(), objectFit: 'fill', x: 0, y: 380, width: 1080, height: 1360, zIndex: 2, animation: { name: 'fadeIn', duration: 1000 } },
+      { id: 'ns-kicker', type: 'text', content: '低头族自救 · 第 5 期', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 2, x: 76, y: 72, width: 680, height: 44, zIndex: 4, editable: { content: true } },
+      { id: 'ns-title', type: 'text', content: '护颈 4 个拉伸', fontFamily: { $t: 'fonts.heading' }, fontSize: 100, fontWeight: '900', color: { $t: 'colors.ink' }, letterSpacing: 2, x: 76, y: 124, width: 920, height: 134, zIndex: 4, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 112 } } },
+      { id: 'ns-sub', type: 'text', content: '晨起照着图做，量力而行，疼就停', fontFamily: { $t: 'fonts.sub' }, fontSize: 38, color: { $t: 'colors.ink' }, opacity: 0.84, x: 76, y: 282, width: 920, height: 56, zIndex: 4, animation: { name: 'rise', duration: 800, delay: 220 }, editable: { content: true } },
+      { id: 'ns-n1-t', type: 'text', content: '01', fontFamily: IMPACT, fontSize: 36, color: { $t: 'colors.paper' }, textAlign: 'center', x: 64, y: 444, width: 68, height: 50, zIndex: 5 },
+      { id: 'ns-n2-t', type: 'text', content: '02', fontFamily: IMPACT, fontSize: 36, color: { $t: 'colors.paper' }, textAlign: 'center', x: 580, y: 444, width: 68, height: 50, zIndex: 5 },
+      { id: 'ns-n3-t', type: 'text', content: '03', fontFamily: IMPACT, fontSize: 36, color: { $t: 'colors.paper' }, textAlign: 'center', x: 64, y: 1112, width: 68, height: 50, zIndex: 5 },
+      { id: 'ns-n4-t', type: 'text', content: '04', fontFamily: IMPACT, fontSize: 36, color: { $t: 'colors.paper' }, textAlign: 'center', x: 580, y: 1112, width: 68, height: 50, zIndex: 5 },
+      { id: 'ns-t1', type: 'text', content: '抬头望天 · 10 秒 ×3', fontFamily: { $t: 'fonts.heading' }, fontSize: 35, fontWeight: '800', color: { $t: 'colors.ink' }, textAlign: 'center', x: 36, y: 940, width: 492, height: 50, zIndex: 5, editable: { content: true } },
+      { id: 'ns-t2', type: 'text', content: '侧颈拉伸 · 每侧 20 秒', fontFamily: { $t: 'fonts.heading' }, fontSize: 35, fontWeight: '800', color: { $t: 'colors.ink' }, textAlign: 'center', x: 552, y: 940, width: 492, height: 50, zIndex: 5, editable: { content: true } },
+      { id: 'ns-t3', type: 'text', content: '转肩绕环 · 10 圈 ×2 组', fontFamily: { $t: 'fonts.heading' }, fontSize: 35, fontWeight: '800', color: { $t: 'colors.ink' }, textAlign: 'center', x: 36, y: 1608, width: 492, height: 50, zIndex: 5, editable: { content: true } },
+      { id: 'ns-t4', type: 'text', content: '收下巴 · 10 次 ×3 组', fontFamily: { $t: 'fonts.heading' }, fontSize: 35, fontWeight: '800', color: { $t: 'colors.ink' }, textAlign: 'center', x: 552, y: 1608, width: 492, height: 50, zIndex: 5, editable: { content: true } },
+      { id: 'ns-foot', type: 'text', content: '动作轻柔，疼就停 · 不能替代医生诊断', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.66, letterSpacing: 1, textAlign: 'center', x: 90, y: 1784, width: 900, height: 40, zIndex: 4, editable: { content: true } }
     ]
   },
 
@@ -550,10 +495,7 @@ export const healthTemplates: Template[] = [
         herb: { label: '艾草绿', default: '#6E8B5B', options: ['#6E8B5B', '#7C8F52', '#5E8B72', '#8A9A5B'] },
         faint: { label: '淡褐', default: '#9A8C73', options: ['#9A8C73', '#A98F84', '#8B9A84', '#A2917A'] }
       },
-      fonts: {
-        heading: { label: '标题字体', default: SONG, options: [SONG, HEI, SERIF] },
-        sub: { label: '正文字体', default: HEI, options: [HEI, SONG, SANS] }
-      }
+      fonts: { heading: fontTok('标题字体', SONG, [SONG, HEI, SERIF]), sub: fontTok('正文字体', HEI, [HEI, SONG, SANS]) }
     },
     presets: [
       { name: '姜黄米纸', colors: { bg: '#FBF1DE', ink: '#33302A', accent: '#C2452E', herb: '#6E8B5B', faint: '#9A8C73' } },
@@ -567,26 +509,14 @@ export const healthTemplates: Template[] = [
       { id: 'wq-kicker', type: 'text', content: '每日饮水 · 今天到第几杯', fontFamily: { $t: 'fonts.sub' }, fontSize: 26, fontWeight: '700', letterSpacing: 6, color: { $t: 'colors.faint' }, x: 72, y: 90, width: 600, height: 38, zIndex: 4, editable: { content: true } },
       { id: 'wq-title', type: 'text', content: '今天喝够 8 杯了吗', fontFamily: { $t: 'fonts.heading' }, fontSize: 84, fontWeight: '900', letterSpacing: 2, color: { $t: 'colors.ink' }, x: 72, y: 130, width: 900, height: 120, zIndex: 4, animation: { name: 'inkReveal', duration: 1200 }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 104 } } },
       { id: 'wq-sub', type: 'text', content: '每杯约 250 ml · 全天 2 升', fontFamily: { $t: 'fonts.sub' }, fontSize: 30, color: { $t: 'colors.faint' }, x: 72, y: 270, width: 600, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'wq-c0', group: 'wq-c', type: 'shape', shapeKind: 'circle', x: 120, y: 360, width: 150, height: 150, fill: { $t: 'colors.accent' }, opacity: 0.16, zIndex: 3 },
-      { id: 'wq-ck0', type: 'text', content: '✓', fontFamily: SANS, fontSize: 60, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', x: 120, y: 380, width: 150, height: 110, zIndex: 4 },
+      { id: 'wq-glasses', type: 'image', src: healthWaterArt(), x: 90, y: 340, width: 900, height: 440, objectFit: 'fill', zIndex: 3 },
       { id: 'wq-l0', type: 'text', content: '第 1 杯', fontFamily: { $t: 'fonts.sub' }, fontSize: 24, color: { $t: 'colors.ink' }, textAlign: 'center', x: 120, y: 522, width: 150, height: 34, zIndex: 4, editable: { content: true } },
-      { id: 'wq-c1', group: 'wq-c', type: 'shape', shapeKind: 'circle', x: 360, y: 360, width: 150, height: 150, fill: { $t: 'colors.accent' }, opacity: 0.16, zIndex: 3 },
-      { id: 'wq-ck1', type: 'text', content: '✓', fontFamily: SANS, fontSize: 60, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', x: 360, y: 380, width: 150, height: 110, zIndex: 4 },
       { id: 'wq-l1', type: 'text', content: '第 2 杯', fontFamily: { $t: 'fonts.sub' }, fontSize: 24, color: { $t: 'colors.ink' }, textAlign: 'center', x: 360, y: 522, width: 150, height: 34, zIndex: 4, editable: { content: true } },
-      { id: 'wq-c2', group: 'wq-c', type: 'shape', shapeKind: 'circle', x: 600, y: 360, width: 150, height: 150, fill: { $t: 'colors.accent' }, opacity: 0.16, zIndex: 3 },
-      { id: 'wq-ck2', type: 'text', content: '✓', fontFamily: SANS, fontSize: 60, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', x: 600, y: 380, width: 150, height: 110, zIndex: 4 },
       { id: 'wq-l2', type: 'text', content: '第 3 杯', fontFamily: { $t: 'fonts.sub' }, fontSize: 24, color: { $t: 'colors.ink' }, textAlign: 'center', x: 600, y: 522, width: 150, height: 34, zIndex: 4, editable: { content: true } },
-      { id: 'wq-c3', group: 'wq-c', type: 'shape', shapeKind: 'circle', x: 840, y: 360, width: 150, height: 150, fill: { $t: 'colors.accent' }, opacity: 0.16, zIndex: 3 },
-      { id: 'wq-ck3', type: 'text', content: '✓', fontFamily: SANS, fontSize: 60, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', x: 840, y: 380, width: 150, height: 110, zIndex: 4 },
       { id: 'wq-l3', type: 'text', content: '第 4 杯', fontFamily: { $t: 'fonts.sub' }, fontSize: 24, color: { $t: 'colors.ink' }, textAlign: 'center', x: 840, y: 522, width: 150, height: 34, zIndex: 4, editable: { content: true } },
-      { id: 'wq-c4', group: 'wq-c', type: 'shape', shapeKind: 'circle', x: 120, y: 620, width: 150, height: 150, fill: { $t: 'colors.accent' }, opacity: 0.16, zIndex: 3 },
-      { id: 'wq-ck4', type: 'text', content: '✓', fontFamily: SANS, fontSize: 60, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', x: 120, y: 640, width: 150, height: 110, zIndex: 4 },
       { id: 'wq-l4', type: 'text', content: '第 5 杯', fontFamily: { $t: 'fonts.sub' }, fontSize: 24, color: { $t: 'colors.ink' }, textAlign: 'center', x: 120, y: 782, width: 150, height: 34, zIndex: 4, editable: { content: true } },
-      { id: 'wq-c5', group: 'wq-c', type: 'shape', shapeKind: 'circle', x: 360, y: 620, width: 150, height: 150, border: { width: 4, style: 'dashed', color: { $t: 'colors.faint' } }, zIndex: 3 },
       { id: 'wq-l5', type: 'text', content: '第 6 杯', fontFamily: { $t: 'fonts.sub' }, fontSize: 24, color: { $t: 'colors.faint' }, textAlign: 'center', x: 360, y: 782, width: 150, height: 34, zIndex: 4, editable: { content: true } },
-      { id: 'wq-c6', group: 'wq-c', type: 'shape', shapeKind: 'circle', x: 600, y: 620, width: 150, height: 150, border: { width: 4, style: 'dashed', color: { $t: 'colors.faint' } }, zIndex: 3 },
       { id: 'wq-l6', type: 'text', content: '第 7 杯', fontFamily: { $t: 'fonts.sub' }, fontSize: 24, color: { $t: 'colors.faint' }, textAlign: 'center', x: 600, y: 782, width: 150, height: 34, zIndex: 4, editable: { content: true } },
-      { id: 'wq-c7', group: 'wq-c', type: 'shape', shapeKind: 'circle', x: 840, y: 620, width: 150, height: 150, border: { width: 4, style: 'dashed', color: { $t: 'colors.faint' } }, zIndex: 3 },
       { id: 'wq-l7', type: 'text', content: '第 8 杯', fontFamily: { $t: 'fonts.sub' }, fontSize: 24, color: { $t: 'colors.faint' }, textAlign: 'center', x: 840, y: 782, width: 150, height: 34, zIndex: 4, editable: { content: true } },
       { id: 'wq-track', type: 'shape', shapeKind: 'rect', x: 120, y: 840, width: 840, height: 22, borderRadius: 11, fill: 'rgba(0,0,0,0.10)', zIndex: 3 },
       { id: 'wq-fill', type: 'shape', shapeKind: 'rect', x: 120, y: 840, width: 525, height: 22, borderRadius: 11, fill: { $t: 'colors.herb' }, zIndex: 4, animation: { name: 'shimmer', duration: 3200, iterationCount: 'infinite' } },

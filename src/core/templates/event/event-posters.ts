@@ -7,7 +7,8 @@
 import type { Template } from '@/types/types'
 import { HEI, SONG, IMPACT, MONO } from '../_fx/trend'
 import { dotsBg, gridBg, plusBg } from '../knowledge/_decor'
-import { svgUri } from '../_fx/common'
+import { svgUri, fontTok } from '../_fx/common'
+import { speakerArt, officeArt, hallArt, salonArt, qrArt, storefrontArt, laurelArt } from '../_fx/artP7'
 
 /** 缩略图/装饰小图：inner 只写 SVG 内部标签，外壳与 viewBox 由这里补齐（data URI 里 # 必须写成 %23） */
 
@@ -27,7 +28,7 @@ export const eventTemplates: Template[] = [
         soft: { label: '信息条底', default: '#FFE0C4', options: ['#FFE0C4', '#D9E0FF', '#CFF0E3', '#2C2350'] },
         dim: { label: '弱文字', default: '#9A7E6B', options: ['#9A7E6B', '#7C86A8', '#6E9187', '#A99CC9'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '橙意官宣', colors: { bg: '#FFF3E4', ink: '#241A12', accent: '#F2542D', soft: '#FFE0C4', dim: '#9A7E6B' } },
@@ -37,7 +38,6 @@ export const eventTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1920, virtualHeight: 1080, defaultWidth: 1920, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'tk-dots', type: 'image', src: dotsBg(1920, 1080, 64, 'rgba(127,127,127,0.13)'), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1 },
       // 左上 LIVE 胶囊（内含闪烁小点）+ 期数
       { id: 'tk-pill', type: 'shape', shapeKind: 'rect', x: 120, y: 96, width: 300, height: 64, borderRadius: 999, fill: { $t: 'colors.accent' }, zIndex: 3, animation: { name: 'fadeInDown', duration: 480 } },
       { id: 'tk-dot', type: 'shape', shapeKind: 'circle', x: 146, y: 118, width: 20, height: 20, fill: { $t: 'colors.bg' }, zIndex: 4, animation: { name: 'blink', duration: 1300, iterationCount: 'infinite' } },
@@ -46,10 +46,9 @@ export const eventTemplates: Template[] = [
       // 主题大字 + 副标题
       { id: 'tk-title', type: 'text', content: '选题不再\n靠灵感', fontFamily: { $t: 'fonts.heading' }, fontSize: 132, fontWeight: 900, lineHeight: 1.16, color: { $t: 'colors.ink' }, x: 120, y: 222, width: 1240, height: 330, zIndex: 4, animation: { name: 'fadeInUp', duration: 560 }, editable: { content: true, fontSize: { type: 'range', min: 90, max: 168 } } },
       { id: 'tk-rule', type: 'shape', shapeKind: 'rect', x: 120, y: 572, width: 200, height: 12, borderRadius: 6, fill: { $t: 'colors.accent' }, zIndex: 4, animation: { name: 'slideInLeft', duration: 520, delay: 160 } },
-      { id: 'tk-sub', type: 'text', content: '内容团队的 3 个底层方法 · 全程免费看', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.ink' }, x: 120, y: 612, width: 1180, height: 52, zIndex: 4, animation: { name: 'fadeIn', duration: 520, delay: 260 }, editable: { content: true } },
+      { id: 'tk-sub', type: 'text', content: '聊聊选题会怎么开 · 全程免费看', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.ink' }, x: 120, y: 612, width: 1180, height: 52, zIndex: 4, animation: { name: 'fadeIn', duration: 520, delay: 260 }, editable: { content: true } },
       // 讲者区：虚线头像位 + 姓名 + 头衔（外加一圈浮动环）
-      { id: 'tk-avatar', type: 'shape', shapeKind: 'circle', x: 1380, y: 210, width: 420, height: 420, border: { width: 6, style: 'dashed', color: { $t: 'colors.ink' } }, zIndex: 3, animation: { name: 'zoomIn', duration: 480, delay: 120 } },
-      { id: 'tk-avatar-t', type: 'text', content: '这里放讲者照片', imageSlot: 'tk-avatar', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.dim' }, textAlign: 'center', x: 1380, y: 402, width: 420, height: 40, zIndex: 4, editable: { content: true } },
+      { id: 'tk-avatar', type: 'image', src: speakerArt(), objectFit: 'cover', x: 1380, y: 210, width: 420, height: 420, borderRadius: 210, zIndex: 3, editable: { src: { type: 'upload' } } },
       { id: 'tk-name', type: 'text', content: '陈言 · 内容负责人', fontFamily: HEI, fontSize: 44, fontWeight: 700, color: { $t: 'colors.ink' }, textAlign: 'center', x: 1380, y: 672, width: 420, height: 58, zIndex: 4, animation: { name: 'fadeInUp', duration: 520, delay: 280 }, editable: { content: true } },
       { id: 'tk-role', type: 'text', content: '主理人 · 前 4A 内容总监', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.dim' }, textAlign: 'center', x: 1380, y: 736, width: 420, height: 38, zIndex: 4, editable: { content: true } },
       { id: 'tk-ring', type: 'shape', shapeKind: 'circle', x: 1326, y: 178, width: 84, height: 84, border: { width: 5, color: { $t: 'colors.accent' } }, zIndex: 4, animation: { name: 'float', duration: 4200, iterationCount: 'infinite' } },
@@ -84,7 +83,7 @@ export const eventTemplates: Template[] = [
         soft: { label: '标签底', default: '#D5E8FB', options: ['#D5E8FB', '#FBE3CC', '#D2F0DE', '#E4D8FB'] },
         dim: { label: '弱文字', default: '#6E819C', options: ['#6E819C', '#A07E5C', '#5F8C74', '#8E7DB0'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, IMPACT] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, IMPACT]) }
     },
     presets: [
       { name: '海蓝招人', colors: { bg: '#EDF6FF', ink: '#15223A', accent: '#1D7AE5', soft: '#D5E8FB', dim: '#6E819C' } },
@@ -94,10 +93,10 @@ export const eventTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1440, defaultWidth: 1080, defaultHeight: 1440, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'rc-grid', type: 'image', src: gridBg(1080, 1440, 60, 'rgba(127,127,127,0.16)'), x: 0, y: 0, width: 1080, height: 1440, objectFit: 'fill', zIndex: 1 },
+      { id: 'rc-grid', type: 'image', src: officeArt(), x: 0, y: 0, width: 1080, height: 1440, objectFit: 'fill', zIndex: 1 },
       { id: 'rc-eye', type: 'text', content: 'WE ARE HIRING 我们招人啦', fontFamily: MONO, fontSize: 30, fontWeight: 700, letterSpacing: 6, color: { $t: 'colors.accent' }, x: 80, y: 90, width: 760, height: 42, zIndex: 3, animation: { name: 'fadeIn', duration: 460 }, editable: { content: true } },
-      { id: 'rc-slogan', type: 'text', content: '就等你来', fontFamily: { $t: 'fonts.heading' }, fontSize: 150, fontWeight: 900, lineHeight: 1.1, color: { $t: 'colors.ink' }, x: 80, y: 150, width: 920, height: 182, zIndex: 3, animation: { name: 'fadeInUp', duration: 560 }, editable: { content: true, fontSize: { type: 'range', min: 100, max: 190 } } },
-      { id: 'rc-sub', type: 'text', content: '新媒体 / 视觉 / 增长 / 内容 · 四个方向都开着', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, x: 80, y: 330, width: 920, height: 44, zIndex: 3, editable: { content: true } },
+      { id: 'rc-slogan', type: 'text', content: '一起做事', fontFamily: { $t: 'fonts.heading' }, fontSize: 150, fontWeight: 900, lineHeight: 1.1, color: { $t: 'colors.ink' }, x: 80, y: 150, width: 920, height: 182, zIndex: 3, animation: { name: 'fadeInUp', duration: 560 }, editable: { content: true, fontSize: { type: 'range', min: 100, max: 190 } } },
+      { id: 'rc-sub', type: 'text', content: '新媒体 / 视觉 / 增长 / 内容 · 薪资面谈，不画饼', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, x: 80, y: 330, width: 920, height: 44, zIndex: 3, editable: { content: true } },
       { id: 'rc-hot', type: 'shape', shapeKind: 'rect', x: 800, y: 152, width: 200, height: 68, borderRadius: 999, fill: { $t: 'colors.accent' }, zIndex: 4, animation: { name: 'pulse', duration: 1800, iterationCount: 'infinite' } },
       { id: 'rc-hot-t', type: 'text', content: '急招', fontFamily: HEI, fontSize: 30, fontWeight: 700, color: { $t: 'colors.bg' }, textAlign: 'center', x: 800, y: 168, width: 200, height: 40, zIndex: 5, editable: { content: true } },
       // 岗位列表 4 行：编号 + 岗位名 + 右侧标签 + 分隔线
@@ -158,7 +157,7 @@ export const eventTemplates: Template[] = [
         soft: { label: '轴线底', default: '#E4D8C6', options: ['#E4D8C6', '#D6DEE6', '#EAD6DF', '#D3E5D8'] },
         dim: { label: '弱文字', default: '#8C7C66', options: ['#8C7C66', '#6E7C88', '#886E79', '#6E8874'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '米纸暖棕', colors: { bg: '#F6F1E8', ink: '#2A2118', accent: '#C2410C', soft: '#E4D8C6', dim: '#8C7C66' } },
@@ -168,10 +167,10 @@ export const eventTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1350, defaultWidth: 1080, defaultHeight: 1350, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'sc-plus', type: 'image', src: plusBg(1080, 1350, 68, 'rgba(127,127,127,0.15)'), x: 0, y: 0, width: 1080, height: 1350, objectFit: 'fill', zIndex: 1 },
       { id: 'sc-eye', type: 'text', content: 'AGENDA · 当天怎么安排', fontFamily: MONO, fontSize: 26, fontWeight: 700, letterSpacing: 4, color: { $t: 'colors.accent' }, x: 80, y: 84, width: 700, height: 38, zIndex: 3, animation: { name: 'fadeIn', duration: 460 }, editable: { content: true } },
       { id: 'sc-title', type: 'text', content: '开放日 · 流程单', fontFamily: { $t: 'fonts.heading' }, fontSize: 88, fontWeight: 900, lineHeight: 1.15, color: { $t: 'colors.ink' }, x: 80, y: 132, width: 920, height: 128, zIndex: 3, animation: { name: 'fadeInUp', duration: 540 }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 104 } } },
       { id: 'sc-date', type: 'text', content: '2026.10.18 周日 13:00—20:00', fontFamily: MONO, fontSize: 30, color: { $t: 'colors.dim' }, x: 80, y: 278, width: 700, height: 42, zIndex: 3, editable: { content: true } },
+      { id: 'sc-hall-art', type: 'image', src: hallArt(), objectFit: 'contain', x: 724, y: 60, width: 300, height: 240, borderRadius: 16, zIndex: 3 },
       // 时间轴主干 + 首环节脉冲环 + 右上角闪烁点
       { id: 'sc-axis', type: 'shape', shapeKind: 'rect', x: 228, y: 356, width: 4, height: 760, borderRadius: 2, fill: { $t: 'colors.soft' }, zIndex: 2, animation: { name: 'fadeIn', duration: 700, delay: 120 } },
       { id: 'sc-blink', type: 'shape', shapeKind: 'circle', x: 980, y: 90, width: 20, height: 20, fill: { $t: 'colors.accent' }, zIndex: 3, animation: { name: 'blink', duration: 1500, iterationCount: 'infinite' } },
@@ -225,7 +224,7 @@ export const eventTemplates: Template[] = [
         soft: { label: '进度条底', default: '#1E3350', options: ['#1E3350', '#312244', '#1D3A31', '#3B2A1A'] },
         dim: { label: '弱文字', default: '#8CA3C0', options: ['#8CA3C0', '#A98CC6', '#7FA896', '#C0A183'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '午夜青', colors: { bg: '#0F1B2D', ink: '#EAF2FB', accent: '#4CC9F0', soft: '#1E3350', dim: '#8CA3C0' } },
@@ -235,10 +234,10 @@ export const eventTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1920, defaultWidth: 1080, defaultHeight: 1920, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'sl-dots', type: 'image', src: dotsBg(1080, 1920, 56, 'rgba(127,127,127,0.16)'), x: 0, y: 0, width: 1080, height: 1920, objectFit: 'fill', zIndex: 1 },
+      { id: 'sl-dots', type: 'image', src: salonArt(), x: 0, y: 0, width: 1080, height: 1920, objectFit: 'fill', zIndex: 1 },
       { id: 'sl-eye', type: 'text', content: 'SALON #14 · 城市闭门场', fontFamily: MONO, fontSize: 30, fontWeight: 700, letterSpacing: 5, color: { $t: 'colors.accent' }, x: 80, y: 100, width: 700, height: 42, zIndex: 3, animation: { name: 'fadeIn', duration: 460 }, editable: { content: true } },
       { id: 'sl-hot', type: 'shape', shapeKind: 'rect', x: 840, y: 96, width: 160, height: 64, borderRadius: 999, fill: { $t: 'colors.accent' }, zIndex: 3, animation: { name: 'pulse', duration: 2000, iterationCount: 'infinite' } },
-      { id: 'sl-hot-t', type: 'text', content: '名额有限', fontFamily: HEI, fontSize: 26, fontWeight: 700, color: { $t: 'colors.bg' }, textAlign: 'center', x: 840, y: 112, width: 160, height: 36, zIndex: 4, editable: { content: true } },
+      { id: 'sl-hot-t', type: 'text', content: '线下小局', fontFamily: HEI, fontSize: 26, fontWeight: 700, color: { $t: 'colors.bg' }, textAlign: 'center', x: 840, y: 112, width: 160, height: 36, zIndex: 4, editable: { content: true } },
       { id: 'sl-title', type: 'text', content: '小局闭门\n聊点真的', fontFamily: { $t: 'fonts.heading' }, fontSize: 110, fontWeight: 900, lineHeight: 1.16, color: { $t: 'colors.ink' }, x: 80, y: 190, width: 920, height: 272, zIndex: 3, animation: { name: 'fadeInUp', duration: 560 }, editable: { content: true, fontSize: { type: 'range', min: 76, max: 128 } } },
       { id: 'sl-sub', type: 'text', content: '本期主题：把私域这件事聊明白', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, x: 80, y: 498, width: 920, height: 44, zIndex: 3, editable: { content: true } },
       // 名额进度条
@@ -247,7 +246,7 @@ export const eventTemplates: Template[] = [
       { id: 'sl-track', type: 'shape', shapeKind: 'rect', x: 80, y: 660, width: 920, height: 30, borderRadius: 999, fill: { $t: 'colors.soft' }, zIndex: 2 },
       { id: 'sl-fill', type: 'shape', shapeKind: 'rect', x: 80, y: 660, width: 624, height: 30, borderRadius: 999, fill: { $t: 'colors.accent' }, zIndex: 3, animation: { name: 'slideInLeft', duration: 700, delay: 200 } },
       { id: 'sl-knob', type: 'shape', shapeKind: 'circle', x: 686, y: 654, width: 42, height: 42, fill: { $t: 'colors.bg' }, border: { width: 5, color: { $t: 'colors.accent' } }, zIndex: 4, animation: { name: 'pulse', duration: 2200, iterationCount: 'infinite' } },
-      { id: 'sl-pg-note', type: 'text', content: '还剩 32 个位子 · 手慢无', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.dim' }, x: 80, y: 716, width: 700, height: 38, zIndex: 3, editable: { content: true } },
+      { id: 'sl-pg-note', type: 'text', content: '还剩 32 个位子 · 坐满就关', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.dim' }, x: 80, y: 716, width: 700, height: 38, zIndex: 3, editable: { content: true } },
       // 信息三行：标签 + 内容
       { id: 'sl-k0', type: 'text', content: '时间', fontFamily: HEI, fontSize: 26, fontWeight: 700, color: { $t: 'colors.dim' }, x: 80, y: 806, width: 150, height: 36, zIndex: 3, editable: { content: true } },
       { id: 'sl-v0', type: 'text', content: '10 月 24 日（周六）14:00—17:00', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.ink' }, x: 250, y: 802, width: 670, height: 44, zIndex: 3, animation: { name: 'fadeIn', duration: 460, delay: 260 }, editable: { content: true } },
@@ -256,13 +255,12 @@ export const eventTemplates: Template[] = [
       { id: 'sl-k2', type: 'text', content: '适合谁', fontFamily: HEI, fontSize: 26, fontWeight: 700, color: { $t: 'colors.dim' }, x: 80, y: 966, width: 150, height: 36, zIndex: 3, editable: { content: true } },
       { id: 'sl-v2', type: 'text', content: '做私域 / 社群 / 门店内容的人都算', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.ink' }, x: 250, y: 962, width: 670, height: 44, zIndex: 3, animation: { name: 'fadeIn', duration: 460, delay: 420 }, editable: { content: true } },
       // 扫码位
-      { id: 'sl-qr', type: 'shape', shapeKind: 'rect', x: 340, y: 1080, width: 400, height: 400, borderRadius: 24, border: { width: 6, style: 'dashed', color: { $t: 'colors.ink' } }, zIndex: 3, animation: { name: 'zoomIn', duration: 520, delay: 300 } },
-      { id: 'sl-qr-t', type: 'text', content: '这里放报名二维码', imageSlot: 'sl-qr', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.dim' }, textAlign: 'center', x: 340, y: 1264, width: 400, height: 38, zIndex: 4, editable: { content: true } },
-      { id: 'sl-qr-note', type: 'text', content: '扫码进群占位 · 或直接私信主页', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.dim' }, textAlign: 'center', x: 80, y: 1520, width: 920, height: 38, zIndex: 3, editable: { content: true } },
+      { id: 'sl-qr', type: 'image', src: qrArt(), objectFit: 'cover', x: 340, y: 1080, width: 400, height: 400, borderRadius: 24, zIndex: 3, editable: { src: { type: 'upload' } } },
+      { id: 'sl-qr-note', type: 'text', content: '扫码报名 · 或直接私信主页', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.dim' }, textAlign: 'center', x: 80, y: 1520, width: 920, height: 38, zIndex: 3, editable: { content: true } },
       // 截止日期条
       { id: 'sl-dl', type: 'shape', shapeKind: 'rect', x: 80, y: 1600, width: 920, height: 132, borderRadius: 24, fill: { $t: 'colors.accent' }, zIndex: 2, animation: { name: 'fadeInUp', duration: 520, delay: 380 } },
       { id: 'sl-dl-t', type: 'text', content: '报名截止 10 月 20 日 23:59', fontFamily: HEI, fontSize: 40, fontWeight: 700, color: { $t: 'colors.bg' }, textAlign: 'center', x: 80, y: 1626, width: 920, height: 52, zIndex: 3, editable: { content: true } },
-      { id: 'sl-dl-s', type: 'text', content: '过期不候 · 现场见', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.bg' }, opacity: 0.9, textAlign: 'center', x: 80, y: 1686, width: 920, height: 36, zIndex: 3, editable: { content: true } },
+      { id: 'sl-dl-s', type: 'text', content: '现场见 · 迟到也没关系', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.bg' }, opacity: 0.9, textAlign: 'center', x: 80, y: 1686, width: 920, height: 36, zIndex: 3, editable: { content: true } },
       { id: 'sl-foot', type: 'text', content: '主理人：阿岩 · 上一场只来了 9 个人', fontFamily: HEI, fontSize: 22, color: { $t: 'colors.dim' }, textAlign: 'center', x: 80, y: 1790, width: 920, height: 34, zIndex: 3, editable: { content: true } }
     ]
   },
@@ -282,7 +280,7 @@ export const eventTemplates: Template[] = [
         soft: { label: '分隔线', default: '#F4DFB4', options: ['#F4DFB4', '#CFE1F5', '#F6CFDA', '#CDE9D3'] },
         dim: { label: '弱文字', default: '#A67F55', options: ['#A67F55', '#6E86A0', '#A66E7C', '#6E9A78'] }
       },
-      fonts: { heading: { label: '标题字体', default: IMPACT, options: [IMPACT, HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', IMPACT, [IMPACT, HEI, SONG]) }
     },
     presets: [
       { name: '奶油红旗', colors: { bg: '#FFF4D9', ink: '#2B1A12', accent: '#D62828', soft: '#F4DFB4', dim: '#A67F55' } },
@@ -292,12 +290,12 @@ export const eventTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1080, defaultWidth: 1080, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'go-dots', type: 'image', src: dotsBg(1080, 1080, 54, 'rgba(127,127,127,0.15)'), x: 0, y: 0, width: 1080, height: 1080, objectFit: 'fill', zIndex: 1 },
+      { id: 'go-dots', type: 'image', src: storefrontArt(), x: 0, y: 0, width: 1080, height: 1080, objectFit: 'fill', zIndex: 1 },
       { id: 'go-spark1', type: 'shape', shapeKind: 'circle', x: 940, y: 62, width: 28, height: 28, fill: { $t: 'colors.accent' }, zIndex: 3, animation: { name: 'twinkle', duration: 2600, iterationCount: 'infinite' } },
       { id: 'go-spark2', type: 'shape', shapeKind: 'circle', x: 884, y: 120, width: 16, height: 16, fill: { $t: 'colors.soft' }, zIndex: 3, animation: { name: 'twinkle', duration: 2600, delay: 700, iterationCount: 'infinite' } },
       { id: 'go-eye', type: 'text', content: 'NEW STORE · 城市首店 NO.018', fontFamily: MONO, fontSize: 26, fontWeight: 700, letterSpacing: 6, color: { $t: 'colors.accent' }, x: 80, y: 64, width: 760, height: 38, zIndex: 3, animation: { name: 'fadeIn', duration: 460 }, editable: { content: true } },
       { id: 'go-big', type: 'text', content: 'GRAND\nOPENING', fontFamily: { $t: 'fonts.heading' }, fontSize: 130, fontWeight: 400, lineHeight: 1, letterSpacing: 2, color: { $t: 'colors.ink' }, x: 80, y: 112, width: 920, height: 292, zIndex: 3, animation: { name: 'fadeInUp', duration: 560 }, editable: { content: true, fontSize: { type: 'range', min: 96, max: 150 } } },
-      { id: 'go-cn', type: 'text', content: '今天，我们开业啦', fontFamily: HEI, fontSize: 44, fontWeight: 900, color: { $t: 'colors.ink' }, x: 80, y: 424, width: 920, height: 62, zIndex: 3, animation: { name: 'fadeIn', duration: 520, delay: 200 }, editable: { content: true, fontSize: { type: 'range', min: 32, max: 56 } } },
+      { id: 'go-cn', type: 'text', content: '街角咖啡店，今天开业', fontFamily: HEI, fontSize: 44, fontWeight: 900, color: { $t: 'colors.ink' }, x: 80, y: 424, width: 920, height: 62, zIndex: 3, animation: { name: 'fadeIn', duration: 520, delay: 200 }, editable: { content: true, fontSize: { type: 'range', min: 32, max: 56 } } },
       // 开业福利三段
       { id: 'go-n0', type: 'text', content: '01', fontFamily: MONO, fontSize: 30, fontWeight: 700, color: { $t: 'colors.accent' }, x: 80, y: 515, width: 90, height: 40, zIndex: 3, editable: { content: true } },
       { id: 'go-b0', type: 'text', content: '全场 8 折 · 到店再送帆布袋', fontFamily: HEI, fontSize: 34, color: { $t: 'colors.ink' }, x: 190, y: 512, width: 730, height: 46, zIndex: 3, animation: { name: 'rise', duration: 520 }, editable: { content: true } },
@@ -332,7 +330,7 @@ export const eventTemplates: Template[] = [
         soft: { label: '网格线', default: '#2C2150', options: ['#2C2150', '#153A31', '#462226', '#E2D9C4'] },
         dim: { label: '弱文字', default: '#A99BC9', options: ['#A99BC9', '#84AFA0', '#C69AA0', '#7A6C55'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SONG] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SONG]) }
     },
     presets: [
       { name: '夜宴金', colors: { bg: '#160F2B', ink: '#F5F1E8', accent: '#F6C445', soft: '#2C2150', dim: '#A99BC9' } },
@@ -343,8 +341,7 @@ export const eventTemplates: Template[] = [
     canvas: { virtualWidth: 1920, virtualHeight: 1080, defaultWidth: 1920, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
       { id: 'an-grid', type: 'image', src: gridBg(1920, 1080, 80, 'rgba(127,127,127,0.12)'), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1 },
-      { id: 'an-ring', type: 'shape', shapeKind: 'circle', x: 90, y: 150, width: 640, height: 640, border: { width: 4, color: { $t: 'colors.accent' } }, opacity: 0.4, zIndex: 2, animation: { name: 'ripple', duration: 5200, iterationCount: 'infinite', easing: 'ease-out' } },
-      { id: 'an-spark', type: 'shape', shapeKind: 'circle', x: 690, y: 140, width: 54, height: 54, fill: { $t: 'colors.accent' }, opacity: 0.85, zIndex: 4, animation: { name: 'float', duration: 4600, iterationCount: 'infinite' } },
+      { id: 'an-ring', type: 'image', src: laurelArt(), objectFit: 'contain', x: 80, y: 54, width: 660, height: 660, zIndex: 2 },
       // 左侧：巨大周年数字 + 起止年 + 现场见胶囊
       { id: 'an-num', type: 'text', content: '10', fontFamily: IMPACT, fontSize: 560, fontWeight: 400, lineHeight: 1, color: { $t: 'colors.ink' }, x: 120, y: 200, width: 780, height: 470, zIndex: 3, animation: { name: 'zoomIn', duration: 620 }, editable: { content: true, fontSize: { type: 'range', min: 360, max: 640 } } },
       { id: 'an-cap', type: 'text', content: '周年 · 2016—2026', fontFamily: HEI, fontSize: 44, fontWeight: 700, color: { $t: 'colors.accent' }, x: 120, y: 700, width: 780, height: 58, zIndex: 3, animation: { name: 'fadeInUp', duration: 520, delay: 220 }, editable: { content: true } },
@@ -361,6 +358,7 @@ export const eventTemplates: Template[] = [
       { id: 'an-s1l', type: 'text', content: '覆盖城市', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.dim' }, x: 1280, y: 570, width: 260, height: 36, zIndex: 3, editable: { content: true } },
       { id: 'an-s2v', type: 'text', content: '340 场', fontFamily: IMPACT, fontSize: 56, fontWeight: 400, color: { $t: 'colors.ink' }, x: 1560, y: 500, width: 260, height: 66, zIndex: 3, animation: { name: 'slideUpFade', duration: 520, delay: 480 }, editable: { content: true } },
       { id: 'an-s2l', type: 'text', content: '线下场次', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.dim' }, x: 1560, y: 570, width: 260, height: 36, zIndex: 3, editable: { content: true } },
+      { id: 'an-stats-note', type: 'text', content: '以上为示例数字，换成你们自己的', fontFamily: HEI, fontSize: 22, color: { $t: 'colors.dim' }, x: 1000, y: 632, width: 700, height: 32, zIndex: 3, editable: { content: true } },
       // 未来宣言 + 署名
       { id: 'an-future', type: 'text', content: '第 11 年，我们把「慢一点」写进 OKR', fontFamily: HEI, fontSize: 34, fontWeight: 700, color: { $t: 'colors.ink' }, x: 1000, y: 660, width: 800, height: 48, zIndex: 3, animation: { name: 'fadeIn', duration: 520, delay: 560 }, editable: { content: true } },
       { id: 'an-future2', type: 'text', content: '不追风口 · 只追把东西做扎实', fontFamily: HEI, fontSize: 26, color: { $t: 'colors.dim' }, x: 1000, y: 726, width: 800, height: 38, zIndex: 3, editable: { content: true } },

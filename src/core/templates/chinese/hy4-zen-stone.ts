@@ -2,7 +2,8 @@
 // 侘寂语言：砂米底 + 耙纹同心圆 + 孤石 + 朱印 + 疏排衬线题字。
 // HY4 标记：id / 导出名 / tags 带 hy4，朱印内嵌入「HY4」。
 import type { Template } from '@/types/types'
-import { HEI, MONO, SERIF, SONG, grain } from '../_fx/trend'
+import { zenStoneP3 } from '../_fx/artP3'
+import { HEI, MONO, SERIF, SONG, grain, fontTok } from '../_fx/trend'
 
 export const hy4ZenStoneTemplates: Template[] = [
   {
@@ -17,7 +18,7 @@ export const hy4ZenStoneTemplates: Template[] = [
         stone: { label: '孤石', default: '#7A7266', options: ['#7A7266', '#6B6459', '#9AA093', '#8A8272'] },
         seal: { label: '朱印', default: '#B4462F', options: ['#B4462F', '#A63D28', '#C96A4A', '#8E5A3C'] }
       },
-      fonts: { heading: { label: '标题', default: SONG, options: [SONG, SERIF, HEI] }, note: { label: '小字', default: MONO, options: [MONO, HEI] } }
+      fonts: { heading: fontTok('标题', SONG, [SONG, SERIF, HEI]), note: fontTok('小字', MONO, [MONO, HEI]) }
     },
     presets: [
       { name: '枯砂', colors: { bg: '#EDE6DA', ink: '#423B33', sand: '#C9BCA6', stone: '#7A7266', seal: '#B4462F' } },
@@ -36,6 +37,7 @@ export const hy4ZenStoneTemplates: Template[] = [
       { id: 'hy4-zn-stone-shadow', type: 'shape', shapeKind: 'rect', x: 430, y: 566, width: 240, height: 44, fill: { $t: 'colors.sand' }, opacity: 0.35, borderRadius: 22, zIndex: 4 },
       { id: 'hy4-zn-stone', type: 'shape', shapeKind: 'circle', x: 452, y: 452, width: 196, height: 196, fill: { $t: 'colors.stone' }, zIndex: 5, animation: { name: 'float', duration: 12000, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'hy4-zn-stone-hi', type: 'shape', shapeKind: 'circle', x: 486, y: 470, width: 96, height: 96, fill: { $t: 'colors.bg' }, opacity: 0.16, zIndex: 6 },
+      { id: 'p3-zen-detail', type: 'image', src: zenStoneP3(), objectFit: 'fill', x: 140, y: 140, width: 800, height: 800, zIndex: 7 },
       // 一道竖向墨线
       { id: 'hy4-zn-line', type: 'shape', shapeKind: 'rect', x: 148, y: 148, width: 2, height: 200, fill: { $t: 'colors.ink' }, opacity: 0.35, zIndex: 6 },
       // 文字

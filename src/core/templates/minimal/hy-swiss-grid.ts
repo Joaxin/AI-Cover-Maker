@@ -2,7 +2,7 @@
 // International Typographic Style：12 栏网格骨架 + 超大无衬线标题 + 单一强调色块 + 理性分栏小注。
 // HY 标记：id / 导出名 / tags 带 hy，底部三栏小注之一嵌入「HY-01 / GRID SYSTEM」。
 import type { Template } from '@/types/types'
-import { HEI, MONO, SANS, SERIF, grain } from '../_fx/trend'
+import { HEI, MONO, SANS, SERIF, grain, fontTok } from '../_fx/trend'
 
 const COL = 96          // 统一左页边距
 const STEP = 74         // 栏宽（(1080-96*2)/12）
@@ -19,7 +19,7 @@ export const hySwissGridTemplates: Template[] = [
         accent: { label: '强调', default: '#D8261E', options: ['#D8261E', '#1E63D8', '#B07A2B', '#C6F23A'] },
         line: { label: '网格线', default: '#14140F', options: ['#14140F', '#1B2233', '#2B2620', '#F2F2EC'] }
       },
-      fonts: { heading: { label: '标题', default: SANS, options: [SANS, HEI, SERIF] }, mono: { label: '小字', default: MONO, options: [MONO, SANS] } }
+      fonts: { heading: fontTok('标题', SANS, [SANS, HEI, SERIF]), mono: fontTok('小字', MONO, [MONO, SANS]) }
     },
     presets: [
       { name: '经典黑红', colors: { bg: '#FAFAF7', ink: '#14140F', accent: '#D8261E', line: '#14140F' } },
@@ -39,9 +39,11 @@ export const hySwissGridTemplates: Template[] = [
       // —— 强调色块 ——
       { id: 'sg-block', type: 'shape', shapeKind: 'rect', x: COL + STEP * 7, y: 880, width: STEP * 5 - 8, height: 300, fill: { $t: 'colors.accent' }, zIndex: 3, animation: { name: 'fadeIn', duration: 900, delay: 200 } },
       // —— 文字 ——
+      { id: 'sg-specimen', type: 'text', content: 'Aa', fontFamily: SANS, fontSize: 168, fontWeight: 900, color: { $t: 'colors.ink' }, x: 716, y: 104, width: 268, height: 190, zIndex: 3, editable: { content: true } },
+      { id: 'sg-block-note', type: 'text', content: '12 栏 · 基线对齐', fontFamily: HEI, fontSize: 30, fontWeight: 900, color: '#FFFFFF', x: 648, y: 1012, width: 330, height: 44, zIndex: 4, editable: { content: true } },
       { id: 'sg-kicker', type: 'text', content: 'INTERNATIONAL TYPE · 国际主义', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.72, letterSpacing: 8, x: COL, y: 300, width: 888, height: 34, zIndex: 8, animation: { name: 'slideInLeft', duration: 700 } },
       { id: 'sg-title', type: 'text', content: '网格\n之美', fontFamily: { $t: 'fonts.heading' }, fontSize: 116, fontWeight: '800', color: { $t: 'colors.ink' }, lineHeight: 1.02, letterSpacing: -4, x: COL, y: 360, width: 888, height: 250, zIndex: 8, animation: { name: 'fadeInUp', duration: 900, delay: 120 }, editable: { content: true, fontSize: { type: 'range', min: 92, max: 128 } } },
-      { id: 'sg-sub', type: 'text', content: '秩序不是限制，而是让信息自由呼吸的留白。', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, color: { $t: 'colors.ink' }, opacity: 0.86, letterSpacing: 2, lineHeight: 1.45, x: COL, y: 800, width: STEP * 7 - 12, height: 92, zIndex: 8, animation: { name: 'rise', duration: 800, delay: 360 }, editable: { content: true } },
+      { id: 'sg-sub', type: 'text', content: '先排好栏线，再让文字自己站队。', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, color: { $t: 'colors.ink' }, opacity: 0.86, letterSpacing: 2, lineHeight: 1.45, x: COL, y: 800, width: STEP * 7 - 12, height: 92, zIndex: 8, animation: { name: 'rise', duration: 800, delay: 360 }, editable: { content: true } },
       // —— 底部三栏理性小注（各自占一列，x 差值远大于 30px 不触发漂移）——
       { id: 'sg-note-1', type: 'text', content: '01 / 排版\n12-COL GRID', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.7, letterSpacing: 3, lineHeight: 1.4, x: COL, y: 1180, width: STEP * 3, height: 70, zIndex: 8 },
       { id: 'sg-note-2', type: 'text', content: '02 / 字重\n800 BLACK', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.7, letterSpacing: 3, lineHeight: 1.4, x: COL + STEP * 4, y: 1180, width: STEP * 3, height: 70, zIndex: 8 },

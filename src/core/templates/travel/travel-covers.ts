@@ -2,16 +2,8 @@
 // 自然风补批 · 旅行·户外 6 个模板：护照盖章页 / 山路行程路书 / 明信片 / 登机牌 / 露营清单 / 海岛浮潜日志
 // 装饰为原创内联 SVG；实拍占位图用 Lorem Picsum（带 seed）
 import type { Template } from '@/types/types'
-import { seededInt } from '../_fx/common'
-
-const seeded = seededInt
-
-const SANS = 'Helvetica, Arial, sans-serif'
-const SONG = 'Songti SC, SimSun, serif'
-const SERIF = 'Didot, "Bodoni MT", Georgia, serif'
-const MONO = 'Consolas, Menlo, "Courier New", monospace'
-const KAI = 'STKaiti, KaiTi, "Kaiti SC", serif'
-const YAHEI = '"Microsoft YaHei", "PingFang SC", sans-serif'
+import { seededInt as seeded, SANS, SONG, SERIF, MONO, KAITI as KAI, YAHEI, fontTok } from '../_fx/common'
+import { passFlagsArt, itineraryRidgeArt, postcardBoatArt, campSiteArt, checkColumnArt } from '../_fx/artP5'
 
 /** 等高线（旅行地图底纹），颜色由调用方给 */
 function contour(w: number, h: number, stroke: string, seed = 24, n = 10) {
@@ -74,7 +66,7 @@ export const natureTravelTemplates: Template[] = [
         stampB: { label: '戳记蓝', default: '#1E3A5F', options: ['#1E3A5F', '#0F766E', '#B45309', '#4C1D95', '#7C2D12', '#0EA5E9'] },
         gold: { label: '烫金线', default: '#B08D3E', options: ['#B08D3E', '#C9A227', '#8A5A2B', '#A3B18A'] }
       },
-      fonts: { heading: { label: '标题字体', default: SONG, options: [SONG, SERIF, KAI, SANS] } }
+      fonts: { heading: fontTok('标题字体', SONG, [SONG, SERIF, KAI, SANS]) }
     },
     presets: [
       { name: '米纸双戳', colors: { paper: '#F2EFE4', ink: '#1F2A24', stampA: '#B23A2E', stampB: '#1E3A5F', gold: '#B08D3E' } },
@@ -89,13 +81,13 @@ export const natureTravelTemplates: Template[] = [
       { id: 'tp-hair', type: 'shape', shapeKind: 'rect', x: 46, y: 46, width: 988, height: 1258, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.ink' } as any, width: 1, style: 'solid' as const }, opacity: 0.3, zIndex: 4 },
       { id: 'tp-kicker', type: 'text', content: 'TRAVEL RECORD · 行 程 记', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.ink' }, opacity: 0.65, letterSpacing: 6, x: 96, y: 96, width: 600, height: 34, zIndex: 5 },
       { id: 'tp-title', type: 'text', content: '横断山脉\n纵贯线', fontFamily: { $t: 'fonts.heading' }, fontSize: 110, fontWeight: '800', color: { $t: 'colors.ink' }, lineHeight: 1.18, x: 96, y: 140, width: 640, height: 300, zIndex: 5, animation: { name: 'inkReveal', duration: 1100 }, editable: { content: true, fontSize: { type: 'range', min: 76, max: 148 }, position: true } },
-      { id: 'tp-route', type: 'text', content: '成都 → 康定 → 理塘 → 德钦 → 雨崩', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, color: { $t: 'colors.stampB' }, letterSpacing: 1, x: 96, y: 466, width: 680, height: 42, zIndex: 5, editable: { content: true } },
+      { id: 'tp-route', type: 'text', content: '成都 至 康定 至 理塘 至 德钦 至 雨崩', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, color: { $t: 'colors.stampB' }, letterSpacing: 1, x: 96, y: 466, width: 680, height: 42, zIndex: 5, editable: { content: true } },
       { id: 'tp-stamp-a', type: 'image', src: roundStamp(300, '%23B23A2E', 'SICHUAN', '%E7%90%86%E5%A1%98'), x: 700, y: 132, width: 300, height: 300, rotation: -14, opacity: 0.88, zIndex: 6, animation: { name: 'zoomIn', duration: 700 }, editable: { position: true, size: { type: 'scale' } } },
       { id: 'tp-stamp-b', type: 'image', src: roundStamp(244, '%231E3A5F', 'YUNNAN', '%E5%BE%B7%E6%AC%BD'), x: 108, y: 556, width: 244, height: 244, rotation: 9, opacity: 0.82, zIndex: 6, editable: { position: true, size: { type: 'scale' } } },
-      { id: 'tp-plane', type: 'image', src: PLANE, x: 640, y: 520, width: 244, height: 174, rotation: -8, opacity: 0.9, zIndex: 5, animation: { name: 'drift', duration: 6000, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
-      { id: 'tp-path', type: 'image', src: flightPath(360, 200, '%231F2A24'), x: 470, y: 560, width: 360, height: 200, objectFit: 'fill', opacity: 0.55, zIndex: 4 },
+      { id: 'tp-plane', type: 'image', src: passFlagsArt(), x: 612, y: 496, width: 330, height: 236, rotation: 0, opacity: 0.96, zIndex: 5, animation: { name: 'drift', duration: 6000, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
+      { id: 'tp-path', type: 'image', src: flightPath(360, 200, '%231F2A24'), x: 470, y: 560, width: 360, height: 200, objectFit: 'fill', opacity: 0.28, zIndex: 4 },
       { id: 'tp-col-l', type: 'shape', shapeKind: 'line', x: 96, y: 830, width: 888, height: 2, fill: { $t: 'colors.ink' }, opacity: 0.3, zIndex: 5 },
-      ...[['DAY 01', '成都 → 康定', '2 350 m 折多山垭口'], ['DAY 04', '康定 → 理塘', '4 014 m 海子山'], ['DAY 07', '理塘 → 德钦', '1 800 m 怒江七十二拐'], ['DAY 10', '德钦 → 雨崩', '3 050 m 笑农大本营']].map((r, i) => ([
+      ...[['DAY 01', '成都 至 康定', '2 350 m 折多山垭口'], ['DAY 04', '康定 至 理塘', '4 014 m 海子山'], ['DAY 07', '理塘 至 德钦', '1 800 m 怒江七十二拐'], ['DAY 10', '德钦 至 雨崩', '3 050 m 笑农大本营']].map((r, i) => ([
         { id: `tp-d-${i}`, type: 'text' as const, content: r[0], fontFamily: MONO as any, fontSize: 22, fontWeight: '700' as any, color: { $t: 'colors.stampA' } as any, opacity: 0.9, x: 96, y: 856 + i * 88, width: 130, height: 30, zIndex: 5 },
         { id: `tp-t-${i}`, type: 'text' as const, content: r[1], fontFamily: { $t: 'fonts.heading' } as any, fontSize: 34, fontWeight: '700' as any, color: { $t: 'colors.ink' } as any, x: 240, y: 848 + i * 88, width: 400, height: 44, zIndex: 5, animation: { name: 'fadeInUp' as const, duration: 600, delay: 200 + i * 110 } as any, editable: { content: true } as any },
         { id: `tp-m-${i}`, type: 'text' as const, content: r[2], fontFamily: MONO as any, fontSize: 22, color: { $t: 'colors.ink' } as any, opacity: 0.62, textAlign: 'right' as any, x: 620, y: 856 + i * 88, width: 366, height: 32, zIndex: 5, editable: { content: true } as any },
@@ -118,7 +110,7 @@ export const natureTravelTemplates: Template[] = [
         road: { label: '公路黄', default: '#E8B04B', options: ['#E8B04B', '#F59E0B', '#FACC15', '#7DD3A0'] },
         mist: { label: '云雾白', default: '#F8FAFC', options: ['#F8FAFC', '#EEF2E6', '#FDF6E3', '#E2E8F0'] }
       },
-      fonts: { heading: { label: '标题字体', default: SONG, options: [SONG, YAHEI, SERIF, KAI] } }
+      fonts: { heading: fontTok('标题字体', SONG, [SONG, YAHEI, SERIF, KAI]) }
     },
     presets: [
       { name: '夜山公路', colors: { bg: '#1F2A24', ridge: '#3E5C47', road: '#E8B04B', mist: '#F8FAFC' } },
@@ -128,20 +120,20 @@ export const natureTravelTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1920, defaultWidth: 1080, defaultHeight: 1920, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'ti-ridge-far', type: 'image', src: ridge(1080, 620, '%233E5C47', 9), x: 0, y: 0, width: 1080, height: 1920, objectFit: 'contain', objectPosition: 'center 53.85%', opacity: 0.55, zIndex: 1 },
+      { id: 'ti-ridge-far', type: 'image', src: itineraryRidgeArt(), x: 0, y: 0, width: 1080, height: 1920, objectFit: 'fill', opacity: 0.96, zIndex: 1 },
       { id: 'ti-ridge-near', type: 'image', src: ridge(1080, 740, '%2314231B', 31), x: 0, y: 0, width: 1080, height: 1920, objectFit: 'contain', objectPosition: 'center 100%', opacity: 0.92, zIndex: 2 },
       { id: 'ti-moon', type: 'shape', shapeKind: 'circle', x: 812, y: 132, width: 128, height: 128, fill: { $t: 'colors.mist' }, opacity: 0.9, zIndex: 2, animation: { name: 'twinkle', duration: 5200, iterationCount: 'infinite' } },
       { id: 'ti-star1', type: 'shape', shapeKind: 'circle', x: 172, y: 214, width: 12, height: 12, fill: { $t: 'colors.mist' }, zIndex: 2, animation: { name: 'twinkle', duration: 2600, iterationCount: 'infinite' } },
       { id: 'ti-star2', type: 'shape', shapeKind: 'circle', x: 388, y: 128, width: 9, height: 9, fill: { $t: 'colors.mist' }, zIndex: 2, animation: { name: 'twinkle', duration: 3400, delay: 600, iterationCount: 'infinite' } },
-      { id: 'ti-road', type: 'image', src: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none"><path d="M540 1920 C 470 1660 690 1500 520 1300 C 400 1160 610 1080 540 980" stroke="%23E8B04B" stroke-width="10" stroke-dasharray="30 26" stroke-linecap="round" opacity="0.9"/></svg>', x: 0, y: 0, width: 1080, height: 1920, objectFit: 'fill', zIndex: 3 },
+      { id: 'ti-road', type: 'image', src: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none"><path d="M540 1920 C 470 1660 690 1500 520 1300 C 400 1160 610 1080 540 980" stroke="%23E8B04B" stroke-width="10" stroke-dasharray="30 26" stroke-linecap="round" opacity="0"/></svg>', x: 0, y: 0, width: 1080, height: 1920, objectFit: 'fill', zIndex: 3 },
       { id: 'ti-kicker', type: 'text', content: 'SELF-DRIVE ROADBOOK · 自 驾 路 书', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.road' }, letterSpacing: 5, x: 90, y: 130, width: 700, height: 34, zIndex: 5, animation: { name: 'fadeIn', duration: 700 } },
       { id: 'ti-title', type: 'text', content: '怒江\n峡谷\n七日', fontFamily: { $t: 'fonts.heading' }, fontSize: 148, fontWeight: '800', color: { $t: 'colors.mist' }, lineHeight: 1.1, x: 90, y: 186, width: 640, height: 520, zIndex: 5, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 104, max: 190 }, position: true } },
       { id: 'ti-en', type: 'text', content: 'NU JANG GORGE · 09.14 — 09.20', fontFamily: MONO, fontSize: 24, color: { $t: 'colors.mist' }, opacity: 0.6, letterSpacing: 3, x: 90, y: 726, width: 640, height: 32, zIndex: 5 },
       { id: 'ti-card', type: 'shape', shapeKind: 'rect', x: 76, y: 812, width: 928, height: 856, fill: 'rgba(248,250,252,0.06)', borderRadius: 18, border: { color: { $t: 'colors.mist' } as any, width: 2, style: 'solid' as const }, opacity: 0.5, zIndex: 4 },
-      ...[['D1', '六库 → 老姆登', '142 km · 4h', '住教堂民宿'], ['D2', '老姆登 → 福贡', '96 km · 3h', '石月亮观景台'], ['D3', '福贡 → 贡山', '130 km · 4h', '怒江第一湾'], ['D4', '贡山 → 丙中洛', '45 km · 1.5h', '桃花岛'], ['D5', '丙中洛环线', '68 km · 徒步', '重丁寺 → 秋那桶'], ['D6', '秋那桶 → 独龙江', '110 km · 5h', '隧道观景'], ['D7', '独龙江 → 六库', '236 km · 6h', '返程']].map((r, i) => ([
+      ...[['D1', '六库 至 老姆登', '142 km · 4h', '住教堂民宿'], ['D2', '老姆登 至 福贡', '96 km · 3h', '石月亮观景台'], ['D3', '福贡 至 贡山', '130 km · 4h', '怒江第一湾'], ['D4', '贡山 至 丙中洛', '45 km · 1.5h', '桃花岛'], ['D5', '丙中洛环线', '68 km · 徒步', '重丁寺 至 秋那桶'], ['D6', '秋那桶 至 独龙江', '110 km · 5h', '隧道观景'], ['D7', '独龙江 至 六库', '236 km · 6h', '返程']].map((r, i) => ([
         { id: `ti-d-${i}`, type: 'text' as const, content: r[0], fontFamily: MONO as any, fontSize: 24, fontWeight: '700' as any, color: { $t: 'colors.road' } as any, x: 108, y: 850 + i * 112, width: 76, height: 34, zIndex: 5, animation: { name: 'slideInLeft' as const, duration: 600, delay: 200 + i * 90 } as any },
         { id: `ti-t-${i}`, type: 'text' as const, content: r[1], fontFamily: { $t: 'fonts.heading' } as any, fontSize: 34, fontWeight: '700' as any, color: { $t: 'colors.mist' } as any, x: 196, y: 842 + i * 112, width: 440, height: 44, zIndex: 5, editable: { content: true } as any },
-        { id: `ti-m-${i}`, type: 'text' as const, content: r[2], fontFamily: MONO as any, fontSize: 21, color: { $t: 'colors.mist' } as any, opacity: 0.6, x: 198, y: 888 + i * 112, width: 400, height: 28, zIndex: 5, editable: { content: true } as any },
+        { id: `ti-m-${i}`, type: 'text' as const, content: r[2], fontFamily: MONO as any, fontSize: 23, color: { $t: 'colors.mist' } as any, opacity: 0.82, x: 198, y: 888 + i * 112, width: 400, height: 28, zIndex: 5, editable: { content: true } as any },
         { id: `ti-n-${i}`, type: 'text' as const, content: r[3], fontFamily: { $t: 'fonts.heading' } as any, fontSize: 22, color: { $t: 'colors.road' } as any, opacity: 0.85, textAlign: 'right' as any, x: 640, y: 862 + i * 112, width: 336, height: 32, zIndex: 5, editable: { content: true } as any },
         { id: `ti-r-${i}`, type: 'shape' as const, shapeKind: 'line' as const, x: 108, y: 934 + i * 112, width: 870, height: 1, fill: { $t: 'colors.mist' } as any, opacity: 0.18, zIndex: 5 }
       ])).flat() as any,
@@ -162,7 +154,7 @@ export const natureTravelTemplates: Template[] = [
         sky: { label: '湖天蓝', default: '#7DD3FC', options: ['#7DD3FC', '#A5F3FC', '#FBCFE8', '#D9F99D'] },
         stamp: { label: '邮戳红', default: '#B23A2E', options: ['#B23A2E', '#1E3A5F', '#166534', '#B45309'] }
       },
-      fonts: { heading: { label: '手写体', default: KAI, options: [KAI, SONG, SERIF, SANS] } }
+      fonts: { heading: fontTok('手写体', KAI, [KAI, SONG, SERIF, SANS]) }
     },
     presets: [
       { name: '湖蓝夏日', colors: { paper: '#F6F3EA', ink: '#1F2A24', sky: '#7DD3FC', stamp: '#B23A2E' } },
@@ -174,19 +166,20 @@ export const natureTravelTemplates: Template[] = [
     elements: [
       { id: 'pc-card', type: 'shape', shapeKind: 'rect', x: 40, y: 40, width: 1000, height: 1000, fill: { $t: 'colors.paper' }, borderRadius: 6, border: { color: { $t: 'colors.ink' } as any, width: 2, style: 'solid' as const }, opacity: 0.96, zIndex: 2, shadow: { offsetX: 0, offsetY: 10, blur: 22, color: 'rgba(31,42,36,0.18)' } },
       { id: 'pc-photo', type: 'image', src: '/images/photo/lake-mountain-postcard-940x560.jpg', objectFit: 'cover', x: 74, y: 74, width: 932, height: 520, zIndex: 3, editable: { src: { type: 'upload' }, position: true } },
+      { id: 'pc-boat-art', type: 'image', src: postcardBoatArt(), x: 286, y: 330, width: 440, height: 254, objectFit: 'fill', zIndex: 4 },
       { id: 'pc-photo-tape-l', type: 'shape', shapeKind: 'rect', x: 56, y: 56, width: 150, height: 40, fill: { $t: 'colors.sky' }, opacity: 0.65, rotation: -42, zIndex: 6 },
       { id: 'pc-photo-tape-r', type: 'shape', shapeKind: 'rect', x: 874, y: 56, width: 150, height: 40, fill: { $t: 'colors.sky' }, opacity: 0.65, rotation: 42, zIndex: 6 },
       { id: 'pc-divider', type: 'shape', shapeKind: 'rect', x: 560, y: 640, width: 2, height: 340, fill: { $t: 'colors.ink' }, opacity: 0.35, zIndex: 5 },
       { id: 'pc-greeting', type: 'text', content: '一切安好，风很大', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, color: { $t: 'colors.ink' }, x: 86, y: 636, width: 460, height: 132, zIndex: 5, animation: { name: 'inkReveal', duration: 1100 }, editable: { content: true, fontSize: { type: 'range', min: 30, max: 62 } } },
       { id: 'pc-body', type: 'text', content: '湖面在六点开始起雾，\n船停在原地没有动。\n我把鞋脱在水里，\n想着回去要不要辞职。', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, color: { $t: 'colors.ink' }, opacity: 0.78, lineHeight: 1.7, x: 88, y: 768, width: 440, height: 210, zIndex: 5, editable: { content: true, position: true } },
       { id: 'pc-sign', type: 'text', content: '—— 九月二十日 于 泸沽湖', fontFamily: { $t: 'fonts.heading' }, fontSize: 26, color: { $t: 'colors.stamp' }, opacity: 0.9, textAlign: 'right', x: 120, y: 986, width: 400, height: 36, zIndex: 5, editable: { content: true } },
-      { id: 'pc-stamp-box', type: 'shape', shapeKind: 'rect', x: 800, y: 648, width: 190, height: 150, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.ink' } as any, width: 2, style: 'dashed' as const }, opacity: 0.55, zIndex: 5 },
-      { id: 'pc-stamp-art', type: 'image', src: roundStamp(150, '%23B23A2E', 'POST', '%E6%B8%8A%E6%B9%96'), x: 818, y: 656, width: 154, height: 154, opacity: 0.9, rotation: -6, zIndex: 6, animation: { name: 'zoomIn', duration: 700, delay: 400 } },
+      { id: 'pc-stamp-box', type: 'shape', shapeKind: 'rect', x: 808, y: 616, width: 190, height: 150, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.ink' } as any, width: 2, style: 'dashed' as const }, opacity: 0.55, zIndex: 5 },
+      { id: 'pc-stamp-art', type: 'image', src: roundStamp(150, '%23B23A2E', 'POST', '%E6%B8%8A%E6%B9%96'), x: 826, y: 624, width: 154, height: 154, opacity: 0.9, rotation: -6, zIndex: 6, animation: { name: 'zoomIn', duration: 700, delay: 400 } },
       ...[0, 1, 2].map(i => (
         { id: `pc-line-${i}`, type: 'shape' as const, shapeKind: 'line' as const, x: 600, y: 856 + i * 52, width: 390, height: 2, fill: { $t: 'colors.ink' } as any, opacity: 0.22, zIndex: 5 }
       )),
       { id: 'pc-to', type: 'text', content: 'TO：给还没出发的人', fontFamily: { $t: 'fonts.heading' }, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.7, x: 600, y: 800, width: 380, height: 36, zIndex: 5, editable: { content: true } },
-      { id: 'pc-postmark', type: 'text', content: 'LUOUGU LAKE · YUNNAN · 674100', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.ink' }, opacity: 0.55, letterSpacing: 2, textAlign: 'center', x: 596, y: 1000, width: 400, height: 28, zIndex: 5 }
+      { id: 'pc-postmark', type: 'text', content: 'LUGU LAKE · YUNNAN · 674100', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.78, letterSpacing: 2, textAlign: 'center', x: 596, y: 952, width: 400, height: 28, zIndex: 5 }
     ]
   },
 
@@ -202,10 +195,7 @@ export const natureTravelTemplates: Template[] = [
         ink: { label: '印刷墨', default: '#12212F', options: ['#12212F', '#111827', '#3F2A1D', '#14231B'] },
         accent: { label: '航程色', default: '#1D6FA5', options: ['#1D6FA5', '#B08D3E', '#0F766E', '#B23A2E'] }
       },
-      fonts: {
-        heading: { label: '标题字体', default: SONG, options: [SONG, SANS, SERIF, YAHEI] },
-        body: { label: '票面字体', default: MONO, options: [MONO, SANS, SERIF, YAHEI] }
-      }
+      fonts: { heading: fontTok('标题字体', SONG, [SONG, SANS, SERIF, YAHEI]), body: fontTok('票面字体', MONO, [MONO, SANS, SERIF, YAHEI]) }
     },
     presets: [
       { name: '夜航藏蓝', colors: { bg: '#0B1B2B', card: '#F7F4EA', ink: '#12212F', accent: '#1D6FA5' } },
@@ -256,7 +246,7 @@ export const natureTravelTemplates: Template[] = [
         ink: { label: '签字墨', default: '#1F2A24', options: ['#1F2A24', '#111827', '#3F2A1D', '#14231B'] },
         camp: { label: '营地橙', default: '#D97706', options: ['#D97706', '#166534', '#B23A2E', '#1D6FA5'] }
       },
-      fonts: { heading: { label: '标题字体', default: YAHEI, options: [YAHEI, SONG, KAI, SANS] } }
+      fonts: { heading: fontTok('标题字体', YAHEI, [YAHEI, SONG, KAI, SANS]) }
     },
     presets: [
       { name: '秋日营地', colors: { bg: '#EEF2E6', paper: '#FBF9F0', ink: '#1F2A24', camp: '#D97706' } },
@@ -271,21 +261,22 @@ export const natureTravelTemplates: Template[] = [
       { id: 'cg-margin', type: 'shape', shapeKind: 'rect', x: 148, y: 62, width: 2, height: 1226, fill: { $t: 'colors.camp' }, opacity: 0.28, zIndex: 3 },
       { id: 'cg-kicker', type: 'text', content: 'CAMP GEAR LIST · 装 备 清 单', fontFamily: MONO, fontSize: 22, fontWeight: '700', color: { $t: 'colors.camp' }, letterSpacing: 5, x: 110, y: 116, width: 640, height: 32, zIndex: 5, animation: { name: 'fadeIn', duration: 700 } },
       { id: 'cg-title', type: 'text', content: '海拔 3 420 m\n两日营地', fontFamily: { $t: 'fonts.heading' }, fontSize: 78, fontWeight: '800', color: { $t: 'colors.ink' }, lineHeight: 1.2, x: 110, y: 158, width: 640, height: 216, zIndex: 5, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 96 }, position: true } },
-      { id: 'cg-tent', type: 'image', src: TENT, x: 744, y: 138, width: 244, height: 168, opacity: 0.95, zIndex: 5, animation: { name: 'float', duration: 5200, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
+      { id: 'cg-tent', type: 'image', src: campSiteArt(), x: 692, y: 92, width: 330, height: 244, opacity: 0.95, zIndex: 5, animation: { name: 'float', duration: 5200, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
       { id: 'cg-meta', type: 'text', content: '2026.09.20 — 09.21　·　四人两晚　·　折多山后侧河谷', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.6, letterSpacing: 1, x: 110, y: 392, width: 860, height: 30, zIndex: 5, editable: { content: true } },
       { id: 'cg-head-rule', type: 'shape', shapeKind: 'line', x: 110, y: 444, width: 860, height: 3, fill: { $t: 'colors.ink' }, opacity: 0.8, zIndex: 5 },
+      { id: 'cg-checks', type: 'image', src: checkColumnArt(8, 92, '#D97706', [true, true, true, false, true, false, true, true]), x: 144, y: 492, width: 44, height: 736, objectFit: 'fill', zIndex: 6 },
       { id: 'cg-head-l', type: 'text', content: 'ITEM / 品类', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.45, letterSpacing: 3, x: 186, y: 458, width: 300, height: 26, zIndex: 5 },
       { id: 'cg-head-n', type: 'text', content: 'NOTE', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.45, letterSpacing: 3, x: 596, y: 458, width: 240, height: 26, zIndex: 5 },
       { id: 'cg-head-q', type: 'text', content: 'QTY', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.45, letterSpacing: 3, textAlign: 'right', x: 828, y: 458, width: 82, height: 26, zIndex: 5 },
       ...[['金字塔帐篷 + 地布', '抗风 8 级', '1', true], ['-10℃ 羽绒睡袋', '女款一件加长', '2', true], ['气炉 + 扁气罐', '余量 1 罐', '2', true], ['钛锅套装', '1.2 L + 折叠碗', '1', false], ['头灯 + 备用电池', '夜行用', '4', true], ['蛋槽防潮垫', 'R 值 3.4', '4', false], ['炉具挡风板', '河谷风大', '1', true], ['急救包 + 氧气罐', '高反备用', '1', true]].map((r, i) => ([
         { id: `cg-box-${i}`, type: 'shape' as const, shapeKind: 'rect' as const, x: 148, y: 506 + i * 92, width: 34, height: 34, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.ink' } as any, width: 3, style: 'solid' as const }, opacity: 0.75, zIndex: 5 },
-        { id: `cg-tick-${i}`, type: 'text' as const, content: r[3] ? '✓' : '', fontFamily: SANS as any, fontSize: 40, fontWeight: '800' as any, color: { $t: 'colors.camp' } as any, textAlign: 'center' as any, x: 142, y: 496 + i * 92, width: 48, height: 48, zIndex: 6, animation: { name: 'zoomIn' as const, duration: 400, delay: 420 + i * 70 } as any },
+        { id: `cg-tick-${i}`, type: 'text' as const, content: '', fontFamily: SANS as any, fontSize: 40, fontWeight: '800' as any, color: { $t: 'colors.camp' } as any, textAlign: 'center' as any, x: 142, y: 496 + i * 92, width: 48, height: 48, zIndex: 6, animation: { name: 'zoomIn' as const, duration: 400, delay: 420 + i * 70 } as any },
         { id: `cg-item-${i}`, type: 'text' as const, content: r[0] as string, fontFamily: { $t: 'fonts.heading' } as any, fontSize: 33, fontWeight: '600' as any, color: { $t: 'colors.ink' } as any, opacity: r[3] ? 1 : 0.55, x: 200, y: 502 + i * 92, width: 380, height: 42, zIndex: 5, editable: { content: true } as any },
         { id: `cg-note-${i}`, type: 'text' as const, content: r[1] as string, fontFamily: MONO as any, fontSize: 22, color: { $t: 'colors.ink' } as any, opacity: 0.55, x: 596, y: 510 + i * 92, width: 236, height: 28, zIndex: 5, editable: { content: true } as any },
         { id: `cg-qty-${i}`, type: 'text' as const, content: '× ' + (r[2] as string), fontFamily: MONO as any, fontSize: 27, fontWeight: '700' as any, color: { $t: 'colors.camp' } as any, textAlign: 'right' as any, x: 826, y: 506 + i * 92, width: 84, height: 34, zIndex: 5, editable: { content: true } as any },
         { id: `cg-rule-${i}`, type: 'shape' as const, shapeKind: 'line' as const, x: 148, y: 560 + i * 92, width: 762, height: 1, fill: { $t: 'colors.ink' } as any, opacity: 0.14, zIndex: 5 }
       ])).flat() as any,
-      { id: 'cg-progress-l', type: 'text', content: '已装包 7 / 8 件　·　总重 21.4 kg', fontFamily: { $t: 'fonts.heading' }, fontSize: 27, fontWeight: '700', color: { $t: 'colors.ink' }, x: 200, y: 1210, width: 520, height: 34, zIndex: 5, editable: { content: true } },
+      { id: 'cg-progress-l', type: 'text', content: '已装包 6 / 8 件　·　总重 21.4 kg', fontFamily: { $t: 'fonts.heading' }, fontSize: 27, fontWeight: '700', color: { $t: 'colors.ink' }, x: 200, y: 1210, width: 520, height: 34, zIndex: 5, editable: { content: true } },
       { id: 'cg-bar-bg', type: 'shape', shapeKind: 'rect', x: 200, y: 1254, width: 560, height: 12, fill: { $t: 'colors.ink' }, opacity: 0.14, borderRadius: 6, zIndex: 5 },
       { id: 'cg-bar-fg', type: 'shape', shapeKind: 'rect', x: 200, y: 1254, width: 490, height: 12, fill: { $t: 'colors.camp' }, borderRadius: 6, zIndex: 6, animation: { name: 'slideInLeft', duration: 900, delay: 500 } },
       { id: 'cg-seal', type: 'shape', shapeKind: 'rect', x: 780, y: 1198, width: 190, height: 76, fill: { $t: 'colors.camp' }, opacity: 0.14, rotation: -8, zIndex: 5 },
@@ -306,7 +297,7 @@ export const natureTravelTemplates: Template[] = [
         sea: { label: '海水蓝', default: '#0E7490', options: ['#0E7490', '#1D6FA5', '#166534', '#4C1D95'] },
         coral: { label: '珊瑚橙', default: '#F97316', options: ['#F97316', '#B23A2E', '#B08D3E', '#DB2777'] }
       },
-      fonts: { heading: { label: '标题字体', default: SERIF, options: [SERIF, SONG, SANS, YAHEI] } }
+      fonts: { heading: fontTok('标题字体', SERIF, [SERIF, SONG, SANS, YAHEI]) }
     },
     presets: [
       { name: '热带潟湖', colors: { foam: '#EAF4F7', ink: '#123039', sea: '#0E7490', coral: '#F97316' } },
@@ -316,15 +307,15 @@ export const natureTravelTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1080, defaultWidth: 1080, defaultHeight: 1080, backgroundColor: { $t: 'colors.foam' } },
     elements: [
-      { id: 'sl-photo', type: 'image', src: '/images/photo/coral-reef-snorkel-day-1080x470.jpg', objectFit: 'cover', x: 0, y: 0, width: 1080, height: 470, zIndex: 2, editable: { src: { type: 'upload' }, position: true } },
-      { id: 'sl-scrim', type: 'overlay', background: 'linear-gradient(180deg, rgba(18,48,57,0.28) 0%, rgba(18,48,57,0.02) 42%, rgba(241,245,240,0.92) 100%)', x: 0, y: 0, width: 1080, height: 500, zIndex: 3 },
+      { id: 'sl-photo', type: 'image', src: '/images/photo/coral-reef-snorkel-day-1080x470.v2.webp', objectFit: 'cover', x: 0, y: 0, width: 1080, height: 470, zIndex: 2, editable: { src: { type: 'upload' }, position: true } },
+      { id: 'sl-scrim', type: 'overlay', background: 'linear-gradient(90deg, rgba(10,36,44,0.62) 0%, rgba(10,36,44,0.34) 58%, rgba(10,36,44,0) 100%), linear-gradient(180deg, rgba(18,48,57,0.3) 0%, rgba(18,48,57,0.02) 42%, rgba(241,245,240,0.92) 100%)', x: 0, y: 0, width: 1080, height: 500, zIndex: 3 },
       { id: 'sl-waves', type: 'image', src: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="120" viewBox="0 0 1080 120" fill="none"><path d="M0 72c60-26 108 26 172 0s110 26 174 0 110 26 174 0 110 26 174 0 112 26 172 4 104 14 104 14" stroke="%230E7490" stroke-opacity="0.45" stroke-width="6"/><path d="M0 100c60-26 108 26 172 0s110 26 174 0 110 26 174 0 110 26 174 0 112 26 172 4 104 14 104 14" stroke="%23F97316" stroke-opacity="0.3" stroke-width="5"/></svg>', x: 0, y: 430, width: 1080, height: 120, objectFit: 'fill', zIndex: 4, animation: { name: 'drift', duration: 9000, iterationCount: 'infinite' } },
       { id: 'sl-island', type: 'image', src: ISLAND, x: 764, y: 42, width: 250, height: 203, opacity: 0.96, zIndex: 5, animation: { name: 'float', duration: 6000, iterationCount: 'infinite' }, editable: { position: true, size: { type: 'scale' } } },
       { id: 'sl-kicker', type: 'text', content: 'SNORKEL LOG · 珊 瑚 礁 观 察', fontFamily: MONO, fontSize: 24, fontWeight: '700', color: { $t: 'colors.foam' }, letterSpacing: 6, x: 92, y: 62, width: 640, height: 32, zIndex: 5, animation: { name: 'fadeIn', duration: 700 } },
       { id: 'sl-title', type: 'text', content: '离岛七日\n浮潜日志', fontFamily: { $t: 'fonts.heading' }, fontSize: 82, fontWeight: '700', color: { $t: 'colors.foam' }, lineHeight: 1.22, x: 92, y: 108, width: 660, height: 232, zIndex: 5, animation: { name: 'rise', duration: 950 }, editable: { content: true, fontSize: { type: 'range', min: 58, max: 104 }, position: true } },
-      { id: 'sl-place', type: 'text', content: '船潜 12 分钟 · 北纬 16° 外礁 · 水温 27℃', fontFamily: SANS, fontSize: 24, color: { $t: 'colors.foam' }, opacity: 0.85, letterSpacing: 2, x: 92, y: 356, width: 660, height: 32, zIndex: 5, editable: { content: true } },
+      { id: 'sl-place', type: 'text', content: '船潜 12 分钟 · 北纬 16° 外礁 · 水温 27℃', fontFamily: SANS, fontSize: 24, color: { $t: 'colors.foam' }, opacity: 1, letterSpacing: 2, x: 92, y: 356, width: 660, height: 32, zIndex: 5, editable: { content: true } },
       { id: 'sl-head', type: 'text', content: 'DIVE LOG · 下 水 记 录', fontFamily: MONO, fontSize: 22, fontWeight: '700', color: { $t: 'colors.sea' }, letterSpacing: 5, x: 92, y: 552, width: 520, height: 30, zIndex: 5 },
-      { id: 'sl-snorkel', type: 'image', src: SNORKEL, x: 812, y: 540, width: 196, height: 126, opacity: 0.95, rotation: -6, zIndex: 5, editable: { position: true, size: { type: 'scale' } } },
+      { id: 'sl-snorkel', type: 'image', src: SNORKEL, x: 864, y: 492, width: 156, height: 100, opacity: 0.95, rotation: -6, zIndex: 5, editable: { position: true, size: { type: 'scale' } } },
       { id: 'sl-rule-top', type: 'shape', shapeKind: 'line', x: 92, y: 596, width: 690, height: 3, fill: { $t: 'colors.sea' }, opacity: 0.85, zIndex: 5 },
       ...[['08:40', '5.2 m', '能见度 18 m', '海龟一对，缓慢下潜'], ['11:15', '3.6 m', '能见度 25 m', '鹿角珊瑚群，白化边'], ['15:30', '6.8 m', '能见度 12 m', '礁鲨幼体 ×2，退流'], ['18:05', '2.4 m', '能见度 20 m', '夜潜前标记浮标位']].map((r, i) => ([
         { id: `sl-t-${i}`, type: 'text' as const, content: r[0], fontFamily: MONO as any, fontSize: 28, fontWeight: '700' as any, color: { $t: 'colors.coral' } as any, x: 92, y: 622 + i * 96, width: 130, height: 36, zIndex: 5, animation: { name: 'slideInLeft' as const, duration: 600, delay: 200 + i * 110 } as any, editable: { content: true } as any },

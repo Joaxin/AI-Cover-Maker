@@ -3,7 +3,8 @@
 // HY 标记：id / 导出名 / tags 带 hy，脚注嵌入「HY HOLO SERIES / 2026」。
 // 注意：渐变一律写在 type:'overlay' 的 background 上；shape.fill 只放纯色 / rgba / token。
 import type { Template } from '@/types/types'
-import { SANS, HEI, SONG, MONO, grainSoft, star, starfield } from '../_fx/trend'
+import { SANS, HEI, SONG, MONO, grainSoft, star, starfield, fontTok } from '../_fx/trend'
+import { flipPhoneArt } from '../_fx/artP4'
 
 const TITLE = '千禧回潮\n真香现场'
 const TITLE_X = 88
@@ -29,10 +30,7 @@ export const hy06Y2kHoloTemplates: Template[] = [
         surface: { label: '面板', default: '#FDE6F4', options: ['#FDE6F4', '#F4F6FB', '#FFF3F7', '#F0FDF8'] },
         foil: { label: '亮银箔', default: '#EFE7F8', options: ['#EFE7F8', '#FFFFFF', '#F6DCE8', '#DDF6EF'] }
       },
-      fonts: {
-        cjk: { label: '中文体', default: HEI, options: [HEI, SONG, MONO] },
-        latin: { label: '英文体', default: SANS, options: [SANS, MONO] }
-      }
+      fonts: { cjk: fontTok('中文体', HEI, [HEI, SONG, MONO]), latin: fontTok('英文体', SANS, [SANS, MONO]) }
     },
     presets: [
       {
@@ -101,18 +99,10 @@ export const hy06Y2kHoloTemplates: Template[] = [
       { id: 'hy-y2k-sub', type: 'text', content: '全息箔、糖果色、亮银描边，\n把 2000 年的塑料未来穿回身上。', fontFamily: { $t: 'fonts.cjk' }, fontSize: 44, fontWeight: '700', color: { $t: 'colors.ink' }, lineHeight: 1.5, letterSpacing: 1, x: 88, y: 706, width: 760, height: 152, zIndex: 8, animation: { name: 'rise', duration: 900, delay: 220 }, editable: { content: true } },
 
       // —— 标签 pill ×3 ——
-      { id: 'hy-y2k-pill-1', group: 'hy-y2k-pill-', type: 'shape', shapeKind: 'rect', x: 88, y: 880, width: 250, height: 76, borderRadius: 38, fill: { $t: 'colors.surface' }, border: { width: 3, color: { $t: 'colors.accent' } }, zIndex: 8 },
-      { id: 'hy-y2k-pill-1-t', type: 'text', content: '全息贴纸', fontFamily: { $t: 'fonts.cjk' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.ink' }, textAlign: 'center', lineHeight: 2.5, x: 88, y: 880, width: 250, height: 76, zIndex: 9, editable: { content: true } },
-      { id: 'hy-y2k-pill-2', group: 'hy-y2k-pill-', type: 'shape', shapeKind: 'rect', x: 356, y: 880, width: 250, height: 76, borderRadius: 38, fill: { $t: 'colors.surface' }, border: { width: 3, color: { $t: 'colors.accent2' } }, zIndex: 8 },
-      { id: 'hy-y2k-pill-2-t', type: 'text', content: '糖果金属', fontFamily: { $t: 'fonts.cjk' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.ink' }, textAlign: 'center', lineHeight: 2.5, x: 356, y: 880, width: 250, height: 76, zIndex: 9, editable: { content: true } },
-      { id: 'hy-y2k-pill-3', group: 'hy-y2k-pill-', type: 'shape', shapeKind: 'rect', x: 624, y: 880, width: 250, height: 76, borderRadius: 38, fill: { $t: 'colors.accent' }, opacity: 0.28, zIndex: 8 },
-      { id: 'hy-y2k-pill-3-t', type: 'text', content: '闪光滤镜', fontFamily: { $t: 'fonts.cjk' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.ink' }, textAlign: 'center', lineHeight: 2.5, x: 624, y: 880, width: 250, height: 76, zIndex: 9, editable: { content: true } },
 
       // —— CTA ——
-      { id: 'hy-y2k-cta', type: 'shape', shapeKind: 'rect', x: 88, y: 1050, width: 430, height: 118, borderRadius: 59, fill: { $t: 'colors.ink' }, zIndex: 8, animation: { name: 'glow', duration: 4600, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'hy-y2k-cta-t', type: 'text', content: '点开看完整清单', fontFamily: { $t: 'fonts.cjk' }, fontSize: 40, fontWeight: '700', color: { $t: 'colors.bg' }, textAlign: 'center', lineHeight: 2.9, x: 88, y: 1050, width: 430, height: 118, zIndex: 10, editable: { content: true } },
-      { id: 'hy-y2k-cta-glow', type: 'overlay', x: 88, y: 1040, width: 430, height: 138, borderRadius: 69, background: 'radial-gradient(ellipse at 32% 50%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 72%)', mixBlendMode: 'screen', opacity: 0.5, zIndex: 11, animation: { name: 'shimmer', duration: 5200, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'hy-y2k-note', type: 'text', content: 'Y2K 不是复古\n是重新出厂。', fontFamily: { $t: 'fonts.cjk' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.85, lineHeight: 1.5, letterSpacing: 1, x: 602, y: 1050, width: 390, height: 110, zIndex: 8, animation: { name: 'fadeIn', duration: 900, delay: 420 }, editable: { content: true } },
+      { id: 'hy-y2k-phone-art', type: 'image', src: flipPhoneArt('#33194A', '#FF86CB', '#7FD6F5'), x: 88, y: 862, width: 800, height: 300, objectFit: 'contain', zIndex: 8 },
+      { id: 'hy-y2k-note', type: 'text', content: '翻盖机、光盘、贴纸本，全都重新出厂。', fontFamily: { $t: 'fonts.cjk' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.85, lineHeight: 1.5, letterSpacing: 1, x: 88, y: 1156, width: 860, height: 42, zIndex: 8, animation: { name: 'fadeIn', duration: 900, delay: 420 }, editable: { content: true } },
 
       // —— 页脚 ——
       { id: 'hy-y2k-rule-2', type: 'shape', shapeKind: 'line', x: 88, y: 1196, width: 904, height: 2, fill: { $t: 'colors.ink' }, opacity: 0.16, zIndex: 8 },

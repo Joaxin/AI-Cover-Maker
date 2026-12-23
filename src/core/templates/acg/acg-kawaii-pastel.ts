@@ -1,48 +1,34 @@
 import type { Template } from '@/types/types'
-import { HEART, SPARKLE4, CLOUD, SAKURA_PETAL } from './_decor'
+import { KAITI, SYSTEM_UI, fontTok, SANS } from '../_fx/common'
+import { kawaiiPastelArt } from '../_fx/artB'
 
-// 9:16 马卡龙可爱贴纸风
+// 9:16 马卡龙可爱贴纸：双马尾少女抱巨型草莓芭菲，甜品店遮阳棚 + 贴纸圆
+// （SVG 场景见 _fx/artB kawaiiPastelArt）
 export const acgKawaiiPastel: Template = {
-  id: 'acg-kawaii-pastel', name: '马卡龙可爱贴纸', version: '1.0.0', category: 'acg', tags: ['acg', 'kawaii', 'pastel', 'sticker', '9:16'],
-  thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="178" viewBox="0 0 100 178"><rect width="100" height="178" fill="%23fce7f3"/><rect x="4" y="4" width="92" height="170" rx="5" fill="none" stroke="%23f9a8d4" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.65"/><rect x="7" y="7" width="86" height="164" rx="4" fill="none" stroke="%23db2777" stroke-width="0.5" opacity="0.25"/><ellipse cx="20" cy="28" rx="14" ry="6" fill="%23fff" opacity="0.9"/><ellipse cx="78" cy="34" rx="11" ry="5" fill="%23fff" opacity="0.9"/><ellipse cx="19" cy="48" rx="8" ry="3.4" fill="%23fff" opacity="0.6"/><circle cx="50" cy="65" r="31" fill="%23fff" opacity="0.6"/><circle cx="50" cy="70" r="30" fill="%23fff0f6" stroke="%23f9a8d4" stroke-width="3" stroke-dasharray="6 4"/><rect x="25" y="13" width="50" height="3.5" rx="1.75" fill="%23db2777" opacity="0.55"/><ellipse cx="84" cy="66.5" rx="2.6" ry="1.6" fill="%23fbcfe8" transform="rotate(18 84 66.5)"/><ellipse cx="15" cy="118" rx="2.3" ry="1.4" fill="%23fbcfe8" transform="rotate(-22 15 118)"/><ellipse cx="85" cy="130" rx="2.1" ry="1.3" fill="%23fbcfe8" transform="rotate(28 85 130)"/><rect x="43" y="57" width="14" height="4.5" rx="1" fill="%23f9a8d4" opacity="0.75" transform="rotate(-6 50 59)"/><circle cx="42" cy="66" r="3" fill="%23333"/><circle cx="58" cy="66" r="3" fill="%23333"/><path d="M43 78 Q50 84 57 78" fill="none" stroke="%23333" stroke-width="2.5"/><rect x="89.4" y="73" width="1.8" height="1.8" fill="%23db2777" opacity="0.5"/><rect x="89.4" y="78" width="1.8" height="1.8" fill="%23db2777" opacity="0.45"/><rect x="89.4" y="83" width="1.8" height="1.8" fill="%23db2777" opacity="0.4"/><rect x="89.4" y="88" width="1.8" height="1.8" fill="%23db2777" opacity="0.35"/><g fill="%23f9a8d4"><circle cx="37" cy="117" r="1.6"/><path d="M50 113.4 L51.5 116 L54 117 L51.5 118 L50 120.6 L48.5 118 L46 117 L48.5 116 Z"/><circle cx="63" cy="117" r="1.6"/></g><rect x="22" y="126" width="56" height="7" rx="3" fill="%23db2777" opacity="0.8"/><rect x="33" y="141.5" width="34" height="3" rx="1.5" fill="%23db2777" opacity="0.45"/><rect x="31" y="151" width="37" height="6.5" rx="3.2" fill="%23fff" opacity="0.92" stroke="%23f9a8d4" stroke-width="1"/></svg>',
+  id: 'acg-kawaii-pastel', name: '马卡龙可爱贴纸', version: '2.0.0', category: 'acg', tags: ['acg', 'kawaii', 'pastel', 'sticker', '9:16'],
+  thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="90" height="160" viewBox="0 0 90 160"><rect width="90" height="160" fill="%23FCE7F3"/><rect width="90" height="18" fill="%23F9A8D4"/><circle cx="45" cy="76" r="34" fill="%23FFFFFF"/><circle cx="45" cy="62" r="15" fill="%23FFE3D0"/><path d="M30 60 a15 15 0 0 1 30 0 l-4 -6 h-22 Z" fill="%238A4A5E"/><path d="M32 84 h26 l-5 22 h-16 Z" fill="%23F9A8D4"/><text x="45" y="140" font-family="Arial" font-size="13" font-weight="900" fill="%23DB2777" text-anchor="middle">今日份元气</text></svg>',
   tokens: {
     colors: {
-      bg: { label: '底色', default: '#FCE7F3', options: ['#FCE7F3', '#E0F2FE', '#FEF9C3', '#F3E8FF'] },
-      primary: { label: '主色', default: '#DB2777', options: ['#DB2777', '#2563EB', '#7C3AED', '#EA580C'] },
-      accent: { label: '辅色', default: '#F9A8D4', options: ['#F9A8D4', '#93C5FD', '#FDE047', '#D8B4FE'] }
+      bg: { label: '底色', default: '#FCE7F3', options: ['#FCE7F3', '#FDE7F1', '#FFF0F5', '#FBE3EE'] },
+      primary: { label: '主色', default: '#DB2777', options: ['#DB2777', '#C2185B', '#E84A6E', '#B83A5E'] },
+      accent: { label: '辅色', default: '#F9A8D4', options: ['#F9A8D4', '#F472B6', '#FBCFE8', '#F28BA8'] }
     },
-    fonts: { heading: { label: '标题', default: 'STKaiti, KaiTi, "Kaiti SC", serif', options: ['STKaiti, KaiTi, "Kaiti SC", serif', 'system-ui, sans-serif'] } }
+    fonts: { heading: fontTok('标题', KAITI, [KAITI, SYSTEM_UI]) }
   },
   presets: [
     { name: '草莓牛奶', colors: { bg: '#FCE7F3', primary: '#DB2777', accent: '#F9A8D4' } },
-    { name: '薄荷苏打', colors: { bg: '#E0F2FE', primary: '#2563EB', accent: '#93C5FD' } },
-    { name: '香芋慕斯', colors: { bg: '#F3E8FF', primary: '#7C3AED', accent: '#D8B4FE' } },
-    { name: '柠檬黄油', colors: { bg: '#FEF9C3', primary: '#EA580C', accent: '#FDE047' } }
+    { name: '覆盆子酱', colors: { bg: '#FDE7F1', primary: '#C2185B', accent: '#F472B6' } },
+    { name: '樱桃奶油', colors: { bg: '#FFF0F5', primary: '#E84A6E', accent: '#FBCFE8' } },
+    { name: '玫瑰糖霜', colors: { bg: '#FBE3EE', primary: '#B83A5E', accent: '#F28BA8' } }
   ],
   canvas: { virtualWidth: 1080, virtualHeight: 1920, defaultWidth: 1080, defaultHeight: 1920, backgroundColor: { $t: 'colors.bg' } },
   elements: [
-    { id: 'dot-bg', type: 'image', src: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><pattern id="d" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="5" fill="%23ffffff" opacity="0.5"/></pattern><rect width="80" height="80" fill="url(%23d)"/></svg>', objectFit: 'cover', x: 0, y: 0, width: 1080, height: 1920, zIndex: 1 },
-    { id: 'cloud-a', type: 'image', src: CLOUD, objectFit: 'contain', x: 60, y: 220, width: 320, height: 176, zIndex: 2, animation: { name: 'drift', duration: 12000, iterationCount: 'infinite', easing: 'ease-in-out' }, editable: { position: true, size: { type: 'scale' } } },
-    { id: 'blob-card', type: 'shape', shapeKind: 'circle', x: 260, y: 640, width: 560, height: 560, fill: '#FFFFFF', border: { color: { $t: 'colors.accent' }, width: 10, style: 'dashed' }, zIndex: 3, animation: { name: 'float', duration: 5000, iterationCount: 'infinite', easing: 'ease-in-out' } },
-    { id: 'face-emoji', type: 'text', content: '◕‿◕', fontFamily: 'system-ui, sans-serif', fontSize: 150, fontWeight: '700', color: { $t: 'colors.primary' }, textAlign: 'center', x: 260, y: 820, width: 560, height: 220, zIndex: 4, animation: { name: 'wobble', duration: 4000, iterationCount: 'infinite' }, editable: { content: true } },
-    { id: 'heart-1', type: 'image', src: HEART, objectFit: 'contain', x: 220, y: 560, width: 80, height: 80, zIndex: 5, animation: { name: 'heartbeat', duration: 1600, iterationCount: 'infinite' } },
-    { id: 'heart-2', type: 'image', src: HEART, objectFit: 'contain', x: 800, y: 700, width: 60, height: 60, rotation: 20, zIndex: 5, animation: { name: 'heartbeat', duration: 1600, delay: 500, iterationCount: 'infinite' } },
-    { id: 'sparkle-1', type: 'image', src: SPARKLE4, objectFit: 'contain', x: 860, y: 460, width: 56, height: 56, zIndex: 5, animation: { name: 'sparkle', duration: 2400, iterationCount: 'infinite' } },
-    { id: 'sparkle-2', type: 'image', src: SPARKLE4, objectFit: 'contain', x: 150, y: 1080, width: 44, height: 44, zIndex: 5, animation: { name: 'twinkle', duration: 3000, delay: 700, iterationCount: 'infinite' } },
-    { id: 'title-main', type: 'text', content: '今日份元气', fontFamily: { $t: 'fonts.heading' }, fontSize: 108, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 6, textAlign: 'center', x: 120, y: 1320, width: 840, height: 160, zIndex: 6, animation: { name: 'bounce', duration: 2600, iterationCount: 'infinite' }, editable: { content: true, fontSize: { type: 'range', min: 70, max: 140 }, position: true } },
-    { id: 'title-sub', type: 'text', content: 'STAY SO SWEET ♡', fontFamily: 'Helvetica, Arial, sans-serif', fontSize: 40, fontWeight: '700', color: { $t: 'colors.primary' }, letterSpacing: 6, textAlign: 'center', x: 120, y: 1520, width: 840, height: 60, zIndex: 6, animation: { name: 'fadeIn', duration: 900, delay: 600 }, editable: { content: true } },
-    // —— 加密度：贴纸双框 / 光晕底垫 / 两朵小云 / 和纸胶带 / 顶部小字 / 星形分隔线 / 底部胶囊 / 右侧竖排 ——
-    { id: 'kp-frame', type: 'shape', shapeKind: 'rect', x: 44, y: 44, width: 992, height: 1832, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.accent' }, width: 8, style: 'dashed' }, borderRadius: 56, opacity: 0.6, zIndex: 2 },
-    { id: 'kp-frame-in', type: 'shape', shapeKind: 'rect', x: 72, y: 72, width: 936, height: 1776, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.primary' }, width: 2, style: 'solid' }, borderRadius: 40, opacity: 0.22, zIndex: 2 },
-    { id: 'kp-halo', type: 'shape', shapeKind: 'circle', x: 236, y: 616, width: 608, height: 608, fill: '#FFFFFF', opacity: 0.55, zIndex: 2 },
-    { id: 'kp-cloud-b', type: 'image', src: CLOUD, objectFit: 'contain', x: 720, y: 300, width: 250, height: 138, opacity: 0.9, zIndex: 2, animation: { name: 'drift', duration: 14000, iterationCount: 'infinite', easing: 'ease-in-out' }, editable: { position: true, size: { type: 'scale' } } },
-    { id: 'kp-cloud-c', type: 'image', src: CLOUD, objectFit: 'contain', x: 120, y: 470, width: 170, height: 94, opacity: 0.6, zIndex: 2, animation: { name: 'drift', duration: 9000, delay: 600, iterationCount: 'infinite', easing: 'ease-in-out' }, editable: { position: true, size: { type: 'scale' } } },
-    { id: 'kp-kicker', type: 'text', content: 'KAWAII DAILY ♡ VOL.03', fontFamily: 'Helvetica, Arial, sans-serif', fontSize: 30, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.8, letterSpacing: 8, textAlign: 'center', x: 240, y: 140, width: 600, height: 44, zIndex: 6, animation: { name: 'fadeIn', duration: 800, delay: 200 }, editable: { content: true } },
-    { id: 'kp-tape', type: 'shape', shapeKind: 'rect', x: 470, y: 618, width: 140, height: 44, fill: { $t: 'colors.accent' }, opacity: 0.7, borderRadius: 4, rotation: -6, zIndex: 5 },
-    { id: 'kp-divider', type: 'image', src: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="320" height="40" viewBox="0 0 320 40"><g fill="%23f9a8d4"><circle cx="18" cy="20" r="5"/><circle cx="302" cy="20" r="5"/><path d="M150 5 L156 17 L168 20 L156 23 L150 35 L144 23 L132 20 L144 17 Z"/></g><rect x="46" y="19" width="70" height="2" rx="1" fill="%23f9a8d4" opacity="0.65"/><rect x="204" y="19" width="70" height="2" rx="1" fill="%23f9a8d4" opacity="0.65"/></svg>', objectFit: 'contain', x: 380, y: 1244, width: 320, height: 40, zIndex: 4, animation: { name: 'twinkle', duration: 3600, iterationCount: 'infinite' } },
-    { id: 'kp-badge', type: 'shape', shapeKind: 'rect', x: 340, y: 1628, width: 400, height: 68, fill: '#FFFFFF', opacity: 0.9, borderRadius: 34, border: { color: { $t: 'colors.accent' }, width: 3, style: 'solid' }, zIndex: 6 },
-    { id: 'kp-badge-t', type: 'text', content: '今日份 · 甜甜', fontFamily: { $t: 'fonts.heading' }, fontSize: 36, fontWeight: '700', color: { $t: 'colors.primary' }, textAlign: 'center', lineHeight: 1.89, x: 340, y: 1628, width: 400, height: 68, zIndex: 7, editable: { content: true } },
-    { id: 'kp-vlabel', type: 'text', content: '元\n气\n满\n分', fontFamily: 'STKaiti, KaiTi, "Kaiti SC", serif', fontSize: 28, color: { $t: 'colors.primary' }, opacity: 0.45, lineHeight: 1.8, x: 966, y: 780, width: 34, height: 210, zIndex: 6, editable: { content: true } as any },
-    ...([[880, 690, 56, 18], [140, 1250, 46, -22], [892, 1386, 42, 28]] as any[]).map(([px, py, ps, pr], i) => ({ id: `kp-petal-${i}`, type: 'image' as const, src: SAKURA_PETAL, objectFit: 'contain' as const, x: px, y: py, width: ps, height: ps, rotation: pr, opacity: 0.92 - i * 0.12, zIndex: 5, animation: { name: 'float', duration: 4200 + i * 700, delay: i * 320, iterationCount: 'infinite' } })) as any
+    { id: 'art', type: 'image', src: kawaiiPastelArt(), objectFit: 'fill', x: 0, y: 0, width: 1080, height: 1920, zIndex: 1, animation: { name: 'fadeIn', duration: 900 } },
+    { id: 'kicker', type: 'text', content: 'KAWAII DAILY · VOL.03', fontFamily: SANS, fontSize: 30, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.85, letterSpacing: 8, textAlign: 'center', x: 190, y: 262, width: 700, height: 44, zIndex: 6, editable: { content: true } },
+    { id: 'title-main', type: 'text', content: '今日份元气', fontFamily: { $t: 'fonts.heading' }, fontSize: 116, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 8, textAlign: 'center', x: 110, y: 1410, width: 860, height: 164, zIndex: 6, animation: { name: 'fadeInUp', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 72, max: 140 }, position: true } },
+    { id: 'hook', type: 'text', content: '草莓芭菲吃到一半，心情先满格了', fontFamily: KAITI, fontSize: 38, color: { $t: 'colors.primary' }, opacity: 0.8, textAlign: 'center', x: 110, y: 1596, width: 860, height: 54, zIndex: 6, editable: { content: true } },
+    { id: 'badge', type: 'shape', shapeKind: 'rect', x: 340, y: 1708, width: 400, height: 72, fill: '#FFFFFF', opacity: 0.92, borderRadius: 36, border: { color: { $t: 'colors.accent' }, width: 3, style: 'solid' }, zIndex: 6 },
+    { id: 'badge-t', type: 'text', content: '今日份 · 甜甜', fontFamily: { $t: 'fonts.heading' }, fontSize: 37, fontWeight: '700', color: { $t: 'colors.primary' }, textAlign: 'center', x: 340, y: 1724, width: 400, height: 44, zIndex: 7, editable: { content: true } },
+    { id: 'vlabel', type: 'text', content: '元\n气\n满\n分', fontFamily: KAITI, fontSize: 29, color: { $t: 'colors.primary' }, opacity: 0.45, lineHeight: 1.8, x: 972, y: 760, width: 36, height: 220, zIndex: 6, editable: { content: true } }
   ]
 }

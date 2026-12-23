@@ -2,7 +2,8 @@
 // 当红趋势批 → 归入「金句语录」（quotes） ｜ 11. 超现实悬浮（2.35:1）
 // 迁移自 src/core/templates/trend/：模板内容、素材函数与外观保持不变，只改分类归属。
 import type { Template } from '@/types/types'
-import {SANS, HEI, SONG, MONO, grainSoft, SERIF, arch, triangle, cloud, grain} from '../_fx/trend'
+import { SANS, HEI, SONG, MONO, grainSoft, SERIF, triangle, cloud, grain, fontTok } from '../_fx/trend'
+import { surrealDoorArt } from '../_fx/artP4'
 
 export const trendSurrealFloatTemplates: Template[] = [
   {
@@ -16,7 +17,7 @@ export const trendSurrealFloatTemplates: Template[] = [
         object: { label: '悬浮物', default: '#FDE68A', options: ['#FDE68A', '#F9A8D4', '#A5B4FC', '#FDBA74'] },
         ink: { label: '墨', default: '#111827', options: ['#111827', '#3B2F2A', '#1F2937', '#0F172A'] }
       },
-      fonts: { latin: { label: '英文标题', default: SERIF, options: [SERIF, SANS, MONO] }, cjk: { label: '中文体', default: HEI, options: [HEI, SONG, MONO] } }
+      fonts: { latin: fontTok('英文标题', SERIF, [SERIF, SANS, MONO]), cjk: fontTok('中文体', HEI, [HEI, SONG, MONO]) }
     },
     presets: [
       { name: '淡蓝天台', colors: { sky: '#DCE7F5', ground: '#C6D6EA', object: '#FDE68A', ink: '#111827' } },
@@ -33,7 +34,7 @@ export const trendSurrealFloatTemplates: Template[] = [
       { id: 'sf-cloud', type: 'image', src: cloud(360, 190, '%23FFFFFF'), x: 1180, y: 96, width: 360, height: 190, objectFit: 'fill', opacity: 0.85, zIndex: 6, animation: { name: 'drift', duration: 12000, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'sf-disc-shadow', type: 'shape', shapeKind: 'circle', x: 396, y: 520, width: 300, height: 68, fill: { $t: 'colors.ink' }, opacity: 0.13, zIndex: 4 },
       { id: 'sf-disc', type: 'shape', shapeKind: 'circle', x: 420, y: 236, width: 252, height: 252, fill: { $t: 'colors.object' }, zIndex: 5, shadow: { offsetX: 0, offsetY: 18, blur: 30, color: 'rgba(0,0,0,0.14)' }, animation: { name: 'float', duration: 7000, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'sf-ladder', type: 'image', src: arch(220, 300, '%23111827'), x: 880, y: 200, width: 220, height: 300, objectFit: 'fill', opacity: 0.16, zIndex: 4 },
+      { id: 'sf-door-art', type: 'image', src: surrealDoorArt('#111827', '#FDE68A', '#DCE7F5'), x: 820, y: 110, width: 780, height: 580, objectFit: 'fill', zIndex: 6 },
       { id: 'sf-steps', type: 'shape', shapeKind: 'rect', x: 900, y: 470, width: 260, height: 30, fill: { $t: 'colors.ink' }, opacity: 0.85, zIndex: 5 },
       { id: 'sf-steps-2', type: 'shape', shapeKind: 'rect', x: 940, y: 410, width: 220, height: 30, fill: { $t: 'colors.ink' }, opacity: 0.7, zIndex: 5 },
       { id: 'sf-steps-3', type: 'shape', shapeKind: 'rect', x: 980, y: 350, width: 180, height: 30, fill: { $t: 'colors.ink' }, opacity: 0.55, zIndex: 5 },

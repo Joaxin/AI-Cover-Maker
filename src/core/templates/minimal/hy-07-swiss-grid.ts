@@ -3,7 +3,7 @@
 // International Typographic Style：12 栏网格骨架 + 超大无衬线标题 + 单一强调色块 + 理性分栏小注。
 // HY 标记：id / 导出名 / tags 带 hy；底部三栏小注嵌入「编号 / 分类 / 日期」。
 import type { Template } from '@/types/types'
-import { SANS, HEI, MONO, SERIF, grain } from '../_fx/trend'
+import { SANS, HEI, MONO, SERIF, grain, fontTok } from '../_fx/trend'
 
 const COL = 96          // 统一左页边距（所有左对齐文字共用，规避 ALIGN-DRIFT）
 const STEP = 74         // 栏宽 = (1080 - 96*2) / 12
@@ -20,7 +20,7 @@ export const hy07SwissGridTemplates: Template[] = [
         accent: { label: '强调', default: '#D8261E', options: ['#D8261E', '#1E63D8', '#D98324', '#2E7D32'] },
         line: { label: '网格线', default: '#14140F', options: ['#14140F', '#1B2233', '#2B2620', '#1A2A1C'] }
       },
-      fonts: { display: { label: '标题', default: SANS, options: [SANS, HEI, SERIF] }, mono: { label: '小字', default: MONO, options: [MONO, SANS] } }
+      fonts: { display: fontTok('标题', SANS, [SANS, HEI, SERIF]), mono: fontTok('小字', MONO, [MONO, SANS]) }
     },
     presets: [
       { name: '红黑经典', colors: { bg: '#FAFAF7', ink: '#14140F', accent: '#D8261E', line: '#14140F' } },
@@ -53,14 +53,15 @@ export const hy07SwissGridTemplates: Template[] = [
       { id: 'sg-meta', type: 'text', content: '2026 / 03 · ISSUE 07 · 设计', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.6, letterSpacing: 4, x: COL, y: 320, width: 580, height: 30, zIndex: 8 },
 
       // —— 超大无衬线标题 ——
-      { id: 'sg-title', type: 'text', content: '少\n即是\n多', fontFamily: { $t: 'fonts.display' }, fontSize: 150, fontWeight: '800', color: { $t: 'colors.ink' }, lineHeight: 1.0, letterSpacing: -4, x: COL, y: 360, width: 520, height: 470, zIndex: 8, animation: { name: 'fadeInUp', duration: 900, delay: 120 }, editable: { content: true, fontSize: { type: 'range', min: 110, max: 168 } } },
+      { id: 'sg-title', type: 'text', content: '只留\n一句', fontFamily: { $t: 'fonts.display' }, fontSize: 150, fontWeight: '800', color: { $t: 'colors.ink' }, lineHeight: 1.0, letterSpacing: -4, x: COL, y: 360, width: 520, height: 470, zIndex: 8, animation: { name: 'fadeInUp', duration: 900, delay: 120 }, editable: { content: true, fontSize: { type: 'range', min: 110, max: 168 } } },
 
       // —— 副标题 / 引言 ——
-      { id: 'sg-sub', type: 'text', content: '删掉 80% 的噪音，\n剩下的 20% 才听得清。', fontFamily: { $t: 'fonts.display' }, fontSize: 34, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.9, letterSpacing: 2, lineHeight: 1.45, x: COL, y: 850, width: 700, height: 120, zIndex: 8, animation: { name: 'rise', duration: 800, delay: 360 }, editable: { content: true } },
+      { id: 'sg-sub', type: 'text', content: '删掉八成噪音，\n剩下的话才听得清。', fontFamily: { $t: 'fonts.display' }, fontSize: 34, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.9, letterSpacing: 2, lineHeight: 1.45, x: COL, y: 850, width: 700, height: 120, zIndex: 8, animation: { name: 'rise', duration: 800, delay: 360 }, editable: { content: true } },
 
       // —— 左侧标签列（强调色小注）——
       { id: 'sg-tag-1', type: 'text', content: 'TAG / 极简生活', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.7, letterSpacing: 3, x: COL, y: 1005, width: 260, height: 40, zIndex: 8 },
       { id: 'sg-tag-2', type: 'text', content: 'TAG / 设计系统', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.7, letterSpacing: 3, x: COL, y: 1055, width: 260, height: 40, zIndex: 8 },
+      { id: 'sg-block-note', type: 'text', content: '07 / 本期只讲一件事', fontFamily: HEI, fontSize: 27, fontWeight: 900, color: '#FFFFFF', x: 648, y: 1052, width: 330, height: 40, zIndex: 4, editable: { content: true } },
 
       // —— 底部三栏理性小注：编号 / 分类 / 日期 ——
       { id: 'sg-note-1', type: 'text', content: '01 / 编号\nHY-07', fontFamily: { $t: 'fonts.mono' }, fontSize: 22, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.72, letterSpacing: 3, lineHeight: 1.4, x: COL, y: 1200, width: STEP * 3, height: 70, zIndex: 8 },

@@ -4,7 +4,7 @@
 
 一个跑在浏览器里的封面工具。零后端，不用注册，东西全在你自己机器上。
 
-> **执行者须知（产物 / 部署 / 提交）**：`prebuilt/`、`dist/` 是构建产物，**比 `src/` 旧是常态**——不是缺陷、不是待办。不要为了「产物比源码旧」去跑 `npm run build`（它带 `prebuild` 轮换 dist 备份、末尾还会跑一次 `体检闸门`），也不要把它写进体检报告或交接建议；要出发布物作者会直接说，部署同样归作者。不触构建的验证用 `npm run 体检模板`。是否 `git commit` 由作者决定，执行者不代提交。同口径见 `../web-quotation-tool/AGENTS.md` 的「`dist/` 不用管」条（2026-11-14 作者定）。
+> **执行者须知（产物 / 部署 / 提交）**：`dist/` 是构建产物，本地若有 `prebuilt/`（`dist/` 的预构建副本，已被 `.gitignore` 排除、不入库，仓库里没有它完全正常）同理；它们**比 `src/` 旧是常态**——不是缺陷、不是待办。不要为了「产物比源码旧」去跑 `npm run build`（它带 `prebuild` 轮换 dist 备份、末尾还会跑一次 `体检闸门`），也不要把它写进体检报告或交接建议；要出发布物作者会直接说，部署同样归作者。不触构建的验证用 `npm run 体检模板`、`npm run typecheck`、`npm test`。是否 `git commit` 由作者决定，执行者不代提交。同口径见 `../web-quotation-tool/AGENTS.md` 的「`dist/` 不用管」条（2026-11-14 作者定）。
 
 ![预览 1](<imgs/img (1).jpg>)
 ![预览 2](<imgs/img (2).jpg>)
@@ -26,7 +26,17 @@ npm install
 npm run dev
 ```
 
-默认开在 http://localhost:3000，端口以 Vite 实际输出为准。打包用 `npm run build`，会先过一遍类型检查再构建。
+默认开在 http://localhost:3000，端口以 Vite 实际输出为准。打包用 `npm run build`：`prebuild` 先轮换 `dist` 备份，然后类型检查 + Vite 构建，末尾跑 `体检闸门`（模板高危告警会挡下构建）——出发布物归作者决定，见文首执行者须知。
+
+不触构建的日常验证：
+
+```bash
+npm run typecheck   # vue-tsc 全量类型检查
+npm test            # node:test 单元测试（tests/）
+npm run 体检模板     # 内置模板体检（只报告，不改文件）
+```
+
+push / PR 时 CI（`.github/workflows/ci.yml`）跑 `typecheck` + `test`，不跑 build、不部署。
 
 技术栈：Vue 3 + TypeScript + Vite。
 
@@ -56,6 +66,7 @@ Canvas
 
 ```json
 {
+  "schemaVersion": 1,
   "id": "summer-sale-demo",
   "name": "夏日促销示例",
   "category": "sale",
@@ -88,30 +99,33 @@ Canvas
 }
 ```
 
-导入闸门会逐条查这几个字段：顶层 `id` / `name` / `category` 必填；画布尺寸写在 `canvas.defaultWidth` / `defaultHeight`（不是 `width` / `height`）；每个元素也要有唯一 `id`。缺一个就挡回来，而且一次性把问题全列给你，不挤牙膏。
+导入闸门会逐条查这几个字段：顶层 `id` / `name` / `category` 必填；画布尺寸写在 `canvas.defaultWidth` / `defaultHeight`（不是 `width` / `height`；也可以只给 `virtualWidth` / `virtualHeight`，缺的那对导入时自动补齐）；每个元素也要有唯一 `id`，且 `x` / `y` / `width` / `height` 四个几何字段必填。缺一个就挡回来，而且一次性把问题全列给你，不挤牙膏。
+
+`schemaVersion` 当前是 `1`：可以不写（按旧版输入处理，导入时自动补上版本戳和缺失的画布尺寸 / `thumbnail`）；写了就必须是正整数，高于当前版本会被明确拒绝，不会假装能读。
 
 `category` 得取内置那 34 个分类 id 之一，比如 `sale` / `game` / `music`。
 
 完整模板比上面这份还能再多几个字段：
 
-- `tokens`：配色和字体变量，元素里用 `{ "$t": "colors.primary" }` 引用
-- `presets`：一键换色方案
-- `animation`：元素动画
-- `$random`：随机描述符（实验性，少数模板在用，同一模板每期自动微调版式）
+- `tokens`：配色和字体变量，只有 `colors` / `fonts` 两组；每个 token 必须写 `{ "default": "…", "options": ["…"] }`（`options` 是字符串数组，配色/字体选择器会遍历它，不能省），元素里用 `{ "$t": "colors.primary" }` 引用——引用必须真实存在，且引用对象只能有 `$t` 一个键
+- `presets`：一键换色方案，数组，每项 `{ "name": "…", "colors": { "primary": "#…" } }`
+- `animation`：写在单个元素上（不是顶层字段），`{ "name": "fadeInUp", "duration": 600 }`，名字取内置的 24 种关键帧之一
+- `$random`：随机描述符（实验性，少数模板在用，同一模板每期自动微调版式）。它不是顶层字段，而是包在某个属性值上：`{ "$random": { "type": "range", "min": -4, "max": 4 } }`；裸写 `{ "type": "range", … }` 不会被解析，导入闸门会直接报错并给出正确写法
 - `anchor`：九宫格定位基准。缺省和显式写 `'top-left'` 完全同义，内置模板一般不写，主要切比例时用得上
 
-**编组（`group`）**：一个装饰如果被拆成了好几个元素（条码条纹、齿孔、刻度、点阵、网格线），给它们打同一个 `group`，就能整组选中、拖动、删除。`group` 只用于纯装饰（`shape` / `image` 且不可编辑）。没写也行——运行时按 id 前缀兜底，同一前缀的不可编辑装饰元素满 3 个自动成组。
+**编组（`group`）**：一个装饰如果被拆成了好几个元素（条码条纹、齿孔、刻度、点阵、网格线），给它们打同一个 `group`，就能整组选中、拖动、删除。按约定 `group` 只打在纯装饰上。没写也行——运行时按 id 前缀兜底：同一前缀的纯装饰元素（`shape` / `image` / `overlay`、不可编辑、未锁定）满 3 个自动成组；显式写了 `group` 的则永远生效，哪怕只有 2 个成员。
 
-Schema 还在随着开发继续补。
+契约的单一真源在 `src/types/types.ts`（分类 / 锚点 / 动画等枚举常量），导入校验 `src/utils/templateIO.ts` 直接引用同一份定义，类型与校验不会各说各话。Schema 还在随着开发继续补。
 
 ## 功能
 
 **模板和批量出图**
 
-- 内置 300+ 模板、34 种风格分类（视频封面 / 游戏 / 音乐 / ACG / 科技 / 运动 / 旅行 / 国风……），分类视图 + 过滤 + 全文搜索，常用的 ★ 收藏置顶，不想要的也能隐藏
+- 内置 431 个模板、34 种风格分类（视频封面 / 游戏 / 音乐 / ACG / 科技 / 运动 / 旅行 / 国风……），分类视图 + 过滤 + 全文搜索，常用的 ★ 收藏置顶，不想要的也能隐藏
 - 配图全在本地（`public/images/photo`），断网照样编、照样导
 - 配色 token + 预设方案：版式不动，一键整套换色；自己存的「我的变体」记在本机，刷新不丢
 - 字体 token；$random 随机描述符（实验性）
+- 内置 6 款 OFL 中文字体（思源黑/思源宋/得意黑/霞鹜文楷/站酷快乐体/马善政，子集 woff2 在 `public/fonts/`、许可证原文在 `public/fonts/LICENSES/`），按需懒加载，跨设备一致；子集外生僻字自动回退系统字体
 - 元素动画，20+ 种关键帧，预览/暂停可控
 - 比例切换：1:1 / 4:3 / 3:4 / 4:5 / 16:9 / 9:16 / 自定义，配三种适配算法（同色扩展 / 对等裁切含保边锚点 / 等距缩放）。满幅背景和贴边装饰自动跟铺，越界内容有幽灵预览。另有「🍿 平台尺寸」一键套小红书 / B站 / 抖音 / 公众号的标准像素
 - 「另存为我的模板」：把当前画面连同你的改动一起烘焙成本地模板，之后还能换色换字体。编辑过程自动暂存进按模板分格的草稿箱，刷新后能点名恢复
@@ -151,6 +165,8 @@ Schema 还在随着开发继续补。
 
 还没打磨好的是 `图片 → Design JSON` 这一段：把一张喜欢的封面截图丢给视觉模型、让它吐符合 Schema 的 JSON，今天就能试，但还原度看模型。`image-to-json/skills/image-to-JSON-skills.md` 那份字段规范可以整份复制进对话。
 
+想让 AI 产出的封面不简陋，把 [`image-to-json/ai-prompt-guide.md`](image-to-json/ai-prompt-guide.md) 一起给它：视觉主体与 SVG 插画规范、正反例对照、反 AI 味清单、交付前自检都在里面。工具内复制的提示词已内嵌其中关键的规则包（版式/视觉主体/配色/文案/反 AI 味），右栏「AI 复刻同款」还有「画视觉主体」一键 chip。
+
 ## 一些没打算做的
 
 账号、云端同步、协作、内置 AI 接口——都跟「零后端、全本地、JSON 即设计」这个前提冲突，短期内不会出现在这个仓库里。
@@ -169,7 +185,7 @@ Schema 还在随着开发继续补。
 Image → Design JSON（还原度打磨）
 Design JSON → Image
 AI Editing
-Design JSON Schema 版本化与兼容
+Design JSON Schema 版本化与兼容（已落地：当前 `schemaVersion: 1`，旧输入导入时迁移补齐）
 AI Design Skills
 ```
 

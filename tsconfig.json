@@ -1,7 +1,13 @@
 {
   "files": [],
+  // paths 供 tsx 运行时解析 @/ 别名（npm test 直接 import src 模块时需要）；
+  // 类型检查仍走下面 references 的各子工程。
+  "compilerOptions": {
+    "paths": { "@/*": ["./src/*"] }
+  },
   "references": [
     { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.node.json" }
+    { "path": "./tsconfig.node.json" },
+    { "path": "./tsconfig.test.json" }
   ]
 }

@@ -1,4 +1,6 @@
 // src/core/templates/chinese/chinese-nianhua.ts —— 杨柳青年画
+import { KAITI, STSONG, fontTok } from '../_fx/common'
+import { nianhuaP3 } from '../_fx/artP3'
 import type { Template } from '@/types/types'
 
 // 团花（角隅装饰，pulse 呼吸）
@@ -20,7 +22,7 @@ export const chineseNianhuaTemplate: Template = {
       accent: { label: '翠绿', default: '#15803D', options: ['#15803D', '#16A34A', '#166534', '#DC2626', '#F97316'] },
       extra: { label: '靛青', default: '#1D4ED8', options: ['#1D4ED8', '#1E40AF', '#2563EB', '#0F766E', '#DC2626'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'SimHei, STHeiti, sans-serif', options: ['SimHei, STHeiti, sans-serif', 'STKaiti, KaiTi, "Kaiti SC", serif', 'STSong, Songti SC, SimSun, serif'] } }
+    fonts: { heading: fontTok('标题字体', 'SimHei, STHeiti, sans-serif', ['SimHei, STHeiti, sans-serif', KAITI, STSONG]) }
   },
   presets: [
     { name: '年红藤黄', colors: { bg: '#B91C1C', primary: '#FACC15', accent: '#15803D', extra: '#1D4ED8' } },
@@ -44,9 +46,10 @@ export const chineseNianhuaTemplate: Template = {
     { id: 'medallion-char', type: 'text', content: '福', fontFamily: { $t: 'fonts.heading' }, fontSize: 180, fontWeight: '900', color: { $t: 'colors.bg' }, textAlign: 'center', x: 340, y: 235, width: 320, height: 220, zIndex: 2, animation: { name: 'bounce', duration: 1400, delay: 300 }, editable: { content: true, fontSize: { type: 'range', min: 120, max: 220 } } },
     { id: 'fish-l', type: 'image', src: FISH_SVG, x: 150, y: 480, width: 150, height: 64, objectFit: 'contain', zIndex: 2, animation: { name: 'float', duration: 4600, iterationCount: 'infinite', easing: 'ease-in-out' }, editable: { position: true, size: { type: 'scale' } } },
     { id: 'fish-r', type: 'image', src: FISH_SVG, x: 700, y: 480, width: 150, height: 64, objectFit: 'contain', rotation: 0, zIndex: 2, animation: { name: 'float', duration: 5200, iterationCount: 'infinite', delay: 700, easing: 'ease-in-out' }, editable: { position: true, size: { type: 'scale' } } },
-    { id: 'title-main', type: 'text', content: '年年有余', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 16, textAlign: 'center', x: 150, y: 590, width: 700, height: 140, zIndex: 2, shadow: { color: 'rgba(0,0,0,0.45)', blur: 12, offsetX: 0, offsetY: 6 }, animation: { name: 'inkReveal', duration: 1400 }, editable: { content: true, fontSize: { type: 'range', min: 64, max: 120 }, position: true } },
+    { id: 'p3-nianhua-child', type: 'image', src: nianhuaP3(), objectFit: 'fill', x: 320, y: 408, width: 360, height: 300, zIndex: 3 },
+    { id: 'title-main', type: 'text', content: '年年有余', fontFamily: { $t: 'fonts.heading' }, fontSize: 88, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 16, textAlign: 'center', x: 150, y: 706, width: 700, height: 140, zIndex: 2, shadow: { color: 'rgba(0,0,0,0.45)', blur: 12, offsetX: 0, offsetY: 6 }, animation: { name: 'inkReveal', duration: 1400 }, editable: { content: true, fontSize: { type: 'range', min: 64, max: 120 }, position: true } },
     { id: 'cloud-band', type: 'image', src: CLOUD_BAND_SVG, x: 250, y: 730, width: 500, height: 50, objectFit: 'contain', zIndex: 2 },
     { id: 'banner', type: 'shape', shapeKind: 'rect', x: 280, y: 800, width: 440, height: 56, fill: { $t: 'colors.extra' }, borderRadius: 28, zIndex: 2 },
-    { id: 'banner-text', type: 'text', content: '武强杨柳 · 迎春纳福', fontFamily: { $t: 'fonts.heading' }, fontSize: 28, fontWeight: '700', color: '#FFFFFF', letterSpacing: 6, textAlign: 'center', x: 280, y: 812, width: 440, height: 40, zIndex: 3, editable: { content: true } }
+    { id: 'banner-text', type: 'text', content: '杨柳青 · 娃娃抱鱼迎春', fontFamily: { $t: 'fonts.heading' }, fontSize: 28, fontWeight: '700', color: '#FFFFFF', letterSpacing: 6, textAlign: 'center', x: 280, y: 812, width: 440, height: 40, zIndex: 3, editable: { content: true } }
   ]
 }

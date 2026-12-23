@@ -2,12 +2,8 @@
 // 口径：原创 SVG、实底色块走 $t、data URI 内颜色写 %23RRGGBB、伪光晕用同心圆、竖线用细长 rect。
 import type { Template } from '@/types/types'
 import {MONO, SANS, SERIF, grain} from '../_fx/trend'
-import { seeded01, svgUri } from '../_fx/common'
-
-const seeded = seeded01
-
-const HEI = '"PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif'
-const KAITI = 'STKaiti, KaiTi, "Kaiti SC", serif'
+import { seeded01 as seeded, svgUri, HEI, KAITI, fontTok } from '../_fx/common'
+import { galleryPaintingsArt } from '../_fx/artP1'
 
 /** 归一化伪随机：返回 0..1（trend 里的 seeded 是原始整数，别混用） */
 
@@ -35,7 +31,7 @@ export const artExhibitTemplates: Template[] = [
         gold: { label: '金缮', default: '#C9A227', options: ['#C9A227', '#E9C763', '#B08D57', '#F0D58A'] },
         label: { label: '展签纸', default: '#DCCFB6', options: ['#DCCFB6', '#EFE6D2', '#E7E5E4', '#D6E0DA'] }
       },
-      fonts: { heading: { label: '标题字体', default: SERIF, options: [SERIF, KAITI, SANS] } }
+      fonts: { heading: fontTok('标题字体', SERIF, [SERIF, KAITI, SANS]) }
     },
     presets: [
       { name: '汝窑天青', colors: { bg: '#28323B', glaze: '#A9C4BE', crack: '#5C6B66', gold: '#C9A227', label: '#DCCFB6' } },
@@ -102,7 +98,7 @@ export const artExhibitTemplates: Template[] = [
         art3: { label: '作品三', default: '#C9A227', options: ['#C9A227', '#4D7C0F', '#B45309', '#0D9488'] },
         ink: { label: '标注墨', default: '#3F3B36', options: ['#3F3B36', '#1C1917', '#292524', '#44403C'] }
       },
-      fonts: { heading: { label: '标题字体', default: SANS, options: [SANS, SERIF, HEI] } }
+      fonts: { heading: fontTok('标题字体', SANS, [SANS, SERIF, HEI]) }
     },
     presets: [
       { name: '白盒展厅', colors: { wall: '#F2EEE7', floor: '#B9A88F', frame: '#2C2A28', art1: '#B4552E', art2: '#3C5A78', art3: '#C9A227', ink: '#3F3B36' } },
@@ -140,14 +136,15 @@ export const artExhibitTemplates: Template[] = [
       { id: 'gw-a2-line', type: 'shape', shapeKind: 'rect', x: 698, y: 452, width: 524, height: 3, fill: '#FFFFFF', opacity: 0.6, zIndex: 8 },
       // 作品三：实摄照片
       { id: 'gw-a3-frame', type: 'shape', shapeKind: 'rect', x: 1394, y: 302, width: 252, height: 360, fill: { $t: 'colors.frame' }, zIndex: 5, shadow: { color: 'rgba(0,0,0,0.26)', blur: 22, offsetX: 0, offsetY: 12 }, animation: { name: 'fadeInUp', duration: 900, delay: 640 } },
-      { id: 'gw-a3-art', type: 'image', src: '/images/photo/gallery-abstract-canvas-440x620.jpg', objectFit: 'cover', x: 1408, y: 316, width: 224, height: 332, zIndex: 6, editable: { src: { type: 'upload' }, position: true, size: { type: 'scale' } } },
+      { id: 'gw-a3-art', type: 'image', src: '/images/photo/gallery-abstract-canvas-440x620.v2.webp', objectFit: 'cover', x: 1408, y: 316, width: 224, height: 332, zIndex: 6, editable: { src: { type: 'upload' }, position: true, size: { type: 'scale' } } },
+      { id: 'gw-paintings', type: 'image', src: galleryPaintingsArt('#B4552E', '#3C5A78', '#3F3B36'), objectFit: 'fill', x: 0, y: 0, width: 1920, height: 700, zIndex: 8 },
       // 三张展签
-      ...[[154, 292, '无题 No.7', 'A. 康纳 · 布面油画'], [682, 556, '山海之间', '陈 矩 · 综合材料 · 2021'], [1394, 252, '窗 光', 'L. 费尔南德斯 · 银盐']].map((c, i) => {
+      ...[[154, 292, '静物与花', 'A. 康纳 · 布面油画'], [682, 556, '山海之间', '陈 矩 · 综合材料 · 2021'], [1394, 252, '田垄航拍', 'L. 费尔南德斯 · 航拍照片']].map((c, i) => {
         const x = c[0] as number, w = c[1] as number
         return [
           { id: `gw-lb-${i}`, type: 'shape', shapeKind: 'rect', x, y: 706, width: w, height: 74, fill: '#FFFFFF', opacity: 0.86, zIndex: 6, shadow: { color: 'rgba(0,0,0,0.12)', blur: 10, offsetX: 0, offsetY: 4 } },
-          { id: `gw-lb-t-${i}`, type: 'text', content: c[2] as string, fontFamily: HEI, fontSize: 21, fontWeight: '700', color: { $t: 'colors.ink' } as any, x: x + 16, y: 718, width: w - 32, height: 30, zIndex: 7, editable: { content: true } },
-          { id: `gw-lb-a-${i}`, type: 'text', content: c[3] as string, fontFamily: MONO, fontSize: 19, color: { $t: 'colors.ink' } as any, opacity: 0.6, x: x + 16, y: 750, width: w - 32, height: 26, zIndex: 7 }
+          { id: `gw-lb-t-${i}`, type: 'text', content: c[2] as string, fontFamily: HEI, fontSize: 24, fontWeight: '700', color: { $t: 'colors.ink' } as any, x: x + 16, y: 716, width: w - 32, height: 30, zIndex: 7, editable: { content: true } },
+          { id: `gw-lb-a-${i}`, type: 'text', content: c[3] as string, fontFamily: MONO, fontSize: 21, color: { $t: 'colors.ink' } as any, opacity: 0.66, x: x + 16, y: 748, width: w - 32, height: 26, zIndex: 7 }
         ]
       }).flat() as any,
       // 视线与挂画高度标注
@@ -192,7 +189,7 @@ export const artExhibitTemplates: Template[] = [
         accent: { label: '展期朱', default: '#B4442F', options: ['#B4442F', '#1D4ED8', '#0F766E', '#A16207'] },
         quiet: { label: '次级灰', default: '#8A847B', options: ['#8A847B', '#6B7280', '#78716C', '#9CA3AF'] }
       },
-      fonts: { heading: { label: '标题字体', default: SANS, options: [SANS, SERIF, HEI] } }
+      fonts: { heading: fontTok('标题字体', SANS, [SANS, SERIF, HEI]) }
     },
     presets: [
       { name: '纸签原色', colors: { bg: '#EAE6DF', card: '#FCFAF5', ink: '#2F2C28', accent: '#B4442F', quiet: '#8A847B' } },
@@ -207,9 +204,9 @@ export const artExhibitTemplates: Template[] = [
       { id: 'lt-title', type: 'text', content: '展签三联', fontFamily: { $t: 'fonts.heading' }, fontSize: 66, fontWeight: '900', color: { $t: 'colors.ink' }, letterSpacing: 6, x: 96, y: 88, width: 780, height: 84, zIndex: 3, animation: { name: 'slideInLeft', duration: 800 }, editable: { content: true, fontSize: { type: 'range', min: 44, max: 88 }, position: true } },
       { id: 'lt-dates', type: 'text', content: '07.11 — 09.28 / 第三展厅 · 由东廊入', fontFamily: HEI, fontSize: 25, color: { $t: 'colors.quiet' }, x: 96, y: 176, width: 780, height: 36, zIndex: 3, editable: { content: true } },
       // 三张展签卡
-      ...[['无题 No.7', 'A. 康纳', '布面油画 · 1962 · 116×89', '/images/photo/gallery-label-one-300x300.jpg', '01'],
-         ['山海之间', '陈 矩', '综合材料 · 2021 · 240×180', '/images/photo/gallery-label-two-300x300.jpg', '02'],
-         ['窗光', 'L. 费尔南德斯', '银盐照片 · 1998 · 60×48', '/images/photo/gallery-label-three-300x300.jpg', '03']].map((c, i) => {
+      ...[['荒原的光', 'L. 费尔南德斯', '银盐照片 · 1998 · 60×48', '/images/photo/gallery-label-one-300x300.v2.webp', '01'],
+         ['山海之间', '陈 矩', '综合材料 · 2021 · 240×180', '/images/photo/gallery-label-two-300x300.v2.webp', '02'],
+         ['礁石海岸', 'L. 费尔南德斯', '银盐照片 · 2003 · 60×48', '/images/photo/gallery-label-three-300x300.v2.webp', '03']].map((c, i) => {
         const x = 120 + i * 560
         return [
           { id: `lt-card-${i}`, type: 'shape', shapeKind: 'rect', x, y: 236, width: 480, height: 456, fill: { $t: 'colors.card' }, zIndex: 3, rotation: i === 1 ? 0.6 : -0.8, shadow: { color: 'rgba(0,0,0,0.18)', blur: 24, offsetX: 0, offsetY: 10 }, animation: { name: 'fadeInUp', duration: 800, delay: 200 + i * 180 } },
@@ -218,16 +215,16 @@ export const artExhibitTemplates: Template[] = [
           { id: `lt-no-t-${i}`, type: 'text', content: c[4], fontFamily: SANS, fontSize: 28, fontWeight: '900', color: '#FFFFFF', textAlign: 'center', rotation: i === 1 ? 0.6 : -0.8, x: x + 26, y: 262, width: 62, height: 40, zIndex: 6 },
           { id: `lt-name-${i}`, type: 'text', content: c[0], fontFamily: { $t: 'fonts.heading' } as any, fontSize: 38, fontWeight: '800', color: { $t: 'colors.ink' } as any, rotation: i === 1 ? 0.6 : -0.8, letterSpacing: 1, x: x + 26, y: 470, width: 428, height: 52, zIndex: 5, editable: { content: true, fontSize: { type: 'range', min: 28, max: 48 } } },
           { id: `lt-meta-${i}`, type: 'text', content: c[1], fontFamily: HEI, fontSize: 24, color: { $t: 'colors.ink' } as any, opacity: 0.78, rotation: i === 1 ? 0.6 : -0.8, x: x + 26, y: 528, width: 428, height: 34, zIndex: 5, editable: { content: true } },
-          { id: `lt-medium-${i}`, type: 'text', content: c[2], fontFamily: MONO, fontSize: 20, color: { $t: 'colors.quiet' } as any, rotation: i === 1 ? 0.6 : -0.8, x: x + 26, y: 566, width: 428, height: 30, zIndex: 5, editable: { content: true } },
+          { id: `lt-medium-${i}`, type: 'text', content: c[2], fontFamily: MONO, fontSize: 22, color: { $t: 'colors.quiet' } as any, rotation: i === 1 ? 0.6 : -0.8, x: x + 26, y: 566, width: 428, height: 30, zIndex: 5, editable: { content: true } },
           { id: `lt-bar-${i}`, type: 'shape', shapeKind: 'rect', x: x + 26, y: 606, width: 428, height: 1.5, fill: { $t: 'colors.ink' }, opacity: 0.2, rotation: i === 1 ? 0.6 : -0.8, zIndex: 5 },
           ...Array.from({ length: 9 }, (_, k) => { const r = seeded(i * 53 + k * 11); const w = 3 + Math.round(r() * 6)
             return { id: `lt-code-${i}-${k}`, type: 'shape', shapeKind: 'rect', x: x + 26 + k * 26, y: 622, width: w, height: 40, fill: { $t: 'colors.ink' } as any, opacity: 0.85, rotation: i === 1 ? 0.6 : -0.8, zIndex: 5 } }).flat(),
           { id: `lt-pin-${i}`, type: 'shape', shapeKind: 'circle', x: x + 226, y: 226, width: 16, height: 16, fill: { $t: 'colors.ink' }, opacity: 0.5, zIndex: 6 },
-          { id: `lt-sq-${i}`, type: 'text', content: '馆藏 · 勿触', fontFamily: MONO, fontSize: 17, color: { $t: 'colors.quiet' } as any, opacity: 0.8, rotation: i === 1 ? 0.6 : -0.8, textAlign: 'right', x: x + 240, y: 632, width: 214, height: 26, zIndex: 6 }
+          { id: `lt-sq-${i}`, type: 'text', content: '馆藏 · 勿触', fontFamily: MONO, fontSize: 19, color: { $t: 'colors.quiet' } as any, opacity: 0.8, rotation: i === 1 ? 0.6 : -0.8, textAlign: 'right', x: x + 240, y: 632, width: 214, height: 26, zIndex: 6 }
         ]
       }).flat() as any,
       { id: 'lt-side', type: 'text', content: 'SCROLL →　作 品 说 明 见 出 口', fontFamily: MONO, fontSize: 21, color: { $t: 'colors.ink' }, opacity: 0.5, letterSpacing: 3, textAlign: 'right', x: 1000, y: 148, width: 704, height: 30, zIndex: 3, animation: { name: 'blink', duration: 2600, iterationCount: 'infinite' }, editable: { content: true } },
-      { id: 'lt-foot', type: 'text', content: '矩堂美术馆 / 展签照排　·　字体 24pt · 视读距离 60cm', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.quiet' }, x: 96, y: 706, width: 900, height: 28, zIndex: 3, editable: { content: true } },
+      { id: 'lt-foot', type: 'text', content: '矩堂美术馆 / 展签照排　·　字体 24pt · 视读距离 60cm', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.quiet' }, x: 96, y: 706, width: 900, height: 28, zIndex: 3, editable: { content: true } },
       { id: 'lt-corner', type: 'shape', shapeKind: 'rect', x: 40, y: 40, width: 1720, height: 686, fill: 'rgba(0,0,0,0)', border: { color: { $t: 'colors.ink' }, width: 1.5, style: 'solid' }, opacity: 0.25, zIndex: 8 },
       { id: 'lt-grain', type: 'overlay', x: 0, y: 0, width: 1800, height: 766, background: `url("${grain(300, 31, 0.85)}")`, opacity: 0.11, mixBlendMode: 'multiply', zIndex: 9 }
     ]

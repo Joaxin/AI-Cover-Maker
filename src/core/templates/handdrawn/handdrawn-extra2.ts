@@ -1,5 +1,8 @@
 // src/core/templates/handdrawn/handdrawn-extra2.ts
 // 手绘风第二批扩展模板：涂鸦插画 + 透明纸纹底 + tokens/presets（可一键换配色）
+import { CN_HAND, COURIER as PENCIL, HAND, SERIF, SANS, fontTok, KAITI } from '../_fx/common'
+import { bookListArt, scrapbookArt, wordNoteArt } from '../_fx/artC'
+import { brainstormWallArt, graffitiWallArt, travelTerrainArt, budgetJarArt, workoutRackArt, moodFacesArt, scheduleDoodlesArt } from '../_fx/artP1'
 import type { Template } from '@/types/types'
 
 // ---------- 纸纹底（透明，叠在 backgroundColor token 上）----------
@@ -82,9 +85,7 @@ const WREATH = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" 
 }).join('') + '</svg>'
 
 // ---------- 可复用样式片段 ----------
-const CN_HAND = 'STXingkai, Xingkai SC, 华文行楷, STKaiti, cursive'
 const EN_HAND = 'Segoe Print, Bradley Hand, "Comic Sans MS", cursive'
-const PENCIL = 'Courier New, monospace'
 const HAND_FONTS = { hand: { label: '手写字', default: CN_HAND, options: [CN_HAND, EN_HAND, 'STKaiti, KaiTi, "Kaiti SC", serif'] } }
 
 // —— 以下辅助仅服务 handdrawn-greeting-card / handdrawn-graffiti（前缀 gc / gf，避免与上方通用函数冲突）——
@@ -153,6 +154,7 @@ export const handdrawnExtra2Templates: Template[] = [
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1080, defaultWidth: 1080, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' }, backgroundImage: dotPaper(1080, 1080, 46, 'rgba(180,83,9,0.10)') },
     elements: [
+      { id: 'wall', type: 'image', src: brainstormWallArt('#292524', '#F59E0B'), objectFit: 'fill', x: 0, y: 0, width: 1080, height: 1080, zIndex: 1 },
       { id: 'title', type: 'text', content: '头脑风暴', fontFamily: { $t: 'fonts.hand' }, fontSize: 92, fontWeight: '700', color: { $t: 'colors.ink' }, x: 90, y: 70, width: 600, height: 120, zIndex: 3, animation: { name: 'inkReveal', duration: 1000 }, editable: { content: true, position: true } },
       { id: 'sub', type: 'text', content: 'BRAINSTORM · 把想法贴出来', fontFamily: PENCIL, fontSize: 28, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 3, x: 96, y: 196, width: 640, height: 40, zIndex: 3, editable: { content: true } },
       { id: 'bulb', type: 'image', src: BULB, objectFit: 'contain', x: 880, y: 70, width: 130, height: 140, zIndex: 5, animation: { name: 'float', duration: 3600, iterationCount: 'infinite' } },
@@ -184,7 +186,7 @@ export const handdrawnExtra2Templates: Template[] = [
         primary: { label: '喷漆', default: '#FACC15', options: ['#FACC15', '#F472B6', '#22D3EE', '#4ADE80', '#FB923C', '#A78BFA'] },
         accent: { label: '辅助', default: '#F472B6', options: ['#F472B6', '#22D3EE', '#A78BFA', '#F87171', '#FDE047', '#4ADE80'] }
       },
-      fonts: { heading: { label: '大字', default: 'Impact, Haettenschweiler, sans-serif', options: ['Impact, Haettenschweiler, sans-serif', EN_HAND, 'Arial Black, sans-serif'] }, hand: { label: '手写字', default: CN_HAND, options: [CN_HAND, EN_HAND, 'STKaiti, KaiTi, "Kaiti SC", serif'] } }
+      fonts: { heading: fontTok('大字', 'Impact, Haettenschweiler, sans-serif', ['Impact, Haettenschweiler, sans-serif', EN_HAND, 'Arial Black, sans-serif']), hand: fontTok('手写字', CN_HAND, [CN_HAND, EN_HAND, KAITI]) }
     },
     presets: [
       { name: '夜色金漆', colors: { bg: '#1C1917', primary: '#FACC15', accent: '#F472B6' } },
@@ -197,10 +199,8 @@ export const handdrawnExtra2Templates: Template[] = [
       // —— 墙面层：砖缝高光 + 喷漆云雾大色块（低透明度叠加）——
       { id: 'gf-seam-1', type: 'shape', shapeKind: 'rect', x: 26, y: 636, width: 1028, height: 6, fill: { $t: 'colors.primary' }, opacity: 0.06, zIndex: 1 },
       { id: 'gf-seam-2', type: 'shape', shapeKind: 'rect', x: 26, y: 966, width: 1028, height: 6, fill: { $t: 'colors.accent' }, opacity: 0.06, zIndex: 1 },
-      { id: 'gf-cloud-1', group: 'gf-cloud-', type: 'shape', shapeKind: 'circle', x: 40, y: 110, width: 430, height: 430, fill: { $t: 'colors.primary' }, opacity: 0.10, zIndex: 1, animation: { name: 'pulse', duration: 9000, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'gf-cloud-2', group: 'gf-cloud-', type: 'shape', shapeKind: 'circle', x: 560, y: 360, width: 490, height: 490, fill: { $t: 'colors.accent' }, opacity: 0.09, zIndex: 1, animation: { name: 'drift', duration: 16000, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'gf-cloud-3', group: 'gf-cloud-', type: 'shape', shapeKind: 'circle', x: 236, y: 896, width: 424, height: 424, fill: { $t: 'colors.primary' }, opacity: 0.07, zIndex: 1 },
       // —— 主标题：黑投影 + 黄漆双层，滴漆竖条从字脚下挂下来 ——
+      { id: 'wall', type: 'image', src: graffitiWallArt('#FACC15', '#F472B6'), objectFit: 'fill', x: 0, y: 0, width: 1080, height: 1350, zIndex: 1 },
       { id: 'crown', type: 'image', src: CROWN, objectFit: 'contain', x: 430, y: 110, width: 220, height: 150, rotation: -6, zIndex: 5, animation: { name: 'swing', duration: 3200, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'title-shadow', type: 'text', content: 'STREET\nMIND', fontFamily: { $t: 'fonts.heading' }, fontSize: 200, fontWeight: '900', color: 'rgba(0,0,0,0.85)', lineHeight: 1.05, letterSpacing: 6, x: 112, y: 302, width: 880, height: 460, zIndex: 2 },
       { id: 'title', type: 'text', content: 'STREET\nMIND', fontFamily: { $t: 'fonts.heading' }, fontSize: 200, fontWeight: '900', color: { $t: 'colors.primary' }, lineHeight: 1.05, letterSpacing: 6, x: 96, y: 288, width: 880, height: 460, zIndex: 3, animation: { name: 'zoomIn', duration: 700 }, editable: { content: true, fontSize: { type: 'range', min: 140, max: 240 }, position: true } },
@@ -222,7 +222,7 @@ export const handdrawnExtra2Templates: Template[] = [
       // —— 喷漆签名粗字 + 过喷碎点 ——
       { id: 'gf-sign', type: 'text', content: '墙在说话', fontFamily: { $t: 'fonts.hand' }, fontSize: 66, fontWeight: '700', color: { $t: 'colors.primary' }, letterSpacing: 4, rotation: -6, x: 316, y: 1140, width: 320, height: 96, zIndex: 5, animation: { name: 'inkReveal', duration: 1200, delay: 500 }, shadow: { offsetX: 5, offsetY: 6, blur: 0, color: 'rgba(0,0,0,0.65)' }, editable: { content: true } },
       ...gfSpecks([[992, 372, 18, 'colors.primary'], [64, 992, 13, 'colors.accent']] as [number, number, number, string][]),
-      { id: 'quote', type: 'text', content: '“城市是画布，想法是油漆。”', fontFamily: { $t: 'fonts.hand' }, fontSize: 44, fontWeight: '400', color: '#FFFFFF', opacity: 0.92, x: 96, y: 1060, width: 880, height: 70, zIndex: 4, animation: { name: 'fadeInUp', duration: 800, delay: 400 }, editable: { content: true } },
+      { id: 'quote', type: 'text', content: '“昨晚喷的，今早被太阳晒醒。”', fontFamily: { $t: 'fonts.hand' }, fontSize: 44, fontWeight: '400', color: '#FFFFFF', opacity: 0.92, x: 96, y: 1060, width: 880, height: 70, zIndex: 4, animation: { name: 'fadeInUp', duration: 800, delay: 400 }, editable: { content: true } },
       { id: 'footer', type: 'text', content: 'spraycan journal · wall 03', fontFamily: PENCIL, fontSize: 26, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.8, letterSpacing: 2, x: 96, y: 1240, width: 520, height: 36, zIndex: 4, editable: { content: true } }
     ]
   },
@@ -249,9 +249,9 @@ export const handdrawnExtra2Templates: Template[] = [
     elements: [
       { id: 'frame-outer', type: 'shape', shapeKind: 'rect', x: 36, y: 36, width: 1848, height: 1008, border: { color: { $t: 'colors.ink' }, width: 6 }, opacity: 0.85, zIndex: 5 },
       { id: 'frame-inner', type: 'shape', shapeKind: 'rect', x: 62, y: 62, width: 1796, height: 956, border: { color: { $t: 'colors.ink' }, width: 2, style: 'dashed' }, opacity: 0.5, zIndex: 5 },
+      { id: 'terrain', type: 'image', src: travelTerrainArt('#78350F', '#DC2626'), objectFit: 'fill', x: 0, y: 0, width: 1920, height: 1080, zIndex: 1 },
       { id: 'title', type: 'text', content: '滇西环线 · 七日', fontFamily: { $t: 'fonts.hand' }, fontSize: 92, fontWeight: '700', color: { $t: 'colors.ink' }, x: 120, y: 110, width: 900, height: 120, zIndex: 3, animation: { name: 'inkReveal', duration: 1100 }, editable: { content: true, position: true } },
       { id: 'sub', type: 'text', content: 'DAY 1 → DAY 7 · 大理 — 丽江 — 香格里拉', fontFamily: PENCIL, fontSize: 32, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 2, x: 120, y: 236, width: 1100, height: 46, zIndex: 3, editable: { content: true } },
-      { id: 'route', type: 'image', src: ROUTE_PATH, objectFit: 'contain', x: 380, y: 400, width: 1180, height: 500, zIndex: 2, animation: { name: 'inkReveal', duration: 1600, delay: 400 } },
       { id: 'compass', type: 'image', src: COMPASS, objectFit: 'contain', x: 1600, y: 120, width: 220, height: 220, zIndex: 4 },
       { id: 'pin-1', group: 'pin-', type: 'shape', shapeKind: 'circle', x: 404, y: 828, width: 34, height: 34, fill: { $t: 'colors.accent' }, border: { color: { $t: 'colors.ink' }, width: 4 }, zIndex: 3 },
       { id: 'pin-1-text', type: 'text', content: '大理 · 起点', fontFamily: { $t: 'fonts.hand' }, fontSize: 36, fontWeight: '400', color: { $t: 'colors.ink' }, x: 300, y: 880, width: 260, height: 48, zIndex: 3, editable: { content: true } },
@@ -261,98 +261,78 @@ export const handdrawnExtra2Templates: Template[] = [
       { id: 'pin-3-text', type: 'text', content: '虎跳峡', fontFamily: { $t: 'fonts.hand' }, fontSize: 36, fontWeight: '400', color: { $t: 'colors.ink' }, x: 1080, y: 690, width: 200, height: 48, zIndex: 3, editable: { content: true } },
       { id: 'x-mark', type: 'image', src: X_MARK, objectFit: 'contain', x: 1440, y: 470, width: 92, height: 92, zIndex: 3, animation: { name: 'zoomIn', duration: 500, delay: 1200 } },
       { id: 'dest-text', type: 'text', content: '丽江 · 终点', fontFamily: { $t: 'fonts.hand' }, fontSize: 42, fontWeight: '700', color: { $t: 'colors.accent' }, x: 1380, y: 566, width: 240, height: 56, zIndex: 3, editable: { content: true } },
-      { id: 'cloud', type: 'image', src: CLOUD, objectFit: 'contain', x: 1450, y: 880, width: 200, height: 130, opacity: 0.8, zIndex: 4, animation: { name: 'drift', duration: 18000, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'stamp', type: 'text', content: '· 手绘于归途火车上 ·', fontFamily: { $t: 'fonts.hand' }, fontSize: 30, fontWeight: '400', color: { $t: 'colors.ink' }, opacity: 0.6, x: 120, y: 960, width: 460, height: 44, zIndex: 3, editable: { content: true } }
     ]
   },
 
   // 4. 拍立得拼贴手账
   {
-    id: 'handdrawn-scrapbook', name: '拍立得拼贴手账 (1:1)', version: '1.0.0', category: 'handdrawn', tags: ['handdrawn', 'scrapbook', 'polaroid', 'photo', '1:1'],
-    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23fefce8"/><rect x="14" y="26" width="34" height="44" fill="%23ffffff" transform="rotate(-6 31 48)"/><rect x="19" y="31" width="24" height="26" fill="%23bae6fd"/><rect x="52" y="30" width="34" height="44" fill="%23ffffff" transform="rotate(6 69 52)"/><rect x="57" y="35" width="24" height="26" fill="%23fde68a"/></svg>',
+    id: 'handdrawn-scrapbook', name: '拍立得拼贴手账 (1:1)', version: '2.0.0', category: 'handdrawn', tags: ['handdrawn', 'scrapbook', 'polaroid', 'photo', '1:1'],
+    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23FEFCE8"/><g transform="rotate(-4 32 48)"><rect x="8" y="22" width="48" height="56" fill="%23FFFFFF" stroke="%23E5DCC4"/><rect x="12" y="26" width="40" height="38" fill="%237FB3C4"/><path d="M12 48 L26 34 L38 46 L52 40 L52 64 L12 64 Z" fill="%233E6350"/></g><g transform="rotate(3 72 62)"><rect x="50" y="38" width="44" height="52" fill="%23FFFFFF" stroke="%23E5DCC4"/><rect x="54" y="42" width="36" height="34" fill="%23F2B880"/><rect x="64" y="50" width="9" height="24" fill="%233E8E7A"/></g><text x="8" y="16" font-family="serif" font-size="11" font-weight="700" fill="%2344403C">我们的夏天</text></svg>',
     tokens: {
       colors: {
-        bg: { label: '纸色', default: '#FEFCE8', options: ['#FEFCE8', '#FFFDF5', '#F8FAFC', '#FFF1F2'] },
-        ink: { label: '笔色', default: '#44403C', options: ['#44403C', '#1C1917', '#57534E', '#334155'] },
-        accent: { label: '强调', default: '#E11D48', options: ['#E11D48', '#7C3AED', '#2563EB', '#059669', '#EA580C'] }
+        bg: { label: '纸色', default: '#FEFCE8', options: ['#FEFCE8', '#FFF8E8', '#FDF3DC', '#FFF6EC'] },
+        ink: { label: '笔色', default: '#44403C', options: ['#44403C', '#57534E', '#4A3A30', '#3E4A42'] },
+        accent: { label: '强调', default: '#C2183F', options: ['#C2183F', '#E11D48', '#B23A2E', '#C2410C'] }
       },
-      fonts: { hand: { label: '手写字', default: EN_HAND, options: [EN_HAND, CN_HAND, PENCIL] } }
+      fonts: { hand: fontTok('手写字', HAND, [HAND, CN_HAND, KAITI]) }
     },
     presets: [
-      { name: '奶油相册', colors: { bg: '#FEFCE8', ink: '#44403C', accent: '#E11D48' } },
-      { name: '雾蓝旅行', colors: { bg: '#F8FAFC', ink: '#334155', accent: '#2563EB' } },
-      { name: '粉格青春', colors: { bg: '#FFF1F2', ink: '#1C1917', accent: '#7C3AED' } },
-      { name: '森系胶片', colors: { bg: '#FFFDF5', ink: '#57534E', accent: '#059669' } }
+      { name: '奶油相册', colors: { bg: '#FEFCE8', ink: '#44403C', accent: '#C2183F' } },
+      { name: '暖黄手账', colors: { bg: '#FFF8E8', ink: '#57534E', accent: '#E11D48' } },
+      { name: '旧相纸', colors: { bg: '#FDF3DC', ink: '#4A3A30', accent: '#B23A2E' } },
+      { name: '夏日汽水', colors: { bg: '#FFF6EC', ink: '#3E4A42', accent: '#C2410C' } }
     ],
-    canvas: { virtualWidth: 1080, virtualHeight: 1080, defaultWidth: 1080, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' }, backgroundImage: dotPaper(1080, 1080, 44, 'rgba(70,60,40,0.10)') },
+    canvas: { virtualWidth: 1080, virtualHeight: 1080, defaultWidth: 1080, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'title', type: 'text', content: '我们的夏天', fontFamily: { $t: 'fonts.hand' }, fontSize: 88, fontWeight: '700', color: { $t: 'colors.ink' }, x: 90, y: 64, width: 640, height: 110, zIndex: 3, animation: { name: 'inkReveal', duration: 1000 }, editable: { content: true, position: true } },
-      { id: 'title-rule', type: 'image', src: QUILL, objectFit: 'contain', x: 100, y: 176, width: 460, height: 52, zIndex: 3, animation: { name: 'inkReveal', duration: 800, delay: 400 } },
-      { id: 'pola-a-frame', type: 'shape', shapeKind: 'rect', x: 120, y: 290, width: 390, height: 470, fill: '#FFFFFF', border: { color: 'rgba(0,0,0,0.12)', width: 2 }, rotation: -6, shadow: { offsetX: 8, offsetY: 12, blur: 18, color: 'rgba(0,0,0,0.18)' }, zIndex: 2 },
-      { id: 'pola-a-img', type: 'image', src: '/images/photo/summer-lake-330x330.jpg', objectFit: 'cover', x: 150, y: 320, width: 330, height: 330, rotation: -6, zIndex: 3, editable: { src: { type: 'upload' }, position: true, size: { type: 'scale', min: 0.5, max: 2 } } },
-      { id: 'pola-a-cap', type: 'text', content: '洱海边 · 第 3 天', fontFamily: { $t: 'fonts.hand' }, fontSize: 34, fontWeight: '400', color: { $t: 'colors.ink' }, textAlign: 'center', rotation: -6, x: 130, y: 672, width: 370, height: 48, zIndex: 3, editable: { content: true } },
-      { id: 'tape-a1', type: 'image', src: TAPE, objectFit: 'contain', x: 96, y: 268, width: 140, height: 48, rotation: -40, zIndex: 6 },
-      { id: 'tape-a2', type: 'image', src: TAPE, objectFit: 'contain', x: 428, y: 726, width: 140, height: 48, rotation: -40, zIndex: 6 },
-      { id: 'pola-b-frame', type: 'shape', shapeKind: 'rect', x: 566, y: 330, width: 390, height: 470, fill: '#FFFFFF', border: { color: 'rgba(0,0,0,0.12)', width: 2 }, rotation: 5, shadow: { offsetX: 8, offsetY: 12, blur: 18, color: 'rgba(0,0,0,0.18)' }, zIndex: 2 },
-      { id: 'pola-b-img', type: 'image', src: '/images/photo/summer-friends-330x330.jpg', objectFit: 'cover', x: 596, y: 360, width: 330, height: 330, rotation: 5, zIndex: 3, editable: { src: { type: 'upload' }, position: true, size: { type: 'scale', min: 0.5, max: 2 } } },
-      { id: 'pola-b-cap', type: 'text', content: '晚风与冰汽水肿', fontFamily: { $t: 'fonts.hand' }, fontSize: 34, fontWeight: '400', color: { $t: 'colors.ink' }, textAlign: 'center', rotation: 5, x: 576, y: 712, width: 370, height: 48, zIndex: 3, editable: { content: true } },
-      { id: 'tape-b1', type: 'image', src: TAPE, objectFit: 'contain', x: 556, y: 306, width: 140, height: 48, rotation: 34, zIndex: 6 },
-      { id: 'note', type: 'shape', shapeKind: 'rect', x: 800, y: 90, width: 210, height: 210, fill: '#FEF08A', rotation: 8, shadow: { offsetX: 4, offsetY: 6, blur: 10, color: 'rgba(0,0,0,0.12)' }, zIndex: 4 },
-      { id: 'note-text', type: 'text', content: '要常回头\n看看笑过的\n地方', fontFamily: { $t: 'fonts.hand' }, fontSize: 32, fontWeight: '400', color: '#713F12', lineHeight: 1.4, textAlign: 'center', rotation: 8, x: 818, y: 122, width: 176, height: 150, zIndex: 5, editable: { content: true } },
-      { id: 'heart', type: 'image', src: HEART, objectFit: 'contain', x: 86, y: 120, width: 96, height: 88, zIndex: 5, animation: { name: 'heartbeat', duration: 2200, iterationCount: 'infinite' } },
-      { id: 'star', group: 'star', type: 'image', src: STAR, objectFit: 'contain', x: 920, y: 860, width: 84, height: 84, zIndex: 5, animation: { name: 'twinkle', duration: 2800, iterationCount: 'infinite' } },
-      { id: 'footer', type: 'text', content: 'photo & memory · summer 2026', fontFamily: PENCIL, fontSize: 26, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 2, x: 120, y: 990, width: 560, height: 36, zIndex: 3, editable: { content: true } }
+      { id: 'collage', type: 'image', src: scrapbookArt(), objectFit: 'fill', x: 0, y: 0, width: 1080, height: 1080, zIndex: 1, animation: { name: 'fadeIn', duration: 1000 } },
+      { id: 'title', type: 'text', content: '我们的夏天', fontFamily: { $t: 'fonts.hand' }, fontSize: 96, fontWeight: '700', letterSpacing: 4, color: { $t: 'colors.ink' }, rotation: -2, x: 76, y: 64, width: 560, height: 134, zIndex: 5, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true } },
+      { id: 'pola-a-cap', type: 'text', content: '洱海边 · 第 3 天', fontFamily: { $t: 'fonts.hand' }, fontSize: 42, textAlign: 'center', color: { $t: 'colors.ink' }, rotation: -4, x: 96, y: 716, width: 440, height: 60, zIndex: 5, editable: { content: true } },
+      { id: 'pola-b-cap', type: 'text', content: '晚风与冰汽水', fontFamily: { $t: 'fonts.hand' }, fontSize: 42, textAlign: 'center', color: { $t: 'colors.ink' }, rotation: 3, x: 548, y: 856, width: 420, height: 60, zIndex: 5, editable: { content: true } },
+      { id: 'note-text', type: 'text', content: '要常回头\n看看笑过的地方', fontFamily: { $t: 'fonts.hand' }, fontSize: 36, lineHeight: 1.45, color: { $t: 'colors.ink' }, rotation: -3, x: 110, y: 906, width: 272, height: 116, zIndex: 5, editable: { content: true } },
+      { id: 'footer', type: 'text', content: 'summer 2026 · 未完待续', fontFamily: { $t: 'fonts.hand' }, fontSize: 30, letterSpacing: 2, textAlign: 'right', color: { $t: 'colors.accent' }, x: 560, y: 1004, width: 440, height: 44, zIndex: 5, editable: { content: true } }
     ]
   },
-
-  // 5. 手绘本月书单
   {
-    id: 'handdrawn-book-list', name: '手绘本月书单 (9:16)', version: '1.0.0', category: 'handdrawn', tags: ['handdrawn', 'book', 'reading', 'list', '9:16'],
-    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="178" viewBox="0 0 100 178"><rect width="100" height="178" fill="%23fff7ed"/><rect x="16" y="52" width="10" height="34" fill="%23dc2626"/><rect x="28" y="52" width="10" height="34" fill="%232563eb"/><rect x="40" y="52" width="10" height="34" fill="%23059669"/><line x1="58" y1="60" x2="86" y2="60" stroke="%2392400e" stroke-width="3"/><line x1="58" y1="72" x2="80" y2="72" stroke="%2392400e" stroke-width="2"/></svg>',
+    id: 'handdrawn-book-list', name: '手绘本月书单 (9:16)', version: '2.0.0', category: 'handdrawn', tags: ['handdrawn', 'book', 'reading', 'list', '9:16'],
+    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="90" height="160" viewBox="0 0 90 160"><rect width="90" height="160" fill="%23FFF7ED"/><rect x="8" y="34" width="74" height="66" fill="%23A9714B"/><rect x="13" y="40" width="8" height="24" fill="%23C75146"/><rect x="23" y="38" width="8" height="26" fill="%233E6B8E"/><rect x="33" y="41" width="8" height="23" fill="%234A7A5C"/><rect x="52" y="40" width="8" height="24" fill="%23D9A441"/><rect x="62" y="38" width="8" height="26" fill="%237A5A8E"/><rect x="13" y="72" width="8" height="24" fill="%232E6B6B"/><rect x="25" y="74" width="8" height="22" fill="%23B85C38"/><rect x="45" y="72" width="8" height="24" fill="%23A63A5C"/><rect x="8" y="108" width="74" height="42" fill="%23FFFDF6"/><text x="8" y="26" font-family="serif" font-size="13" font-weight="700" fill="%237C2D12">五月书单</text></svg>',
     tokens: {
       colors: {
-        bg: { label: '纸色', default: '#FFF7ED', options: ['#FFF7ED', '#FFFBEB', '#FEFCE8', '#F8FAFC'] },
-        ink: { label: '笔色', default: '#7C2D12', options: ['#7C2D12', '#44403C', '#1E293B', '#57534E'] },
-        accent: { label: '强调', default: '#EA580C', options: ['#EA580C', '#B45309', '#BE123C', '#7C3AED'] },
-        sp1: { label: '书脊一', default: '#DC2626', options: ['#DC2626', '#B91C1C', '#9F1239', '#6D28D9'] },
-        sp2: { label: '书脊二', default: '#2563EB', options: ['#2563EB', '#1D4ED8', '#4338CA', '#2563EB'] },
-        sp3: { label: '书脊三', default: '#059669', options: ['#059669', '#15803D', '#0F766E', '#0D9488'] },
-        sp4: { label: '书脊四', default: '#7C3AED', options: ['#7C3AED', '#78350F', '#7E22CE', '#DB2777'] }
+        bg: { label: '纸色', default: '#FFF7ED', options: ['#FFF7ED', '#FFFBEB', '#FFF3E0', '#FEF6E8'] },
+        ink: { label: '笔色', default: '#5C3317', options: ['#5C3317', '#7C2D12', '#4A3A30', '#6B4226'] },
+        accent: { label: '强调', default: '#C2410C', options: ['#C2410C', '#EA580C', '#B45309', '#9C3A32'] }
       },
-      fonts: HAND_FONTS
+      fonts: { hand: fontTok('手写字', HAND, [HAND, CN_HAND, KAITI]) }
     },
     presets: [
-      { name: '暖橙书房', colors: { bg: '#FFF7ED', ink: '#7C2D12', accent: '#EA580C', sp1: '#DC2626', sp2: '#2563EB', sp3: '#059669', sp4: '#7C3AED' } },
-      { name: '焦糖复古', colors: { bg: '#FFFBEB', ink: '#44403C', accent: '#B45309', sp1: '#B91C1C', sp2: '#1D4ED8', sp3: '#15803D', sp4: '#78350F' } },
-      { name: '玫瑰藏书', colors: { bg: '#FEFCE8', ink: '#1E293B', accent: '#BE123C', sp1: '#9F1239', sp2: '#4338CA', sp3: '#0F766E', sp4: '#7E22CE' } },
-      { name: '紫调夜读', colors: { bg: '#F8FAFC', ink: '#57534E', accent: '#7C3AED', sp1: '#6D28D9', sp2: '#2563EB', sp3: '#0D9488', sp4: '#DB2777' } }
+      { name: '暖橙书房', colors: { bg: '#FFF7ED', ink: '#5C3317', accent: '#C2410C' } },
+      { name: '焦糖复古', colors: { bg: '#FFFBEB', ink: '#7C2D12', accent: '#EA580C' } },
+      { name: '旧书纸', colors: { bg: '#FFF3E0', ink: '#4A3A30', accent: '#B45309' } },
+      { name: '陶土书脊', colors: { bg: '#FEF6E8', ink: '#6B4226', accent: '#9C3A32' } }
     ],
-    canvas: { virtualWidth: 1080, virtualHeight: 1920, defaultWidth: 1080, defaultHeight: 1920, backgroundColor: { $t: 'colors.bg' }, backgroundImage: dotPaper(1080, 1920, 46, 'rgba(124,45,18,0.10)') },
+    canvas: { virtualWidth: 1080, virtualHeight: 1920, defaultWidth: 1080, defaultHeight: 1920, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'frame', type: 'shape', shapeKind: 'rect', x: 56, y: 100, width: 968, height: 1720, border: { color: { $t: 'colors.ink' }, width: 3, style: 'dashed' }, borderRadius: 20, opacity: 0.5, zIndex: 1 },
-      { id: 'title', type: 'text', content: '五月 · 书单', fontFamily: { $t: 'fonts.hand' }, fontSize: 110, fontWeight: '700', color: { $t: 'colors.ink' }, x: 120, y: 190, width: 800, height: 150, zIndex: 3, animation: { name: 'inkReveal', duration: 1100 }, editable: { content: true, position: true } },
-      { id: 'sub', type: 'text', content: 'READ 5 · DONE 5', fontFamily: PENCIL, fontSize: 32, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 5, x: 126, y: 352, width: 600, height: 44, zIndex: 3, editable: { content: true } },
-      { id: 'underline', type: 'image', src: QUILL, objectFit: 'contain', x: 128, y: 410, width: 480, height: 50, zIndex: 3, animation: { name: 'inkReveal', duration: 800, delay: 500 } },
-      { id: 'spine-1', group: 'spine-', type: 'shape', shapeKind: 'rect', x: 130, y: 560, width: 64, height: 180, fill: { $t: 'colors.sp1' }, borderRadius: 8, rotation: -2, zIndex: 2 },
-      { id: 'book-1', type: 'text', content: '《百年孤独》 · 马尔克斯', fontFamily: { $t: 'fonts.hand' }, fontSize: 46, fontWeight: '400', color: { $t: 'colors.ink' }, x: 240, y: 590, width: 640, height: 60, zIndex: 3, editable: { content: true } },
-      { id: 'rate-1', type: 'text', content: '★★★★★', fontFamily: EN_HAND, fontSize: 40, color: { $t: 'colors.accent' }, x: 240, y: 668, width: 320, height: 52, zIndex: 3 },
-      { id: 'spine-2', group: 'spine-', type: 'shape', shapeKind: 'rect', x: 130, y: 810, width: 64, height: 180, fill: { $t: 'colors.sp2' }, borderRadius: 8, rotation: 2, zIndex: 2 },
-      { id: 'book-2', type: 'text', content: '《小王子》 · 圣埃克苏佩里', fontFamily: { $t: 'fonts.hand' }, fontSize: 46, fontWeight: '400', color: { $t: 'colors.ink' }, x: 240, y: 840, width: 640, height: 60, zIndex: 3, editable: { content: true } },
-      { id: 'rate-2', type: 'text', content: '★★★★☆', fontFamily: EN_HAND, fontSize: 40, color: { $t: 'colors.accent' }, x: 240, y: 918, width: 320, height: 52, zIndex: 3 },
-      { id: 'spine-3', group: 'spine-', type: 'shape', shapeKind: 'rect', x: 130, y: 1060, width: 64, height: 180, fill: { $t: 'colors.sp3' }, borderRadius: 8, rotation: -2, zIndex: 2 },
-      { id: 'book-3', type: 'text', content: '《人类简史》 · 尤瓦尔·赫拉利', fontFamily: { $t: 'fonts.hand' }, fontSize: 46, fontWeight: '400', color: { $t: 'colors.ink' }, x: 240, y: 1090, width: 700, height: 60, zIndex: 3, editable: { content: true } },
-      { id: 'rate-3', type: 'text', content: '★★★★☆', fontFamily: EN_HAND, fontSize: 40, color: { $t: 'colors.accent' }, x: 240, y: 1168, width: 320, height: 52, zIndex: 3 },
-      { id: 'spine-4', group: 'spine-', type: 'shape', shapeKind: 'rect', x: 130, y: 1310, width: 64, height: 180, fill: { $t: 'colors.sp4' }, borderRadius: 8, rotation: 2, zIndex: 2 },
-      { id: 'book-4', type: 'text', content: '《月亮与六便士》 · 毛姆', fontFamily: { $t: 'fonts.hand' }, fontSize: 46, fontWeight: '400', color: { $t: 'colors.ink' }, x: 240, y: 1340, width: 640, height: 60, zIndex: 3, editable: { content: true } },
-      { id: 'rate-4', type: 'text', content: '★★★★★', fontFamily: EN_HAND, fontSize: 40, color: { $t: 'colors.accent' }, x: 240, y: 1418, width: 320, height: 52, zIndex: 3 },
-      { id: 'spine-5', group: 'spine-', type: 'shape', shapeKind: 'rect', x: 130, y: 1560, width: 64, height: 180, fill: { $t: 'colors.accent' }, borderRadius: 8, rotation: -2, zIndex: 2 },
-      { id: 'book-5', type: 'text', content: '《瓦尔登湖》 · 梭罗', fontFamily: { $t: 'fonts.hand' }, fontSize: 46, fontWeight: '400', color: { $t: 'colors.ink' }, x: 240, y: 1590, width: 640, height: 60, zIndex: 3, editable: { content: true } },
-      { id: 'rate-5', type: 'text', content: '★★★☆☆', fontFamily: EN_HAND, fontSize: 40, color: { $t: 'colors.accent' }, x: 240, y: 1668, width: 320, height: 52, zIndex: 3 },
-      { id: 'pen', type: 'image', src: PEN, objectFit: 'contain', x: 872, y: 1600, width: 88, height: 210, rotation: 18, zIndex: 4 },
-      { id: 'footer', type: 'text', content: 'next: 海浪与灯塔', fontFamily: PENCIL, fontSize: 28, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.5, x: 130, y: 1800, width: 480, height: 38, zIndex: 3, editable: { content: true } }
+      { id: 'shelf', type: 'image', src: bookListArt(), objectFit: 'fill', x: 0, y: 0, width: 1080, height: 1920, zIndex: 1, animation: { name: 'fadeIn', duration: 1000 } },
+      { id: 'title', type: 'text', content: '五月 · 书单', fontFamily: { $t: 'fonts.hand' }, fontSize: 116, fontWeight: '700', letterSpacing: 4, color: { $t: 'colors.ink' }, x: 84, y: 84, width: 720, height: 160, zIndex: 5, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true } },
+      { id: 'sub', type: 'text', content: '读完五本，猫陪了全程', fontFamily: { $t: 'fonts.hand' }, fontSize: 44, color: { $t: 'colors.accent' }, x: 88, y: 256, width: 640, height: 62, zIndex: 5, editable: { content: true } },
+      { id: 'num-1', type: 'text', content: '1', fontFamily: { $t: 'fonts.hand' }, fontSize: 36, fontWeight: '700', textAlign: 'center', color: { $t: 'colors.accent' }, x: 125, y: 1332, width: 50, height: 50, zIndex: 5 },
+      { id: 'book-1', type: 'text', content: '《百年孤独》·马尔克斯', fontFamily: { $t: 'fonts.hand' }, fontSize: 42, fontWeight: '700', color: { $t: 'colors.ink' }, x: 206, y: 1334, width: 520, height: 64, zIndex: 5, editable: { content: true } },
+      { id: 'note-1', type: 'text', content: '合上书缓了很久', fontFamily: { $t: 'fonts.hand' }, fontSize: 34, textAlign: 'right', color: { $t: 'colors.accent' }, x: 664, y: 1342, width: 280, height: 54, zIndex: 5, editable: { content: true } },
+      { id: 'num-2', type: 'text', content: '2', fontFamily: { $t: 'fonts.hand' }, fontSize: 36, fontWeight: '700', textAlign: 'center', color: { $t: 'colors.accent' }, x: 125, y: 1428, width: 50, height: 50, zIndex: 5 },
+      { id: 'book-2', type: 'text', content: '《小王子》·圣埃克苏佩里', fontFamily: { $t: 'fonts.hand' }, fontSize: 42, fontWeight: '700', color: { $t: 'colors.ink' }, x: 206, y: 1430, width: 540, height: 64, zIndex: 5, editable: { content: true } },
+      { id: 'note-2', type: 'text', content: '大人才该重读', fontFamily: { $t: 'fonts.hand' }, fontSize: 34, textAlign: 'right', color: { $t: 'colors.accent' }, x: 664, y: 1438, width: 280, height: 54, zIndex: 5, editable: { content: true } },
+      { id: 'num-3', type: 'text', content: '3', fontFamily: { $t: 'fonts.hand' }, fontSize: 36, fontWeight: '700', textAlign: 'center', color: { $t: 'colors.accent' }, x: 125, y: 1524, width: 50, height: 50, zIndex: 5 },
+      { id: 'book-3', type: 'text', content: '《人类简史》·赫拉利', fontFamily: { $t: 'fonts.hand' }, fontSize: 42, fontWeight: '700', color: { $t: 'colors.ink' }, x: 206, y: 1526, width: 560, height: 64, zIndex: 5, editable: { content: true } },
+      { id: 'note-3', type: 'text', content: '故事讲得真好', fontFamily: { $t: 'fonts.hand' }, fontSize: 34, textAlign: 'right', color: { $t: 'colors.accent' }, x: 664, y: 1534, width: 280, height: 54, zIndex: 5, editable: { content: true } },
+      { id: 'num-4', type: 'text', content: '4', fontFamily: { $t: 'fonts.hand' }, fontSize: 36, fontWeight: '700', textAlign: 'center', color: { $t: 'colors.accent' }, x: 125, y: 1620, width: 50, height: 50, zIndex: 5 },
+      { id: 'book-4', type: 'text', content: '《月亮与六便士》·毛姆', fontFamily: { $t: 'fonts.hand' }, fontSize: 42, fontWeight: '700', color: { $t: 'colors.ink' }, x: 206, y: 1622, width: 540, height: 64, zIndex: 5, editable: { content: true } },
+      { id: 'note-4', type: 'text', content: '读完想去画画', fontFamily: { $t: 'fonts.hand' }, fontSize: 34, textAlign: 'right', color: { $t: 'colors.accent' }, x: 664, y: 1630, width: 280, height: 54, zIndex: 5, editable: { content: true } },
+      { id: 'num-5', type: 'text', content: '5', fontFamily: { $t: 'fonts.hand' }, fontSize: 36, fontWeight: '700', textAlign: 'center', color: { $t: 'colors.accent' }, x: 125, y: 1716, width: 50, height: 50, zIndex: 5 },
+      { id: 'book-5', type: 'text', content: '《瓦尔登湖》·梭罗', fontFamily: { $t: 'fonts.hand' }, fontSize: 42, fontWeight: '700', color: { $t: 'colors.ink' }, x: 206, y: 1718, width: 520, height: 64, zIndex: 5, editable: { content: true } },
+      { id: 'note-5', type: 'text', content: '睡前读两页', fontFamily: { $t: 'fonts.hand' }, fontSize: 34, textAlign: 'right', color: { $t: 'colors.accent' }, x: 664, y: 1726, width: 280, height: 54, zIndex: 5, editable: { content: true } },
+      { id: 'footer', type: 'text', content: '六月想读：海浪与灯塔', fontFamily: { $t: 'fonts.hand' }, fontSize: 38, letterSpacing: 2, color: { $t: 'colors.ink' }, opacity: 0.75, x: 84, y: 1816, width: 560, height: 56, zIndex: 5, editable: { content: true } }
     ]
   },
-
   // 6. 手绘收支记账本
   {
     id: 'handdrawn-budget', name: '手绘收支记账本 (4:5)', version: '1.0.0', category: 'handdrawn', tags: ['handdrawn', 'budget', 'finance', 'chart', '4:5'],
@@ -377,7 +357,7 @@ export const handdrawnExtra2Templates: Template[] = [
     elements: [
       { id: 'title', type: 'text', content: '六月记账本', fontFamily: { $t: 'fonts.hand' }, fontSize: 96, fontWeight: '700', color: { $t: 'colors.ink' }, x: 130, y: 90, width: 640, height: 130, zIndex: 3, animation: { name: 'inkReveal', duration: 1000 }, editable: { content: true, position: true } },
       { id: 'sub', type: 'text', content: 'JUNE LEDGER · 收支两讫', fontFamily: PENCIL, fontSize: 28, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 3, x: 130, y: 226, width: 620, height: 40, zIndex: 3, editable: { content: true } },
-      { id: 'env', type: 'image', src: ENVELOPE, objectFit: 'contain', x: 850, y: 110, width: 160, height: 112, rotation: 8, zIndex: 5, animation: { name: 'float', duration: 4200, iterationCount: 'infinite' } },
+      { id: 'env', type: 'image', src: budgetJarArt('#0F172A', '#0F766E'), objectFit: 'fill', x: 716, y: 1024, width: 330, height: 275, zIndex: 3 },
       { id: 'in-h', type: 'text', content: '↓ 收入 INCOME', fontFamily: { $t: 'fonts.hand' }, fontSize: 44, fontWeight: '700', color: { $t: 'colors.in' }, x: 130, y: 320, width: 380, height: 56, zIndex: 3, editable: { content: true } },
       { id: 'in-1', type: 'text', content: '工资 ······ 12,000', fontFamily: PENCIL, fontSize: 34, color: { $t: 'colors.ink' }, x: 130, y: 396, width: 380, height: 44, zIndex: 3, editable: { content: true } },
       { id: 'in-2', type: 'text', content: '稿费 ·········· 800', fontFamily: PENCIL, fontSize: 34, color: { $t: 'colors.ink' }, x: 130, y: 452, width: 380, height: 44, zIndex: 3, editable: { content: true } },
@@ -392,9 +372,9 @@ export const handdrawnExtra2Templates: Template[] = [
       { id: 'bar-3', group: 'bar-', type: 'shape', shapeKind: 'rect', x: 450, y: 830, width: 76, height: 120, fill: { $t: 'colors.accent' }, borderRadius: 10, opacity: 0.85, zIndex: 2, animation: { name: 'fadeInUp', duration: 600, delay: 600 } },
       { id: 'bar-4', group: 'bar-', type: 'shape', shapeKind: 'rect', x: 590, y: 776, width: 76, height: 174, fill: { $t: 'colors.out' }, borderRadius: 10, opacity: 0.85, zIndex: 2, animation: { name: 'fadeInUp', duration: 600, delay: 800 } },
       { id: 'baseline', type: 'shape', shapeKind: 'line', x: 130, y: 950, width: 820, height: 5, fill: { $t: 'colors.ink' }, zIndex: 2 },
-      { id: 'bar-labels', type: 'text', content: 'W1            W2            W3            W4', fontFamily: PENCIL, fontSize: 26, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.6, x: 158, y: 966, width: 560, height: 34, zIndex: 3 },
+      { id: 'bar-labels', type: 'text', content: 'W1          W2          W3          W4', fontFamily: PENCIL, fontSize: 26, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.6, x: 178, y: 966, width: 640, height: 34, zIndex: 3 },
       { id: 'save-hl', type: 'shape', shapeKind: 'rect', x: 130, y: 1060, width: 560, height: 84, fill: 'rgba(21,128,61,0.12)', borderRadius: 12, rotation: -1, zIndex: 1 },
-      { id: 'save-text', type: 'text', content: '本月结余 +9,196 ↑ 攒下一半自由', fontFamily: { $t: 'fonts.hand' }, fontSize: 44, fontWeight: '700', color: { $t: 'colors.in' }, rotation: -1, x: 150, y: 1076, width: 660, height: 56, zIndex: 3, animation: { name: 'zoomIn', duration: 600, delay: 900 }, editable: { content: true } },
+      { id: 'save-text', type: 'text', content: '本月结余 +9,196 ↑ 攒下一半自由', fontFamily: { $t: 'fonts.hand' }, fontSize: 38, fontWeight: '700', color: { $t: 'colors.in' }, rotation: -1, x: 150, y: 1076, width: 660, height: 56, zIndex: 3, animation: { name: 'zoomIn', duration: 600, delay: 900 }, editable: { content: true } },
       { id: 'footer', type: 'text', content: 'coin journal · p.06', fontFamily: PENCIL, fontSize: 24, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.45, x: 130, y: 1250, width: 400, height: 34, zIndex: 3, editable: { content: true } }
     ]
   },
@@ -409,7 +389,7 @@ export const handdrawnExtra2Templates: Template[] = [
         ink: { label: '笔色', default: '#1C1917', options: ['#1C1917', '#292524', '#0F172A', '#44403C'] },
         accent: { label: '强调', default: '#EA580C', options: ['#EA580C', '#DC2626', '#059669', '#2563EB', '#7C3AED'] }
       },
-      fonts: { heading: { label: '大标题', default: 'Impact, Haettenschweiler, sans-serif', options: ['Impact, Haettenschweiler, sans-serif', 'Arial Black, sans-serif', EN_HAND] }, hand: { label: '手写字', default: CN_HAND, options: [CN_HAND, EN_HAND, 'STKaiti, KaiTi, "Kaiti SC", serif'] } }
+      fonts: { heading: fontTok('大标题', 'Impact, Haettenschweiler, sans-serif', ['Impact, Haettenschweiler, sans-serif', 'Arial Black, sans-serif', EN_HAND]), hand: fontTok('手写字', CN_HAND, [CN_HAND, EN_HAND, KAITI]) }
     },
     presets: [
       { name: '燃脂橙', colors: { bg: '#FAFAF9', ink: '#1C1917', accent: '#EA580C' } },
@@ -419,10 +399,10 @@ export const handdrawnExtra2Templates: Template[] = [
     ],
     canvas: { virtualWidth: 1080, virtualHeight: 1920, defaultWidth: 1080, defaultHeight: 1920, backgroundColor: { $t: 'colors.bg' }, backgroundImage: gridPaper(1080, 1920, 60, 'rgba(28,25,23,0.06)') },
     elements: [
-      { id: 'barbell', type: 'image', src: BARBELL, objectFit: 'contain', x: 400, y: 120, width: 280, height: 180, zIndex: 4, animation: { name: 'bounce', duration: 2600, iterationCount: 'infinite' } },
+      { id: 'barbell', type: 'image', src: workoutRackArt('#1C1917', '#EA580C'), objectFit: 'fill', x: 160, y: 28, width: 760, height: 300, zIndex: 2 },
       { id: 'title', type: 'text', content: 'LEG DAY', fontFamily: { $t: 'fonts.heading' }, fontSize: 150, fontWeight: '900', color: { $t: 'colors.ink' }, letterSpacing: 6, x: 110, y: 330, width: 860, height: 170, textAlign: 'center', zIndex: 3, animation: { name: 'zoomIn', duration: 600 }, editable: { content: true, fontSize: { type: 'range', min: 100, max: 180 }, position: true } },
       { id: 'title-hl', type: 'shape', shapeKind: 'rect', x: 300, y: 470, width: 480, height: 26, fill: { $t: 'colors.accent' }, opacity: 0.9, rotation: -1, borderRadius: 8, zIndex: 2 },
-      { id: 'sub', type: 'text', content: '腿部训练 · 第 8 周 · 状态满格', fontFamily: PENCIL, fontSize: 30, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 2, x: 130, y: 520, width: 820, height: 44, textAlign: 'center', zIndex: 3, editable: { content: true } },
+      { id: 'sub', type: 'text', content: '腿部训练 · 第 8 周 · 深蹲日，腿先投降', fontFamily: PENCIL, fontSize: 30, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 2, x: 130, y: 520, width: 820, height: 44, textAlign: 'center', zIndex: 3, editable: { content: true } },
       { id: 'ex-1', type: 'text', content: '深蹲 4×12', fontFamily: { $t: 'fonts.hand' }, fontSize: 52, fontWeight: '700', color: { $t: 'colors.ink' }, x: 130, y: 660, width: 500, height: 64, zIndex: 3, editable: { content: true } },
       { id: 'e1-b1', group: 'e1-b', type: 'shape', shapeKind: 'rect', x: 720, y: 664, width: 58, height: 58, fill: { $t: 'colors.accent' }, borderRadius: 12, zIndex: 2 },
       { id: 'e1-b2', group: 'e1-b', type: 'shape', shapeKind: 'rect', x: 812, y: 664, width: 58, height: 58, fill: { $t: 'colors.accent' }, borderRadius: 12, zIndex: 2 },
@@ -442,7 +422,7 @@ export const handdrawnExtra2Templates: Template[] = [
       { id: 'prog-label', type: 'text', content: '本周完成度 70%', fontFamily: PENCIL, fontSize: 30, fontWeight: '700', color: { $t: 'colors.ink' }, x: 130, y: 1240, width: 460, height: 42, zIndex: 3, editable: { content: true } },
       { id: 'prog-track', type: 'shape', shapeKind: 'rect', x: 140, y: 1300, width: 800, height: 28, border: { color: { $t: 'colors.ink' }, width: 4 }, borderRadius: 14, zIndex: 2 },
       { id: 'prog-fill', type: 'shape', shapeKind: 'rect', x: 148, y: 1306, width: 552, height: 16, fill: { $t: 'colors.accent' }, borderRadius: 8, zIndex: 3, animation: { name: 'slideInLeft', duration: 900, delay: 400 } },
-      { id: 'quote', type: 'text', content: '“别和理想中的自己比，\n和昨天的自己比。”', fontFamily: { $t: 'fonts.hand' }, fontSize: 40, fontWeight: '400', color: { $t: 'colors.ink' }, lineHeight: 1.5, opacity: 0.85, x: 130, y: 1450, width: 700, height: 140, zIndex: 3, animation: { name: 'fadeIn', duration: 900, delay: 600 }, editable: { content: true } },
+      { id: 'quote', type: 'text', content: '“第三组腿在抖，\n那就对了。”', fontFamily: { $t: 'fonts.hand' }, fontSize: 40, fontWeight: '400', color: { $t: 'colors.ink' }, lineHeight: 1.5, opacity: 0.85, x: 130, y: 1450, width: 700, height: 140, zIndex: 3, animation: { name: 'fadeIn', duration: 900, delay: 600 }, editable: { content: true } },
       { id: 'footer', type: 'text', content: 'sweat journal · week 08', fontFamily: PENCIL, fontSize: 26, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.45, x: 130, y: 1780, width: 500, height: 36, zIndex: 3, editable: { content: true } }
     ]
   },
@@ -491,6 +471,7 @@ export const handdrawnExtra2Templates: Template[] = [
       { id: 'dot-6', group: 'dot-', type: 'shape', shapeKind: 'circle', x: 517, y: 688, width: 44, height: 44, fill: { $t: 'colors.tired' }, zIndex: 4, animation: { name: 'zoomIn', duration: 400, delay: 1050 } },
       { id: 'dot-7', group: 'dot-', type: 'shape', shapeKind: 'circle', x: 740, y: 608, width: 44, height: 44, fill: { $t: 'colors.calm' }, zIndex: 4, animation: { name: 'zoomIn', duration: 400, delay: 1200 } },
       { id: 'dot-8', group: 'dot-', type: 'shape', shapeKind: 'circle', x: 854, y: 768, width: 44, height: 44, fill: { $t: 'colors.focus' }, zIndex: 4, animation: { name: 'zoomIn', duration: 400, delay: 1350 } },
+      { id: 'faces', type: 'image', src: moodFacesArt('#57534E'), objectFit: 'fill', x: 150, y: 430, width: 800, height: 400, zIndex: 5 },
       { id: 'lg-1', group: 'lg-', type: 'shape', shapeKind: 'circle', x: 130, y: 920, width: 30, height: 30, fill: { $t: 'colors.happy' }, zIndex: 3 },
       { id: 'lg-1t', type: 'text', content: '开心', fontFamily: { $t: 'fonts.hand' }, fontSize: 30, color: { $t: 'colors.ink' }, x: 170, y: 918, width: 90, height: 36, zIndex: 3, editable: { content: true } },
       { id: 'lg-2', group: 'lg-', type: 'shape', shapeKind: 'circle', x: 300, y: 920, width: 30, height: 30, fill: { $t: 'colors.calm' }, zIndex: 3 },
@@ -501,7 +482,7 @@ export const handdrawnExtra2Templates: Template[] = [
       { id: 'lg-4t', type: 'text', content: '感恩', fontFamily: { $t: 'fonts.hand' }, fontSize: 30, color: { $t: 'colors.ink' }, x: 680, y: 918, width: 90, height: 36, zIndex: 3, editable: { content: true } },
       { id: 'lg-5', group: 'lg-', type: 'shape', shapeKind: 'circle', x: 810, y: 920, width: 30, height: 30, fill: { $t: 'colors.tired' }, zIndex: 3 },
       { id: 'lg-5t', type: 'text', content: '疲惫', fontFamily: { $t: 'fonts.hand' }, fontSize: 30, color: { $t: 'colors.ink' }, x: 850, y: 918, width: 90, height: 36, zIndex: 3, editable: { content: true } },
-      { id: 'footer', type: 'text', content: 'feelings are weather, you are the sky.', fontFamily: PENCIL, fontSize: 26, fontWeight: '700', color: { $t: 'colors.accent' }, x: 150, y: 1004, width: 700, height: 36, zIndex: 3, editable: { content: true } }
+      { id: 'footer', type: 'text', content: '周四下雨，心情也跟着潮了一点。', fontFamily: PENCIL, fontSize: 26, fontWeight: '700', color: { $t: 'colors.accent' }, x: 150, y: 1004, width: 700, height: 36, zIndex: 3, editable: { content: true } }
     ]
   },
 
@@ -554,47 +535,31 @@ export const handdrawnExtra2Templates: Template[] = [
 
   // 10. 手绘单词记忆卡
   {
-    id: 'handdrawn-word-note', name: '手绘单词记忆卡 (4:5)', version: '1.0.0', category: 'handdrawn', tags: ['handdrawn', 'word', 'vocabulary', 'study', '4:5'],
-    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="125" viewBox="0 0 100 125"><rect width="100" height="125" fill="%23fefce8"/><g stroke="%232563eb" stroke-width="1" opacity="0.12"><line x1="0" y1="25" x2="100" y2="25"/><line x1="0" y1="50" x2="100" y2="50"/><line x1="25" y1="0" x2="25" y2="125"/><line x1="50" y1="0" x2="50" y2="125"/><line x1="75" y1="0" x2="75" y2="125"/></g><text x="14" y="48" font-size="16" font-family="Georgia" fill="%23292524">seren-</text><rect x="14" y="58" width="56" height="8" fill="%23fde047"/></svg>',
+    id: 'handdrawn-word-note', name: '手绘单词记忆卡 (4:5)', version: '2.0.0', category: 'handdrawn', tags: ['handdrawn', 'word', 'vocabulary', 'study', '4:5'],
+    thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="108" height="135" viewBox="0 0 108 135"><rect width="108" height="135" fill="%23FEFCE8"/><path d="M0 84 Q36 66 72 80 Q92 88 108 80 L108 135 L0 135 Z" fill="%238FBF8A"/><rect x="74" y="52" width="20" height="34" fill="%23C75146"/><circle cx="34" cy="104" r="11" fill="%234A4238"/><path d="M24 96 L26 84 L34 92 L42 84 L44 96 Z" fill="%234A4238"/><text x="8" y="34" font-family="serif" font-size="12" font-weight="700" fill="%23292524">serendipity</text></svg>',
     tokens: {
       colors: {
-        bg: { label: '纸色', default: '#FEFCE8', options: ['#FEFCE8', '#FFFBEB', '#F8FAFC', '#F0FDFA'] },
-        ink: { label: '笔色', default: '#292524', options: ['#292524', '#1E293B', '#44403C', '#0F172A'] },
-        accent: { label: '强调', default: '#CA8A04', options: ['#CA8A04', '#2563EB', '#DB2777', '#059669'] }
+        bg: { label: '纸色', default: '#FEFCE8', options: ['#FEFCE8', '#FFFBEB', '#FFF8E0', '#FDF6DC'] },
+        ink: { label: '笔色', default: '#292524', options: ['#292524', '#44403C', '#3E3A34', '#4A3A30'] },
+        accent: { label: '强调', default: '#B45309', options: ['#B45309', '#C2410C', '#9C6B1E', '#A63A2E'] }
       },
-      fonts: { serif: { label: '单词体', default: 'Didot, "Bodoni MT", Georgia, serif', options: ['Didot, "Bodoni MT", Georgia, serif', 'Helvetica, Arial, sans-serif', EN_HAND] } }
+      fonts: { serif: fontTok('单词体', SERIF, [SERIF, HAND]), hand: fontTok('手写字', HAND, [HAND, CN_HAND]) }
     },
     presets: [
-      { name: '荧光黄笔记', colors: { bg: '#FEFCE8', ink: '#292524', accent: '#CA8A04' } },
-      { name: '蓝黑墨水', colors: { bg: '#F8FAFC', ink: '#0F172A', accent: '#2563EB' } },
-      { name: '桃气少女', colors: { bg: '#FFFBEB', ink: '#44403C', accent: '#DB2777' } },
-      { name: '薄荷词根', colors: { bg: '#F0FDFA', ink: '#1E293B', accent: '#059669' } }
+      { name: '荧光黄笔记', colors: { bg: '#FEFCE8', ink: '#292524', accent: '#B45309' } },
+      { name: '暖纸', colors: { bg: '#FFFBEB', ink: '#44403C', accent: '#C2410C' } },
+      { name: '旧卡片', colors: { bg: '#FFF8E0', ink: '#3E3A34', accent: '#9C6B1E' } },
+      { name: '陶土红', colors: { bg: '#FDF6DC', ink: '#4A3A30', accent: '#A63A2E' } }
     ],
-    canvas: { virtualWidth: 1080, virtualHeight: 1350, defaultWidth: 1080, defaultHeight: 1350, backgroundColor: { $t: 'colors.bg' }, backgroundImage: gridPaper(1080, 1350, 46, 'rgba(37,99,235,0.10)') },
+    canvas: { virtualWidth: 1080, virtualHeight: 1350, defaultWidth: 1080, defaultHeight: 1350, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'tape-tl', type: 'image', src: TAPE, objectFit: 'contain', x: 60, y: 52, width: 160, height: 54, rotation: -38, zIndex: 6 },
-      { id: 'tape-br', type: 'image', src: TAPE, objectFit: 'contain', x: 860, y: 1240, width: 160, height: 54, rotation: -38, zIndex: 6 },
-      { id: 'badge', type: 'text', content: 'WORD CARD · NO.042', fontFamily: PENCIL, fontSize: 26, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 4, x: 106, y: 130, width: 500, height: 38, zIndex: 3, editable: { content: true } },
-      { id: 'word', type: 'text', content: 'serendipity', fontFamily: { $t: 'fonts.serif' }, fontSize: 124, fontWeight: '700', color: { $t: 'colors.ink' }, x: 106, y: 190, width: 900, height: 150, zIndex: 3, animation: { name: 'inkReveal', duration: 1100 }, editable: { content: true, fontSize: { type: 'range', min: 90, max: 150 }, position: true } },
-      { id: 'phonetic', type: 'text', content: '/ˌser.ənˈdɪp.ə.ti/  n.', fontFamily: PENCIL, fontSize: 34, color: { $t: 'colors.accent' }, x: 106, y: 350, width: 620, height: 46, zIndex: 3 },
-      { id: 'hl', type: 'shape', shapeKind: 'rect', x: 100, y: 448, width: 460, height: 62, fill: '#FDE047', opacity: 0.55, rotation: -1, borderRadius: 6, zIndex: 1 },
-      { id: 'meaning', type: 'text', content: '意外发现珍宝的运气', fontFamily: { $t: 'fonts.serif' }, fontSize: 52, fontWeight: '700', color: { $t: 'colors.ink' }, rotation: -1, x: 106, y: 448, width: 620, height: 68, zIndex: 3, editable: { content: true } },
-      { id: 'ex-h', type: 'text', content: '例句', fontFamily: CN_HAND, fontSize: 40, fontWeight: '700', color: { $t: 'colors.accent' }, x: 106, y: 560, width: 160, height: 52, zIndex: 3 },
-      { id: 'ex', type: 'text', content: 'Meeting her was pure serendipity —\nwe found each other in a bookstore\nthat was about to close.', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 34, fontWeight: '400', color: { $t: 'colors.ink' }, lineHeight: 1.6, x: 106, y: 624, width: 860, height: 160, zIndex: 3, editable: { content: true } },
-      { id: 'memo-h', type: 'text', content: '记忆法', fontFamily: CN_HAND, fontSize: 40, fontWeight: '700', color: { $t: 'colors.accent' }, x: 106, y: 820, width: 160, height: 52, zIndex: 3 },
-      { id: 'memo-box', type: 'shape', shapeKind: 'rect', x: 100, y: 886, width: 880, height: 150, fill: 'rgba(202,138,4,0.08)', border: { color: { $t: 'colors.accent' }, width: 2, style: 'dashed' }, borderRadius: 14, zIndex: 2 },
-      { id: 'memo-text', type: 'text', content: '拆词：seren（黄昏的微光）+ dipity（小精灵）\n→ 黄昏时分不期而遇的小确幸', fontFamily: { $t: 'fonts.serif' }, fontSize: 32, color: { $t: 'colors.ink' }, lineHeight: 1.6, x: 130, y: 912, width: 820, height: 106, zIndex: 3, editable: { content: true } },
-      { id: 'star-h', type: 'text', content: '掌握度', fontFamily: CN_HAND, fontSize: 36, fontWeight: '700', color: { $t: 'colors.ink' }, x: 106, y: 1080, width: 160, height: 46, zIndex: 3 },
-      { id: 'star-1', group: 'star-', type: 'image', src: STAR_FILL, objectFit: 'contain', x: 260, y: 1072, width: 56, height: 56, zIndex: 3, animation: { name: 'zoomIn', duration: 300, delay: 300 } },
-      { id: 'star-2', group: 'star-', type: 'image', src: STAR_FILL, objectFit: 'contain', x: 326, y: 1072, width: 56, height: 56, zIndex: 3, animation: { name: 'zoomIn', duration: 300, delay: 450 } },
-      { id: 'star-3', group: 'star-', type: 'image', src: STAR_FILL, objectFit: 'contain', x: 392, y: 1072, width: 56, height: 56, zIndex: 3, animation: { name: 'zoomIn', duration: 300, delay: 600 } },
-      { id: 'star-4', group: 'star-', type: 'image', src: STAR, objectFit: 'contain', x: 458, y: 1072, width: 56, height: 56, zIndex: 3 },
-      { id: 'star-5', group: 'star-', type: 'image', src: STAR, objectFit: 'contain', x: 524, y: 1072, width: 56, height: 56, zIndex: 3 },
-      { id: 'bulb', type: 'image', src: BULB, objectFit: 'contain', x: 872, y: 1044, width: 108, height: 116, zIndex: 4, animation: { name: 'twinkle', duration: 3000, iterationCount: 'infinite' } },
-      { id: 'footer', type: 'text', content: 'review in 3 days · spaced repetition', fontFamily: PENCIL, fontSize: 24, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.5, x: 106, y: 1250, width: 620, height: 34, zIndex: 3, editable: { content: true } }
+      { id: 'scene', type: 'image', src: wordNoteArt(), objectFit: 'fill', x: 0, y: 0, width: 1080, height: 1350, zIndex: 1, animation: { name: 'fadeIn', duration: 1000 } },
+      { id: 'badge', type: 'text', content: '今日单词 · DAY 42', fontFamily: { $t: 'fonts.hand' }, fontSize: 36, letterSpacing: 5, textAlign: 'center', color: { $t: 'colors.accent' }, x: 290, y: 92, width: 500, height: 52, zIndex: 5, editable: { content: true } },
+      { id: 'word', type: 'text', content: 'serendipity', fontFamily: { $t: 'fonts.serif' }, fontSize: 138, fontWeight: '700', letterSpacing: 1, textAlign: 'center', color: { $t: 'colors.ink' }, x: 60, y: 168, width: 960, height: 186, zIndex: 5, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true } },
+      { id: 'meaning', type: 'text', content: '意外撞见的好运气', fontFamily: { $t: 'fonts.hand' }, fontSize: 64, fontWeight: '700', letterSpacing: 6, textAlign: 'center', color: { $t: 'colors.accent' }, x: 190, y: 372, width: 700, height: 92, zIndex: 5, editable: { content: true } },
+      { id: 'footer', type: 'text', content: '背不下来？先记住这场相遇。', fontFamily: { $t: 'fonts.hand' }, fontSize: 42, fontWeight: '700', letterSpacing: 2, textAlign: 'center', color: '#FFFDF5', x: 190, y: 1252, width: 700, height: 62, zIndex: 5, shadow: { offsetX: 0, offsetY: 3, blur: 10, color: 'rgba(40,70,45,0.65)' }, editable: { content: true } }
     ]
   },
-
   // 11. 手绘一周课表
   {
     id: 'handdrawn-class-schedule', name: '手绘一周课表 (1:1)', version: '1.0.0', category: 'handdrawn', tags: ['handdrawn', 'schedule', 'class', 'timetable', '1:1'],
@@ -642,6 +607,21 @@ export const handdrawnExtra2Templates: Template[] = [
       { id: 't-5-text', type: 'text', content: '中国近代史\n14:00', fontFamily: { $t: 'fonts.hand' }, fontSize: 28, fontWeight: '700', color: { $t: 'colors.ink' }, lineHeight: 1.35, textAlign: 'center', rotation: -1, x: 299, y: 844, width: 146, height: 84, zIndex: 4, editable: { content: true } },
       { id: 't-6', group: 't-', type: 'shape', shapeKind: 'rect', x: 806, y: 702, width: 140, height: 104, fill: { $t: 'colors.cs6' }, borderRadius: 12, rotation: 1, zIndex: 3 },
       { id: 't-6-text', type: 'text', content: '体育课\n15:30', fontFamily: { $t: 'fonts.hand' }, fontSize: 32, fontWeight: '700', color: { $t: 'colors.ink' }, lineHeight: 1.35, textAlign: 'center', rotation: 1, x: 806, y: 716, width: 140, height: 84, zIndex: 4, editable: { content: true } },
+      { id: 'doodles', type: 'image', src: scheduleDoodlesArt('#44403C', '#D97706'), objectFit: 'fill', x: 120, y: 300, width: 840, height: 640, zIndex: 3 },
+      { id: 't-7', group: 't-', type: 'shape', shapeKind: 'rect', x: 134, y: 314, width: 140, height: 104, fill: { $t: 'colors.cs4' }, borderRadius: 12, rotation: 1, zIndex: 3 },
+      { id: 't-7-text', type: 'text', content: '晨读\n7:30', fontFamily: { $t: 'fonts.hand' }, fontSize: 32, fontWeight: '700', color: { $t: 'colors.ink' }, lineHeight: 1.35, textAlign: 'center', rotation: 1, x: 134, y: 328, width: 140, height: 84, zIndex: 4, editable: { content: true } },
+      { id: 't-8', group: 't-', type: 'shape', shapeKind: 'rect', x: 470, y: 314, width: 140, height: 104, fill: { $t: 'colors.cs2' }, borderRadius: 12, rotation: -1, zIndex: 3 },
+      { id: 't-8-text', type: 'text', content: '物理实验\n8:00', fontFamily: { $t: 'fonts.hand' }, fontSize: 28, fontWeight: '700', color: { $t: 'colors.ink' }, lineHeight: 1.35, textAlign: 'center', rotation: -1, x: 470, y: 328, width: 140, height: 84, zIndex: 4, editable: { content: true } },
+      { id: 't-9', group: 't-', type: 'shape', shapeKind: 'rect', x: 806, y: 442, width: 140, height: 104, fill: { $t: 'colors.cs1' }, borderRadius: 12, rotation: -1, zIndex: 3 },
+      { id: 't-9-text', type: 'text', content: '心理学\n10:00', fontFamily: { $t: 'fonts.hand' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.ink' }, lineHeight: 1.35, textAlign: 'center', rotation: -1, x: 806, y: 456, width: 140, height: 84, zIndex: 4, editable: { content: true } },
+      { id: 't-10', group: 't-', type: 'shape', shapeKind: 'rect', x: 134, y: 570, width: 140, height: 104, fill: { $t: 'colors.cs6' }, borderRadius: 12, rotation: 1, zIndex: 3 },
+      { id: 't-10-text', type: 'text', content: '程序设计\n10:00', fontFamily: { $t: 'fonts.hand' }, fontSize: 28, fontWeight: '700', color: { $t: 'colors.ink' }, lineHeight: 1.35, textAlign: 'center', rotation: 1, x: 134, y: 584, width: 140, height: 84, zIndex: 4, editable: { content: true } },
+      { id: 't-11', group: 't-', type: 'shape', shapeKind: 'rect', x: 470, y: 830, width: 140, height: 104, fill: { $t: 'colors.cs1' }, borderRadius: 12, rotation: 1, zIndex: 3 },
+      { id: 't-11-text', type: 'text', content: '选修课\n14:00', fontFamily: { $t: 'fonts.hand' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.ink' }, lineHeight: 1.35, textAlign: 'center', rotation: 1, x: 470, y: 844, width: 140, height: 84, zIndex: 4, editable: { content: true } },
+      { id: 't-12', group: 't-', type: 'shape', shapeKind: 'rect', x: 638, y: 830, width: 140, height: 104, fill: { $t: 'colors.cs3' }, borderRadius: 12, rotation: -1, zIndex: 3 },
+      { id: 't-12-text', type: 'text', content: '晚自习\n19:00', fontFamily: { $t: 'fonts.hand' }, fontSize: 30, fontWeight: '700', color: { $t: 'colors.ink' }, lineHeight: 1.35, textAlign: 'center', rotation: -1, x: 638, y: 844, width: 140, height: 84, zIndex: 4, editable: { content: true } },
+      { id: 't-13', group: 't-', type: 'shape', shapeKind: 'rect', x: 806, y: 830, width: 140, height: 104, fill: { $t: 'colors.cs5' }, borderRadius: 12, rotation: 1, zIndex: 3 },
+      { id: 't-13-text', type: 'text', content: '社团活动\n16:00', fontFamily: { $t: 'fonts.hand' }, fontSize: 28, fontWeight: '700', color: { $t: 'colors.ink' }, lineHeight: 1.35, textAlign: 'center', rotation: 1, x: 806, y: 844, width: 140, height: 84, zIndex: 4, editable: { content: true } },
       { id: 'star', group: 'star', type: 'image', src: STAR, objectFit: 'contain', x: 940, y: 960, width: 72, height: 72, zIndex: 4, animation: { name: 'twinkle', duration: 2800, iterationCount: 'infinite' } },
       { id: 'footer', type: 'text', content: '别忘带实验报告！', fontFamily: { $t: 'fonts.hand' }, fontSize: 34, fontWeight: '400', color: { $t: 'colors.accent' }, x: 120, y: 990, width: 500, height: 48, zIndex: 3, animation: { name: 'blink', duration: 2400, iterationCount: 'infinite' }, editable: { content: true } }
     ]

@@ -1,6 +1,6 @@
 // src/utils/changeSummary.ts
 // 把编辑器的 UserOverrides 翻译成"去源文件手改"的指引清单（只读推导，不写盘）
-import type { Template, UserOverrides } from '@/types/types'
+import type { CanvasElement, ResolvedElement, Template, UserOverrides } from '@/types/types'
 
 export type ChangeKind = 'field' | 'delete' | 'add' | 'order' | 'token'
 
@@ -20,7 +20,10 @@ export const fmt = (v: unknown): string => {
   return s.length > 200 ? s.slice(0, 197) + '…' : s
 }
 
-function elPreview(e: any): string {
+/** 预览只需这几个字段；模板元素与新增的已解析元素都结构兼容 */
+type PreviewElement = { type?: string; content?: unknown; src?: unknown; shapeKind?: unknown }
+
+function elPreview(e: PreviewElement | undefined): string {
   if (!e) return ''
   if (e.type === 'text') {
     const c = String(e.content ?? '').split('\n')[0]
@@ -38,8 +41,8 @@ function elPreview(e: any): string {
 export function buildChangeSummary(tpl: Template | null, overrides: UserOverrides): ChangeItem[] {
   if (!tpl) return []
   const items: ChangeItem[] = []
-  const els = new Map(tpl.elements.map(e => [e.id, e as any]))
-  const addedList = (overrides.added || []).map((a: any) => ({ ...a }))
+  const els = new Map<string, CanvasElement>(tpl.elements.map(e => [e.id, e]))
+  const addedList: ResolvedElement[] = (overrides.added || []).map(a => ({ ...a }))
   const addedIds = new Set(addedList.map(a => a.id))
   const deleted = (overrides.deleted || []).filter(id => !addedIds.has(id))
   const deletedSet = new Set(deleted)
@@ -56,13 +59,15 @@ export function buildChangeSummary(tpl: Template | null, overrides: UserOverride
     const orig = els.get(id)
     if (!orig || deletedSet.has(id)) continue
     const diffs: string[] = []
+    const origRec: Record<string, unknown> = { ...orig }
     for (const [key, val] of Object.entries(patch)) {
       if (key === 'locked') continue
-      if (JSON.stringify(orig[key]) === JSON.stringify(val)) continue
-      const wasToken = orig[key] && typeof orig[key] === 'object' && '$t' in orig[key]
-      const wasRandom = orig[key] && typeof orig[key] === 'object' && '$random' in orig[key]
-      let line = `${key}: ${fmt(orig[key])} → ${fmt(val)}`
-      if (wasToken || wasRandom) line += ' ⚠ 源码此处是 $t/$random 引用，替换字面量会失去换色/随机能力，建议改为调整 tokens 默认值或 presets'
+      const origVal = origRec[key]
+      if (JSON.stringify(origVal) === JSON.stringify(val)) continue
+      const wasToken = origVal && typeof origVal === 'object' && '$t' in origVal
+      const wasRandom = origVal && typeof origVal === 'object' && '$random' in origVal
+      let line = `${key}: ${fmt(origVal)} 改为 ${fmt(val)}`
+      if (wasToken || wasRandom) line += '（注意：源码此处是 $t/$random 引用，替换字面量会失去换色/随机能力，建议改为调整 tokens 默认值或 presets）'
       diffs.push(line)
     }
     if (diffs.length) items.push({
@@ -100,7 +105,7 @@ export function buildChangeSummary(tpl: Template | null, overrides: UserOverride
     const sameCur = cur.filter(id => next.includes(id))
     if (next.length && JSON.stringify(sameCur) !== JSON.stringify(next.filter(id => sameCur.includes(id)))) {
       const seq = next.filter(id => sameCur.includes(id) || addedIds.has(id))
-        .map(id => { const e = els.get(id) || addedList.find(a => a.id === id); return `${id}(zIndex ${(e as any)?.zIndex ?? '?'})` })
+        .map(id => { const e = els.get(id) || addedList.find(a => a.id === id); return `${id}(zIndex ${e?.zIndex ?? '?'})` })
       items.push({ kind: 'order', label: '图层顺序调整', detail: `编辑器中从后到前的顺序为 ${seq.join(' < ')}，请按此调整各元素 zIndex 数值（数值大者在上）` })
     }
   }
@@ -108,12 +113,12 @@ export function buildChangeSummary(tpl: Template | null, overrides: UserOverride
   // 5) Token（换色 / 换字体 / 预设）
   for (const [path, val] of Object.entries(overrides.tokens || {})) {
     const [group, key] = path.split('.')
-    const def = ((tpl.tokens as any) || {})[group]?.[key]
+    const def = (group === 'colors' || group === 'fonts') && key ? tpl.tokens?.[group]?.[key] : undefined
     if (!def || JSON.stringify(def.default) === JSON.stringify(val)) continue
     items.push({
       kind: 'token',
       label: `Token ${path}${def.label ? `（${def.label}）` : ''}`,
-      detail: `default: ${fmt(def.default)} → ${fmt(val)}。\n    若属常用配色，建议同步改 presets 里对应预设的 colors.${key}，或新增一组 preset「${typeof val === 'string' ? val : ''}」`,
+      detail: `default: ${fmt(def.default)} 改为 ${fmt(val)}。\n    若属常用配色，建议同步改 presets 里对应预设的 colors.${key}，或新增一组 preset「${typeof val === 'string' ? val : ''}」`,
       locate: `tokens 或 presets`
     })
   }
@@ -142,7 +147,7 @@ export function summaryToText(tpl: Template, file: string | null, items: ChangeI
   ]
   return head.concat(items.map((it, i) => {
     let s = `${i + 1}. ${it.label}：\n${it.detail}`
-    if (it.locate) s += `\n   ▸ 定位：在源文件搜索 ${it.locate}`
+    if (it.locate) s += `\n   定位：在源文件搜索 ${it.locate}`
     if (it.code) s += '\n' + it.code
     return s
   })).join('\n\n')

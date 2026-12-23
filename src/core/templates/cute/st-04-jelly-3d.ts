@@ -2,7 +2,8 @@
 // 可爱风（cute）｜ ST 署名系列 No.04 ｜ 果冻 3D 质感 · Jelly 3D（1:1 方形）
 // 隐性署名：NO.ST-04 · JELLY LAB（右下角小字）
 import type { Template } from '@/types/types'
-import { SANS, HEI, SONG, grainSoft } from '../_fx/trend'
+import { jellyDetailP3 } from '../_fx/artP3'
+import { SANS, HEI, SONG, grainSoft, fontTok } from '../_fx/trend'
 
 export const st04Jelly3dTemplates: Template[] = [
   {
@@ -22,11 +23,7 @@ export const st04Jelly3dTemplates: Template[] = [
         accent2: { label: '果冻副色', default: '#FFD9EA', options: ['#FFD9EA', '#CDF5E8', '#FFE9A6', '#DED2FA', '#FFC4DC'] },
         surface: { label: '面板色', default: '#FFFFFF', options: ['#FFFFFF', '#FFFDF6', '#FDF6FF', '#F2FBF7', '#FFFFFF'] }
       },
-      fonts: {
-        display: { label: '大标题', default: HEI, options: [HEI, SONG] },
-        latin: { label: '英文', default: SANS, options: [SANS] },
-        cjk: { label: '中文', default: HEI, options: [HEI, SANS] }
-      }
+      fonts: { display: fontTok('大标题', HEI, [HEI, SONG]), latin: fontTok('英文', SANS, [SANS]), cjk: fontTok('中文', HEI, [HEI, SANS]) }
     },
     presets: [
       { name: '草莓奶昔', colors: { bg: '#FFF3F8', ink: '#4A1F3D', accent: '#FF9DC6', accent2: '#FFD9EA', surface: '#FFFFFF' } },
@@ -40,8 +37,8 @@ export const st04Jelly3dTemplates: Template[] = [
       { id: 'jd-sheen', type: 'overlay', x: 0, y: 0, width: 1080, height: 1080, background: 'linear-gradient(180deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0) 32%)', zIndex: 1 },
       { id: 'jd-glow-tr', type: 'overlay', x: 0, y: 0, width: 1080, height: 1080, background: 'radial-gradient(circle at 84% 10%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 55%)', zIndex: 1 },
       { id: 'jd-glow-bl', type: 'overlay', x: 0, y: 0, width: 1080, height: 1080, background: 'radial-gradient(circle at 8% 96%, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 50%)', zIndex: 1 },
-      { id: 'jd-aura-tr', type: 'shape', shapeKind: 'circle', x: 680, y: 20, width: 380, height: 380, fill: { $t: 'colors.accent' }, opacity: 0.16, zIndex: 2 },
-      { id: 'jd-aura-bl', type: 'shape', shapeKind: 'circle', x: 30, y: 640, width: 340, height: 340, fill: { $t: 'colors.accent2' }, opacity: 0.45, zIndex: 2 },
+      { id: 'jd-aura-tr', type: 'shape', shapeKind: 'circle', x: 680, y: 20, width: 380, height: 380, fill: { $t: 'colors.accent' }, opacity: 0.07, zIndex: 2 },
+      { id: 'jd-aura-bl', type: 'shape', shapeKind: 'circle', x: 30, y: 640, width: 340, height: 340, fill: { $t: 'colors.accent2' }, opacity: 0.2, zIndex: 2 },
 
       // ---------- 主果冻：半透明多层叠出体积 ----------
       { id: 'jd-jelly-shadow', type: 'shape', shapeKind: 'circle', x: 575, y: 625, width: 400, height: 78, fill: { $t: 'colors.ink' }, opacity: 0.10, zIndex: 3 },
@@ -70,6 +67,7 @@ export const st04Jelly3dTemplates: Template[] = [
       { id: 'jd-dot-1', type: 'shape', shapeKind: 'circle', x: 920, y: 385, width: 28, height: 28, fill: { $t: 'colors.accent' }, opacity: 0.95, borderRadius: 14, zIndex: 7 },
       { id: 'jd-dot-2', type: 'shape', shapeKind: 'circle', x: 540, y: 300, width: 36, height: 36, fill: { $t: 'colors.accent2' }, opacity: 0.95, borderRadius: 18, zIndex: 7 },
       { id: 'jd-ring', type: 'shape', shapeKind: 'circle', x: 690, y: 700, width: 130, height: 130, fill: 'transparent', border: { width: 12, style: 'solid', color: { $t: 'colors.accent2' } }, zIndex: 5, animation: { name: 'spinSlow', duration: 26000, iterationCount: 'infinite', easing: 'linear' } },
+      { id: 'p3-jelly-detail', type: 'image', src: jellyDetailP3(), objectFit: 'fill', x: 470, y: 110, width: 560, height: 720, zIndex: 8 },
 
       // ---------- 左下小软糖 ----------
       { id: 'jd-mini-1', type: 'shape', shapeKind: 'rect', x: 92, y: 650, width: 124, height: 124, fill: { $t: 'colors.accent2' }, opacity: 0.85, borderRadius: 36, rotation: -6, zIndex: 7, shadow: { offsetX: 0, offsetY: 12, blur: 22, color: 'rgba(0,0,0,0.08)' } },
@@ -85,7 +83,7 @@ export const st04Jelly3dTemplates: Template[] = [
       // ---------- 文案区（左对齐统一 x=88） ----------
       { id: 'jd-kicker', type: 'text', content: 'JELLY 3D · 软糖实验室', fontFamily: { $t: 'fonts.latin' }, fontSize: 26, fontWeight: '700', color: { $t: 'colors.ink' }, opacity: 0.62, letterSpacing: 4, lineHeight: 1.3, x: 88, y: 76, width: 640, height: 40, zIndex: 12, animation: { name: 'slideInLeft', duration: 700 } },
       { id: 'jd-title', type: 'text', content: '这口果冻\nQ 弹满分', fontFamily: { $t: 'fonts.display' }, fontSize: 100, fontWeight: '800', color: { $t: 'colors.ink' }, lineHeight: 1.14, letterSpacing: 2, x: 88, y: 140, width: 640, height: 250, zIndex: 12, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 80, max: 120 } } },
-      { id: 'jd-sub', type: 'text', content: '这份可爱半透明，还会爆汁', fontFamily: { $t: 'fonts.cjk' }, fontSize: 34, fontWeight: '600', color: { $t: 'colors.ink' }, opacity: 0.75, lineHeight: 1.5, x: 88, y: 420, width: 660, height: 58, zIndex: 12, animation: { name: 'rise', duration: 900, delay: 220 }, editable: { content: true } },
+      { id: 'jd-sub', type: 'text', content: '草莓和奇异果，都在里面', fontFamily: { $t: 'fonts.cjk' }, fontSize: 34, fontWeight: '600', color: { $t: 'colors.ink' }, opacity: 0.75, lineHeight: 1.5, x: 88, y: 420, width: 660, height: 58, zIndex: 12, animation: { name: 'rise', duration: 900, delay: 220 }, editable: { content: true } },
 
       // ---------- 角落信息 ----------
       { id: 'jd-note', type: 'text', content: '糖分补给站 · 周一至周日', fontFamily: { $t: 'fonts.cjk' }, fontSize: 20, fontWeight: '600', color: { $t: 'colors.ink' }, opacity: 0.55, letterSpacing: 2, lineHeight: 1.3, x: 88, y: 972, width: 420, height: 32, zIndex: 12 },

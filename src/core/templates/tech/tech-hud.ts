@@ -4,9 +4,7 @@
 //       发光靠 shadow.blur 与 glow 动画；斜线一律用居中旋转的细长 rect（端点取中点+半长，避免竖线被压扁）。
 import type { Template } from '@/types/types'
 import {MONO, HEI, grain, star} from '../_fx/trend'
-import { seeded01 } from '../_fx/common'
-
-const seeded = seeded01
+import { seeded01 as seeded, HEAD, fontTok } from '../_fx/common'
 
 /** 归一化伪随机：返回 0..1（trend 里的 seeded 是原始整数，别混用） */
 
@@ -16,7 +14,6 @@ function seg(id: string, x1: number, y1: number, x2: number, y2: number, t: numb
   return { id, type: 'shape', shapeKind: 'rect', x: x1 + dx / 2 - len / 2, y: y1 + dy / 2 - t / 2, width: len, height: t, rotation: Math.atan2(dy, dx) * 180 / Math.PI, fill: { $t: token }, opacity: op, zIndex: z, ...extra }
 }
 
-const HEAD = '"Arial Black", Impact, "PingFang SC", "Microsoft YaHei", sans-serif'
 const MESH = 'repeating-linear-gradient(0deg, rgba(170,215,235,0.05) 0px, rgba(170,215,235,0.05) 1px, rgba(0,0,0,0) 1px, rgba(0,0,0,0) 40px), repeating-linear-gradient(90deg, rgba(170,215,235,0.05) 0px, rgba(170,215,235,0.05) 1px, rgba(0,0,0,0) 1px, rgba(0,0,0,0) 40px)'
 const SCAN = 'repeating-linear-gradient(0deg, rgba(210,235,250,0.05) 0px, rgba(210,235,250,0.05) 1px, rgba(0,0,0,0) 1px, rgba(0,0,0,0) 4px)'
 /** 剖面线（45° 斜纹）：overlay 才有 background，中性白纹不跟换色 */
@@ -51,7 +48,7 @@ export const techHudTemplates: Template[] = [
         accent2: { label: '标注线', default: '#FBBF24', options: ['#FBBF24', '#F472B6', '#A3E635', '#38BDF8', '#FB7185'] },
         accent3: { label: '运动件', default: '#FB7185', options: ['#FB7185', '#818CF8', '#5EEAD4', '#FDBA74', '#C084FC'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEAD, options: [HEAD, MONO, HEI] } }
+      fonts: { heading: fontTok('标题字体', HEAD, [HEAD, MONO, HEI]) }
     },
     presets: [
       { name: '青蓝蓝图', colors: { bg: '#050B12', panel: '#0A1520', ink: '#E4F2FA', muted: '#7C9AAE', line: '#1D3749', accent: '#22D3EE', accent2: '#FBBF24', accent3: '#FB7185' } },
@@ -158,7 +155,7 @@ export const techHudTemplates: Template[] = [
         accent2: { label: '霓虹辅色', default: '#22D3EE', options: ['#22D3EE', '#818CF8', '#FDE047', '#FBBF24', '#5EEAD4'] },
         accent3: { label: '窗灯', default: '#FBBF24', options: ['#FBBF24', '#F0ABFC', '#FDBA74', '#7DD3FC', '#A3E635'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEAD, options: [HEAD, MONO, HEI] } }
+      fonts: { heading: fontTok('标题字体', HEAD, [HEAD, MONO, HEI]) }
     },
     presets: [
       { name: '霓虹粉青', colors: { bg: '#060A1A', panel: '#0C1526', ink: '#EAF4FF', muted: '#7C93B0', line: '#1B2E4A', accent: '#FF2E88', accent2: '#22D3EE', accent3: '#FBBF24' } },

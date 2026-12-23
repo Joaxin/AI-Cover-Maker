@@ -1,4 +1,7 @@
 // src/core/templates/chinese/chinese.ts —— 水墨留白禅意 + 朱红宫阙格调
+import { KAITI, SONG, fontTok, STSONG, SERIF } from '../_fx/common'
+import { inkZenP3 } from '../_fx/artP3'
+import { palaceArt } from '../_fx/artC'
 import type { Template } from '@/types/types'
 
 // ===== 水墨留白 =====
@@ -41,7 +44,7 @@ export const chineseTemplates: Template[] = [
       primary: { label: '墨色', default: '#1C1917', options: ['#1C1917', '#292524', '#44403C', '#1E3A8A', '#57534E'] },
       accent: { label: '朱砂', default: '#991B1B', options: ['#991B1B', '#B91C1C', '#DC2626', '#0E7490', '#B45309'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'STSong, Songti SC, SimSun, serif', options: ['STSong, Songti SC, SimSun, serif', 'STKaiti, KaiTi, "Kaiti SC", serif', 'SimSun, Songti SC, serif'] } }
+    fonts: { heading: fontTok('标题字体', STSONG, [STSONG, KAITI, 'SimSun, Songti SC, serif']) }
   },
   presets: [
     { name: '宣纸墨韵', colors: { bg: '#F7F4ED', primary: '#1C1917', accent: '#991B1B' } },
@@ -52,7 +55,8 @@ export const chineseTemplates: Template[] = [
   canvas: { virtualWidth: 1000, virtualHeight: 1000, defaultWidth: 1000, defaultHeight: 1000, backgroundColor: { $t: 'colors.bg' }, backgroundImage: RICE_PAPER_SVG },
   elements: [
     { id: 'enso', type: 'image', src: ENSO_SVG, objectFit: 'contain', x: 150, y: 200, width: 560, height: 560, zIndex: 1, animation: { name: 'inkReveal', duration: 2200 }, editable: { position: true, size: { type: 'scale' } } },
-    { id: 'bamboo', type: 'image', src: IZ_BAMBOO_SVG, objectFit: 'contain', x: 858, y: 226, width: 102, height: 392, opacity: 0.5, zIndex: 1, animation: { name: 'float', duration: 9200, iterationCount: 'infinite', easing: 'ease-in-out' } },
+    { id: 'p3-ink-river', type: 'image', src: inkZenP3(), objectFit: 'fill', x: 40, y: 210, width: 500, height: 571, zIndex: 2 },
+    { id: 'bamboo', type: 'image', src: IZ_BAMBOO_SVG, objectFit: 'contain', x: 858, y: 226, width: 102, height: 392, opacity: 0.32, zIndex: 1, animation: { name: 'float', duration: 9200, iterationCount: 'infinite', easing: 'ease-in-out' } },
     { id: 'ink-hills', type: 'image', src: INK_HILLS_SVG, objectFit: 'contain', x: 24, y: 654, width: 952, height: 232, zIndex: 1, animation: { name: 'drift', duration: 28000, iterationCount: 'infinite' } },
     // 淡墨云气：把禅圆"坐"进纸里
     { id: 'ink-mist', type: 'image', src: IZ_MIST_SVG, objectFit: 'contain', x: 60, y: 604, width: 880, height: 160, opacity: 0.9, zIndex: 1, animation: { name: 'fadeIn', duration: 1400, delay: 700 } },
@@ -73,41 +77,33 @@ export const chineseTemplates: Template[] = [
     { id: 'title-vertical-1', type: 'text', content: '万\n物\n生\n长', fontFamily: { $t: 'fonts.heading' }, fontSize: 64, fontWeight: '900', color: { $t: 'colors.primary' }, lineHeight: 1.4, x: 640, y: 140, width: 80, height: 450, zIndex: 5, animation: { name: 'fadeInDown', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 48, max: 80 }, position: true } },
     { id: 'title-vertical-2', type: 'text', content: '此\n心\n安\n处', fontFamily: { $t: 'fonts.heading' }, fontSize: 64, fontWeight: '400', color: { $t: 'colors.primary' }, opacity: 0.65, lineHeight: 1.4, x: 520, y: 260, width: 80, height: 450, zIndex: 5, animation: { name: 'fadeInDown', duration: 900, delay: 500 }, editable: { content: true } },
     { id: 'colophon-cn', type: 'text', content: '丙\n午\n夏\n月', fontFamily: { $t: 'fonts.heading' }, fontSize: 18, fontWeight: '500', color: { $t: 'colors.primary' }, opacity: 0.6, lineHeight: 1.4, x: 112, y: 470, width: 26, height: 150, zIndex: 5, animation: { name: 'inkReveal', duration: 1200, delay: 900 }, editable: { content: true } },
-    { id: 'poetry-en', type: 'text', content: 'A DROP OF INK BECOMES A MOUNTAIN.', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 16, fontWeight: '400', color: { $t: 'colors.primary' }, opacity: 0.5, letterSpacing: 3, x: 100, y: 840, width: 640, height: 30, zIndex: 2, animation: { name: 'fadeIn', duration: 1000, delay: 2000 }, editable: { content: true } }
+    { id: 'poetry-en', type: 'text', content: 'A DROP OF INK BECOMES A MOUNTAIN.', fontFamily: SERIF, fontSize: 16, fontWeight: '400', color: { $t: 'colors.primary' }, opacity: 0.5, letterSpacing: 3, x: 100, y: 840, width: 640, height: 30, zIndex: 2, animation: { name: 'fadeIn', duration: 1000, delay: 2000 }, editable: { content: true } }
   ]
 },
 {
-  id: 'chinese-vermilion-palace', name: '朱红宫阙格调', version: '1.1.0', category: 'chinese', tags: ['chinese', 'palace', 'red-gold', 'oriental'],
-  thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23881337"/><rect x="15" y="15" width="70" height="70" fill="none" stroke="%23fbbf24" stroke-width="2"/></svg>',
+  id: 'chinese-vermilion-palace', name: '朱红宫阙格调', version: '2.0.0', category: 'chinese', tags: ['chinese', 'palace', 'red-gold', 'oriental'],
+  thumbnail: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%237F1D1D"/><path d="M10 44 L50 26 L90 44 L82 44 L50 32 L18 44 Z" fill="%23D9A441"/><rect x="22" y="46" width="56" height="30" fill="%238C2626"/><rect x="44" y="54" width="12" height="22" fill="%23F6CE54"/><rect x="16" y="78" width="68" height="6" fill="%239AA0A6"/><text x="22" y="20" font-family="serif" font-size="12" font-weight="700" fill="%23FEF3C7">朱红宫阙</text></svg>',
   tokens: {
     colors: {
-      bg: { label: '朱红', default: '#7F1D1D', options: ['#7F1D1D', '#991B1B', '#B91C1C', '#78350F', '#1E1B4B'] },
-      primary: { label: '宫墙', default: '#FFFFFF', options: ['#FFFFFF', '#FEF3C7', '#FDE68A', '#F5F3FF'] },
-      accent: { label: '金箔', default: '#F59E0B', options: ['#F59E0B', '#FBBF24', '#FCD34D', '#EAB308', '#FDE047'] }
+      bg: { label: '朱红', default: '#7F1D1D', options: ['#7F1D1D', '#701818', '#8C2626', '#661414'] },
+      primary: { label: '宫墙', default: '#FEF3C7', options: ['#FEF3C7', '#FDE68A', '#FFF7E0', '#FBE9B8'] },
+      accent: { label: '金箔', default: '#F6CE54', options: ['#F6CE54', '#E8C87A', '#F2C14E', '#EFC65C'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'Songti SC, SimSun, STSong, serif', options: ['Songti SC, SimSun, STSong, serif', 'STKaiti, KaiTi, "Kaiti SC", serif', 'STSong, SimSun, serif'] } }
+    fonts: { heading: fontTok('标题字体', SONG, [SONG, KAITI, STSONG]) }
   },
   presets: [
-    { name: '朱红鎏金', colors: { bg: '#7F1D1D', primary: '#FFFFFF', accent: '#F59E0B' } },
-    { name: '禁城赭棕', colors: { bg: '#78350F', primary: '#FEF3C7', accent: '#FBBF24' } },
-    { name: '玄夜金辉', colors: { bg: '#1E1B4B', primary: '#F5F3FF', accent: '#FDE047' } },
-    { name: '红墙金瓦', colors: { bg: '#991B1B', primary: '#FDE68A', accent: '#FCD34D' } }
+    { name: '朱红鎏金', colors: { bg: '#7F1D1D', primary: '#FEF3C7', accent: '#F6CE54' } },
+    { name: '深宫夜幕', colors: { bg: '#701818', primary: '#FDE68A', accent: '#E8C87A' } },
+    { name: '红墙金瓦', colors: { bg: '#8C2626', primary: '#FFF7E0', accent: '#F2C14E' } },
+    { name: '玄红重檐', colors: { bg: '#661414', primary: '#FBE9B8', accent: '#EFC65C' } }
   ],
-  canvas: { virtualWidth: 1000, virtualHeight: 1000, defaultWidth: 1000, defaultHeight: 1000, backgroundColor: { $t: 'colors.bg' }, backgroundImage: PALACE_BG_SVG },
+  canvas: { virtualWidth: 1000, virtualHeight: 1000, defaultWidth: 1000, defaultHeight: 1000, backgroundColor: { $t: 'colors.bg' } },
   elements: [
-    { id: 'outer-frame', type: 'shape', shapeKind: 'rect', x: 44, y: 44, width: 912, height: 912, border: { color: { $t: 'colors.accent' }, width: 2, style: 'double' }, opacity: 0.85, zIndex: 1 },
-    { id: 'gold-inner-frame', type: 'shape', shapeKind: 'rect', x: 80, y: 80, width: 840, height: 840, border: { color: { $t: 'colors.accent' }, width: 3, style: 'solid' }, zIndex: 1 },
-    { id: 'eaves-top', type: 'image', src: EAVES_SVG, objectFit: 'contain', x: 120, y: 96, width: 760, height: 152, rotation: 180, zIndex: 2, animation: { name: 'fadeInDown', duration: 1100 }, editable: { position: true, size: { type: 'scale' } } },
-    { id: 'eaves-bottom', type: 'image', src: EAVES_SVG, objectFit: 'contain', x: 120, y: 760, width: 760, height: 152, zIndex: 2, animation: { name: 'fadeInUp', duration: 1100, delay: 200 }, editable: { position: true, size: { type: 'scale' } } },
-    { id: 'lattice-1', group: 'lattice-', type: 'image', src: LATTICE_SVG, objectFit: 'contain', x: 96, y: 96, width: 120, height: 120, opacity: 0.9, zIndex: 2 },
-    { id: 'lattice-2', group: 'lattice-', type: 'image', src: LATTICE_SVG, objectFit: 'contain', x: 784, y: 96, width: 120, height: 120, opacity: 0.9, zIndex: 2 },
-    { id: 'lattice-3', group: 'lattice-', type: 'image', src: LATTICE_SVG, objectFit: 'contain', x: 96, y: 784, width: 120, height: 120, opacity: 0.9, zIndex: 2 },
-    { id: 'lattice-4', group: 'lattice-', type: 'image', src: LATTICE_SVG, objectFit: 'contain', x: 784, y: 784, width: 120, height: 120, opacity: 0.9, zIndex: 2 },
-    { id: 'cloud-l', type: 'image', src: GOLD_CLOUD_SVG, objectFit: 'contain', x: 120, y: 300, width: 300, height: 90, zIndex: 2, animation: { name: 'drift', duration: 14000, iterationCount: 'infinite' } },
-    { id: 'cloud-r', type: 'image', src: GOLD_CLOUD_SVG, objectFit: 'contain', x: 580, y: 600, width: 300, height: 90, zIndex: 2, animation: { name: 'drift', duration: 17000, delay: 800, iterationCount: 'infinite' } },
-    { id: 'sub-badge', type: 'text', content: '东方美学专栏', fontFamily: { $t: 'fonts.heading' }, fontSize: 26, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 6, textAlign: 'center', x: 200, y: 268, width: 600, height: 40, zIndex: 3, animation: { name: 'fadeIn', duration: 900, delay: 700 }, editable: { content: true } },
-    { id: 'main-title', type: 'text', content: '大国重器\n盛世风华', fontFamily: { $t: 'fonts.heading' }, fontSize: 76, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 8, textAlign: 'center', lineHeight: 1.4, x: 150, y: 340, width: 700, height: 260, zIndex: 3, shadow: { color: 'rgba(0,0,0,0.6)', blur: 20, offsetX: 0, offsetY: 8 }, animation: { name: 'shimmer', duration: 4200, iterationCount: 'infinite' }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 96 }, position: true } },
-    { id: 'footer-ornament', type: 'text', content: '✦ 东方雅集 · 岁次丙午 ✦', fontFamily: { $t: 'fonts.heading' }, fontSize: 20, fontWeight: '500', color: { $t: 'colors.accent' }, textAlign: 'center', x: 200, y: 700, width: 600, height: 40, zIndex: 3, animation: { name: 'fadeInUp', duration: 900, delay: 1200 }, editable: { content: true } }
+    { id: 'palace', type: 'image', src: palaceArt(), objectFit: 'fill', x: 0, y: 0, width: 1000, height: 1000, zIndex: 1, animation: { name: 'fadeIn', duration: 1100 } },
+    { id: 'sub-badge', type: 'text', content: '东 方 美 学 专 栏', fontFamily: { $t: 'fonts.heading' }, fontSize: 32, letterSpacing: 10, textAlign: 'center', color: { $t: 'colors.accent' }, x: 250, y: 62, width: 500, height: 48, zIndex: 5, editable: { content: true } },
+    { id: 'main-title', type: 'text', content: '朱红宫阙', fontFamily: { $t: 'fonts.heading' }, fontSize: 128, fontWeight: '900', letterSpacing: 16, textAlign: 'center', color: { $t: 'colors.primary' }, x: 150, y: 122, width: 700, height: 176, zIndex: 5, shadow: { offsetX: 0, offsetY: 6, blur: 18, color: 'rgba(46,8,8,0.65)' }, animation: { name: 'fadeInUp', duration: 1000 }, editable: { content: true } },
+    { id: 'plaque-text', type: 'text', content: '正大光明', fontFamily: { $t: 'fonts.heading' }, fontSize: 36, fontWeight: '900', letterSpacing: 10, textAlign: 'center', color: '#F6CE54', x: 406, y: 648, width: 188, height: 50, zIndex: 5, editable: { content: true } },
+    { id: 'footer-ornament', type: 'text', content: '东方雅集 · 岁次丙午', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, letterSpacing: 6, color: { $t: 'colors.accent' }, x: 56, y: 930, width: 340, height: 46, zIndex: 5, editable: { content: true } }
   ]
 }
 ]

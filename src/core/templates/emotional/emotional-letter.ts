@@ -1,4 +1,6 @@
 // src/core/templates/emotional/emotional-letter.ts —— 手写信纸
+import { KAITI, STSONG, SERIF, fontTok } from '../_fx/common'
+import { letterDeskArt } from '../_fx/artP2'
 import type { Template } from '@/types/types'
 
 // 桌面木纹底纹
@@ -20,7 +22,7 @@ export const emotionalLetterTemplate: Template = {
       primary: { label: '钢笔蓝', default: '#1E3A5F', options: ['#1E3A5F', '#334155', '#3B5B8C', '#92400E', '#14532D'] },
       accent: { label: '火漆红', default: '#B91C1C', options: ['#B91C1C', '#991B1B', '#DC2626', '#BE123C', '#166534'] }
     },
-    fonts: { heading: { label: '标题字体', default: 'STKaiti, KaiTi, "Kaiti SC", serif', options: ['STKaiti, KaiTi, "Kaiti SC", serif', 'STSong, Songti SC, SimSun, serif', 'Didot, "Bodoni MT", Georgia, serif'] } }
+    fonts: { heading: fontTok('标题字体', KAITI, [KAITI, STSONG, SERIF]) }
   },
   presets: [
     { name: '钢笔蓝旧桌', colors: { bg: '#EAD9B8', paper: '#FFFBEF', primary: '#1E3A5F', accent: '#B91C1C' } },
@@ -36,9 +38,10 @@ export const emotionalLetterTemplate: Template = {
     { id: 'paper', type: 'shape', shapeKind: 'rect', x: 110, y: 120, width: 780, height: 760, fill: { $t: 'colors.paper' }, rotation: { $random: { type: 'range', min: -1.5, max: 1.5, step: 0.5 } }, shadow: { offsetX: 0, offsetY: 14, blur: 30, color: 'rgba(90,70,30,0.35)' }, zIndex: 1 },
     { id: 'paper-rules', type: 'image', src: RULED_PAPER_SVG, objectFit: 'contain', x: 110, y: 120, width: 780, height: 760, zIndex: 1, animation: { name: 'fadeIn', duration: 900, delay: 400 } },
     { id: 'coffee-ring', type: 'image', src: COFFEE_RING_SVG, objectFit: 'contain', x: 700, y: 700, width: 160, height: 160, zIndex: 2, animation: { name: 'fadeIn', duration: 1200, delay: 1600 }, editable: { position: true, size: { type: 'scale' } } },
+    { id: 'letter-desk', type: 'image', src: letterDeskArt('#1E3A5F', '#B91C1C'), objectFit: 'fill', x: 0, y: 0, width: 1000, height: 1000, zIndex: 2 },
     { id: 'greeting', type: 'text', content: '见字如面：', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: '700', color: { $t: 'colors.primary' }, x: 160, y: 190, width: 400, height: 70, zIndex: 3, animation: { name: 'inkReveal', duration: 1300 }, editable: { content: true } },
-    { id: 'body', type: 'text', content: '有些话写下来就轻了，\n有些想念寄出去就暖了。\n愿收信的你，一切安好。', fontFamily: { $t: 'fonts.heading' }, fontSize: 36, fontWeight: '500', color: { $t: 'colors.primary' }, lineHeight: 2.1, x: 160, y: 290, width: 680, height: 380, zIndex: 3, animation: { name: 'fadeIn', duration: 1200, delay: 600 }, editable: { content: true, fontSize: { type: 'range', min: 26, max: 46 }, position: true } },
-    { id: 'sign', type: 'text', content: '—— 一个念旧的人', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, fontWeight: '500', color: { $t: 'colors.primary' }, textAlign: 'right', x: 460, y: 740, width: 380, height: 50, zIndex: 3, animation: { name: 'fadeInUp', duration: 1000, delay: 1400 }, editable: { content: true } },
+    { id: 'body', type: 'text', content: '上次路过那家面馆，老板还问你\n怎么好久没来。有些话当面说不出口，\n写下来，倒先放过了自己。', fontFamily: { $t: 'fonts.heading' }, fontSize: 36, fontWeight: '500', color: { $t: 'colors.primary' }, lineHeight: 2.1, x: 160, y: 290, width: 680, height: 380, zIndex: 3, animation: { name: 'fadeIn', duration: 1200, delay: 600 }, editable: { content: true, fontSize: { type: 'range', min: 26, max: 46 }, position: true } },
+    { id: 'sign', type: 'text', content: '—— 写于搬家前夜', fontFamily: { $t: 'fonts.heading' }, fontSize: 30, fontWeight: '500', color: { $t: 'colors.primary' }, textAlign: 'right', x: 460, y: 740, width: 380, height: 50, zIndex: 3, animation: { name: 'fadeInUp', duration: 1000, delay: 1400 }, editable: { content: true } },
     { id: 'stamp', type: 'shape', shapeKind: 'rect', x: 740, y: 160, width: 110, height: 86, fill: { $t: 'colors.paper' }, border: { color: { $t: 'colors.accent' }, width: 3, style: 'dashed' }, rotation: 4, zIndex: 3, animation: { name: 'fadeIn', duration: 900, delay: 900 } },
     { id: 'stamp-char', type: 'text', content: '寄', fontFamily: { $t: 'fonts.heading' }, fontSize: 44, fontWeight: '700', color: { $t: 'colors.accent' }, textAlign: 'center', x: 740, y: 175, width: 110, height: 60, zIndex: 4, rotation: 4, animation: { name: 'bounce', duration: 2400, delay: 1500, iterationCount: 'infinite' } },
     { id: 'wax-seal', type: 'image', src: WAX_SEAL_SVG, objectFit: 'contain', x: 130, y: 740, width: 130, height: 130, rotation: -8, zIndex: 4, animation: { name: 'fadeInDown', duration: 900, delay: 1200 }, editable: { position: true, size: { type: 'scale' } } },

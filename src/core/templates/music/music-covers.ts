@@ -1,9 +1,11 @@
 // src/core/templates/video/music-covers.ts —— 音乐区博主封面批（16:9 · 1920×1080）
 // 口径：流派盘点（10首歌听懂XX）/ 深夜歌单播放器 / 专辑复盘评分 / 现场合唱 / 乐理和弦 五个高频形态。
 import type { Template } from '@/types/types'
-import { HEI, SONG, IMPACT, MONO, SANS, SERIF } from '../_fx/trend'
+import { HEI, IMPACT, MONO, SANS, SERIF } from '../_fx/trend'
 import { dotsBg } from '../knowledge/_decor'
-import { svgUri } from '../_fx/common'
+import { svgUri, fontTok } from '../_fx/common'
+import { mixNightArt, mixAlbumArt } from '../_fx/artI'
+import { genreRecordArt, liveMicArt, chordsKeysArt } from '../_fx/artP5'
 
 // 黑胶唱片：暗色盘面 + 细纹，标签/中心孔由模板内 shape 走 token 上色
 const RECORD_URI = (() => {
@@ -59,29 +61,29 @@ export const musicCoverTemplates: Template[] = [
         gold: { label: '唱片金', default: '#E8B44A', options: ['#E8B44A', '#F0A868', '#7C9BFF', '#8AC9A0'] },
         dim: { label: '弱文字', default: '#9C8F7A', options: ['#9C8F7A', '#B08A8A', '#7A8CA5', '#789585'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, IMPACT] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, IMPACT]) }
     },
     presets: [
       { name: '黑金', colors: { bg: '#141019', ink: '#F7F1E3', gold: '#E8B44A', dim: '#9C8F7A' } },
       { name: '酒红', colors: { bg: '#1A0B10', ink: '#FFEAE0', gold: '#F0A868', dim: '#B08A8A' } },
-      { name: '午夜蓝', colors: { bg: '#0B1220', ink: '#E8F0FA', gold: '#7C9BFF', dim: '#7A8CA5' } },
-      { name: '墨绿', colors: { bg: '#0C1A14', ink: '#E6F2E9', gold: '#8AC9A0', dim: '#789585' } }
+      { name: '午夜金', colors: { bg: '#12100C', ink: '#F3EAD8', gold: '#D9A441', dim: '#9C8F7A' } },
+      { name: '墨金', colors: { bg: '#14110B', ink: '#EFE6D2', gold: '#C9A85E', dim: '#8F8471' } }
     ],
     canvas: { virtualWidth: 1920, virtualHeight: 1080, defaultWidth: 1920, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'mg-dots', type: 'image', src: dotsBg(1920, 1080, 58, 'rgba(255,255,255,0.05)'), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1 },
-      { id: 'mg-record', type: 'image', src: RECORD_URI, x: 1200, y: 190, width: 640, height: 640, objectFit: 'contain', zIndex: 2, animation: { name: 'spinSlow', duration: 9000 } },
+      { id: 'mg-dots', type: 'image', src: dotsBg(1920, 1080, 136, 'rgba(255,255,255,0.05)'), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1 },
+      { id: 'mg-record', type: 'image', src: genreRecordArt(), x: 1140, y: 150, width: 700, height: 700, objectFit: 'contain', zIndex: 2, animation: { name: 'spinSlow', duration: 9000 } },
       { id: 'mg-label', type: 'shape', shapeKind: 'circle', x: 1425, y: 415, width: 190, height: 190, fill: { $t: 'colors.gold' }, zIndex: 3 },
       { id: 'mg-hole', type: 'shape', shapeKind: 'circle', x: 1505, y: 495, width: 30, height: 30, fill: { $t: 'colors.bg' }, zIndex: 4 },
       { id: 'mg-kicker', type: 'shape', shapeKind: 'rect', x: 130, y: 92, width: 330, height: 58, borderRadius: 999, fill: { $t: 'colors.gold' }, zIndex: 4 },
       { id: 'mg-kicker-t', type: 'text', content: '流派指南 · EP.12', fontFamily: HEI, fontSize: 26, fontWeight: 700, color: { $t: 'colors.bg' }, textAlign: 'center', x: 130, y: 106, width: 330, height: 32, zIndex: 5, editable: { content: true } },
-      { id: 'mg-num', type: 'text', content: '10 首', fontFamily: IMPACT, fontSize: 250, color: { $t: 'colors.gold' }, x: 120, y: 190, width: 760, height: 280, zIndex: 4, shadow: { offsetX: 0, offsetY: 0, blur: 54, color: { $t: 'colors.gold' } }, animation: { name: 'zoomIn', duration: 520 }, editable: { content: true, fontSize: { type: 'range', min: 150, max: 300 } } },
+      { id: 'mg-num', type: 'text', content: '4 首', fontFamily: IMPACT, fontSize: 250, color: { $t: 'colors.gold' }, x: 120, y: 190, width: 760, height: 280, zIndex: 4, shadow: { offsetX: 0, offsetY: 0, blur: 14, color: { $t: 'colors.gold' } }, animation: { name: 'zoomIn', duration: 520 }, editable: { content: true, fontSize: { type: 'range', min: 150, max: 300 } } },
       { id: 'mg-title', type: 'text', content: '听懂爵士乐', fontFamily: { $t: 'fonts.heading' }, fontSize: 116, fontWeight: 900, color: { $t: 'colors.ink' }, letterSpacing: 5, x: 140, y: 500, width: 1000, height: 140, zIndex: 4, animation: { name: 'slideInLeft', duration: 480, delay: 120 }, editable: { content: true, fontSize: { type: 'range', min: 72, max: 150 } } },
       { id: 'mg-tk1', type: 'text', content: '01  So What — Miles Davis', fontFamily: MONO, fontSize: 34, color: { $t: 'colors.dim' }, x: 140, y: 700, width: 900, height: 46, zIndex: 4, animation: { name: 'slideInLeft', duration: 420, delay: 220 }, editable: { content: true } },
       { id: 'mg-tk2', type: 'text', content: '02  Take Five — Dave Brubeck', fontFamily: MONO, fontSize: 34, color: { $t: 'colors.dim' }, x: 140, y: 762, width: 900, height: 46, zIndex: 4, animation: { name: 'slideInLeft', duration: 420, delay: 320 }, editable: { content: true } },
       { id: 'mg-tk3', type: 'text', content: '03  Feeling Good — Nina Simone', fontFamily: MONO, fontSize: 34, color: { $t: 'colors.dim' }, x: 140, y: 824, width: 900, height: 46, zIndex: 4, animation: { name: 'slideInLeft', duration: 420, delay: 420 }, editable: { content: true } },
-      { id: 'mg-line', type: 'text', content: '蓝调 → 摇摆 → 比波普 → 融合', fontFamily: HEI, fontSize: 36, fontWeight: 700, color: { $t: 'colors.gold' }, x: 140, y: 948, width: 900, height: 48, zIndex: 4, editable: { content: true } },
-      { id: 'mg-num-o', type: 'text', content: '10 首', fontFamily: IMPACT, fontSize: 250, color: { $t: 'colors.dim' }, opacity: 0.45, x: 140, y: 202, width: 760, height: 280, zIndex: 3 },
+      { id: 'mg-line', type: 'text', content: '蓝调 · 摇摆 · 比波普 · 融合', fontFamily: HEI, fontSize: 36, fontWeight: 700, color: { $t: 'colors.gold' }, x: 140, y: 948, width: 900, height: 48, zIndex: 4, editable: { content: true } },
+      { id: 'mg-num-o', type: 'text', content: '4 首', fontFamily: IMPACT, fontSize: 250, color: { $t: 'colors.dim' }, opacity: 0.45, x: 140, y: 202, width: 760, height: 280, zIndex: 3 },
       { id: 'mg-title-o', type: 'text', content: '听懂爵士乐', fontFamily: { $t: 'fonts.heading' }, fontSize: 116, fontWeight: 900, color: { $t: 'colors.gold' }, letterSpacing: 5, opacity: 0.45, x: 140, y: 512, width: 1000, height: 140, zIndex: 3 },
       { id: 'mg-hd', type: 'text', content: '曲目单 · TRACKLIST', fontFamily: HEI, fontSize: 26, letterSpacing: 4, color: { $t: 'colors.dim' }, x: 140, y: 656, width: 600, height: 34, zIndex: 4, editable: { content: true } },
       { id: 'mg-tk4', type: 'text', content: '04  A Love Supreme — John Coltrane', fontFamily: MONO, fontSize: 34, color: { $t: 'colors.dim' }, x: 140, y: 886, width: 900, height: 46, zIndex: 4, animation: { name: 'slideInLeft', duration: 420, delay: 520 }, editable: { content: true } },
@@ -91,7 +93,7 @@ export const musicCoverTemplates: Template[] = [
       { id: 'mg-g2-t', type: 'text', content: 'Cool Jazz', fontFamily: IMPACT, fontSize: 28, color: { $t: 'colors.gold' }, textAlign: 'center', x: 870, y: 102, width: 152, height: 32, zIndex: 5, editable: { content: true } },
       { id: 'mg-g3', group: 'mg-g', type: 'shape', shapeKind: 'rect', x: 1040, y: 92, width: 152, height: 52, borderRadius: 999, fill: { $t: 'colors.gold' }, zIndex: 4 },
       { id: 'mg-g3-t', type: 'text', content: 'Fusion', fontFamily: IMPACT, fontSize: 28, color: { $t: 'colors.bg' }, textAlign: 'center', x: 1040, y: 102, width: 152, height: 32, zIndex: 5, editable: { content: true } },
-      { id: 'mg-note', type: 'text', content: '♪', fontFamily: IMPACT, fontSize: 118, color: { $t: 'colors.gold' }, opacity: 0.5, x: 980, y: 240, width: 130, height: 140, zIndex: 4, animation: { name: 'twinkle', duration: 2600 } },
+      { id: 'mg-note', type: 'text', content: '', fontFamily: IMPACT, fontSize: 118, color: { $t: 'colors.gold' }, opacity: 0.5, x: 980, y: 240, width: 130, height: 140, zIndex: 4, animation: { name: 'twinkle', duration: 2600 } },
       { id: 'mg-eq', type: 'image', src: mixEqUri(26, 700, 150, 'rgba(247,241,227,0.18)', 6), x: 1210, y: 860, width: 700, height: 150, objectFit: 'fill', zIndex: 3 },
       { id: 'mg-wave', type: 'image', src: waveUri('rgba(247,241,227,0.12)'), x: 0, y: 1030, width: 1920, height: 50, objectFit: 'fill', zIndex: 2 }
     ]
@@ -99,9 +101,10 @@ export const musicCoverTemplates: Template[] = [
 
   // 2. 深夜歌单播放器封面 —— 仿播放器 UI：封面位 + 曲目时长 + 进度条，歌单分享区高频
   {
-    id: 'video-mix-night', name: '深夜歌单播放器封面', version: '1.0.0', category: 'music',
+    // 月下海面专辑封面画 + 播放器栏 + 窗外城市，歌单压面板
+    id: 'video-mix-night', name: '深夜歌单播放器封面', version: '2.0.0', category: 'music',
     tags: ['video', 'music', 'playlist', 'player', '16:9'],
-    thumbnail: svgUri('<rect width="160" height="90" fill="%230B1026"/><rect x="14" y="10" width="60" height="7" rx="2" fill="%23EAF0FF"/><rect x="14" y="24" width="132" height="52" rx="8" fill="rgba(255,255,255,0.08)"/><rect x="24" y="34" width="34" height="34" rx="3" fill="none" stroke="%237C9BFF" stroke-dasharray="4 3"/><rect x="70" y="38" width="60" height="5" rx="1" fill="%23EAF0FF" opacity="0.7"/><rect x="70" y="50" width="46" height="5" rx="1" fill="%23EAF0FF" opacity="0.35"/><rect x="70" y="66" width="72" height="3" rx="1.5" fill="%237C9BFF"/><circle cx="132" cy="68" r="4" fill="%237C9BFF"/>', 160, 90),
+    thumbnail: svgUri('<rect width="160" height="90" fill="%230B1026"/><rect x="58" y="14" width="46" height="46" rx="4" fill="%23274B8C"/><circle cx="81" cy="32" r="10" fill="%23FDE68A"/><path d="M58 48l16-10 12 6 18-8v24H58Z" fill="%2310264E"/><rect x="112" y="10" width="40" height="62" fill="%230A1430"/><circle cx="140" cy="22" r="6" fill="%23F5EFD8"/><rect x="8" y="18" width="42" height="11" rx="2" fill="%23EAF0FF"/><rect x="8" y="33" width="42" height="11" rx="2" fill="%237C9BFF"/>', 160, 90),
     tokens: {
       colors: {
         bg: { label: '底色', default: '#0B1026', options: ['#0B1026', '#121212', '#170F2E', '#08211F'] },
@@ -110,7 +113,7 @@ export const musicCoverTemplates: Template[] = [
         card: { label: '播放器底', default: 'rgba(255,255,255,0.06)', options: ['rgba(255,255,255,0.06)', 'rgba(255,255,255,0.10)', 'rgba(0,0,0,0.25)'] },
         dim: { label: '弱文字', default: '#7E8AA6', options: ['#7E8AA6', '#9A9A9A', '#9B8AAE', '#6FA396'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, SERIF] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, SERIF]) }
     },
     presets: [
       { name: '午夜蓝', colors: { bg: '#0B1026', ink: '#EAF0FF', accent: '#7C9BFF', card: 'rgba(255,255,255,0.06)', dim: '#7E8AA6' } },
@@ -120,34 +123,25 @@ export const musicCoverTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1920, virtualHeight: 1080, defaultWidth: 1920, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'mn-kicker', type: 'text', content: 'MIDNIGHT PLAYOUT · VOL.09', fontFamily: MONO, fontSize: 30, letterSpacing: 8, color: { $t: 'colors.accent' }, x: 140, y: 92, width: 900, height: 40, zIndex: 3, editable: { content: true } },
-      { id: 'mn-title', type: 'text', content: '一个人听的深夜歌单', fontFamily: { $t: 'fonts.heading' }, fontSize: 92, fontWeight: 900, color: { $t: 'colors.ink' }, letterSpacing: 3, x: 140, y: 150, width: 1300, height: 120, zIndex: 3, animation: { name: 'fadeIn', duration: 520 }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 120 } } },
-      { id: 'mn-card', type: 'shape', shapeKind: 'rect', x: 140, y: 340, width: 1640, height: 560, borderRadius: 36, fill: { $t: 'colors.card' }, zIndex: 2 },
-      { id: 'mn-slot', type: 'shape', shapeKind: 'rect', x: 200, y: 410, width: 420, height: 420, borderRadius: 20, border: { width: 5, style: 'dashed', color: { $t: 'colors.accent' } }, zIndex: 3 },
-      { id: 'mn-slot-t', type: 'text', content: '专辑封面位', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, textAlign: 'center', x: 200, y: 600, width: 420, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'mn-t1', type: 'text', content: '01  夜航船 — 声音玩具', fontFamily: HEI, fontSize: 36, color: { $t: 'colors.ink' }, x: 720, y: 430, width: 800, height: 48, zIndex: 4, editable: { content: true } },
-      { id: 'mn-d1', type: 'text', content: '04:12', fontFamily: MONO, fontSize: 30, color: { $t: 'colors.dim' }, textAlign: 'right', x: 1540, y: 434, width: 180, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'mn-t2', type: 'text', content: '02  漠河舞厅 — 柳爽', fontFamily: HEI, fontSize: 36, color: { $t: 'colors.ink' }, x: 720, y: 518, width: 800, height: 48, zIndex: 4, editable: { content: true } },
-      { id: 'mn-d2', type: 'text', content: '05:01', fontFamily: MONO, fontSize: 30, color: { $t: 'colors.dim' }, textAlign: 'right', x: 1540, y: 522, width: 180, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'mn-t3', type: 'text', content: '03  玉珍 — 草东没有派对', fontFamily: HEI, fontSize: 36, color: { $t: 'colors.ink' }, x: 720, y: 606, width: 800, height: 48, zIndex: 4, editable: { content: true } },
-      { id: 'mn-d3', type: 'text', content: '03:47', fontFamily: MONO, fontSize: 30, color: { $t: 'colors.dim' }, textAlign: 'right', x: 1540, y: 610, width: 180, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'mn-more', type: 'text', content: '…… 还有 17 首，完整歌单见简介', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, x: 720, y: 682, width: 900, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'mn-pg-track', type: 'shape', shapeKind: 'rect', x: 720, y: 768, width: 1000, height: 10, borderRadius: 999, fill: 'rgba(255,255,255,0.18)', zIndex: 4 },
-      { id: 'mn-pg-fill', type: 'shape', shapeKind: 'rect', x: 720, y: 768, width: 400, height: 10, borderRadius: 999, fill: { $t: 'colors.accent' }, zIndex: 5 },
-      { id: 'mn-pg-knob', type: 'shape', shapeKind: 'circle', x: 1103, y: 751, width: 34, height: 34, fill: { $t: 'colors.accent' }, zIndex: 6, animation: { name: 'pulse', duration: 1800 } },
-      { id: 'mn-time-a', type: 'text', content: '01:47', fontFamily: MONO, fontSize: 26, color: { $t: 'colors.dim' }, x: 720, y: 796, width: 120, height: 34, zIndex: 5, editable: { content: true } },
-      { id: 'mn-time-b', type: 'text', content: '04:12', fontFamily: MONO, fontSize: 26, color: { $t: 'colors.dim' }, textAlign: 'right', x: 1600, y: 796, width: 120, height: 34, zIndex: 5, editable: { content: true } },
-      { id: 'mn-play', type: 'shape', shapeKind: 'circle', x: 200, y: 860, width: 100, height: 100, fill: { $t: 'colors.accent' }, zIndex: 5, animation: { name: 'heartbeat', duration: 1600 } },
-      { id: 'mn-play-t', type: 'text', content: '▶', fontFamily: SANS, fontSize: 40, color: { $t: 'colors.bg' }, textAlign: 'center', x: 214, y: 886, width: 72, height: 50, zIndex: 6 },
-      { id: 'mn-wave', type: 'image', src: waveUri('rgba(255,255,255,0.10)'), x: 0, y: 992, width: 1920, height: 88, objectFit: 'fill', zIndex: 2 }
+      { id: 'mn-art', type: 'image', src: mixNightArt(), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1, animation: { name: 'fadeIn', duration: 700 } },
+      { id: 'mn-kicker', type: 'text', content: 'MIDNIGHT PLAYOUT', fontFamily: MONO, fontSize: 29, letterSpacing: 7, color: { $t: 'colors.accent' }, x: 112, y: 92, width: 620, height: 40, zIndex: 5, editable: { content: true } },
+      { id: 'mn-title', type: 'text', content: '一个人听的\n深夜歌单', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: 900, lineHeight: 1.2, color: { $t: 'colors.ink' }, x: 108, y: 160, width: 520, height: 244, zIndex: 6, animation: { name: 'fadeInUp', duration: 700 }, editable: { content: true, fontSize: { type: 'range', min: 72, max: 118 } } },
+      { id: 'mn-sub', type: 'text', content: '关灯以后，歌自己会走进来', fontFamily: HEI, fontSize: 36, color: { $t: 'colors.dim' }, x: 112, y: 446, width: 470, height: 50, zIndex: 6, editable: { content: true } },
+      { id: 'mn-panel', type: 'shape', shapeKind: 'rect', x: 1206, y: 516, width: 624, height: 368, borderRadius: 26, fill: { $t: 'colors.bg' }, opacity: 0.8, zIndex: 5 },
+      { id: 'mn-tk-head', type: 'text', content: '今晚的歌', fontFamily: HEI, fontSize: 29, fontWeight: 700, letterSpacing: 6, color: { $t: 'colors.accent' }, x: 1258, y: 552, width: 420, height: 40, zIndex: 6, editable: { content: true } },
+      { id: 'mn-tk1', type: 'text', content: '夜航船 — 声音玩具', fontFamily: HEI, fontSize: 39, fontWeight: 700, color: { $t: 'colors.ink' }, x: 1258, y: 622, width: 540, height: 52, zIndex: 6, editable: { content: true } },
+      { id: 'mn-tk2', type: 'text', content: '漠河舞厅 — 柳爽', fontFamily: HEI, fontSize: 39, fontWeight: 700, color: { $t: 'colors.ink' }, x: 1258, y: 694, width: 540, height: 52, zIndex: 6, editable: { content: true } },
+      { id: 'mn-tk3', type: 'text', content: '玉珍 — 草东没有派对', fontFamily: HEI, fontSize: 39, fontWeight: 700, color: { $t: 'colors.ink' }, x: 1258, y: 766, width: 540, height: 52, zIndex: 6, editable: { content: true } },
+      { id: 'mn-foot', type: 'text', content: '完整歌单见简介 · 建议调暗屏幕', fontFamily: HEI, fontSize: 29, color: { $t: 'colors.dim' }, x: 112, y: 984, width: 700, height: 40, zIndex: 6, editable: { content: true } }
     ]
   },
 
   // 3. 专辑复盘评分封面 —— 唱片从封套后探出 + 大分数 + 星级，乐评/回顾区招牌
   {
-    id: 'video-mix-album', name: '专辑复盘评分封面', version: '1.0.0', category: 'music',
+    // 霓虹雨街专辑封面画 + 半抽黑胶，标题在右不压盘
+    id: 'video-mix-album', name: '专辑复盘评分封面', version: '2.0.0', category: 'music',
     tags: ['video', 'music', 'album', 'review', '16:9'],
-    thumbnail: svgUri('<rect width="160" height="90" fill="%23F5F1E6"/><g fill="%2326211A" opacity="0.08"><circle cx="20" cy="14" r="1"/><circle cx="44" cy="20" r="1"/><circle cx="12" cy="76" r="1"/><circle cx="150" cy="16" r="1"/><circle cx="142" cy="84" r="1"/></g><circle cx="94" cy="45" r="28" fill="%230A0A0C"/><rect x="20" y="18" width="54" height="54" rx="2" fill="%23F5F1E6" stroke="%2326211A" stroke-dasharray="4 3"/><text x="88" y="45" font-family="Impact,sans-serif" font-size="26" fill="%23E8A13A" opacity="0.6">9.8</text><text x="86" y="43" font-family="Impact,sans-serif" font-size="26" fill="%23C2410C">9.8</text><rect x="86" y="54" width="52" height="5" rx="1" fill="%2326211A"/><rect x="86" y="64" width="34" height="5" rx="1" fill="%2326211A" opacity="0.45"/><text x="116" y="22" font-family="Arial" font-size="10" fill="%23E8A13A">★★★★★</text><rect x="118" y="28" width="36" height="12" rx="2" fill="%23C2410C" transform="rotate(8 136 34)"/><g fill="%2326211A"><rect x="14" y="8" width="34" height="4" rx="2" opacity="0.35"/><rect x="14" y="14" width="22" height="4" rx="2" fill="%23C2410C" opacity="0.5"/></g><g fill="%2326211A" opacity="0.55"><rect x="86" y="72" width="46" height="3" rx="1"/><rect x="86" y="78" width="58" height="3" rx="1"/><rect x="86" y="84" width="40" height="3" rx="1"/></g><rect x="86" y="69" width="60" height="1.5" fill="%2326211A" opacity="0.25"/><g fill="%2326211A" opacity="0.22"><rect x="16" y="80" width="2" height="6"/><rect x="21" y="77" width="2" height="12"/><rect x="26" y="81" width="2" height="5"/><rect x="31" y="75" width="2" height="14"/><rect x="36" y="79" width="2" height="8"/><rect x="41" y="76" width="2" height="11"/><rect x="46" y="82" width="2" height="4"/><rect x="51" y="78" width="2" height="9"/><rect x="56" y="74" width="2" height="15"/><rect x="61" y="80" width="2" height="7"/></g><text x="146" y="80" font-family="Impact,sans-serif" font-size="16" fill="%238A7F6D" opacity="0.5">♪</text>', 160, 90),
+    thumbnail: svgUri('<rect width="160" height="90" fill="%23F5F1E6"/><rect x="10" y="14" width="52" height="52" rx="3" fill="%235C2A4A"/><path d="M22 44a12 12 0 0 1 24 0Z" fill="%23F5F1E6"/><circle cx="72" cy="40" r="26" fill="%23171310"/><circle cx="72" cy="40" r="10" fill="%23C2410C"/><rect x="104" y="18" width="48" height="11" rx="2" fill="%2326211A"/><rect x="104" y="34" width="48" height="11" rx="2" fill="%23C2410C"/><rect x="104" y="54" width="36" height="6" rx="3" fill="%238A7F6D"/>', 160, 90),
     tokens: {
       colors: {
         bg: { label: '纸色', default: '#F5F1E6', options: ['#F5F1E6', '#15110E', '#E9EFF6', '#F2EAF4'] },
@@ -156,7 +150,7 @@ export const musicCoverTemplates: Template[] = [
         gold: { label: '星标金', default: '#E8A13A', options: ['#E8A13A', '#F59E0B', '#D97706', '#CA8A04'] },
         dim: { label: '弱文字', default: '#8A7F6D', options: ['#8A7F6D', '#A89B85', '#6D8296', '#8A7A93'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, IMPACT] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, IMPACT]) }
     },
     presets: [
       { name: '乐谱纸', colors: { bg: '#F5F1E6', ink: '#26211A', accent: '#C2410C', gold: '#E8A13A', dim: '#8A7F6D' } },
@@ -166,30 +160,14 @@ export const musicCoverTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1920, virtualHeight: 1080, defaultWidth: 1920, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'ab-vinyl', type: 'image', src: RECORD_URI, x: 560, y: 250, width: 560, height: 560, objectFit: 'contain', zIndex: 2, animation: { name: 'spinSlow', duration: 12000 } },
-      { id: 'ab-slot', type: 'shape', shapeKind: 'rect', x: 160, y: 230, width: 620, height: 620, borderRadius: 12, fill: { $t: 'colors.bg' }, border: { width: 5, style: 'dashed', color: { $t: 'colors.ink' } }, zIndex: 3 },
-      { id: 'ab-slot-t', type: 'text', content: '专辑封面位', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, textAlign: 'center', x: 160, y: 520, width: 620, height: 44, zIndex: 4, editable: { content: true } },
-      { id: 'ab-kicker', type: 'shape', shapeKind: 'rect', x: 1290, y: 110, width: 340, height: 62, borderRadius: 999, fill: { $t: 'colors.ink' }, zIndex: 4 },
-      { id: 'ab-kicker-t', type: 'text', content: '专辑回顾 · 神专复盘', fontFamily: HEI, fontSize: 26, fontWeight: 700, color: { $t: 'colors.bg' }, textAlign: 'center', x: 1290, y: 126, width: 340, height: 32, zIndex: 5, editable: { content: true } },
-      { id: 'ab-score', type: 'text', content: '9.8', fontFamily: IMPACT, fontSize: 240, color: { $t: 'colors.accent' }, rotation: -6, x: 900, y: 200, width: 620, height: 270, zIndex: 4, shadow: { offsetX: 0, offsetY: 0, blur: 50, color: { $t: 'colors.accent' } }, animation: { name: 'zoomIn', duration: 480, delay: 120 }, editable: { content: true, fontSize: { type: 'range', min: 140, max: 300 } } },
-      { id: 'ab-stars', type: 'text', content: '★★★★★', fontFamily: SANS, fontSize: 76, color: { $t: 'colors.gold' }, letterSpacing: 14, x: 920, y: 500, width: 600, height: 96, zIndex: 4, animation: { name: 'fadeInUp', duration: 480, delay: 260 }, editable: { content: true } },
-      { id: 'ab-title', type: 'text', content: '二十年过去\n它仍是天花板', fontFamily: { $t: 'fonts.heading' }, fontSize: 88, fontWeight: 900, color: { $t: 'colors.ink' }, lineHeight: 1.18, x: 900, y: 630, width: 880, height: 230, zIndex: 4, animation: { name: 'fadeInUp', duration: 520, delay: 180 }, editable: { content: true, fontSize: { type: 'range', min: 56, max: 120 } } },
-      { id: 'ab-sub', type: 'text', content: '全 12 轨逐曲拆解 · 从封面设计到母带处理', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, x: 160, y: 1024, width: 1200, height: 44, zIndex: 4, editable: { content: true } },
-      { id: 'ab-paper', type: 'image', src: dotsBg(1920, 1080, 54, 'rgba(38,33,26,0.07)'), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1 },
-      { id: 'ab-year', type: 'text', content: '二十周年 · 再版深度乐评', fontFamily: HEI, fontSize: 26, letterSpacing: 5, color: { $t: 'colors.dim' }, x: 160, y: 96, width: 760, height: 44, zIndex: 4, editable: { content: true } },
-      { id: 'ab-ep', type: 'text', content: 'REVUE NO.041 · 长评', fontFamily: HEI, fontSize: 26, letterSpacing: 4, color: { $t: 'colors.accent' }, x: 1290, y: 186, width: 340, height: 34, zIndex: 4, editable: { content: true } },
-      { id: 'ab-run', type: 'shape', shapeKind: 'rect', x: 160, y: 156, width: 330, height: 58, borderRadius: 999, fill: { $t: 'colors.ink' }, zIndex: 4 },
-      { id: 'ab-run-t', type: 'text', content: '重听 20 遍 · 18 分 42 秒', fontFamily: HEI, fontSize: 22, fontWeight: 700, color: { $t: 'colors.bg' }, textAlign: 'center', x: 160, y: 170, width: 330, height: 30, zIndex: 5, editable: { content: true } },
-      { id: 'ab-score-o', type: 'text', content: '9.8', fontFamily: IMPACT, fontSize: 240, color: { $t: 'colors.gold' }, rotation: -6, opacity: 0.55, x: 912, y: 212, width: 620, height: 270, zIndex: 3 },
-      { id: 'ab-stamp', type: 'shape', shapeKind: 'rect', x: 1500, y: 240, width: 300, height: 96, borderRadius: 14, fill: { $t: 'colors.accent' }, rotation: 8, zIndex: 5 },
-      { id: 'ab-stamp-t', type: 'text', content: '神专 · 无异议', fontFamily: HEI, fontSize: 40, fontWeight: 900, color: { $t: 'colors.bg' }, textAlign: 'center', rotation: 8, x: 1500, y: 262, width: 300, height: 52, zIndex: 6, editable: { content: true } },
-      { id: 'ab-note', type: 'text', content: '♪', fontFamily: IMPACT, fontSize: 110, color: { $t: 'colors.gold' }, opacity: 0.5, x: 820, y: 76, width: 120, height: 130, zIndex: 4, animation: { name: 'twinkle', duration: 2400 } },
-      { id: 'ab-note2', type: 'text', content: '♫', fontFamily: IMPACT, fontSize: 76, color: { $t: 'colors.dim' }, opacity: 0.5, x: 1350, y: 516, width: 100, height: 100, zIndex: 4, animation: { name: 'float', duration: 3000 } },
-      { id: 'ab-rule', type: 'shape', shapeKind: 'rect', x: 900, y: 866, width: 880, height: 5, borderRadius: 999, fill: { $t: 'colors.ink' }, opacity: 0.3, zIndex: 4 },
-      { id: 'ab-tr1', type: 'text', content: '01《霓虹情人》3:42 · 全专入口', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.ink' }, x: 900, y: 884, width: 880, height: 40, zIndex: 4, animation: { name: 'slideInLeft', duration: 420, delay: 200 }, editable: { content: true } },
-      { id: 'ab-tr2', type: 'text', content: '02《夜航西飞》4:18 · 弦乐编到发抖', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, x: 900, y: 928, width: 880, height: 40, zIndex: 4, animation: { name: 'slideInLeft', duration: 420, delay: 300 }, editable: { content: true } },
-      { id: 'ab-tr3', type: 'text', content: '03《黄河一夜》5:06 · 母带示范级', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.dim' }, x: 900, y: 972, width: 880, height: 40, zIndex: 4, animation: { name: 'slideInLeft', duration: 420, delay: 400 }, editable: { content: true } },
-      { id: 'ab-wave', type: 'image', src: waveUri('rgba(38,33,26,0.22)'), x: 160, y: 882, width: 620, height: 70, objectFit: 'fill', zIndex: 4 }
+      { id: 'ma-art', type: 'image', src: mixAlbumArt(), x: 0, y: 0, width: 1920, height: 1080, objectFit: 'fill', zIndex: 1, animation: { name: 'fadeIn', duration: 700 } },
+      { id: 'ma-kicker', type: 'text', content: '专辑回顾 · 神专复盘', fontFamily: HEI, fontSize: 31, fontWeight: 700, letterSpacing: 6, color: { $t: 'colors.accent' }, x: 984, y: 138, width: 760, height: 42, zIndex: 5, editable: { content: true } },
+      { id: 'ma-title', type: 'text', content: '二十年过去\n它仍是天花板', fontFamily: { $t: 'fonts.heading' }, fontSize: 112, fontWeight: 900, lineHeight: 1.22, color: { $t: 'colors.ink' }, x: 976, y: 214, width: 860, height: 292, zIndex: 6, animation: { name: 'fadeInUp', duration: 720 }, editable: { content: true, fontSize: { type: 'range', min: 84, max: 136 } } },
+      { id: 'ma-sub', type: 'text', content: '全专逐轨拆解，从封面设计到母带处理', fontFamily: HEI, fontSize: 38, color: { $t: 'colors.ink' }, opacity: 0.85, x: 984, y: 664, width: 860, height: 52, zIndex: 6, editable: { content: true } },
+      { id: 'ma-tk1', type: 'text', content: '《霓虹情人》全专入口', fontFamily: HEI, fontSize: 35, color: { $t: 'colors.dim' }, x: 984, y: 752, width: 760, height: 48, zIndex: 6, editable: { content: true } },
+      { id: 'ma-tk2', type: 'text', content: '《夜航西飞》弦乐编到发抖', fontFamily: HEI, fontSize: 35, color: { $t: 'colors.dim' }, x: 984, y: 816, width: 760, height: 48, zIndex: 6, editable: { content: true } },
+      { id: 'ma-tk3', type: 'text', content: '《黄河一夜》母带示范级', fontFamily: HEI, fontSize: 35, color: { $t: 'colors.dim' }, x: 984, y: 880, width: 760, height: 48, zIndex: 6, editable: { content: true } },
+      { id: 'ma-foot', type: 'text', content: '长评 · 慢慢听，不赶时间', fontFamily: HEI, fontSize: 30, color: { $t: 'colors.accent' }, x: 984, y: 972, width: 700, height: 42, zIndex: 6, editable: { content: true } }
     ]
   },
 
@@ -206,13 +184,13 @@ export const musicCoverTemplates: Template[] = [
         pink: { label: '霓虹粉', default: '#FF5C8A', options: ['#FF5C8A', '#F472B6', '#FB923C', '#FDE047'] },
         dim: { label: '弱文字', default: '#9D8BC0', options: ['#9D8BC0', '#7E93B0', '#B08A96', '#7FA98F'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, IMPACT] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, IMPACT]) }
     },
     presets: [
       { name: '紫夜', colors: { bg: '#160C2E', ink: '#FFF3D6', amber: '#FFD95C', pink: '#FF5C8A', dim: '#9D8BC0' } },
-      { name: '蓝夜', colors: { bg: '#0A1026', ink: '#E8F1FF', amber: '#7DD3FC', pink: '#F472B6', dim: '#7E93B0' } },
+      { name: '金夜', colors: { bg: '#1A1206', ink: '#FFF3D6', amber: '#F5C518', pink: '#FF7A5C', dim: '#B09A7E' } },
       { name: '红夜', colors: { bg: '#22060C', ink: '#FFE8EC', amber: '#FCA5A5', pink: '#FB923C', dim: '#B08A96' } },
-      { name: '绿夜', colors: { bg: '#07160F', ink: '#E9F7EF', amber: '#86EFAC', pink: '#FDE047', dim: '#7FA98F' } }
+      { name: '橙夜', colors: { bg: '#1E0E04', ink: '#FFEEDD', amber: '#FB923C', pink: '#F2545B', dim: '#B08A74' } }
     ],
     canvas: { virtualWidth: 1920, virtualHeight: 1080, defaultWidth: 1920, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
@@ -222,8 +200,8 @@ export const musicCoverTemplates: Template[] = [
       { id: 'lv-chip-t', type: 'text', content: 'LIVE · 巡演上海站 安可', fontFamily: HEI, fontSize: 28, fontWeight: 700, color: { $t: 'colors.bg' }, textAlign: 'center', x: 140, y: 112, width: 420, height: 34, zIndex: 5, editable: { content: true } },
       { id: 'lv-t1', type: 'text', content: '全场大合唱', fontFamily: { $t: 'fonts.heading' }, fontSize: 210, fontWeight: 900, color: { $t: 'colors.ink' }, letterSpacing: 8, x: 140, y: 300, width: 1400, height: 240, zIndex: 4, animation: { name: 'shimmer', duration: 2600 }, editable: { content: true, fontSize: { type: 'range', min: 130, max: 260 } } },
       { id: 'lv-t2', type: 'text', content: '鸡皮疙瘩起来了', fontFamily: { $t: 'fonts.heading' }, fontSize: 96, fontWeight: 900, color: { $t: 'colors.pink' }, letterSpacing: 4, x: 140, y: 590, width: 1200, height: 120, zIndex: 4, animation: { name: 'slideInRight', duration: 520, delay: 160 }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 130 } } },
-      { id: 'lv-mic', type: 'image', src: MIC_URI, x: 1520, y: 240, width: 300, height: 300, objectFit: 'contain', rotation: 12, zIndex: 5, animation: { name: 'float', duration: 2600 } },
-      { id: 'lv-note', type: 'text', content: '♪', fontFamily: IMPACT, fontSize: 130, color: { $t: 'colors.amber' }, opacity: 0.55, x: 1400, y: 170, width: 130, height: 150, zIndex: 5, animation: { name: 'twinkle', duration: 2200 } },
+      { id: 'lv-mic', type: 'image', src: liveMicArt(), x: 1452, y: 176, width: 384, height: 518, objectFit: 'fill', rotation: 0, zIndex: 5, animation: { name: 'float', duration: 2600 } },
+      { id: 'lv-note', type: 'text', content: '', fontFamily: IMPACT, fontSize: 130, color: { $t: 'colors.amber' }, opacity: 0.55, x: 1400, y: 170, width: 130, height: 150, zIndex: 5, animation: { name: 'twinkle', duration: 2200 } },
       { id: 'lv-sub', type: 'text', content: '前奏一响，三万人同时打开手机灯', fontFamily: HEI, fontSize: 38, color: { $t: 'colors.dim' }, x: 140, y: 920, width: 1100, height: 50, zIndex: 4, editable: { content: true } },
       { id: 'lv-halo', type: 'overlay', background: 'radial-gradient(circle at 74% 20%, rgba(255,217,92,0.20), transparent 52%)', x: 0, y: 0, width: 1920, height: 1080, zIndex: 1 },
       { id: 'lv-t1o', type: 'text', content: '全场大合唱', fontFamily: { $t: 'fonts.heading' }, fontSize: 210, fontWeight: 900, color: { $t: 'colors.pink' }, letterSpacing: 8, opacity: 0.85, x: 140, y: 316, width: 1400, height: 240, zIndex: 3 },
@@ -258,7 +236,7 @@ export const musicCoverTemplates: Template[] = [
         chip: { label: '和弦卡', default: '#FFFFFF', options: ['#FFFFFF', '#FFF9DB', '#F0F7FF'] },
         dim: { label: '弱文字', default: '#8B8172', options: ['#8B8172', '#6D8296', '#98788A', '#75876F'] }
       },
-      fonts: { heading: { label: '标题字体', default: HEI, options: [HEI, IMPACT] } }
+      fonts: { heading: fontTok('标题字体', HEI, [HEI, IMPACT]) }
     },
     presets: [
       { name: '奶油', colors: { bg: '#FAF6EF', ink: '#1F2937', accent: '#4338CA', chip: '#FFFFFF', dim: '#8B8172' } },
@@ -268,10 +246,10 @@ export const musicCoverTemplates: Template[] = [
     ],
     canvas: { virtualWidth: 1920, virtualHeight: 1080, defaultWidth: 1920, defaultHeight: 1080, backgroundColor: { $t: 'colors.bg' } },
     elements: [
-      { id: 'ch-dots', type: 'image', src: dotsBg(1920, 780, 52, 'rgba(31,41,55,0.07)'), x: 0, y: 0, width: 1920, height: 780, objectFit: 'fill', zIndex: 1 },
-      { id: 'ch-keys', type: 'image', src: KEYS_URI, x: 0, y: 780, width: 1920, height: 300, objectFit: 'fill', zIndex: 2 },
+      { id: 'ch-dots', type: 'image', src: dotsBg(1920, 780, 128, 'rgba(31,41,55,0.07)'), x: 0, y: 0, width: 1920, height: 780, objectFit: 'fill', zIndex: 1 },
+      { id: 'ch-keys', type: 'image', src: chordsKeysArt(), x: 0, y: 740, width: 1920, height: 340, objectFit: 'fill', zIndex: 2 },
       { id: 'ch-kicker', type: 'text', content: '乐理不难 · EP.03', fontFamily: MONO, fontSize: 30, letterSpacing: 6, color: { $t: 'colors.accent' }, x: 130, y: 96, width: 700, height: 40, zIndex: 4, editable: { content: true } },
-      { id: 'ch-title', type: 'text', content: '4 个和弦\n弹遍一千首歌', fontFamily: { $t: 'fonts.heading' }, fontSize: 112, fontWeight: 900, color: { $t: 'colors.ink' }, lineHeight: 1.16, x: 130, y: 160, width: 1300, height: 260, zIndex: 4, animation: { name: 'fadeIn', duration: 480 }, editable: { content: true, fontSize: { type: 'range', min: 72, max: 150 } } },
+      { id: 'ch-title', type: 'text', content: '4 个和弦\n弹遍大半流行歌', fontFamily: { $t: 'fonts.heading' }, fontSize: 112, fontWeight: 900, color: { $t: 'colors.ink' }, lineHeight: 1.16, x: 130, y: 160, width: 1300, height: 260, zIndex: 4, animation: { name: 'fadeIn', duration: 480 }, editable: { content: true, fontSize: { type: 'range', min: 72, max: 150 } } },
       { id: 'ch-c1', group: 'ch-c', type: 'shape', shapeKind: 'rect', x: 130, y: 480, width: 230, height: 116, borderRadius: 22, fill: { $t: 'colors.chip' }, border: { width: 4, color: { $t: 'colors.ink' } }, zIndex: 4, animation: { name: 'rise', duration: 460 } },
       { id: 'ch-c1-t', type: 'text', content: 'C', fontFamily: IMPACT, fontSize: 62, color: { $t: 'colors.ink' }, textAlign: 'center', x: 130, y: 504, width: 230, height: 72, zIndex: 5, editable: { content: true } },
       { id: 'ch-c2', group: 'ch-c', type: 'shape', shapeKind: 'rect', x: 410, y: 480, width: 230, height: 116, borderRadius: 22, fill: { $t: 'colors.chip' }, border: { width: 4, color: { $t: 'colors.ink' } }, zIndex: 4, animation: { name: 'rise', duration: 460, delay: 120 } },

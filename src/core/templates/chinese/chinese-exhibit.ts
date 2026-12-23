@@ -1,18 +1,11 @@
 // src/core/templates/chinese/chinese-exhibit.ts —— 展陈·器物批（3 个，高装饰密度）
 // 口径：原创 SVG 纹样、实底色块一律走 $t、data URI 内颜色写 %23RRGGBB、竖线用细长 rect 不用 shapeKind:'line'。
 import type { Template } from '@/types/types'
+import { colophonP3 } from '../_fx/artP3'
 import {MONO, SANS, SERIF, grain, star, cloud} from '../_fx/trend'
-import { seeded01, svgUri } from '../_fx/common'
-
-const seeded = seeded01
+import { seeded01 as seeded, svgUri, KAITI, HEI, fontTok } from '../_fx/common'
 
 /** 归一化伪随机：返回 0..1（trend 里的 seeded 是原始整数，别混用） */
-
-
-const KAITI = 'STKaiti, KaiTi, "Kaiti SC", serif'
-const HEI = '"PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif'
-
-
 
 /** 十二瓣莲心：藻井、宝相花的视觉核心，金瓣朱蕊 */
 const LOTUS_URI = (() => {
@@ -78,7 +71,7 @@ export const chineseExhibitTemplates: Template[] = [
         cinnabar: { label: '朱砂', default: '#B4442F', options: ['#B4442F', '#DC2626', '#E4573D', '#B45309'] },
         paper: { label: '粉壁', default: '#F5EFE0', options: ['#F5EFE0', '#FFF7E8', '#F0F7EE', '#E7E5E4'] }
       },
-      fonts: { heading: { label: '标题字体', default: KAITI, options: [KAITI, SERIF, SANS] } }
+      fonts: { heading: fontTok('标题字体', KAITI, [KAITI, SERIF, SANS]) }
     },
     presets: [
       { name: '石青鎏金', colors: { bg: '#1C3A52', gold: '#E8B45C', jade: '#2E8B72', cinnabar: '#B4442F', paper: '#F5EFE0' } },
@@ -142,7 +135,7 @@ export const chineseExhibitTemplates: Template[] = [
         verdigris: { label: '铜绿', default: '#3E6B5A', options: ['#3E6B5A', '#0D9488', '#4D7C0F', '#155E75'] },
         cinnabar: { label: '朱印', default: '#B4442F', options: ['#B4442F', '#C2410C', '#BE123C', '#9F1239'] }
       },
-      fonts: { heading: { label: '标题字体', default: SERIF, options: [SERIF, KAITI, SANS] } }
+      fonts: { heading: fontTok('标题字体', SERIF, [SERIF, KAITI, SANS]) }
     },
     presets: [
       { name: '古拓原色', colors: { bg: '#EFE6D2', ink: '#1C1917', verdigris: '#3E6B5A', cinnabar: '#B4442F' } },
@@ -174,7 +167,7 @@ export const chineseExhibitTemplates: Template[] = [
       { id: 'br-rule', type: 'shape', shapeKind: 'rect', x: 88, y: 974, width: 904, height: 1, fill: { $t: 'colors.ink' }, opacity: 0.28, zIndex: 4 },
       { id: 'br-expl-title', type: 'text', content: '释文', fontFamily: KAITI, fontSize: 34, fontWeight: '700', color: { $t: 'colors.verdigris' }, letterSpacing: 6, x: 88, y: 996, width: 200, height: 48, zIndex: 4 },
       { id: 'br-body', type: 'text', content: '惟十又一月，秦公作其皇且（祖）公，鼎（禀）不配（丕）配，令（命）其（受）命于天，畯（峻）在位，簋实八簋，用享于皇祖，永保用享。', fontFamily: KAITI, fontSize: 27, color: { $t: 'colors.ink' }, opacity: 0.72, lineHeight: 1.78, x: 88, y: 1046, width: 640, height: 148, zIndex: 4, animation: { name: 'fadeInUp', duration: 900, delay: 700 }, editable: { content: true, fontSize: { type: 'range', min: 20, max: 36 }, position: true } },
-      { id: 'br-photo', type: 'image', src: '/images/photo/bronze-vessel-plate-300x240.jpg', objectFit: 'cover', x: 758, y: 1004, width: 234, height: 186, rotation: 2, borderRadius: 4, zIndex: 4, border: { color: '#FFFFFF', width: 6, style: 'solid' }, shadow: { color: 'rgba(28,25,23,0.24)', blur: 16, offsetX: 0, offsetY: 6 }, editable: { src: { type: 'upload' }, position: true, size: { type: 'scale' } } },
+      { id: 'br-photo', type: 'image', src: '/images/photo/bronze-vessel-plate-300x240.v2.webp', objectFit: 'cover', x: 758, y: 1004, width: 234, height: 186, rotation: 2, borderRadius: 4, zIndex: 4, border: { color: '#FFFFFF', width: 6, style: 'solid' }, shadow: { color: 'rgba(28,25,23,0.24)', blur: 16, offsetX: 0, offsetY: 6 }, editable: { src: { type: 'upload' }, position: true, size: { type: 'scale' } } },
       { id: 'br-photo-t', type: 'text', content: '器形实摄 · 侧面', fontFamily: MONO, fontSize: 20, color: { $t: 'colors.ink' }, opacity: 0.5, textAlign: 'center', rotation: 2, x: 758, y: 1200, width: 234, height: 30, zIndex: 5 },
       // 藏印两方 + 编号
       { id: 'br-seal-1', type: 'shape', shapeKind: 'rect', x: 862, y: 172, width: 96, height: 96, fill: { $t: 'colors.cinnabar' }, opacity: 0.9, borderRadius: 4, rotation: -3, zIndex: 6, animation: { name: 'zoomIn', duration: 600, delay: 1200 } },
@@ -197,7 +190,7 @@ export const chineseExhibitTemplates: Template[] = [
         cinnabar: { label: '朱笔', default: '#B4442F', options: ['#B4442F', '#C2410C', '#BE123C', '#A16207'] },
         moss: { label: '藏笺', default: '#5B6B4A', options: ['#5B6B4A', '#3E6B5A', '#4D7C0F', '#57534E'] }
       },
-      fonts: { heading: { label: '标题字体', default: KAITI, options: [KAITI, SERIF, SANS] } }
+      fonts: { heading: fontTok('标题字体', KAITI, [KAITI, SERIF, SANS]) }
     },
     presets: [
       { name: '藏山原本', colors: { bg: '#F5EFE0', ink: '#26221C', cinnabar: '#B4442F', moss: '#5B6B4A' } },
@@ -218,7 +211,7 @@ export const chineseExhibitTemplates: Template[] = [
       { id: 'cp-center-title', type: 'text', content: '卷 三 · 跋', fontFamily: KAITI, fontSize: 26, color: { $t: 'colors.ink' }, opacity: 0.65, textAlign: 'center', x: 456, y: 116, width: 168, height: 34, zIndex: 3 },
       { id: 'cp-center-foot', type: 'text', content: '藏山阁　·　一', fontFamily: MONO, fontSize: 22, color: { $t: 'colors.ink' }, opacity: 0.5, textAlign: 'center', x: 452, y: 924, width: 176, height: 30, zIndex: 3 },
       // 题名两列（右起大字）
-      { id: 'cp-title', type: 'text', content: '藏山阁跋尾', fontFamily: { $t: 'fonts.heading' }, fontSize: 58, fontWeight: '900', color: { $t: 'colors.ink' }, textAlign: 'center', lineHeight: 1.32, x: 934, y: 152, width: 78, height: 396, zIndex: 4, animation: { name: 'inkReveal', duration: 1200 }, editable: { content: true, fontSize: { type: 'range', min: 40, max: 72 } } },
+      { id: 'cp-title', type: 'text', content: '藏山阁跋尾', fontFamily: { $t: 'fonts.heading' }, fontSize: 72, fontWeight: '900', color: { $t: 'colors.ink' }, textAlign: 'center', lineHeight: 1.32, x: 922, y: 140, width: 92, height: 470, zIndex: 4, animation: { name: 'inkReveal', duration: 1200 }, editable: { content: true, fontSize: { type: 'range', min: 40, max: 72 } } },
       { id: 'cp-title-2', type: 'text', content: '矩堂居士记', fontFamily: KAITI, fontSize: 34, color: { $t: 'colors.moss' }, textAlign: 'center', lineHeight: 1.32, x: 846, y: 152, width: 56, height: 350, zIndex: 4, animation: { name: 'fadeIn', duration: 900, delay: 500 }, editable: { content: true } },
       // 正文六列（竖排，右起）
       ...['余少时得此本于厂肆，', '纸墨如新，中阙数叶，', '以焦山本补之。深夜展', '卷，窗雨滴沥，忽疑古', '人把酒对坐，为之一哂。', '癸卯九月十有七日，灯下。'].map((col, i) => (
@@ -240,6 +233,7 @@ export const chineseExhibitTemplates: Template[] = [
       ...Array.from({ length: 9 }, (_, i) => { const r = seeded(i * 31 + 7); const s = 5 + r() * 9
         return { id: `cp-worm-${i}`, type: 'shape', shapeKind: 'circle', x: 120 + r() * 840, y: 120 + r() * 840, width: s, height: s, fill: { $t: 'colors.ink' }, opacity: 0.1 + r() * 0.12, zIndex: 1 } }).flat() as any,
       { id: 'cp-strip', type: 'image', src: PAPER_STRIP_URI, objectFit: 'fill', x: 214, y: 640, width: 420, height: 22, opacity: 0.5, rotation: -3, zIndex: 1 },
+      { id: 'p3-colophon-paper', type: 'image', src: colophonP3(), objectFit: 'fill', x: 0, y: 0, width: 1080, height: 1080, zIndex: 2 },
       { id: 'cp-foot', type: 'text', content: '跋尾 / 藏山阁丛书本　·　清　·　六 行 五 十 二 字', fontFamily: MONO, fontSize: 21, color: { $t: 'colors.moss' }, opacity: 0.72, letterSpacing: 1, x: 106, y: 962, width: 640, height: 32, zIndex: 6, editable: { content: true } },
       { id: 'cp-grain', type: 'overlay', x: 0, y: 0, width: 1080, height: 1080, background: `url("${grain(280, 17, 0.9)}")`, opacity: 0.13, mixBlendMode: 'multiply', zIndex: 9 }
     ]

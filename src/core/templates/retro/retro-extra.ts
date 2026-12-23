@@ -1,5 +1,7 @@
 // src/core/templates/retro/retro-extra.ts —— 复古风（5 个）
+import { COMIC, SONG, fontTok, SERIF, SONG_ST, KAITI, IMPACT_SANS, COURIER } from '../_fx/common'
 import type { Template } from '@/types/types'
+import { projectorArt, vinylNotesArt, newsPhotoArt, badgeArt, sodaPhotoArt } from '../_fx/artP4'
 
 // 胶片齿孔竖条
 const SPROCKET_SVG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 600"><rect width="60" height="600" fill="%2326160a"/><g fill="%23f3ead8"><rect x="16" y="20" width="28" height="34" rx="6"/><rect x="16" y="90" width="28" height="34" rx="6"/><rect x="16" y="160" width="28" height="34" rx="6"/><rect x="16" y="230" width="28" height="34" rx="6"/><rect x="16" y="300" width="28" height="34" rx="6"/><rect x="16" y="370" width="28" height="34" rx="6"/><rect x="16" y="440" width="28" height="34" rx="6"/><rect x="16" y="510" width="28" height="34" rx="6"/></g></svg>'
@@ -8,7 +10,6 @@ const SPROCKET_SVG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000
 const VINYL_SVG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><circle cx="200" cy="200" r="197" fill="%231a140f"/><circle cx="200" cy="200" r="197" fill="none" stroke="%234a3f35" stroke-width="2"/><circle cx="200" cy="200" r="108" fill="%23241b12"/><g fill="none" stroke="%2357493a" stroke-width="1.2" opacity="0.6"><circle cx="200" cy="200" r="186"/><circle cx="200" cy="200" r="120"/></g></svg>'
 
 // 半调网点圆斑（报纸照片感）
-const HALFTONE_SVG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><radialGradient id="hg"><stop offset="0%" stop-color="%23111111" stop-opacity="1"/><stop offset="100%" stop-color="%23111111" stop-opacity="0.15"/></radialGradient></defs><rect width="160" height="160" fill="url(%23hg)"/></svg>'
 
 // 太阳放射纹（西部标章底纹：循环放射线 + 淡日轮）
 const SUNBURST_SVG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000"><g fill="%23a16207" opacity="0.13" transform="translate(500 520)">'
@@ -58,7 +59,7 @@ export const retroExtraTemplates: Template[] = [
         primary: { label: '棕墨', default: '#26160A', options: ['#26160A', '#3B2A1A', '#1C1917', '#44403C'] },
         accent: { label: '灯橙', default: '#B3541E', options: ['#B3541E', '#C2410C', '#9A3412', '#B45309'] }
       },
-      fonts: { heading: { label: '标题', default: 'Didot, "Bodoni MT", Georgia, serif', options: ['Didot, "Bodoni MT", Georgia, serif', 'Didot, "Bodoni MT", Georgia, serif', 'Songti SC, SimSun, serif'] } }
+      fonts: { heading: fontTok('标题', SERIF, [SERIF, SERIF, SONG]) }
     },
     presets: [
       { name: '旧棕橙灯', colors: { bg: '#F3EAD8', primary: '#26160A', accent: '#B3541E' } },
@@ -87,21 +88,19 @@ export const retroExtraTemplates: Template[] = [
         fill: { $t: 'colors.primary' }, opacity: [0.16, 0.11, 0.14, 0.09, 0.13][i], rotation: [-7, 4, -3, 6, -5][i], zIndex: 6
       })),
       // —— 放映灯镜头组
-      { id: 'lens', type: 'shape', shapeKind: 'circle', x: 380, y: 150, width: 240, height: 240, border: { color: { $t: 'colors.accent' }, width: 6, style: 'solid' }, zIndex: 3, animation: { name: 'shimmer', duration: 4200, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'lens-inner', type: 'shape', shapeKind: 'circle', x: 430, y: 200, width: 140, height: 140, border: { color: { $t: 'colors.primary' }, width: 2, style: 'dashed' }, zIndex: 3, animation: { name: 'spinSlow', duration: 28000, iterationCount: 'infinite', easing: 'linear' } },
-      { id: 'lens-dot', type: 'shape', shapeKind: 'circle', x: 488, y: 258, width: 24, height: 24, fill: { $t: 'colors.accent' }, zIndex: 4, animation: { name: 'pulse', duration: 2200, iterationCount: 'infinite' } },
+      { id: 'projector-art', type: 'image', src: projectorArt('#26160A', '#B3541E', '#F3EAD8'), x: 280, y: 96, width: 440, height: 340, objectFit: 'contain', zIndex: 3 },
       // —— 贴在海报上的票价签
       { id: 'ticket-tag', type: 'shape', shapeKind: 'rect', x: 96, y: 110, width: 200, height: 68, fill: { $t: 'colors.primary' }, borderRadius: 4, rotation: -5, zIndex: 5, shadow: { offsetX: 2, offsetY: 5, blur: 10, color: 'rgba(38,22,10,0.3)' }, animation: { name: 'zoomIn', duration: 500, delay: 1200 } },
-      { id: 'ticket-text', type: 'text', content: '票价 贰角\n儿童减半 · 凭学生证', fontFamily: 'Songti SC, STSong, SimSun, serif', fontSize: 20, fontWeight: '700', color: { $t: 'colors.bg' }, textAlign: 'center', lineHeight: 1.5, rotation: -5, x: 96, y: 122, width: 200, height: 52, zIndex: 6, editable: { content: true } },
+      { id: 'ticket-text', type: 'text', content: '票价 贰角\n儿童减半 · 凭学生证', fontFamily: SONG_ST, fontSize: 20, fontWeight: '700', color: { $t: 'colors.bg' }, textAlign: 'center', lineHeight: 1.5, rotation: -5, x: 96, y: 122, width: 200, height: 52, zIndex: 6, editable: { content: true } },
       // —— 上映标 + 片名
       { id: 'showing-tag', type: 'shape', shapeKind: 'rect', x: 350, y: 430, width: 300, height: 40, fill: { $t: 'colors.primary' }, zIndex: 3 },
-      { id: 'showing-text', type: 'text', content: 'NOW SHOWING', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 20, fontWeight: '700', color: { $t: 'colors.bg' }, letterSpacing: 8, textAlign: 'center', x: 350, y: 438, width: 300, height: 26, zIndex: 4, editable: { content: true } },
+      { id: 'showing-text', type: 'text', content: 'NOW SHOWING', fontFamily: SERIF, fontSize: 20, fontWeight: '700', color: { $t: 'colors.bg' }, letterSpacing: 8, textAlign: 'center', x: 350, y: 438, width: 300, height: 26, zIndex: 4, editable: { content: true } },
       { id: 'title-cn', type: 'text', content: '时光放映厅', fontFamily: { $t: 'fonts.heading' }, fontSize: 84, fontWeight: '700', color: { $t: 'colors.primary' }, letterSpacing: 16, textAlign: 'center', x: 150, y: 520, width: 700, height: 110, zIndex: 3, animation: { name: 'inkReveal', duration: 1400, delay: 300 }, editable: { content: true, fontSize: { type: 'range', min: 52, max: 100 }, position: true } },
-      { id: 'title-en', type: 'text', content: 'GRAND REOPENING · EST. MCMXCIV', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 18, color: { $t: 'colors.accent' }, letterSpacing: 6, textAlign: 'center', x: 180, y: 650, width: 640, height: 30, zIndex: 3, animation: { name: 'fadeIn', duration: 800, delay: 900 }, editable: { content: true } },
+      { id: 'title-en', type: 'text', content: 'GRAND REOPENING · EST. MCMXCIV', fontFamily: SERIF, fontSize: 18, color: { $t: 'colors.accent' }, letterSpacing: 6, textAlign: 'center', x: 180, y: 650, width: 640, height: 30, zIndex: 3, animation: { name: 'fadeIn', duration: 800, delay: 900 }, editable: { content: true } },
       // —— 演职员表小字块（多行）
-      { id: 'billing-1', type: 'text', content: '导 演 陈默白 · 主 演 林晚晴 / 苏小舟\n摄 影 周迟 · 美 术 何知一 · 录 音 阿飞\n片 长 96 分钟 · 35 毫米胶片 · 数码修复版', fontFamily: 'Songti SC, STSong, SimSun, serif', fontSize: 16, color: { $t: 'colors.primary' }, opacity: 0.78, lineHeight: 1.75, letterSpacing: 2, textAlign: 'center', x: 180, y: 700, width: 640, height: 88, zIndex: 3, animation: { name: 'fadeIn', duration: 900, delay: 1100 }, editable: { content: true } },
-      { id: 'billing-2', type: 'text', content: '加映：每晚 19:30 二刷半价 · 学生证换票\n散场请带走瓜子皮，自带杯可以续汽水', fontFamily: 'Songti SC, STSong, SimSun, serif', fontSize: 14, color: { $t: 'colors.accent' }, lineHeight: 1.7, letterSpacing: 2, textAlign: 'center', x: 180, y: 794, width: 640, height: 48, zIndex: 3, editable: { content: true } },
-      { id: 'credits', type: 'text', content: '胶片 35mm · 每秒 24 格 · 散场别急着走，彩蛋在字幕后', fontFamily: 'Songti SC, STSong, SimSun, serif', fontSize: 18, color: { $t: 'colors.primary' }, opacity: 0.65, letterSpacing: 2, textAlign: 'center', x: 200, y: 862, width: 600, height: 28, zIndex: 3, editable: { content: true } },
+      { id: 'billing-1', type: 'text', content: '导 演 陈默白 · 主 演 林晚晴 / 苏小舟\n摄 影 周迟 · 美 术 何知一 · 录 音 阿飞\n片 长 96 分钟 · 35 毫米胶片 · 数码修复版', fontFamily: SONG_ST, fontSize: 19, color: { $t: 'colors.primary' }, opacity: 0.85, lineHeight: 1.75, letterSpacing: 2, textAlign: 'center', x: 180, y: 700, width: 640, height: 88, zIndex: 3, animation: { name: 'fadeIn', duration: 900, delay: 1100 }, editable: { content: true } },
+      { id: 'billing-2', type: 'text', content: '加映：每晚 19:30 二刷半价 · 学生证换票\n散场请带走瓜子皮，自带杯可以续汽水', fontFamily: SONG_ST, fontSize: 17, color: { $t: 'colors.accent' }, lineHeight: 1.7, letterSpacing: 2, textAlign: 'center', x: 180, y: 794, width: 640, height: 48, zIndex: 3, editable: { content: true } },
+      { id: 'credits', type: 'text', content: '胶片 35mm · 每秒 24 格 · 散场别急着走，彩蛋在字幕后', fontFamily: SONG_ST, fontSize: 18, color: { $t: 'colors.primary' }, opacity: 0.65, letterSpacing: 2, textAlign: 'center', x: 200, y: 862, width: 600, height: 28, zIndex: 3, editable: { content: true } },
       // —— 星爆促销章
       { id: 'burst', type: 'image', src: REX_STARBURST_SVG, x: 678, y: 104, width: 208, height: 208, objectFit: 'contain', rotation: 12, zIndex: 6, animation: { name: 'zoomIn', duration: 520, delay: 1300 } },
       { id: 'burst-text', type: 'text', content: 'SALE ON\n二刷半价', fontFamily: 'Impact, Arial Black, sans-serif', fontSize: 26, fontWeight: '900', color: { $t: 'colors.accent' }, textAlign: 'center', lineHeight: 1.2, rotation: 12, x: 708, y: 176, width: 148, height: 64, zIndex: 7, editable: { content: true } }
@@ -117,7 +116,7 @@ export const retroExtraTemplates: Template[] = [
         primary: { label: '漆黑', default: '#26160A', options: ['#26160A', '#1A140F', '#292524', '#0C0A09'] },
         accent: { label: '标签橘', default: '#C2410C', options: ['#C2410C', '#B45309', '#9A3412', '#155E75'] }
       },
-      fonts: { heading: { label: '标题', default: 'Didot, "Bodoni MT", Georgia, serif', options: ['Didot, "Bodoni MT", Georgia, serif', 'Didot, "Bodoni MT", Georgia, serif', 'Impact, sans-serif'] } }
+      fonts: { heading: fontTok('标题', SERIF, [SERIF, SERIF, IMPACT_SANS]) }
     },
     presets: [
       { name: '奶油暖橘', colors: { bg: '#EFE6D2', primary: '#26160A', accent: '#C2410C' } },
@@ -132,8 +131,8 @@ export const retroExtraTemplates: Template[] = [
     elements: [
       // —— 顶部编目行
       { id: 'rule-top', group: 'rule-top', type: 'shape', shapeKind: 'line', x: 100, y: 118, width: 800, height: 2, fill: { $t: 'colors.primary' }, opacity: 0.35, zIndex: 3 },
-      { id: 'cat-no', type: 'text', content: 'RSD-1974 · 黄昏唱片区 · 逾期罚一首', fontFamily: 'Songti SC, STSong, SimSun, serif', fontSize: 13, color: { $t: 'colors.primary' }, opacity: 0.6, letterSpacing: 3, x: 100, y: 66, width: 420, height: 26, zIndex: 3, animation: { name: 'fadeIn', duration: 600 }, editable: { content: true } },
-      { id: 'rpm-tag', type: 'text', content: '33⅓ RPM · 立体声 · 侧 A 首推', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 14, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 4, textAlign: 'right', x: 520, y: 64, width: 380, height: 28, zIndex: 3, animation: { name: 'fadeIn', duration: 600, delay: 200 }, editable: { content: true } },
+      { id: 'cat-no', type: 'text', content: 'RSD-1974 · 黄昏唱片区 · 逾期罚一首', fontFamily: SONG_ST, fontSize: 13, color: { $t: 'colors.primary' }, opacity: 0.6, letterSpacing: 3, x: 100, y: 66, width: 420, height: 26, zIndex: 3, animation: { name: 'fadeIn', duration: 600 }, editable: { content: true } },
+      { id: 'rpm-tag', type: 'text', content: '33⅓ RPM · 立体声 · 侧 A 首推', fontFamily: SERIF, fontSize: 14, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 4, textAlign: 'right', x: 520, y: 64, width: 380, height: 28, zIndex: 3, animation: { name: 'fadeIn', duration: 600, delay: 200 }, editable: { content: true } },
       // —— 纸套（唱片从右上方滑出）
       { id: 'sleeve', type: 'shape', shapeKind: 'rect', x: 90, y: 205, width: 470, height: 520, fill: { $t: 'colors.bg' }, border: { color: { $t: 'colors.primary' }, width: 3, style: 'solid' }, borderRadius: 3, rotation: -1.5, opacity: 0.95, zIndex: 1, shadow: { offsetX: 8, offsetY: 14, blur: 26, color: 'rgba(38,22,10,0.25)' } },
       { id: 'sleeve-inner', type: 'shape', shapeKind: 'rect', x: 106, y: 221, width: 438, height: 488, border: { color: { $t: 'colors.accent' }, width: 1.5, style: 'dashed' }, rotation: -1.5, opacity: 0.5, zIndex: 1 },
@@ -151,19 +150,18 @@ export const retroExtraTemplates: Template[] = [
       // —— 中心标签
       { id: 'label-disc', type: 'shape', shapeKind: 'circle', x: 330, y: 350, width: 140, height: 140, fill: { $t: 'colors.accent' }, zIndex: 6 },
       { id: 'label-ring', type: 'shape', shapeKind: 'circle', x: 340, y: 360, width: 120, height: 120, border: { color: { $t: 'colors.bg' }, width: 1.5, style: 'dashed' }, opacity: 0.75, zIndex: 6 },
-      { id: 'label-text', type: 'text', content: 'SIDE A\n33⅓转', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 24, fontWeight: '700', color: { $t: 'colors.bg' }, textAlign: 'center', lineHeight: 1.35, x: 330, y: 382, width: 140, height: 76, zIndex: 7, editable: { content: true } },
+      { id: 'label-text', type: 'text', content: 'SIDE A\n33⅓转', fontFamily: SERIF, fontSize: 24, fontWeight: '700', color: { $t: 'colors.bg' }, textAlign: 'center', lineHeight: 1.35, x: 330, y: 382, width: 140, height: 76, zIndex: 7, editable: { content: true } },
       { id: 'spindle', type: 'shape', shapeKind: 'circle', x: 392, y: 412, width: 16, height: 16, fill: { $t: 'colors.primary' }, zIndex: 7 },
       // —— 曲目单（含时长）
-      { id: 'tracklist-head', type: 'text', content: 'SIDE A · 曲目与时长', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 20, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 4, x: 700, y: 178, width: 260, height: 30, zIndex: 3, animation: { name: 'slideInRight', duration: 700, delay: 500 }, editable: { content: true } },
-      { id: 'tracklist', type: 'text', content: 'A1 夜航未晚 · 4:12\nA2 旧唱片店 · 3:38\nA3 落针黄昏 · 5:06\nA4 一面之词 · 0:20\nB1 反转副歌 · 4:44', fontFamily: 'Songti SC, STSong, SimSun, serif', fontSize: 15, color: { $t: 'colors.primary' }, lineHeight: 2, x: 700, y: 218, width: 260, height: 190, zIndex: 3, animation: { name: 'rise', duration: 800, delay: 700 }, editable: { content: true } },
+      { id: 'tracklist-head', type: 'text', content: 'SIDE A · 曲目', fontFamily: SERIF, fontSize: 20, fontWeight: '700', color: { $t: 'colors.accent' }, letterSpacing: 4, x: 724, y: 178, width: 236, height: 30, zIndex: 3, animation: { name: 'slideInRight', duration: 700, delay: 500 }, editable: { content: true } },
+      { id: 'tracklist', type: 'text', content: 'A1 夜航未晚 · 4:12\nA2 旧唱片店 · 3:38\nA3 落针黄昏 · 5:06\nA4 一面之词 · 0:20\nB1 反转副歌 · 4:44', fontFamily: SONG_ST, fontSize: 15, color: { $t: 'colors.primary' }, lineHeight: 2, x: 724, y: 218, width: 236, height: 190, zIndex: 3, animation: { name: 'rise', duration: 800, delay: 700 }, editable: { content: true } },
       // —— 唱臂 + 针头
-      { id: 'tonearm', type: 'shape', shapeKind: 'rect', x: 690, y: 150, width: 12, height: 320, rotation: 32, fill: { $t: 'colors.primary' }, borderRadius: 6, zIndex: 8, animation: { name: 'swing', duration: 9000, iterationCount: 'infinite', easing: 'ease-in-out' } },
+      { id: 'tonearm', type: 'shape', shapeKind: 'rect', x: 664, y: 150, width: 12, height: 320, rotation: 18, fill: { $t: 'colors.primary' }, borderRadius: 6, zIndex: 8 },
       { id: 'headshell', type: 'shape', shapeKind: 'rect', x: 592, y: 428, width: 40, height: 24, rotation: 32, fill: { $t: 'colors.primary' }, borderRadius: 4, zIndex: 9 },
       { id: 'pivot', type: 'shape', shapeKind: 'circle', x: 754, y: 148, width: 40, height: 40, fill: { $t: 'colors.primary' }, zIndex: 9 },
-      { id: 'note-l', type: 'text', content: '♪', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 40, color: { $t: 'colors.accent' }, x: 150, y: 220, width: 50, height: 56, zIndex: 3, animation: { name: 'float', duration: 5200, iterationCount: 'infinite', easing: 'ease-in-out' } },
-      { id: 'note-r', type: 'text', content: '♫', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 34, color: { $t: 'colors.primary' }, opacity: 0.6, x: 830, y: 560, width: 50, height: 48, zIndex: 3, animation: { name: 'rise', duration: 6400, iterationCount: 'infinite', easing: 'ease-in-out' } },
+      { id: 'notes-art', type: 'image', src: vinylNotesArt('#26160A', '#C2410C'), x: 0, y: 0, width: 1000, height: 1000, objectFit: 'fill', zIndex: 3 },
       { id: 'title-cn', type: 'text', content: '黑胶慢转', fontFamily: { $t: 'fonts.heading' }, fontSize: 76, fontWeight: '700', color: { $t: 'colors.primary' }, letterSpacing: 14, textAlign: 'center', x: 200, y: 730, width: 600, height: 100, zIndex: 10, animation: { name: 'fadeInUp', duration: 900 }, editable: { content: true, fontSize: { type: 'range', min: 48, max: 92 }, position: true } },
-      { id: 'title-en', type: 'text', content: 'ALL-TIME SIDE A · NEEDLE DROP AT DUSK', fontFamily: 'Courier New, monospace', fontSize: 18, color: { $t: 'colors.accent' }, letterSpacing: 4, textAlign: 'center', x: 220, y: 846, width: 560, height: 28, zIndex: 10, animation: { name: 'fadeIn', duration: 700, delay: 600 }, editable: { content: true } }
+      { id: 'title-en', type: 'text', content: 'ALL-TIME SIDE A · NEEDLE DROP AT DUSK', fontFamily: COURIER, fontSize: 18, color: { $t: 'colors.accent' }, letterSpacing: 4, textAlign: 'center', x: 220, y: 846, width: 560, height: 28, zIndex: 10, animation: { name: 'fadeIn', duration: 700, delay: 600 }, editable: { content: true } }
     ]
   },
   {
@@ -176,7 +174,7 @@ export const retroExtraTemplates: Template[] = [
         primary: { label: '铅字黑', default: '#1F2937', options: ['#1F2937', '#111827', '#292524', '#1C1917'] },
         accent: { label: '批注红', default: '#7F1D1D', options: ['#7F1D1D', '#991B1B', '#B45309', '#374151'] }
       },
-      fonts: { heading: { label: '标题', default: 'Songti SC, STSong, SimSun, serif', options: ['Songti SC, STSong, SimSun, serif', 'Didot, "Bodoni MT", Georgia, serif', 'STKaiti, KaiTi, "Kaiti SC", serif'] } }
+      fonts: { heading: fontTok('标题', SONG_ST, [SONG_ST, SERIF, KAITI]) }
     },
     presets: [
       { name: '晨光铅字', colors: { bg: '#F5F1E6', primary: '#1F2937', accent: '#7F1D1D' } },
@@ -192,16 +190,16 @@ export const retroExtraTemplates: Template[] = [
       { id: 'rule-top', group: 'rule-top', type: 'shape', shapeKind: 'line', x: 70, y: 84, width: 860, height: 3, fill: { $t: 'colors.primary' }, zIndex: 2, animation: { name: 'slideInLeft', duration: 700 } },
       { id: 'rule-top2', group: 'rule-top', type: 'shape', shapeKind: 'line', x: 70, y: 92, width: 860, height: 8, fill: { $t: 'colors.primary' }, zIndex: 2, animation: { name: 'slideInLeft', duration: 700, delay: 120 } },
       { id: 'masthead', type: 'text', content: '复 旧 日 报', fontFamily: { $t: 'fonts.heading' }, fontSize: 58, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 24, textAlign: 'center', x: 200, y: 110, width: 600, height: 78, zIndex: 2, editable: { content: true } },
-      { id: 'vol-line', type: 'text', content: 'THE DAILY RETRO · VOL.XII No.218 · 定价二分 · 风雨无阻', fontFamily: 'Courier New, monospace', fontSize: 15, color: { $t: 'colors.primary' }, opacity: 0.6, letterSpacing: 2, textAlign: 'center', x: 180, y: 196, width: 640, height: 24, zIndex: 2, animation: { name: 'fadeIn', duration: 600, delay: 500 }, editable: { content: true } },
+      { id: 'vol-line', type: 'text', content: 'THE DAILY RETRO · VOL.XII No.218 · 定价二分 · 风雨无阻', fontFamily: COURIER, fontSize: 15, color: { $t: 'colors.primary' }, opacity: 0.6, letterSpacing: 2, textAlign: 'center', x: 180, y: 196, width: 640, height: 24, zIndex: 2, animation: { name: 'fadeIn', duration: 600, delay: 500 }, editable: { content: true } },
       { id: 'rule-mid', type: 'shape', shapeKind: 'line', x: 70, y: 232, width: 860, height: 1.5, fill: { $t: 'colors.primary' }, opacity: 0.8, zIndex: 2 },
       { id: 'headline', type: 'text', content: '复古，是一场\n温柔的逆流', fontFamily: { $t: 'fonts.heading' }, fontSize: 76, fontWeight: '900', color: { $t: 'colors.primary' }, lineHeight: 1.18, textAlign: 'center', x: 130, y: 268, width: 740, height: 220, zIndex: 2, animation: { name: 'inkReveal', duration: 1500 }, editable: { content: true, fontSize: { type: 'range', min: 48, max: 96 }, position: true } },
-      { id: 'lead', type: 'text', content: '本报讯：当快进成为习惯，越来越多人选择倒带。黑胶回潮、胶片售罄、旧物市集排起长队——人们怀念的并非旧物本身，而是那段允许慢下来的时光。', fontFamily: 'Songti SC, STSong, SimSun, serif', fontSize: 21, color: { $t: 'colors.primary' }, lineHeight: 1.85, x: 120, y: 520, width: 620, height: 160, zIndex: 2, animation: { name: 'rise', duration: 800, delay: 600 }, editable: { content: true } },
+      { id: 'lead', type: 'text', content: '黑胶回潮、胶片售罄、旧物市集排起长队。人们怀念的，是那段允许慢下来的时光。', fontFamily: SONG_ST, fontSize: 26, color: { $t: 'colors.primary' }, lineHeight: 1.85, x: 120, y: 520, width: 620, height: 160, zIndex: 2, animation: { name: 'rise', duration: 800, delay: 600 }, editable: { content: true } },
       { id: 'col-rule', type: 'shape', shapeKind: 'rect', x: 770, y: 520, width: 1.5, height: 260, fill: { $t: 'colors.primary' }, opacity: 0.5, zIndex: 2 },
-      { id: 'photo-halftone', type: 'image', src: HALFTONE_SVG, x: 790, y: 520, width: 120, height: 120, objectFit: 'contain', opacity: 0.8, zIndex: 2, animation: { name: 'zoomIn', duration: 600, delay: 900 } },
-      { id: 'side-note', type: 'text', content: '详见 C6 版\n《慢的经济学》', fontFamily: 'Courier New, monospace', fontSize: 16, color: { $t: 'colors.accent' }, lineHeight: 1.7, x: 790, y: 656, width: 130, height: 64, zIndex: 2, editable: { content: true } },
+      { id: 'photo-halftone', type: 'image', src: newsPhotoArt('#1F2937', '#7F1D1D'), x: 786, y: 512, width: 140, height: 178, objectFit: 'contain', zIndex: 2, animation: { name: 'zoomIn', duration: 600, delay: 900 } },
+      { id: 'side-note', type: 'text', content: '详见 C6 版\n《慢的经济学》', fontFamily: COURIER, fontSize: 16, color: { $t: 'colors.accent' }, lineHeight: 1.7, x: 786, y: 706, width: 140, height: 64, zIndex: 2, editable: { content: true } },
       { id: 'rule-bottom', type: 'shape', shapeKind: 'line', x: 70, y: 850, width: 860, height: 1.5, fill: { $t: 'colors.primary' }, opacity: 0.7, zIndex: 2 },
       { id: 'stamp', type: 'shape', shapeKind: 'circle', x: 780, y: 862, width: 88, height: 88, border: { color: { $t: 'colors.accent' }, width: 3, style: 'solid' }, opacity: 0.85, zIndex: 3, rotation: -12, animation: { name: 'zoomIn', duration: 500, delay: 1100 } },
-      { id: 'stamp-text', type: 'text', content: '已核对', fontFamily: 'Songti SC, STSong, SimSun, serif', fontSize: 22, fontWeight: '700', color: { $t: 'colors.accent' }, rotation: -12, textAlign: 'center', x: 786, y: 892, width: 76, height: 30, zIndex: 4, editable: { content: true } }
+      { id: 'stamp-text', type: 'text', content: '已核对', fontFamily: SONG_ST, fontSize: 22, fontWeight: '700', color: { $t: 'colors.accent' }, rotation: -12, textAlign: 'center', x: 786, y: 892, width: 76, height: 30, zIndex: 4, editable: { content: true } }
     ]
   },
   {
@@ -214,7 +212,7 @@ export const retroExtraTemplates: Template[] = [
         primary: { label: '深棕', default: '#432818', options: ['#432818', '#2C1A0E', '#57370F', '#1C1917'] },
         accent: { label: '黄铜', default: '#A16207', options: ['#A16207', '#B45309', '#CA8A04', '#854D0E'] }
       },
-      fonts: { heading: { label: '标题', default: 'Impact, Arial Black, sans-serif', options: ['Impact, Arial Black, sans-serif', 'Didot, "Bodoni MT", Georgia, serif'] } }
+      fonts: { heading: fontTok('标题', 'Impact, Arial Black, sans-serif', ['Impact, Arial Black, sans-serif', SERIF]) }
     },
     presets: [
       { name: '黄铜沙金', colors: { bg: '#EDE3CB', primary: '#432818', accent: '#A16207' } },
@@ -242,27 +240,21 @@ export const retroExtraTemplates: Template[] = [
         const deg = -72 + i * 18, rad = (deg * Math.PI) / 180
         return {
           id: 'arc-letter-' + i, type: 'text' as const, content: 'PROVISION'[i],
-          fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 36, fontWeight: '700', color: { $t: 'colors.primary' },
+          fontFamily: SERIF, fontSize: 36, fontWeight: '700', color: { $t: 'colors.primary' },
           letterSpacing: 0, textAlign: 'center' as const, lineHeight: 1.1, rotation: deg,
           x: Math.round(500 + 216 * Math.sin(rad) - 22), y: Math.round(380 - 216 * Math.cos(rad) - 20), width: 44, height: 40,
           zIndex: 3, opacity: 0.9, editable: { content: true }
         }
       }),
-      // —— 星标排 + 中央大星
-      ...Array.from({ length: 3 }, (_, i) => ({
-        id: 'star-' + i, type: 'text' as const, content: '★', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 20,
-        color: { $t: 'colors.accent' }, textAlign: 'center' as const, x: 450 + i * 36, y: 232, width: 28, height: 30, zIndex: 3,
-        opacity: [0.95, 1, 0.95][i], animation: { name: 'twinkle' as const, duration: 2600 + i * 400, delay: i * 300, iterationCount: 'infinite' as const, easing: 'ease-in-out' }
-      })),
-      { id: 'badge-star', type: 'text', content: '★', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 96, color: { $t: 'colors.primary' }, textAlign: 'center', x: 428, y: 300, width: 144, height: 120, zIndex: 3, animation: { name: 'heartbeat', duration: 4200, iterationCount: 'infinite' } },
+      { id: 'badge-art', type: 'image', src: badgeArt('#432818', '#A16207', '#EDE3CB'), x: 0, y: 0, width: 1000, height: 1000, objectFit: 'fill', zIndex: 3 },
       { id: 'est-tag', type: 'shape', shapeKind: 'rect', x: 330, y: 470, width: 340, height: 52, fill: { $t: 'colors.accent' }, zIndex: 3, animation: { name: 'zoomIn', duration: 550, delay: 400 } },
-      { id: 'est-text', type: 'text', content: 'EST. 1926', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 26, fontWeight: '700', color: { $t: 'colors.bg' }, letterSpacing: 8, textAlign: 'center', x: 330, y: 482, width: 340, height: 32, zIndex: 4, editable: { content: true } },
-      { id: 'title-main', type: 'text', content: 'WILD & FREE', fontFamily: { $t: 'fonts.heading' }, fontSize: 88, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 4, textAlign: 'center', x: 120, y: 600, width: 760, height: 110, zIndex: 3, animation: { name: 'rise', duration: 800, delay: 550 }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 110 }, position: true } },
-      { id: 'title-cn', type: 'text', content: '旧 货 商 店 · 童叟无欺', fontFamily: 'Songti SC, STSong, SimSun, serif', fontSize: 28, color: { $t: 'colors.primary' }, opacity: 0.85, letterSpacing: 8, textAlign: 'center', x: 220, y: 724, width: 560, height: 40, zIndex: 3, animation: { name: 'fadeIn', duration: 700, delay: 900 }, editable: { content: true } },
-      { id: 'foot-line', type: 'text', content: 'GENERAL MERCANTILE · TRADE · PROVISION', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 16, color: { $t: 'colors.accent' }, letterSpacing: 5, textAlign: 'center', x: 140, y: 790, width: 720, height: 26, zIndex: 3, editable: { content: true } },
+      { id: 'est-text', type: 'text', content: 'EST. 1926', fontFamily: SERIF, fontSize: 26, fontWeight: '700', color: { $t: 'colors.bg' }, letterSpacing: 8, textAlign: 'center', x: 330, y: 482, width: 340, height: 32, zIndex: 4, editable: { content: true } },
+      { id: 'title-main', type: 'text', content: '老标章杂货', fontFamily: { $t: 'fonts.heading' }, fontSize: 88, fontWeight: '900', color: { $t: 'colors.primary' }, letterSpacing: 4, textAlign: 'center', x: 120, y: 600, width: 760, height: 110, zIndex: 3, animation: { name: 'rise', duration: 800, delay: 550 }, editable: { content: true, fontSize: { type: 'range', min: 60, max: 110 }, position: true } },
+      { id: 'title-cn', type: 'text', content: '童叟无欺 · 旧物有价', fontFamily: SONG_ST, fontSize: 28, color: { $t: 'colors.primary' }, opacity: 0.85, letterSpacing: 8, textAlign: 'center', x: 220, y: 724, width: 560, height: 40, zIndex: 3, animation: { name: 'fadeIn', duration: 700, delay: 900 }, editable: { content: true } },
+      { id: 'foot-line', type: 'text', content: 'GENERAL MERCANTILE · TRADE · PROVISION', fontFamily: SERIF, fontSize: 16, color: { $t: 'colors.accent' }, letterSpacing: 5, textAlign: 'center', x: 140, y: 790, width: 720, height: 26, zIndex: 3, editable: { content: true } },
       // —— 缎带横幅
       { id: 'ribbon', type: 'shape', shapeKind: 'rect', x: 250, y: 826, width: 500, height: 58, fill: { $t: 'colors.primary' }, borderRadius: 6, zIndex: 4, shadow: { offsetX: 0, offsetY: 6, blur: 14, color: 'rgba(67,40,24,0.28)' }, animation: { name: 'zoomIn', duration: 600, delay: 1100 } },
-      { id: 'ribbon-text', type: 'text', content: '赊账免谈 · 故事照收', fontFamily: 'Songti SC, STSong, SimSun, serif', fontSize: 32, fontWeight: '700', color: { $t: 'colors.bg' }, letterSpacing: 4, textAlign: 'center', x: 250, y: 840, width: 500, height: 34, zIndex: 5, editable: { content: true } }
+      { id: 'ribbon-text', type: 'text', content: '今日开张 · 赊账免谈', fontFamily: SONG_ST, fontSize: 32, fontWeight: '700', color: { $t: 'colors.bg' }, letterSpacing: 4, textAlign: 'center', x: 250, y: 840, width: 500, height: 34, zIndex: 5, editable: { content: true } }
     ]
   },
   {
@@ -276,7 +268,7 @@ export const retroExtraTemplates: Template[] = [
         accent: { label: '相纸蓝', default: '#155E75', options: ['#155E75', '#7C2D12', '#3F6212', '#B91C1C'] },
         sun: { label: '日光黄', default: '#FBBF24', options: ['#FBBF24', '#F59E0B', '#FDE68A', '#EA580C'] }
       },
-      fonts: { heading: { label: '手写字', default: 'STKaiti, KaiTi, cursive', options: ['STKaiti, KaiTi, cursive', 'Comic Sans MS, cursive', 'Songti SC, SimSun, serif'] } }
+      fonts: { heading: fontTok('手写字', 'STKaiti, KaiTi, cursive', ['STKaiti, KaiTi, cursive', COMIC, SONG]) }
     },
     presets: [
       { name: '牛皮旧蓝', colors: { bg: '#E8D9BC', primary: '#4A3728', accent: '#155E75', sun: '#FBBF24' } },
@@ -300,8 +292,7 @@ export const retroExtraTemplates: Template[] = [
       // —— 主角：拍立得厚白框 + 底部宽边
       { id: 'polaroid', type: 'shape', shapeKind: 'rect', x: 250, y: 150, width: 400, height: 500, rotation: -4, fill: '#FDFDF8', borderRadius: 6, zIndex: 4, shadow: { offsetX: 0, offsetY: 14, blur: 24, color: 'rgba(60,40,20,0.3)' }, animation: { name: 'swing', duration: 7000, iterationCount: 'infinite', easing: 'ease-in-out' } },
       { id: 'photo-window', type: 'shape', shapeKind: 'rect', x: 284, y: 184, width: 332, height: 332, rotation: -4, fill: { $t: 'colors.accent' }, zIndex: 5 },
-      { id: 'photo-sun', type: 'shape', shapeKind: 'circle', x: 480, y: 240, width: 74, height: 74, rotation: -4, fill: { $t: 'colors.sun' }, zIndex: 6, animation: { name: 'glow', duration: 3600, iterationCount: 'infinite' } },
-      { id: 'photo-hill', type: 'image', src: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 120"><path d="M0 120 L0 70 Q 80 20 150 62 Q 220 100 280 48 Q 320 12 340 40 L340 120 Z" fill="%23e8d9bc" opacity="0.9"/><path d="M0 120 L0 96 Q 120 62 210 92 Q 290 116 340 84 L340 120 Z" fill="%23fbbf24" opacity="0.5"/></svg>', x: 282, y: 396, width: 336, height: 120, rotation: -4, objectFit: 'fill', zIndex: 6 },
+      { id: 'photo-soda-art', type: 'image', src: sodaPhotoArt('#155E75', '#FBBF24', '#4A3728'), x: 284, y: 184, width: 332, height: 332, rotation: -4, objectFit: 'fill', zIndex: 6 },
       { id: 'photo-grain', type: 'image', src: REX_PHOTO_GRAIN_SVG, x: 284, y: 184, width: 332, height: 332, rotation: -4, objectFit: 'fill', opacity: 0.5, zIndex: 6 },
       { id: 'light-leak', type: 'overlay', background: 'rgba(255,146,58,0.34)', mixBlendMode: 'screen', x: 560, y: 184, width: 56, height: 332, rotation: -4, zIndex: 6 },
       // —— 胶带两段 + 回形针 + 图钉
@@ -312,13 +303,13 @@ export const retroExtraTemplates: Template[] = [
       { id: 'pin', type: 'shape', shapeKind: 'circle', x: 466, y: 160, width: 22, height: 22, fill: { $t: 'colors.sun' }, zIndex: 9, border: { color: '#4A3728', width: 2, style: 'solid' }, animation: { name: 'float', duration: 4600, iterationCount: 'infinite', easing: 'ease-in-out' } },
       // —— 底部宽边手写字
       { id: 'caption', type: 'text', content: 'Summer, 1994.', fontFamily: { $t: 'fonts.heading' }, fontSize: 34, color: { $t: 'colors.primary' }, rotation: -4, x: 300, y: 552, width: 320, height: 48, zIndex: 7, editable: { content: true } },
-      { id: 'date-line', type: 'text', content: '1994.07.14 晴 · 汽水与晚风', fontFamily: 'Songti SC, SimSun, serif', fontSize: 16, color: { $t: 'colors.primary' }, opacity: 0.72, letterSpacing: 1, rotation: -4, x: 300, y: 598, width: 320, height: 28, zIndex: 7, editable: { content: true } },
+      { id: 'date-line', type: 'text', content: '1994.07.14 晴 · 汽水与晚风', fontFamily: SONG, fontSize: 16, color: { $t: 'colors.primary' }, opacity: 0.72, letterSpacing: 1, rotation: -4, x: 300, y: 598, width: 320, height: 28, zIndex: 7, editable: { content: true } },
       // —— 邮票与邮戳（右下角）
       { id: 'stamp', type: 'shape', shapeKind: 'rect', x: 852, y: 604, width: 90, height: 104, rotation: 7, fill: 'rgba(253,250,242,0.85)', border: { color: { $t: 'colors.accent' }, width: 2.5, style: 'dashed' }, borderRadius: 2, zIndex: 6 },
       { id: 'stamp-mark', type: 'shape', shapeKind: 'circle', x: 878, y: 628, width: 38, height: 38, rotation: 7, fill: { $t: 'colors.accent' }, opacity: 0.55, zIndex: 6 },
-      { id: 'stamp-value', type: 'text', content: '0.80', fontFamily: 'Didot, "Bodoni MT", Georgia, serif', fontSize: 18, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.8, textAlign: 'center', rotation: 7, x: 852, y: 692, width: 90, height: 24, zIndex: 7, editable: { content: true } },
+      { id: 'stamp-value', type: 'text', content: '0.80', fontFamily: SERIF, fontSize: 18, fontWeight: '700', color: { $t: 'colors.primary' }, opacity: 0.8, textAlign: 'center', rotation: 7, x: 852, y: 692, width: 90, height: 24, zIndex: 7, editable: { content: true } },
       { id: 'postmark', type: 'shape', shapeKind: 'circle', x: 786, y: 614, width: 110, height: 110, rotation: -14, border: { color: { $t: 'colors.primary' }, width: 3, style: 'dashed' }, opacity: 0.5, zIndex: 7 },
-      { id: 'postmark-text', type: 'text', content: '黄昏街 · 19:30', fontFamily: 'Songti SC, SimSun, serif', fontSize: 14, color: { $t: 'colors.primary' }, opacity: 0.6, letterSpacing: 1, textAlign: 'center', rotation: -14, x: 786, y: 656, width: 110, height: 24, zIndex: 8, editable: { content: true } },
+      { id: 'postmark-text', type: 'text', content: '黄昏街 · 19:30', fontFamily: SONG, fontSize: 14, color: { $t: 'colors.primary' }, opacity: 0.6, letterSpacing: 1, textAlign: 'center', rotation: -14, x: 786, y: 656, width: 110, height: 24, zIndex: 8, editable: { content: true } },
       // —— 便签手写字与落款
       { id: 'memo', type: 'text', content: '把那个下午夹进相纸里：\n汽水开盖的声音、拉长的影子、\n和没说完的半句话。', fontFamily: { $t: 'fonts.heading' }, fontSize: 24, color: { $t: 'colors.primary' }, lineHeight: 1.8, x: 120, y: 690, width: 560, height: 150, zIndex: 4, animation: { name: 'rise', duration: 800, delay: 500 }, editable: { content: true } },
       { id: 'memo-rule', type: 'shape', shapeKind: 'line', x: 120, y: 852, width: 560, height: 2, fill: { $t: 'colors.primary' }, opacity: 0.22, zIndex: 4 },
